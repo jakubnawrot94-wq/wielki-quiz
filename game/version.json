@@ -1,13 +1,13 @@
 {
-  "version": "1.5.1",
-  "note": "Nowy motyw: Nocne niebo",
+  "version": "1.6.0",
+  "note": "1200 nowych trudnych pytań (po 200 w każdej kategorii)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "d6aff7c54c01a702faa8a4f96969e0803d45ec21703b2b7501268db20af03763",
+    "index.html": "d167fac73d5aeab906c68f641a96d69ca44b15de8d49f219a8e482477dd04d75",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
