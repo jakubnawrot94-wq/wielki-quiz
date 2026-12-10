@@ -1,13 +1,13 @@
 {
-  "version": "1.9.0",
-  "note": "Sceny tematyczne w tle ekranu startowego",
+  "version": "1.9.1",
+  "note": "Przyciski 1–6 w jednym rzędzie",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "46f4298266c43a5fc8acf87c08e90e8319e93b5de9e8e1a7941ae5363266a72b",
+    "index.html": "a478d6c4efe3ffb5892e5c9657484fc60819b44e462fcd59cf133e60c7fecdbf",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
