@@ -1,13 +1,13 @@
 {
-  "version": "2.0.1",
-  "note": "Motywy pogrupowane: Klasyczne, Kosmos, Pory roku, Święta, Przyroda, Neony i retro",
+  "version": "2.1.0",
+  "note": "6 nowych motywów: Mars, Stacja orbitalna, Walentynki, Synthwave, Automat arcade, Cyberpunk",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "e8a6d807fada7703f8ff0ecd5dae00ac979c8b2ea34a1535bc31245c8b3911fd",
+    "index.html": "fee36425fc6981ca99dcb891254fa0e5263755aa35b616fe85d6321627f84aa6",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
