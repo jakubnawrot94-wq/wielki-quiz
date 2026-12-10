@@ -1,13 +1,13 @@
 {
-  "version": "1.8.0",
-  "note": "Nowe motywy: Las nocą, Zorza polarna, Burza, Pustynia nocą",
+  "version": "1.8.1",
+  "note": "Przycisk: Gra online",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "b101f51d500badf691ef8dd575d995b1037c390bb5bc9a15e345cf90d7073bce",
+    "index.html": "bd13a84b8c70c3bcab12ca52a0d6f05627b0bfa86145717074fa2906d5443919",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
