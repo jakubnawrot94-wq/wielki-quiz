@@ -1,13 +1,13 @@
 {
-  "version": "2.1.0",
-  "note": "6 nowych motywów: Mars, Stacja orbitalna, Walentynki, Synthwave, Automat arcade, Cyberpunk",
+  "version": "2.1.1",
+  "note": "Nowy motyw: Czarna dziura (grupa Kosmos)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "fee36425fc6981ca99dcb891254fa0e5263755aa35b616fe85d6321627f84aa6",
+    "index.html": "582cc57ed0994d9e4e166e913a52dfe57aece52f3ed513e1cb356656a7b33a78",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
