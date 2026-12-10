@@ -1,13 +1,13 @@
 {
-  "version": "1.3.2",
-  "note": "Ekran startowy powiększa się na dużych ekranach",
+  "version": "1.3.3",
+  "note": "Przycisk Menu główne w trakcie gry",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "6183bade5745b6ed4c76ca30df725ca6e550ce6ed71590b05cf8cb731fbbc57a",
+    "index.html": "859826e4e6df7609ab622ecac45781420f792adb0c23a02e8eecfec3e3307d29",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
