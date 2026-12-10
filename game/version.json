@@ -1,13 +1,13 @@
 {
-  "version": "1.6.0",
-  "note": "1200 nowych trudnych pytań (po 200 w każdej kategorii)",
+  "version": "1.7.0",
+  "note": "Motyw dnia, podsumowanie partii z analityką, statystyki ogólne, porządek na ekranie głównym",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "d167fac73d5aeab906c68f641a96d69ca44b15de8d49f219a8e482477dd04d75",
+    "index.html": "6a36c611cb25e9d6264123523747a65205f800096e8db69d9a78333889fcb64b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.6.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 7200 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.7.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 7200 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -691,11 +691,44 @@ body[data-tbl=nocne] .svr input{background:#1a2244;border-color:#45559a;color:#e
 body[data-tbl=nocne] button.svi.warn{background:#3a1424}
 body[data-tbl=nocne] .b{background:linear-gradient(#f6d685,#d9a640);color:#1a1405;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 14px rgba(243,201,107,.35),0 3px 0 #8a6414}
 body[data-tbl=nocne] .b.o{color:#e8ecff}
+
+/* ===== motyw dnia, ekran startowy, podsumowanie ===== */
+.pv-auto{background:conic-gradient(from 45deg,#8fd673 0 25%,#ffc94a 25% 50%,#d6782c 50% 75%,#9cc8f0 75%);position:relative}
+.pv-auto::after{content:"📅";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#setp .pv-auto::after{font-size:15px}
+.tbls.big small.autonow{display:block!important;font-size:10px;color:var(--mut)}
+body:not(.ingame) #sv,body:not(.ingame) #rs,body:not(.ingame) #ld{display:none!important}
+@media(max-width:700px) and (max-height:800px){#startrow .tbls.big small.autonow{display:none!important}#startrow .tbls.big{gap:4px!important}#prefs h3{font-size:16px!important}#startrow .tbls.big button{padding:3px 2px 4px!important}}
+.crt{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}.crt button{padding:6px 14px}
+#pod .pc.sum{max-width:860px}
+.sumw{text-align:left;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.sumw h3{font:600 19px Fredoka,sans-serif;margin:12px 0 8px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:rgba(0,0,0,.05);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.kpi b{display:block;font:700 22px Fredoka,sans-serif}.kpi span{font-size:12px;color:var(--mut)}
+.awd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.awd div{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;background:rgba(0,0,0,.04)}
+.awd div i{font-style:normal;font-size:18px}.awd div small{color:var(--mut)}
+.cgr{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center;font-size:13px}
+.cgr .cn{display:flex;align-items:center;gap:6px;font-weight:600}
+.cgr .cn svg{flex:none;padding:3px;border-radius:50%;background:var(--cc);color:#fff;box-sizing:content-box}
+.bars{display:flex;flex-direction:column;gap:3px}
+.bars div{display:flex;align-items:center;gap:6px}
+.bars em{flex:1;height:9px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden;font-style:normal}
+.bars em i{display:block;height:100%;border-radius:5px}
+.bars span{width:74px;font-size:11px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.ptab{width:100%;border-collapse:collapse;font-size:13px}
+.ptab th,.ptab td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+.ptab th{font-size:11px;color:var(--mut);font-weight:600}.ptab td:first-child,.ptab th:first-child{text-align:left}
+.ptab .pn{display:flex;align-items:center;gap:6px;font-weight:600}.ptab .pn i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.cgr{grid-template-columns:1fr}.cgr .cn{margin-top:6px}.ptab .hide{display:none}}
+body[data-tbl=night] .kpi,body[data-tbl=nocne] .kpi,body[data-tbl=night] .awd div,body[data-tbl=nocne] .awd div{background:rgba(255,255,255,.05)}
+body[data-tbl=night] .bars em,body[data-tbl=nocne] .bars em{background:rgba(255,255,255,.1)}
 </style></head><body><div id="introbg" aria-hidden="true"></div><div class="wrap">
 <header class="top"><div class="logo"><svg class="lw" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 22L22.00 2.00A20 20 0 0 1 39.32 12.00Z" fill="#2f7fd8"/><path d="M22 22L39.32 12.00A20 20 0 0 1 39.32 32.00Z" fill="#e11d9a"/><path d="M22 22L39.32 32.00A20 20 0 0 1 22.00 42.00Z" fill="#ffd60a"/><path d="M22 22L22.00 42.00A20 20 0 0 1 4.68 32.00Z" fill="#8b5a2b"/><path d="M22 22L4.68 32.00A20 20 0 0 1 4.68 12.00Z" fill="#2fa86a"/><path d="M22 22L4.68 12.00A20 20 0 0 1 22.00 2.00Z" fill="#ff7a00"/><circle cx="22" cy="22" r="20" fill="none" stroke="#f3d27a" stroke-width="2.5"/><circle cx="22" cy="22" r="5" fill="#fbf6ea" stroke="#f3d27a" stroke-width="1.5"/></svg><h1>Trivial <span>Pursuit</span></h1></div><nav class="tools"><button class="ib" id="mm" title="Wróć do menu głównego"></button><button class="ib" id="hlp" title="Zasady i skróty klawiszowe"></button><button class="ib" id="set" title="Wygląd stołu i zegar"></button><button class="ib" id="snd" title="Dźwięk"></button><button class="ib" id="mus" title="Muzyka w tle"></button><span id="volw" class="ib" title="Głośność"><span id="voli"></span><input type="range" id="vol" min="0" max="100" step="5" aria-label="Głośność"><span id="volv">50%</span></span><button class="ib" id="stb" title="Statystyki partii"></button><button class="ib" id="sv" title="Zapisz grę pod nazwą"></button><button class="ib" id="ld" title="Wczytaj zapisaną grę"></button><button class="ib" id="rs" title="Zacznij od nowa"></button><button class="ib" id="fs" title="Pełny ekran"></button></nav></header>
 <section id="hero"><div class="hw"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#2a0d47" stroke="#e3bd62" stroke-width="5"/><path d="M100 100L100.00 16.00A84 84 0 0 1 172.75 58.00Z" fill="#2f7fd8" stroke="#fff" stroke-width="3"/><path d="M100 100L172.75 58.00A84 84 0 0 1 172.75 142.00Z" fill="#e11d9a" stroke="#fff" stroke-width="3"/><path d="M100 100L172.75 142.00A84 84 0 0 1 100.00 184.00Z" fill="#ffd60a" stroke="#fff" stroke-width="3"/><path d="M100 100L100.00 184.00A84 84 0 0 1 27.25 142.00Z" fill="#8b5a2b" stroke="#fff" stroke-width="3"/><path d="M100 100L27.25 142.00A84 84 0 0 1 27.25 58.00Z" fill="#2fa86a" stroke="#fff" stroke-width="3"/><path d="M100 100L27.25 58.00A84 84 0 0 1 100.00 16.00Z" fill="#ff7a00" stroke="#fff" stroke-width="3"/><path d="M108.27 71.16L120.84 78.42L131.00 46.31Z" fill="#fff" opacity=".9"/><path d="M129.11 92.74L129.11 107.26L162.00 100.00Z" fill="#fff" opacity=".9"/><path d="M120.84 121.58L108.27 128.84L131.00 153.69Z" fill="#fff" opacity=".9"/><path d="M91.73 128.84L79.16 121.58L69.00 153.69Z" fill="#fff" opacity=".9"/><path d="M70.89 107.26L70.89 92.74L38.00 100.00Z" fill="#fff" opacity=".9"/><path d="M79.16 78.42L91.73 71.16L69.00 46.31Z" fill="#fff" opacity=".9"/><circle cx="100" cy="100" r="22" fill="#fbf6ea" stroke="#e3bd62" stroke-width="4"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg></div><h2>Trivial <span>Pursuit</span></h2><p>Wielki quiz dla 1–6 graczy · 6 kategorii · <b id="qn">3600</b> trudnych pytań</p></section>
 <div id="setup" class="card"><h3>Ile osób gra?</h3><div id="nb"></div><hr><button class="b sec" onclick="lobby()">🌐 Gra online z innymi</button><div id="onm" class="mut" style="font-size:13px;margin-top:6px"></div></div>
-<div id="prefs" class="card"><h3>Wygląd stołu</h3><div class="tbls big"><button data-t="wood"><i class="pv pv-wood"></i><b>Drewno</b><small>ciepły drewniany stół</small></button><button data-t="felt"><i class="pv pv-felt"></i><b>Zielone sukno</b><small>jak w klubie gier</small></button><button data-t="night"><i class="pv pv-night"></i><b>Noc – neony</b><small>świecąca plansza</small></button><button data-t="kosmos"><i class="pv pv-kosmos"></i><b>Kosmos</b><small>gwiazdy i stacja orbitalna</small></button><button data-t="plaza"><i class="pv pv-plaza"></i><b>Plaża</b><small>słońce, piasek i morze</small></button><button data-t="retro"><i class="pv pv-retro"></i><b>Retro 8-bit</b><small>piksele i dźwięki z automatu</small></button><button data-t="biblioteka"><i class="pv pv-biblioteka"></i><b>Biblioteka</b><small>skóra, papier i mosiądz</small></button><button data-t="sylwester"><i class="pv pv-sylwester"></i><b>Sylwester</b><small>fajerwerki i szampan</small></button><button data-t="wiosna"><i class="pv pv-wiosna"></i><b>Wiosna</b><small>kwiaty i płatki na wietrze</small></button><button data-t="lato"><i class="pv pv-lato"></i><b>Lato</b><small>słońce i złote pole</small></button><button data-t="jesien"><i class="pv pv-jesien"></i><b>Jesień</b><small>spadające liście</small></button><button data-t="zima"><i class="pv pv-zima"></i><b>Zima</b><small>śnieg i mróz</small></button><button data-t="swieta"><i class="pv pv-swieta"></i><b>Boże Narodzenie</b><small>lampki, śnieg i kolęda</small></button><button data-t="wielkanoc"><i class="pv pv-wielkanoc"></i><b>Wielkanoc</b><small>pisanki i pastele</small></button><button data-t="nocne"><i class="pv pv-nocne"></i><b>Nocne niebo</b><small>gwiazdy i księżyc</small></button></div><h3>Czas na odpowiedź</h3><div class="seg big"><button data-m="0">Bez limitu</button><button data-m="30">30 s</button><button data-m="45">45 s</button><button data-m="60">60 s</button></div><p class="mut" style="font-size:13px;margin:10px 0 0">Ustawienia możesz zmienić też w trakcie gry przyciskiem „Wygląd” na górze.</p></div>
+<div id="prefs" class="card"><h3>Wygląd stołu</h3><div class="tbls big"><button data-t="auto"><i class="pv pv-auto"></i><b>Motyw dnia</b><small class="autonow">dziś: –</small></button><button data-t="wood"><i class="pv pv-wood"></i><b>Drewno</b><small>ciepły drewniany stół</small></button><button data-t="felt"><i class="pv pv-felt"></i><b>Zielone sukno</b><small>jak w klubie gier</small></button><button data-t="night"><i class="pv pv-night"></i><b>Noc – neony</b><small>świecąca plansza</small></button><button data-t="kosmos"><i class="pv pv-kosmos"></i><b>Kosmos</b><small>gwiazdy i stacja orbitalna</small></button><button data-t="plaza"><i class="pv pv-plaza"></i><b>Plaża</b><small>słońce, piasek i morze</small></button><button data-t="retro"><i class="pv pv-retro"></i><b>Retro 8-bit</b><small>piksele i dźwięki z automatu</small></button><button data-t="biblioteka"><i class="pv pv-biblioteka"></i><b>Biblioteka</b><small>skóra, papier i mosiądz</small></button><button data-t="sylwester"><i class="pv pv-sylwester"></i><b>Sylwester</b><small>fajerwerki i szampan</small></button><button data-t="wiosna"><i class="pv pv-wiosna"></i><b>Wiosna</b><small>kwiaty i płatki na wietrze</small></button><button data-t="lato"><i class="pv pv-lato"></i><b>Lato</b><small>słońce i złote pole</small></button><button data-t="jesien"><i class="pv pv-jesien"></i><b>Jesień</b><small>spadające liście</small></button><button data-t="zima"><i class="pv pv-zima"></i><b>Zima</b><small>śnieg i mróz</small></button><button data-t="swieta"><i class="pv pv-swieta"></i><b>Boże Narodzenie</b><small>lampki, śnieg i kolęda</small></button><button data-t="wielkanoc"><i class="pv pv-wielkanoc"></i><b>Wielkanoc</b><small>pisanki i pastele</small></button><button data-t="nocne"><i class="pv pv-nocne"></i><b>Nocne niebo</b><small>gwiazdy i księżyc</small></button></div><h3>Czas na odpowiedź</h3><div class="seg big"><button data-m="0">Bez limitu</button><button data-m="30">30 s</button><button data-m="45">45 s</button><button data-m="60">60 s</button></div><p class="mut" style="font-size:13px;margin:10px 0 0">Ustawienia możesz zmienić też w trakcie gry przyciskiem „Wygląd” na górze.</p></div>
 <div id="game" class="game" style="display:none">
 <div class="card"><div class="scene"><div class="stage" id="stage"><div class="bdbg"><svg id="bd" viewBox="0 0 560 560"></svg></div><div id="pawns"></div><div id="bdie"><i class="bds"></i><div class="bz"><div class="cube" id="cube2"></div></div></div></div></div>
 <div class="sl">Nachylenie <input type="range" id="rt" min="0" max="65" value="42"></div></div>
@@ -793,11 +826,17 @@ c.style.transform=`rotateX(${OR[d][0]+360*(2+rnd(2))}deg) rotateY(${OR[d][1]+360
 function introBG(){const h=$("introbg");if(!h)return;board();const s=$("bd").innerHTML.replace(/id="(ts|gl|sh|hub|hubgl)"/g,'id="$1X"').replace(/url\(#(ts|gl|sh|hub|hubgl)\)/g,"url(#$1X)");$("bd").innerHTML="";
 const pw=[[57,"#2f7fd8",5],[180,"#ffd60a",18],[400,"#e11d9a",0],[300,"#2fa86a",41]];
 h.innerHTML=`<div class="ibd bdbg"><svg viewBox="0 0 560 560">${s}</svg>${pw.map(([a,c,w],i)=>{const n=N[[3,38,52,14][i]];return `<i style="left:${n.x/5.6}%;top:${n.y/5.6}%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),${pie(w,c)};box-shadow:0 3px 0 ${dk(c,.5)},0 6px 8px rgba(0,0,0,.5)"></i>`}).join("")}</div>`}
-let TBL="wood";try{TBL=localStorage.getItem("wrtbl")||"wood"}catch(e){}
-function setTbl(v){TBL=v;document.body.dataset.tbl=v;try{localStorage.setItem("wrtbl",v)}catch(e){}document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==v))}
+let TBL="auto",TPREF="auto";try{TBL=localStorage.getItem("wrtbl")||"auto";if(!localStorage.getItem("wrauto1")){localStorage.setItem("wrauto1","1");TBL="auto"}}catch(e){}
+const TNAMES={wood:"Drewno",felt:"Zielone sukno",night:"Noc – neony",kosmos:"Kosmos",plaza:"Plaża",retro:"Retro 8-bit",biblioteka:"Biblioteka",sylwester:"Sylwester",wiosna:"Wiosna",lato:"Lato",jesien:"Jesień",zima:"Zima",swieta:"Boże Narodzenie",wielkanoc:"Wielkanoc",nocne:"Nocne niebo"};
+function easterDay(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),hh=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,m=Math.floor((a+11*hh+22*l)/451),mo=Math.floor((hh+l-7*m+114)/31),da=((hh+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function dayTbl(dt){const d=dt||new Date(),m=d.getMonth()+1,day=d.getDate(),md=m*100+day;if(md==1231||md==101)return"sylwester";
+ const t=new Date(d.getFullYear(),m-1,day).getTime(),E=easterDay(d.getFullYear()).getTime(),D=864e5;if(t>=E-7*D&&t<=E+D)return"wielkanoc";
+ if(m==12||md<=106)return"swieta";if(md>=321&&md<622)return"wiosna";if(md>=622&&md<923)return"lato";if(md>=923)return"jesien";return"zima"}
+function setTbl(v){if(v!="auto"&&!TNAMES[v])v="auto";TPREF=v;TBL=v=="auto"?dayTbl():v;document.body.dataset.tbl=TBL;try{localStorage.setItem("wrtbl",v)}catch(e){}document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==v));document.querySelectorAll(".autonow").forEach(e=>e.textContent="dziś: "+TNAMES[dayTbl()])}
+setInterval(()=>{if(TPREF=="auto"&&dayTbl()!==TBL)setTbl("auto")},60000);
 function setTm(v){TMS=v;try{localStorage.setItem("wrtm",v)}catch(e){}document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",+b.dataset.m==v))}
 function settings(){let p=$("setp");if(p){p.remove();return}p=document.createElement("div");p.id="setp";
-p.innerHTML=`<b>Stół</b><div class="tbls">${[["wood","Drewno"],["felt","Sukno"],["night","Noc"],["kosmos","Kosmos"],["plaza","Plaża"],["retro","Retro"],["biblioteka","Biblioteka"],["sylwester","Sylwester"],["wiosna","Wiosna"],["lato","Lato"],["jesien","Jesień"],["zima","Zima"],["swieta","Święta"],["wielkanoc","Wielkanoc"],["nocne","Nocne niebo"]].map(([k,n])=>`<button data-t="${k}" class="${TBL==k?"on":""}"><i class="pv pv-${k}"></i>${n}</button>`).join("")}</div><b>Czas na odpowiedź</b><div class="seg">${[[0,"Bez limitu"],[30,"30 s"],[45,"45 s"],[60,"60 s"]].map(([v,n])=>`<button data-m="${v}" class="${TMS==v?"on":""}">${n}</button>`).join("")}</div><b>Nachylenie planszy</b><div class="tlt"><input type="range" id="rt2" min="0" max="65" value="${$("rt").value}" aria-label="Nachylenie planszy"><span id="rt2v">${$("rt").value}°</span></div>`;
+p.innerHTML=`<b>Stół</b><div class="tbls">${[["auto","Motyw dnia"],["wood","Drewno"],["felt","Sukno"],["night","Noc"],["kosmos","Kosmos"],["plaza","Plaża"],["retro","Retro"],["biblioteka","Biblioteka"],["sylwester","Sylwester"],["wiosna","Wiosna"],["lato","Lato"],["jesien","Jesień"],["zima","Zima"],["swieta","Święta"],["wielkanoc","Wielkanoc"],["nocne","Nocne niebo"]].map(([k,n])=>`<button data-t="${k}" class="${TPREF==k?"on":""}"><i class="pv pv-${k}"></i>${n}</button>`).join("")}</div><b>Czas na odpowiedź</b><div class="seg">${[[0,"Bez limitu"],[30,"30 s"],[45,"45 s"],[60,"60 s"]].map(([v,n])=>`<button data-m="${v}" class="${TMS==v?"on":""}">${n}</button>`).join("")}</div><b>Nachylenie planszy</b><div class="tlt"><input type="range" id="rt2" min="0" max="65" value="${$("rt").value}" aria-label="Nachylenie planszy"><span id="rt2v">${$("rt").value}°</span></div>`;
 document.body.appendChild(p);{const r=p.querySelector("#rt2");r.oninput=()=>setTilt(+r.value)}p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>setTbl(b.dataset.t));p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setTm(+b.dataset.m));
 setTimeout(()=>{const off=e=>{if(!p.contains(e.target)&&e.target.closest("#set")==null){p.remove();removeEventListener("pointerdown",off)}};addEventListener("pointerdown",off)},0)}
 
@@ -1213,6 +1252,87 @@ const MUSIC=(function(){
  const st=$("set");if(st)st.addEventListener("click",()=>{const p=$("setp");if(!p||p.querySelector(".mvl"))return;
   p.insertAdjacentHTML("beforeend",`<b>Muzyka w tle</b><div class="mvl"><input type="range" id="mvol" min="0" max="100" step="5" value="${MUSIC.vol}" aria-label="Głośność muzyki"><span id="mvolv">${MUSIC.vol}%</span></div>`);
   const r=p.querySelector("#mvol");r.oninput=()=>{MUSIC.setVol(+r.value);p.querySelector("#mvolv").textContent=r.value+"%"}});
+})();
+</script>
+<script>
+/* ===== Podsumowanie partii z analityką ===== */
+(function(){
+ let QT0=0;
+ if(typeof qShow=="function"){const _q=qShow;qShow=function(){QT0=Date.now();return _q.apply(this,arguments)}}
+ if(typeof stat=="function"){const _s=stat;stat=function(p,c,good){const r=_s.apply(this,arguments);try{const s=p.st,ms=Date.now()-QT0;if(s&&QT0&&ms>300&&ms<600000){s.tm=(s.tm||0)+ms;s.n=(s.n||0)+1;if(good&&(s.fq==null||ms<s.fq))s.fq=ms}QT0=0}catch(e){}return r}}
+ if(typeof go=="function"){const _g=go;go=function(){const r=_g.apply(this,arguments);try{if(G&&G.p&&G.p[0])G.p[0].t0=Date.now()}catch(e){}return r}}
+ const sum=a=>a.reduce((x,y)=>x+y,0),pct=(c,a)=>a?Math.round(100*c/a):0,sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
+ const ST=p=>p.st||{a:[0,0,0,0,0,0],c:[0,0,0,0,0,0],s:0,b:0};
+ const cnt=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length;
+ window.summaryHTML=function(){
+  const P=G.p,S=P.map(ST),A=S.map(s=>sum(s.a)),C=S.map(s=>sum(s.c)),TA=sum(A),TC=sum(C);
+  const t0=P[0]&&P[0].t0,dur=t0?Date.now()-t0:0,durS=dur>0&&dur<8*3600e3?(dur>=3600e3?Math.floor(dur/3600e3)+" h "+Math.round(dur%3600e3/60e3)+" min":Math.max(1,Math.round(dur/60e3))+" min"):"–";
+  let bs=-1,bsI=0;S.forEach((s,i)=>{if(s.b>bs){bs=s.b;bsI=i}});
+  const kp=`<div class="kpis"><div class="kpi"><b>${durS}</b><span>czas gry</span></div><div class="kpi"><b>${TA}</b><span>zadanych pytań</span></div><div class="kpi"><b>${pct(TC,TA)}%</b><span>dobrych odpowiedzi</span></div><div class="kpi"><b>${bs>0?bs:"–"}</b><span>najdłuższa seria${bs>0?" ("+esc(P[bsI].n)+")":""}</span></div></div>`;
+  const aw=[];const nm=i=>`<b>${esc(P[i].n)}</b>`;
+  const best=(f,ok)=>{let bi=-1,bv=-1;P.forEach((p,i)=>{if(ok&&!ok(i))return;const v=f(i);if(v>bv){bv=v;bi=i}});return bi};
+  if(P.length>1){
+   let i=best(i=>pct(C[i],A[i])+C[i]/1000,i=>A[i]>=4);if(i>=0)aw.push(`<div><i>🎯</i>Snajper: ${nm(i)} <small>${pct(C[i],A[i])}% trafień</small></div>`);
+   i=best(i=>C[i]);if(i>=0&&C[i]>0)aw.push(`<div><i>🧠</i>Erudyta: ${nm(i)} <small>${C[i]} dobrych odpowiedzi</small></div>`);
+   if(bs>1)aw.push(`<div><i>🔥</i>Seria: ${nm(bsI)} <small>${bs} z rzędu</small></div>`);
+   const av=i=>S[i].n?S[i].tm/S[i].n:0;i=best(i=>-av(i),i=>S[i].n>=3);if(i>=0)aw.push(`<div><i>⚡</i>Błyskawica: ${nm(i)} <small>śr. ${sec(av(i))} na odpowiedź</small></div>`);
+   i=best(i=>av(i),i=>S[i].n>=3);const fi=best(i=>-av(i),i=>S[i].n>=3);if(i>=0&&i!==fi)aw.push(`<div><i>🤔</i>Myśliciel: ${nm(i)} <small>śr. ${sec(av(i))}</small></div>`);
+   i=best(i=>-(S[i].fq==null?1e9:S[i].fq),i=>S[i].fq!=null);if(i>=0)aw.push(`<div><i>⏱️</i>Najszybsza trafiona odpowiedź: ${nm(i)} <small>${sec(S[i].fq)}</small></div>`);
+  }
+  [0,1,2,3,4,5].forEach(k=>{const i=best(i=>S[i].c[k]/S[i].a[k]+S[i].c[k]/100,i=>S[i].a[k]>=2&&S[i].c[k]>0);if(i>=0&&P.length>1)aw.push(`<div><i style="color:${CATS[k][1]}">${CIC(k,18,CATS[k][1],2.2)}</i>Mistrz: ${esc(CATS[k][0])} – ${nm(i)} <small>${S[i].c[k]}/${S[i].a[k]}</small></div>`)});
+  const ca=[0,1,2,3,4,5].map(k=>[k,sum(S.map(s=>s.a[k])),sum(S.map(s=>s.c[k]))]).filter(x=>x[1]>0);
+  let hard="",easy="";if(ca.length>1){const r=x=>x[2]/x[1];const h=ca.reduce((a,b)=>r(b)<r(a)?b:a),e=ca.reduce((a,b)=>r(b)>r(a)?b:a);hard=`Najtrudniejsza kategoria tej partii: <b>${CATS[h[0]][0]}</b> (${pct(h[2],h[1])}% dobrych) · najłatwiejsza: <b>${CATS[e[0]][0]}</b> (${pct(e[2],e[1])}%)`}
+  const gr=`<div class="cgr">`+[0,1,2,3,4,5].map(k=>`<div class="cn" style="--cc:${CATS[k][1]}">${CIC(k,14,"#fff",2.2)}${CATS[k][0]}</div><div class="bars">`+P.map((p,i)=>{const s=S[i],v=pct(s.c[k],s.a[k]);return `<div title="${esc(p.n)}"><em><i style="width:${s.a[k]?Math.max(v,3):0}%;background:${p.c}"></i></em><span>${s.a[k]?v+"% ("+s.c[k]+"/"+s.a[k]+")":"–"}</span></div>`}).join("")+`</div>`).join("")+`</div>`;
+  const leg=`<div class="awd" style="margin-bottom:8px">`+P.map(p=>`<div><i style="width:12px;height:12px;border-radius:50%;background:${p.c};display:inline-block"></i>${esc(p.n)}</div>`).join("")+`</div>`;
+  const tb=`<table class="ptab"><tr><th>Gracz</th><th>▲</th><th>Dobre</th><th>Skuteczność</th><th class="hide">Seria</th><th class="hide">Śr. czas</th><th class="hide">Mocna strona</th></tr>`+P.map((p,i)=>{const s=S[i],idx=[0,1,2,3,4,5].filter(k=>s.a[k]),r=k=>s.c[k]/s.a[k]+s.c[k]/100;const bk=idx.length?CATS[idx.reduce((x,y)=>r(y)>r(x)?y:x)][0]:"–";return `<tr><td><span class="pn"><i style="background:${p.c}"></i>${esc(p.n)}</span></td><td>${cnt(p.w)}/6</td><td>${C[i]}/${A[i]}</td><td>${pct(C[i],A[i])}%</td><td class="hide">${s.b||0}</td><td class="hide">${s.n?sec(s.tm/s.n):"–"}</td><td class="hide">${bk}</td></tr>`}).join("")+`</table>`;
+  return `<div class="sumw">${kp}${aw.length?`<h3>Wyróżnienia</h3><div class="awd">${aw.join("")}</div>`:""}<h3>Skuteczność w kategoriach</h3>${P.length>1?leg:""}${gr}${hard?`<p class="mut" style="text-align:center;font-size:13px;margin:10px 0 0">${hard}</p>`:""}<h3>Gracze</h3>${tb}</div>`};
+ if(typeof podium=="function"){const _p=podium;podium=function(wi){const r=_p.apply(this,arguments);try{const m=$("pod"),pc=m&&m.querySelector(".pc");if(pc){pc.classList.add("sum");const qa=pc.querySelector(".qa");qa.insertAdjacentHTML("beforebegin",summaryHTML());const b=$("pst");if(b)b.remove()}}catch(e){console.error(e)}return r}}
+ showStats=function(){if(!(G&&G.p&&G.p.length))return;let m=$("stm");if(m)m.remove();m=document.createElement("div");m.id="pod";m.dataset.st=1;
+  m.innerHTML=`<div class="pc sum"><h2>📊 Statystyki partii</h2><p class="mut">Stan na teraz – pełne podsumowanie pojawi się po zakończeniu gry.</p>${summaryHTML()}<div class="qa" style="justify-content:center;margin-top:12px"><button class="b" id="stx">Zamknij</button></div></div>`;
+  const old=document.querySelector('#pod[data-st]');if(old)old.remove();document.body.appendChild(m);const close=()=>{m.remove();removeEventListener("keydown",ek)},ek=e=>{if(e.key=="Escape")close()};addEventListener("keydown",ek);$("stx").onclick=close;m.onclick=e=>{if(e.target===m)close()}};
+ const sb=$("stb");if(sb)sb.onclick=()=>{if(G&&G.p&&G.p.length)showStats();else toast("Najpierw zacznij grę")};
+})();
+</script>
+<script>
+/* ===== Statystyki ogólne (ze wszystkich partii, per gracz) ===== */
+(function(){
+ const KEY="wrcareer",Z=()=>[0,0,0,0,0,0];
+ const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.pl)return d}catch(e){}return{pl:{},h:[]}};
+ const saveC=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+ const kn=n=>String(n||"").trim().toLowerCase();
+ const rec=(d,p)=>{const k=kn(p.n);return d.pl[k]||(d.pl[k]={n:String(p.n).slice(0,14),a:Z(),c:Z(),tm:0,q:0,b:0,cur:0,g:0,f:0,w:0,last:0})};
+ let QT=0;if(typeof qShow=="function"){const _q=qShow;qShow=function(){QT=Date.now();return _q.apply(this,arguments)}}
+ if(typeof stat=="function"){const _s=stat;stat=function(p,c,good){const t=QT;const r=_s.apply(this,arguments);try{const d=load(),R=rec(d,p);R.a[c]++;if(good){R.c[c]++;R.cur++;if(R.cur>R.b)R.b=R.cur}else R.cur=0;const ms=Date.now()-t;if(t&&ms>300&&ms<600000){R.tm+=ms;R.q++}R.last=Date.now();R.n=String(p.n).slice(0,14);saveC(d)}catch(e){}QT=0;return r}}
+ if(typeof go=="function"){const _g=go;go=function(){const r=_g.apply(this,arguments);try{const d=load();G.p.forEach(p=>rec(d,p).g++);saveC(d)}catch(e){}return r}}
+ if(typeof podium=="function"){const _p=podium;podium=function(wi){try{if(G&&G.p&&!G.rec){G.rec=1;const d=load(),cw=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length,t0=G.p[0]&&G.p[0].t0;
+   G.p.forEach((p,i)=>{const R=rec(d,p);R.f++;if(i==wi)R.w++});
+   d.h.unshift({t:Date.now(),d:t0&&Date.now()-t0<8*3600e3?Date.now()-t0:0,win:String(G.p[wi].n).slice(0,14),pl:G.p.map(p=>{const s=p.st||{a:Z(),c:Z()};return{n:String(p.n).slice(0,14),c:p.c,w:cw(p.w),a:s.a.reduce((x,y)=>x+y,0),k:s.c.reduce((x,y)=>x+y,0)}})});d.h=d.h.slice(0,40);saveC(d)}}catch(e){}return _p.apply(this,arguments)}}
+ const sum=a=>a.reduce((x,y)=>x+y,0),pct=(c,a)=>a?Math.round(100*c/a):0,sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
+ const fmtD=t=>{const d=new Date(t);return d.toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})};
+ let SEL=null;
+ window.careerStats=function(){const d=load(),L=Object.entries(d.pl).sort((a,b)=>sum(b[1].a)-sum(a[1].a));
+  let m=document.querySelector('#pod[data-cr]');if(m)m.remove();m=document.createElement("div");m.id="pod";m.dataset.cr=1;
+  const close=()=>{m.remove();removeEventListener("keydown",ek)},ek=e=>{if(e.key=="Escape")close()};
+  const render=()=>{let body;
+   if(!L.length){body=`<p style="margin:18px 0">Nie ma jeszcze danych. Zagraj partię – od teraz każda odpowiedź jest zapisywana i tu zobaczysz swoje najlepsze i najsłabsze kategorie.</p>`}
+   else{if(!SEL||!d.pl[SEL])SEL=L[0][0];const R=d.pl[SEL],A=sum(R.a),C=sum(R.c);
+    const idx=[0,1,2,3,4,5].filter(k=>R.a[k]>=1),r=k=>R.c[k]/R.a[k]+R.c[k]/1e4;
+    const bk=idx.length?idx.reduce((x,y)=>r(y)>r(x)?y:x):-1,wk=idx.length>1?idx.reduce((x,y)=>r(y)<r(x)?y:x):-1;
+    const tabs=`<div class="seg crt">`+L.map(([k,v])=>`<button data-k="${esc(k)}" class="${k==SEL?"on":""}">${esc(v.n)}</button>`).join("")+`</div>`;
+    const kp=`<div class="kpis"><div class="kpi"><b>${R.f}</b><span>ukończonych partii${R.g>R.f?" (zaczętych: "+R.g+")":""}</span></div><div class="kpi"><b>${R.w}</b><span>wygranych${R.f?" ("+pct(R.w,R.f)+"%)":""}</span></div><div class="kpi"><b>${pct(C,A)}%</b><span>dobrych z ${A} pytań</span></div><div class="kpi"><b>${R.b}</b><span>rekordowa seria</span></div></div>`;
+    const bars=`<div class="cgr">`+[0,1,2,3,4,5].map(k=>{const v=pct(R.c[k],R.a[k]);return `<div class="cn" style="--cc:${CATS[k][1]}">${CIC(k,14,"#fff",2.2)}${CATS[k][0]}</div><div class="bars"><div><em><i style="width:${R.a[k]?Math.max(v,3):0}%;background:${CATS[k][1]}"></i></em><span>${R.a[k]?v+"% ("+R.c[k]+"/"+R.a[k]+")":"–"}</span></div></div>`}).join("")+`</div>`;
+    const ins=[];if(bk>=0)ins.push(`<div><i>💪</i>Najmocniejsza: <b>${CATS[bk][0]}</b> <small>${pct(R.c[bk],R.a[bk])}%</small></div>`);if(wk>=0&&wk!==bk)ins.push(`<div><i>📖</i>Do poprawy: <b>${CATS[wk][0]}</b> <small>${pct(R.c[wk],R.a[wk])}%</small></div>`);
+    if(R.q)ins.push(`<div><i>⏱️</i>Średni czas odpowiedzi <small>${sec(R.tm/R.q)}</small></div>`);
+    const most=idx.length?idx.reduce((x,y)=>R.a[y]>R.a[x]?y:x):-1;if(most>=0)ins.push(`<div><i>🎲</i>Najczęściej losowana: <b>${CATS[most][0]}</b> <small>${R.a[most]} pytań</small></div>`);
+    const rank=L.length>1?`<h3>Ranking graczy</h3><table class="ptab"><tr><th>Gracz</th><th>Partie</th><th>Wygrane</th><th>Skuteczność</th><th class="hide">Pytania</th><th class="hide">Seria</th></tr>`+L.map(([k,v])=>`<tr><td><b>${esc(v.n)}</b></td><td>${v.f}</td><td>${v.w}</td><td>${pct(sum(v.c),sum(v.a))}%</td><td class="hide">${sum(v.a)}</td><td class="hide">${v.b}</td></tr>`).join("")+`</table>`:"";
+    const hist=d.h.length?`<h3>Ostatnie partie</h3><table class="ptab"><tr><th>Kiedy</th><th>Zwycięzca</th><th class="hide">Gracze</th><th class="hide">Czas</th></tr>`+d.h.slice(0,10).map(x=>`<tr><td>${fmtD(x.t)}</td><td>🏆 <b>${esc(x.win)}</b></td><td class="hide">${x.pl.map(p=>`<span class="pn" style="display:inline-flex;margin-right:8px"><i style="background:${p.c}"></i>${esc(p.n)} ${p.w}/6</span>`).join("")}</td><td class="hide">${x.d?Math.max(1,Math.round(x.d/60e3))+" min":"–"}</td></tr>`).join("")+`</table>`:"";
+    body=`${L.length>1?tabs:""}${kp}<h3>Skuteczność w kategoriach</h3>${bars}${ins.length?`<div class="awd" style="margin-top:10px">${ins.join("")}</div>`:""}${rank}${hist}`}
+   m.innerHTML=`<div class="pc sum"><h2>📈 Statystyki ogólne</h2><p class="mut">Wszystkie partie rozegrane na tym urządzeniu${L.length?", osobno dla każdego gracza (po imieniu)":""}.</p><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="crx">Zamknij</button>${L.length?`<button class="lnk" id="crr">Wyczyść statystyki</button>`:""}</div></div>`;
+   m.querySelectorAll(".crt [data-k]").forEach(b=>b.onclick=()=>{SEL=b.dataset.k;render()});
+   m.querySelector("#crx").onclick=close;const rr=m.querySelector("#crr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}try{localStorage.removeItem(KEY)}catch(e){}close();toast("Statystyki wyczyszczone")}};
+  render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()}};
+ const sb=$("stb");if(sb){sb.title="Statystyki partii i ogólne";sb.onclick=()=>{if(document.body.classList.contains("ingame")&&G&&G.p&&G.p.length)showStats();else careerStats()}}
+ if(typeof showStats=="function"){const _st=showStats;showStats=function(){_st.apply(this,arguments);try{const qa=document.querySelector('#pod[data-st] .qa');if(qa&&!qa.querySelector("#crg")){qa.insertAdjacentHTML("afterbegin",`<button class="b sec" id="crg">📈 Statystyki ogólne</button>`);qa.querySelector("#crg").onclick=()=>{const o=document.querySelector('#pod[data-st]');if(o)o.remove();careerStats()}}}catch(e){}}}
 })();
 </script>
 <script>
