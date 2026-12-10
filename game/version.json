@@ -1,13 +1,13 @@
 {
-  "version": "1.7.0",
-  "note": "Motyw dnia, podsumowanie partii z analityką, statystyki ogólne, porządek na ekranie głównym",
+  "version": "1.8.0",
+  "note": "Nowe motywy: Las nocą, Zorza polarna, Burza, Pustynia nocą",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "6a36c611cb25e9d6264123523747a65205f800096e8db69d9a78333889fcb64b",
+    "index.html": "b101f51d500badf691ef8dd575d995b1037c390bb5bc9a15e345cf90d7073bce",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
