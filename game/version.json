@@ -1,13 +1,13 @@
 {
-  "version": "1.4.0",
-  "note": "Nowy motyw: Sylwester",
+  "version": "1.4.1",
+  "note": "Większa plansza i panel boczny na dużych ekranach",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "4f73de703b45d879dd1de8e7dea5149d8fa574264dc02a198fbee1a88e7fc283",
+    "index.html": "bbe7527de7423dd2dc85f494fb2c1a7e544bfc8809b70f364662d09b722455cc",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
