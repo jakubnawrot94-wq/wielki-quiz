@@ -1,13 +1,13 @@
 {
-  "version": "1.8.2",
-  "note": "Bez przycisku Wygląd na ekranie głównym",
+  "version": "1.8.3",
+  "note": "Czcionka z pełnymi polskimi znakami (Baloo 2)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "ecbc11017c69f54ba461abfb45924e7c90e589444a801a911a26356fcf36b460",
+    "index.html": "00a56999242862e67d02cc4fb5eb996254ff931ebb76889feec3b5cb1a19c7e5",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
