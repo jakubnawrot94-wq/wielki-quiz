@@ -1,13 +1,13 @@
 {
-  "version": "1.8.4",
-  "note": "Drobna poprawka dopasowania ekranu startowego",
+  "version": "1.8.5",
+  "note": "Ekran startowy mieści się na każdym ekranie",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "9d9ac8f9b082c2eea68a8abb60335c6c3ea0b6557e6617f5095f5f711a63e469",
+    "index.html": "963f54243196ebfb3dbbbbe332b9cda07e2dc8e4d2ca2edc4225612609d8bd8b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
