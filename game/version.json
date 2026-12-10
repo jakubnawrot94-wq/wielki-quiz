@@ -1,13 +1,13 @@
 {
-  "version": "1.9.4",
-  "note": "+1200 trudnych pytań (po 200 na kategorię), razem 8400",
+  "version": "1.9.5",
+  "note": "Usuwanie zapisów w oknie Zapisz grę, napis bez 'trudnych', +1200 pytań (razem 9600)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "cd0e800ebc837f030496f75514fb42ef8a23fbbe652804a727e3d2da63b38f57",
+    "index.html": "9dbcc88fbdd9939b2ac2618687d59c1a72e4006e17d60cf4220fef03c34e82ef",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
