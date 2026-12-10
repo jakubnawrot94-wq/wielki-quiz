@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.0.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.0.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1694,6 +1694,32 @@ html body .top .tools>.ib:hover,html body .top .tools>.ib:focus-visible,html bod
 })();
 </script>
 <script>(function(){function d(){document.querySelectorAll(".pv-auto").forEach(function(e){e.setAttribute("data-day",new Date().getDate())})}d();new MutationObserver(d).observe(document.body,{childList:true,subtree:true});})();</script>
+<script>
+/* ===== Grupy motywów ===== */
+(function(){
+ const GR=[["klas","Klasyczne",["wood","felt","biblioteka"]],["kos","Kosmos",["kosmos","kosmos2","nocne"]],["pory","Pory roku",["wiosna","lato","jesien","zima"]],["swi","Święta",["swieta","wielkanoc","sylwester"]],["nat","Przyroda",["plaza","las","zorza","burza","pustynia"]],["neo","Neony i retro",["night","retro"]]];
+ const cnt=n=>n+(n==1?" motyw":n<5?" motywy":" motywów");
+ const gOf=t=>{for(const g of GR)if(g[2].includes(t))return g;return null};
+ function render(c){const open=c.dataset.open||"";
+  c.querySelectorAll(":scope>[data-t]").forEach(b=>{const t=b.dataset.t,g=gOf(t);b.classList.toggle("gh",open?(!g||g[0]!=open):t!="auto"&&!!g)});
+  c.querySelectorAll(":scope>.tgrp").forEach(b=>{b.classList.toggle("gh",!!open);const g=GR.find(x=>x[0]==b.dataset.g),cur=typeof TPREF=="string"?TPREF:"",inG=g[2].includes(cur);
+   b.classList.toggle("on",inG);b.querySelector("i").className="pv pv-"+(inG?cur:g[2][0]);b.querySelector("small").textContent=inG?"wybrany: "+(TNAMES[cur]||""):cnt(g[2].length)});
+  const bk=c.querySelector(":scope>.tback");if(bk){bk.classList.toggle("gh",!open);const g=GR.find(x=>x[0]==open);bk.querySelector("small").textContent=g?g[1]:""}}
+ function grp(c){if(!c||c.dataset.grp||!c.querySelector('[data-t="kosmos"]'))return;c.dataset.grp=1;
+  const big=c.classList.contains("big"),auto=c.querySelector(':scope>[data-t="auto"]');let ref=auto?auto.nextSibling:c.firstChild;
+  const bk=document.createElement("button");bk.type="button";bk.className="tback";bk.innerHTML='<i class="pv tbk">←</i><b>Wróć</b><small></small>';bk.onclick=e=>{e.stopPropagation();delete c.dataset.open;render(c)};c.insertBefore(bk,c.firstChild);
+  GR.forEach(g=>{g[2].forEach(t=>{const b=c.querySelector(`:scope>[data-t="${t}"]`);if(b)b.dataset.g=g[0]});
+   const b=document.createElement("button");b.type="button";b.className="tgrp";b.dataset.g=g[0];b.innerHTML=`<i class="pv"></i><b>${g[1]}</b><small></small>`;b.onclick=e=>{e.stopPropagation();c.dataset.open=g[0];render(c)};c.insertBefore(b,ref)});
+  render(c)}
+ function all(){document.querySelectorAll(".tbls").forEach(c=>{grp(c);if(c.dataset.grp)render(c)})}
+ const st=document.createElement("style");st.textContent=`.tbls .gh{display:none!important}
+.tbls .tgrp i.pv{position:relative}.tbls .tgrp i.pv::after{content:"";position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.tbls .tback i.tbk{display:flex;align-items:center;justify-content:center;font:800 24px Nunito,system-ui,sans-serif;color:var(--fg);background:rgba(127,127,127,.15)!important;font-style:normal}
+.tbls .tback{border-style:dashed!important}`;document.head.appendChild(st);
+ if(typeof setTbl=="function"){const _s=setTbl;setTbl=function(){const r=_s.apply(this,arguments);try{document.querySelectorAll(".tbls[data-grp]").forEach(render)}catch(e){}return r}}
+ all();new MutationObserver(()=>{const p=document.getElementById("setp");if(p){const c=p.querySelector(".tbls");if(c&&!c.dataset.grp){grp(c)}}}).observe(document.body,{childList:true});
+})();
+</script>
 <script>
 /* ===== Wiele zapisanych gier pod nazwami ===== */
 const SVK="wrsaves";

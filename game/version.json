@@ -1,13 +1,13 @@
 {
-  "version": "2.0.0",
-  "note": "Nowy motyw Kosmos 2 (planety w ruchu), przycisk powrotu do menu z ekranu gry online i wyboru graczy",
+  "version": "2.0.1",
+  "note": "Motywy pogrupowane: Klasyczne, Kosmos, Pory roku, Święta, Przyroda, Neony i retro",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "99211b5d79cbc5e2a26fc7a30b43238a878b8e7b2924acc98e0e5d9d71c4389b",
+    "index.html": "e8a6d807fada7703f8ff0ecd5dae00ac979c8b2ea34a1535bc31245c8b3911fd",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
