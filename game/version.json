@@ -1,13 +1,13 @@
 {
-  "version": "1.9.2",
-  "note": "Uporządkowany pasek: Gra, Ustawienia, Statystyki, Zasady, Pełny ekran",
+  "version": "1.9.3",
+  "note": "Przyciski ekranu startowego w lewym panelu",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "93f19318be84b58ff80b7abeb26c2046fe7dcb1fdf4bb87f8612ec0adc057f42",
+    "index.html": "40d5869292720ac070c3b5f6a18b3a070d43427f690eabc106bc39501b8e2127",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
