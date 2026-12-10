@@ -1,13 +1,13 @@
 {
-  "version": "1.8.3",
-  "note": "Czcionka z pełnymi polskimi znakami (Baloo 2)",
+  "version": "1.8.4",
+  "note": "Drobna poprawka dopasowania ekranu startowego",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "00a56999242862e67d02cc4fb5eb996254ff931ebb76889feec3b5cb1a19c7e5",
+    "index.html": "9d9ac8f9b082c2eea68a8abb60335c6c3ea0b6557e6617f5095f5f711a63e469",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
