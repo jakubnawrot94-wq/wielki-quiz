@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.4.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 6000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.5.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 6000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -558,11 +558,93 @@ body[data-tbl=sylwester] #hero h2,body[data-tbl=sylwester] .logo h1{color:#fff4c
 body[data-tbl=sylwester] #hero h2 span,body[data-tbl=sylwester] .logo h1 span{color:#ffd75e}
 body[data-tbl=sylwester] .ib{background:rgba(10,8,30,.65);border-color:rgba(246,215,122,.45);color:#fff4cf}
 @media(max-width:700px) and (max-height:780px){#startrow .tbls.big .pv{height:24px!important}#startrow .tbls.big b{font-size:11px!important}}
+/* ===== PORY ROKU I ŚWIĘTA ===== */
+.tbls{grid-template-columns:repeat(4,1fr)!important}
+#setp{width:340px}#setp .tbls button{font-size:11px;padding:4px 2px}
+.pv-wiosna{background:radial-gradient(ellipse 4px 3px at 22% 30%,#ff9ec8 70%,transparent 75%),radial-gradient(ellipse 4px 3px at 70% 22%,#fff 70%,transparent 75%),radial-gradient(circle at 40% 78%,#fff36b 0 2px,transparent 3px),radial-gradient(circle at 78% 72%,#fff 0 2px,transparent 3px),linear-gradient(#bfe6ff 0 52%,#8fd673 52%)}
+.pv-lato{background:radial-gradient(circle at 76% 32%,#fff7a8 0 7px,rgba(255,230,90,.6) 8px,transparent 15px),linear-gradient(#45a8ff,#9ad8ff 55%,#ffd76a 56%,#f2a93b)}
+.pv-jesien{background:radial-gradient(ellipse 5px 3px at 20% 30%,#f2b53a 70%,transparent 75%),radial-gradient(ellipse 5px 3px at 62% 55%,#d8401f 70%,transparent 75%),radial-gradient(ellipse 5px 3px at 82% 25%,#ee7a2a 70%,transparent 75%),radial-gradient(ellipse 5px 3px at 38% 80%,#ffd06a 70%,transparent 75%),linear-gradient(#4a1f24,#a8481f 70%,#d6782c)}
+.pv-swieta{background:radial-gradient(circle at 15% 22%,#ff4040 0 2.5px,transparent 3.5px),radial-gradient(circle at 38% 26%,#ffd75e 0 2.5px,transparent 3.5px),radial-gradient(circle at 62% 22%,#3fd16a 0 2.5px,transparent 3.5px),radial-gradient(circle at 85% 26%,#5fb6ff 0 2.5px,transparent 3.5px),radial-gradient(circle at 30% 65%,#fff 0 1.4px,transparent 2.2px),radial-gradient(circle at 72% 58%,#fff 0 1.4px,transparent 2.2px),linear-gradient(#0d2a1f,#143d2b 75%,#eef5ff 76%)}
+.pv-wielkanoc{background:radial-gradient(ellipse 5px 7px at 25% 50%,#ff9ec8 70%,transparent 75%),radial-gradient(ellipse 5px 7px at 50% 45%,#8fd0ff 70%,transparent 75%),radial-gradient(ellipse 5px 7px at 75% 52%,#ffe36b 70%,transparent 75%),linear-gradient(#fff6d8,#e5f7e4 60%,#b8e6ad)}
+body[data-tbl=wiosna]{--n1:#ffd1e6;--n2:#ef7fb2;--n3:#b84a80;--nt:#fff}
+body[data-tbl=lato]{--n1:#ffe27f;--n2:#ff9f1c;--n3:#c2650a;--nt:#fff}
+body[data-tbl=jesien]{--n1:#f6b35b;--n2:#cf5f1f;--n3:#86330f;--nt:#fff}
+body[data-tbl=swieta]{--n1:#ff8a8a;--n2:#c81e2c;--n3:#7d0f18;--nt:#fff}
+body[data-tbl=wielkanoc]{--n1:#e7d6ff;--n2:#a77ff0;--n3:#6c45b8;--nt:#fff}
+body[data-tbl=wiosna] #amb,body[data-tbl=lato] #amb,body[data-tbl=jesien] #amb,body[data-tbl=swieta] #amb,body[data-tbl=wielkanoc] #amb{display:block}
+body[data-tbl=wiosna],body[data-tbl=lato],body[data-tbl=jesien],body[data-tbl=wielkanoc]{background:transparent!important}
+@keyframes fall160{from{transform:translate3d(0,0,0)}to{transform:translate3d(160px,160px,0)}}
+@keyframes fall240{from{transform:translate3d(0,0,0)}to{transform:translate3d(-240px,240px,0)}}
+@keyframes fall200{from{transform:translate3d(0,0,0)}to{transform:translate3d(200px,200px,0)}}
+@keyframes fall300{from{transform:translate3d(0,0,0)}to{transform:translate3d(-300px,300px,0)}}
+@keyframes fall220{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,220px,0)}}
+@keyframes rise200{from{transform:translate3d(0,0,0)}to{transform:translate3d(200px,-200px,0)}}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+/* --- WIOSNA --- */
+html:has(body[data-tbl=wiosna]){background:radial-gradient(ellipse 60% 40% at 12% 0,rgba(255,255,235,.85),transparent 70%),linear-gradient(#b9e2ff 0,#dcf2ff 38%,#e4f7d4 66%,#a6dd8a 100%)}
+body[data-tbl=wiosna] #amb i{inset:auto;position:absolute;left:-240px;right:0;top:-240px;height:calc(100% + 240px);background-image:radial-gradient(ellipse 5px 3.4px,#ffb0d2 70%,transparent 78%),radial-gradient(ellipse 4px 3px,#fff 70%,transparent 78%),radial-gradient(ellipse 3.6px 2.6px,#ffd2e6 70%,transparent 78%);background-size:160px 160px,160px 160px,160px 160px;background-position:20px 30px,100px 110px,60px 140px;will-change:transform;animation:fall160 13s linear infinite;opacity:.9}
+body[data-tbl=wiosna] #amb i+i{left:0;right:-240px;background-size:240px 240px,240px 240px,240px 240px;background-position:150px 20px,40px 170px,200px 120px;animation:fall240 21s linear infinite;opacity:.65}
+body[data-tbl=wiosna] .bdbg{background:radial-gradient(circle,rgba(255,255,255,.85) 0 1.6px,transparent 2.4px) 0 0/31px 31px,radial-gradient(circle,rgba(255,226,80,.9) 0 1.4px,transparent 2.2px) 15px 13px/37px 37px,radial-gradient(circle,rgba(255,150,200,.8) 0 1.3px,transparent 2px) 7px 22px/43px 43px,radial-gradient(circle at 50% 45%,#ecfadc 0,#c3eaa6 50%,#8fcf6f 100%)!important;box-shadow:0 0 0 8px #ffffff,0 0 0 13px #f6a6c9,0 14px 0 13px #5f9e4a,0 40px 60px 10px rgba(40,90,30,.3)!important}
+body[data-tbl=wiosna] #bd .gr{stroke:rgba(60,110,40,.25)}
+body[data-tbl=wiosna] #bd .hl{stroke:#2e7d32!important;fill:rgba(46,125,50,.16)!important;filter:drop-shadow(0 0 6px rgba(46,125,50,.8))}
+body[data-tbl=wiosna] #hero h2,body[data-tbl=wiosna] .logo h1{text-shadow:0 3px 0 rgba(40,100,40,.6),0 0 18px rgba(30,80,30,.45)}
+/* --- LATO --- */
+html:has(body[data-tbl=lato]){background:radial-gradient(circle at 86% 4%,rgba(255,250,200,1) 0 60px,rgba(255,236,140,.75) 90px,rgba(255,220,100,.25) 260px,transparent 480px),linear-gradient(#3a9df5 0,#7cc8ff 40%,#bfe6ff 62%,#ffe08a 63%,#f5b545 100%)}
+body[data-tbl=lato] #amb i{inset:0;background:repeating-conic-gradient(from 180deg at 86% 4%,rgba(255,255,220,.22) 0 3deg,transparent 3deg 11deg);will-change:opacity;animation:glow 5s ease-in-out infinite alternate}
+body[data-tbl=lato] #amb i+i{inset:auto;position:absolute;left:-200px;right:0;top:0;height:calc(100% + 200px);background:radial-gradient(circle,rgba(255,255,255,.95) 0 1.6px,transparent 2.4px) 30px 40px/200px 200px,radial-gradient(circle,rgba(255,245,190,.9) 0 1.2px,transparent 2px) 130px 150px/200px 200px,radial-gradient(circle,rgba(255,255,255,.7) 0 2px,transparent 3px) 90px 10px/200px 200px;animation:rise200 24s linear infinite;will-change:transform;opacity:.8}
+body[data-tbl=lato] .bdbg{background:radial-gradient(circle,rgba(255,150,30,.35) 0 1.2px,transparent 2px) 0 0/19px 19px,radial-gradient(circle,rgba(255,255,255,.5) 0 1px,transparent 1.8px) 9px 6px/23px 23px,radial-gradient(circle at 50% 45%,#fff6cf 0,#ffdc74 50%,#f2a93b 100%)!important;box-shadow:0 0 0 8px #ffffff,0 0 0 13px #ff8a3d,0 14px 0 13px #c2560f,0 0 60px 14px rgba(255,220,120,.45),0 40px 60px 10px rgba(120,60,0,.3)!important}
+body[data-tbl=lato] #bd .gr{stroke:rgba(150,80,0,.25)}
+body[data-tbl=lato] #bd .hl{stroke:#c0450c!important;fill:rgba(192,69,12,.16)!important;filter:drop-shadow(0 0 6px rgba(192,69,12,.8))}
+body[data-tbl=lato] #hero h2,body[data-tbl=lato] .logo h1{text-shadow:0 3px 0 rgba(150,60,0,.6),0 0 18px rgba(120,50,0,.45)}
+/* --- JESIEŃ --- */
+html:has(body[data-tbl=jesien]){background:radial-gradient(ellipse 70% 45% at 50% 110%,rgba(255,170,70,.45),transparent 70%),linear-gradient(#2a1520 0,#5a2420 40%,#9a4420 75%,#c9702c 100%)}
+body[data-tbl=jesien] #amb i{inset:auto;position:absolute;left:-200px;right:0;top:-200px;height:calc(100% + 200px);background-image:radial-gradient(ellipse 7px 4px,#f0a030 70%,transparent 78%),radial-gradient(ellipse 6px 3.6px,#d23c1e 70%,transparent 78%),radial-gradient(ellipse 6.5px 4px,#ffcf5a 70%,transparent 78%);background-size:200px 200px,200px 200px,200px 200px;background-position:30px 40px,130px 90px,80px 170px;will-change:transform;animation:fall200 14s linear infinite}
+body[data-tbl=jesien] #amb i+i{left:0;right:-300px;top:-300px;height:calc(100% + 300px);background-image:radial-gradient(ellipse 10px 6px,#e8662a 70%,transparent 78%),radial-gradient(ellipse 9px 5px,#a8321a 70%,transparent 78%),radial-gradient(ellipse 9px 5.5px,#f2b53a 70%,transparent 78%);background-size:300px 300px,300px 300px,300px 300px;background-position:60px 20px,220px 160px,150px 260px;animation:fall300 22s linear infinite;opacity:.75}
+body[data-tbl=jesien] .bdbg{background:radial-gradient(ellipse 3px 2px,rgba(255,170,60,.45) 70%,transparent 80%) 0 0/29px 29px,radial-gradient(ellipse 3px 2px,rgba(220,70,30,.45) 70%,transparent 80%) 14px 17px/37px 37px,radial-gradient(circle at 50% 45%,#8e3d1f 0,#62260f 55%,#3a150a 100%)!important;box-shadow:0 0 0 4px #f0b050,0 0 0 9px #4a1d0e,0 0 0 12px #c26a2a,0 14px 0 12px #2a0f06,0 0 60px 10px rgba(240,140,50,.3),0 40px 60px 10px rgba(0,0,0,.45)!important}
+body[data-tbl=jesien] #bd .gr{stroke:rgba(255,180,100,.18)}
+body[data-tbl=jesien] #hero h2,body[data-tbl=jesien] .logo h1{text-shadow:0 2px 0 #7a2a0c,0 0 16px rgba(255,150,50,.55)}
+body[data-tbl=jesien] .ib{background:rgba(40,15,8,.6);border-color:rgba(240,176,80,.4)}
+/* --- ŚWIĘTA --- */
+html:has(body[data-tbl=swieta]){background:radial-gradient(ellipse 55% 45% at 45% 50%,rgba(255,180,90,.28),transparent 75%),linear-gradient(#071812 0,#0d2a1f 45%,#173b2b 80%,#d9e6ef 100%)}
+body[data-tbl=swieta]{background:radial-gradient(ellipse at 50% 120%,rgba(240,248,255,.4),transparent 55%)!important}
+body[data-tbl=swieta] #amb i{inset:auto;position:absolute;top:-180px;left:0;right:0;height:calc(100% + 180px);background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.85) 0 1.1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.7) 0 2.2px,transparent 3.2px);background-size:180px 180px,90px 90px,60px 60px;background-position:0 0,40px 50px,20px 10px;will-change:transform;animation:snowa 16s linear infinite}
+body[data-tbl=swieta] #amb i+i{top:-260px;height:calc(100% + 260px);opacity:.55;background-size:260px 260px,130px 130px;animation:snowb 26s linear infinite}
+#amb::before,#amb::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;display:none;pointer-events:none}
+body[data-tbl=swieta] #amb::before,body[data-tbl=swieta] #amb::after{display:block}
+body[data-tbl=swieta] #amb::before{background:radial-gradient(circle at 15px 18px,#ff3b3b 0 4px,rgba(255,60,60,.45) 5px,transparent 11px),radial-gradient(circle at 75px 20px,#ffd75e 0 4px,rgba(255,215,94,.45) 5px,transparent 11px),linear-gradient(transparent 12px,rgba(30,50,30,.9) 12px 13.5px,transparent 13.5px);background-size:120px 34px;will-change:opacity;animation:glow 1.6s ease-in-out infinite alternate}
+body[data-tbl=swieta] #amb::after{background:radial-gradient(circle at 45px 20px,#3fe07a 0 4px,rgba(63,224,122,.45) 5px,transparent 11px),radial-gradient(circle at 105px 18px,#5fb6ff 0 4px,rgba(95,182,255,.45) 5px,transparent 11px);background-size:120px 34px;will-change:opacity;animation:glow 1.6s ease-in-out -1.6s infinite alternate-reverse}
+body[data-tbl=swieta] .bdbg{background:radial-gradient(circle,rgba(255,215,94,.55) 0 1px,transparent 1.7px) 0 0/27px 27px,radial-gradient(circle,rgba(255,255,255,.3) 0 .8px,transparent 1.4px) 13px 9px/19px 19px,radial-gradient(circle at 50% 45%,#b8222c 0,#82131c 55%,#4e0a10 100%)!important;box-shadow:0 0 0 4px #f3d27a,0 0 0 10px #1d5a34,0 0 0 13px #f3d27a,0 14px 0 13px #0d2a18,0 0 70px 20px rgba(255,190,110,.25),0 50px 70px 14px rgba(0,8,10,.6)!important}
+body[data-tbl=swieta] .bdbg::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 9% 3.2% at 8% 0,#fff 70%,transparent 72%),radial-gradient(ellipse 12% 3.6% at 26% 0,#fff 70%,transparent 72%),radial-gradient(ellipse 10% 2.8% at 47% 0,#fff 70%,transparent 72%),radial-gradient(ellipse 13% 3.8% at 69% 0,#fff 70%,transparent 72%),radial-gradient(ellipse 9% 3% at 91% 0,#fff 70%,transparent 72%),radial-gradient(ellipse 3.2% 9% at 0 30%,#fff 70%,transparent 72%),radial-gradient(ellipse 3% 11% at 100% 62%,#fff 70%,transparent 72%)}
+body[data-tbl=swieta] #bd .gr{stroke:rgba(255,215,120,.2)}
+body[data-tbl=swieta] #hero h2,body[data-tbl=swieta] .logo h1{color:#fff6e0;text-shadow:0 2px 0 #8a1520,0 0 14px rgba(255,90,90,.55),0 0 30px rgba(255,200,90,.35)}
+body[data-tbl=swieta] #hero h2 span,body[data-tbl=swieta] .logo h1 span{color:#ffd75e}
+body[data-tbl=swieta] .ib{background:rgba(8,30,20,.65);border-color:rgba(243,210,122,.45)}
+/* --- WIELKANOC --- */
+html:has(body[data-tbl=wielkanoc]){background:radial-gradient(ellipse 55% 40% at 80% 0,rgba(255,250,200,.9),transparent 70%),linear-gradient(#fff3d2 0,#fde6f0 38%,#e2f5e4 70%,#b5e3a8 100%)}
+body[data-tbl=wielkanoc] #amb i{inset:auto;position:absolute;left:0;right:0;top:-220px;height:calc(100% + 220px);background-image:radial-gradient(ellipse 6px 8px,#ffa8cc 70%,transparent 78%),radial-gradient(ellipse 6px 8px,#9fd4ff 70%,transparent 78%),radial-gradient(ellipse 6px 8px,#ffe36b 70%,transparent 78%),radial-gradient(ellipse 6px 8px,#bff0b4 70%,transparent 78%);background-size:220px 220px;background-position:20px 30px,120px 90px,70px 170px,180px 200px;will-change:transform;animation:fall220 19s linear infinite;opacity:.85}
+body[data-tbl=wielkanoc] #amb i+i{top:-200px;left:-200px;height:calc(100% + 200px);background-image:radial-gradient(ellipse 4.5px 6px,#d9c2ff 70%,transparent 78%),radial-gradient(ellipse 4.5px 6px,#ffc39e 70%,transparent 78%),radial-gradient(circle,#fff 0 1.5px,transparent 2.3px);background-size:200px 200px;background-position:50px 60px,150px 140px,100px 20px;animation:fall200 27s linear infinite;opacity:.7}
+body[data-tbl=wielkanoc] .bdbg{background:radial-gradient(circle,rgba(255,150,200,.55) 0 1.8px,transparent 2.6px) 0 0/33px 33px,radial-gradient(circle,rgba(120,190,255,.55) 0 1.8px,transparent 2.6px) 16px 11px/33px 33px,radial-gradient(circle,rgba(255,210,60,.6) 0 1.8px,transparent 2.6px) 8px 24px/33px 33px,radial-gradient(circle at 50% 45%,#fffdf3 0,#fbefd6 55%,#f0d8b0 100%)!important;box-shadow:0 0 0 8px #ffffff,0 0 0 13px #c7a6ff,0 0 0 17px #ffe08a,0 14px 0 17px #9a7cd6,0 40px 60px 10px rgba(90,60,140,.3)!important}
+body[data-tbl=wielkanoc] #bd .gr{stroke:rgba(140,100,180,.25)}
+body[data-tbl=wielkanoc] #bd .hl{stroke:#7b4fc4!important;fill:rgba(123,79,196,.16)!important;filter:drop-shadow(0 0 6px rgba(123,79,196,.8))}
+body[data-tbl=wielkanoc] #hero h2,body[data-tbl=wielkanoc] .logo h1{text-shadow:0 3px 0 rgba(110,70,170,.65),0 0 18px rgba(90,50,150,.45)}
+/* --- ZIMA bez świąt: chłodne światło księżyca --- */
+html:has(body[data-tbl=zima]){background:radial-gradient(circle at 82% 8%,rgba(235,245,255,.95) 0 28px,rgba(200,225,255,.35) 40px,transparent 200px),linear-gradient(#081428,#14315a 50%,#3a6a9a)!important}
+body[data-tbl=zima]{background:radial-gradient(ellipse 60% 40% at 50% 45%,rgba(170,210,255,.18),transparent 75%),radial-gradient(ellipse at 50% 120%,rgba(240,248,255,.4),transparent 55%)!important}
+body[data-tbl=zima] .bdbg{box-shadow:0 0 0 8px #fdfeff,0 0 0 12px #c8dcef,0 14px 0 13px #5d7fa6,0 0 70px 20px rgba(170,210,255,.3),0 50px 70px 14px rgba(0,8,30,.6)!important}
+body[data-tbl=wiosna] #hero h2,body[data-tbl=wiosna] .logo h1{color:#2e6b2e!important;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.9)!important}
+body[data-tbl=wielkanoc] #hero h2,body[data-tbl=wielkanoc] .logo h1{color:#6c45b8!important;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.9)!important}
+body[data-tbl=wiosna] #hero p,body[data-tbl=wielkanoc] #hero p,body[data-tbl=wiosna] #hero .mut,body[data-tbl=wielkanoc] #hero .mut{color:#3b3355!important;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+/* --- przycisk muzyki --- */
+@media(max-width:520px){#volw{display:none!important}}
+@media(max-width:700px){#startrow .tbls.big{gap:5px!important}#startrow .tbls.big button{padding:4px 3px 5px!important}#startrow .tbls.big .pv{height:26px!important;margin-bottom:2px}#startrow .tbls.big b{font-size:11px!important;line-height:1.1}}
+@media(max-width:700px) and (max-height:800px){#startrow .tbls.big .pv{height:18px!important}#startrow .tbls.big b{font-size:10px!important}#prefs h3{margin-bottom:6px!important}body:not(.ingame) #hero p{display:none!important}#startrow #prefs{padding-top:10px!important;padding-bottom:10px!important}#startrow .tbls.big .pv{height:16px!important}}
+#mus.off{color:#bba98f}
+#setp .mvl{display:flex;align-items:center;gap:8px}#setp .mvl input{flex:1;accent-color:var(--acc)}
 </style></head><body><div id="introbg" aria-hidden="true"></div><div class="wrap">
-<header class="top"><div class="logo"><svg class="lw" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 22L22.00 2.00A20 20 0 0 1 39.32 12.00Z" fill="#2f7fd8"/><path d="M22 22L39.32 12.00A20 20 0 0 1 39.32 32.00Z" fill="#e11d9a"/><path d="M22 22L39.32 32.00A20 20 0 0 1 22.00 42.00Z" fill="#ffd60a"/><path d="M22 22L22.00 42.00A20 20 0 0 1 4.68 32.00Z" fill="#8b5a2b"/><path d="M22 22L4.68 32.00A20 20 0 0 1 4.68 12.00Z" fill="#2fa86a"/><path d="M22 22L4.68 12.00A20 20 0 0 1 22.00 2.00Z" fill="#ff7a00"/><circle cx="22" cy="22" r="20" fill="none" stroke="#f3d27a" stroke-width="2.5"/><circle cx="22" cy="22" r="5" fill="#fbf6ea" stroke="#f3d27a" stroke-width="1.5"/></svg><h1>Trivial <span>Pursuit</span></h1></div><nav class="tools"><button class="ib" id="mm" title="Wróć do menu głównego"></button><button class="ib" id="hlp" title="Zasady i skróty klawiszowe"></button><button class="ib" id="set" title="Wygląd stołu i zegar"></button><button class="ib" id="snd" title="Dźwięk"></button><span id="volw" class="ib" title="Głośność"><span id="voli"></span><input type="range" id="vol" min="0" max="100" step="5" aria-label="Głośność"><span id="volv">50%</span></span><button class="ib" id="stb" title="Statystyki partii"></button><button class="ib" id="sv" title="Zapisz grę pod nazwą"></button><button class="ib" id="ld" title="Wczytaj zapisaną grę"></button><button class="ib" id="rs" title="Zacznij od nowa"></button><button class="ib" id="fs" title="Pełny ekran"></button></nav></header>
+<header class="top"><div class="logo"><svg class="lw" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 22L22.00 2.00A20 20 0 0 1 39.32 12.00Z" fill="#2f7fd8"/><path d="M22 22L39.32 12.00A20 20 0 0 1 39.32 32.00Z" fill="#e11d9a"/><path d="M22 22L39.32 32.00A20 20 0 0 1 22.00 42.00Z" fill="#ffd60a"/><path d="M22 22L22.00 42.00A20 20 0 0 1 4.68 32.00Z" fill="#8b5a2b"/><path d="M22 22L4.68 32.00A20 20 0 0 1 4.68 12.00Z" fill="#2fa86a"/><path d="M22 22L4.68 12.00A20 20 0 0 1 22.00 2.00Z" fill="#ff7a00"/><circle cx="22" cy="22" r="20" fill="none" stroke="#f3d27a" stroke-width="2.5"/><circle cx="22" cy="22" r="5" fill="#fbf6ea" stroke="#f3d27a" stroke-width="1.5"/></svg><h1>Trivial <span>Pursuit</span></h1></div><nav class="tools"><button class="ib" id="mm" title="Wróć do menu głównego"></button><button class="ib" id="hlp" title="Zasady i skróty klawiszowe"></button><button class="ib" id="set" title="Wygląd stołu i zegar"></button><button class="ib" id="snd" title="Dźwięk"></button><button class="ib" id="mus" title="Muzyka w tle"></button><span id="volw" class="ib" title="Głośność"><span id="voli"></span><input type="range" id="vol" min="0" max="100" step="5" aria-label="Głośność"><span id="volv">50%</span></span><button class="ib" id="stb" title="Statystyki partii"></button><button class="ib" id="sv" title="Zapisz grę pod nazwą"></button><button class="ib" id="ld" title="Wczytaj zapisaną grę"></button><button class="ib" id="rs" title="Zacznij od nowa"></button><button class="ib" id="fs" title="Pełny ekran"></button></nav></header>
 <section id="hero"><div class="hw"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#2a0d47" stroke="#e3bd62" stroke-width="5"/><path d="M100 100L100.00 16.00A84 84 0 0 1 172.75 58.00Z" fill="#2f7fd8" stroke="#fff" stroke-width="3"/><path d="M100 100L172.75 58.00A84 84 0 0 1 172.75 142.00Z" fill="#e11d9a" stroke="#fff" stroke-width="3"/><path d="M100 100L172.75 142.00A84 84 0 0 1 100.00 184.00Z" fill="#ffd60a" stroke="#fff" stroke-width="3"/><path d="M100 100L100.00 184.00A84 84 0 0 1 27.25 142.00Z" fill="#8b5a2b" stroke="#fff" stroke-width="3"/><path d="M100 100L27.25 142.00A84 84 0 0 1 27.25 58.00Z" fill="#2fa86a" stroke="#fff" stroke-width="3"/><path d="M100 100L27.25 58.00A84 84 0 0 1 100.00 16.00Z" fill="#ff7a00" stroke="#fff" stroke-width="3"/><path d="M108.27 71.16L120.84 78.42L131.00 46.31Z" fill="#fff" opacity=".9"/><path d="M129.11 92.74L129.11 107.26L162.00 100.00Z" fill="#fff" opacity=".9"/><path d="M120.84 121.58L108.27 128.84L131.00 153.69Z" fill="#fff" opacity=".9"/><path d="M91.73 128.84L79.16 121.58L69.00 153.69Z" fill="#fff" opacity=".9"/><path d="M70.89 107.26L70.89 92.74L38.00 100.00Z" fill="#fff" opacity=".9"/><path d="M79.16 78.42L91.73 71.16L69.00 46.31Z" fill="#fff" opacity=".9"/><circle cx="100" cy="100" r="22" fill="#fbf6ea" stroke="#e3bd62" stroke-width="4"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg></div><h2>Trivial <span>Pursuit</span></h2><p>Wielki quiz dla 1–6 graczy · 6 kategorii · <b id="qn">3600</b> trudnych pytań</p></section>
 <div id="setup" class="card"><h3>Ile osób gra?</h3><div id="nb"></div><hr><button class="b sec" onclick="lobby()">🌐 Gra online z innymi</button><div id="onm" class="mut" style="font-size:13px;margin-top:6px"></div></div>
-<div id="prefs" class="card"><h3>Wygląd stołu</h3><div class="tbls big"><button data-t="wood"><i class="pv pv-wood"></i><b>Drewno</b><small>ciepły drewniany stół</small></button><button data-t="felt"><i class="pv pv-felt"></i><b>Zielone sukno</b><small>jak w klubie gier</small></button><button data-t="night"><i class="pv pv-night"></i><b>Noc – neony</b><small>świecąca plansza</small></button><button data-t="zima"><i class="pv pv-zima"></i><b>Zima – święta</b><small>śnieg i ciepłe światło</small></button><button data-t="kosmos"><i class="pv pv-kosmos"></i><b>Kosmos</b><small>gwiazdy i stacja orbitalna</small></button><button data-t="plaza"><i class="pv pv-plaza"></i><b>Plaża</b><small>słońce, piasek i morze</small></button><button data-t="retro"><i class="pv pv-retro"></i><b>Retro 8-bit</b><small>piksele i dźwięki z automatu</small></button><button data-t="biblioteka"><i class="pv pv-biblioteka"></i><b>Biblioteka</b><small>skóra, papier i mosiądz</small></button><button data-t="sylwester"><i class="pv pv-sylwester"></i><b>Sylwester</b><small>fajerwerki i szampan</small></button></div><h3>Czas na odpowiedź</h3><div class="seg big"><button data-m="0">Bez limitu</button><button data-m="30">30 s</button><button data-m="45">45 s</button><button data-m="60">60 s</button></div><p class="mut" style="font-size:13px;margin:10px 0 0">Ustawienia możesz zmienić też w trakcie gry przyciskiem „Wygląd” na górze.</p></div>
+<div id="prefs" class="card"><h3>Wygląd stołu</h3><div class="tbls big"><button data-t="wood"><i class="pv pv-wood"></i><b>Drewno</b><small>ciepły drewniany stół</small></button><button data-t="felt"><i class="pv pv-felt"></i><b>Zielone sukno</b><small>jak w klubie gier</small></button><button data-t="night"><i class="pv pv-night"></i><b>Noc – neony</b><small>świecąca plansza</small></button><button data-t="kosmos"><i class="pv pv-kosmos"></i><b>Kosmos</b><small>gwiazdy i stacja orbitalna</small></button><button data-t="plaza"><i class="pv pv-plaza"></i><b>Plaża</b><small>słońce, piasek i morze</small></button><button data-t="retro"><i class="pv pv-retro"></i><b>Retro 8-bit</b><small>piksele i dźwięki z automatu</small></button><button data-t="biblioteka"><i class="pv pv-biblioteka"></i><b>Biblioteka</b><small>skóra, papier i mosiądz</small></button><button data-t="sylwester"><i class="pv pv-sylwester"></i><b>Sylwester</b><small>fajerwerki i szampan</small></button><button data-t="wiosna"><i class="pv pv-wiosna"></i><b>Wiosna</b><small>kwiaty i płatki na wietrze</small></button><button data-t="lato"><i class="pv pv-lato"></i><b>Lato</b><small>słońce i złote pole</small></button><button data-t="jesien"><i class="pv pv-jesien"></i><b>Jesień</b><small>spadające liście</small></button><button data-t="zima"><i class="pv pv-zima"></i><b>Zima</b><small>śnieg i mróz</small></button><button data-t="swieta"><i class="pv pv-swieta"></i><b>Boże Narodzenie</b><small>lampki, śnieg i kolęda</small></button><button data-t="wielkanoc"><i class="pv pv-wielkanoc"></i><b>Wielkanoc</b><small>pisanki i pastele</small></button></div><h3>Czas na odpowiedź</h3><div class="seg big"><button data-m="0">Bez limitu</button><button data-m="30">30 s</button><button data-m="45">45 s</button><button data-m="60">60 s</button></div><p class="mut" style="font-size:13px;margin:10px 0 0">Ustawienia możesz zmienić też w trakcie gry przyciskiem „Wygląd” na górze.</p></div>
 <div id="game" class="game" style="display:none">
 <div class="card"><div class="scene"><div class="stage" id="stage"><div class="bdbg"><svg id="bd" viewBox="0 0 560 560"></svg></div><div id="pawns"></div><div id="bdie"><i class="bds"></i><div class="bz"><div class="cube" id="cube2"></div></div></div></div></div>
 <div class="sl">Nachylenie <input type="range" id="rt" min="0" max="65" value="42"></div></div>
@@ -664,7 +746,7 @@ let TBL="wood";try{TBL=localStorage.getItem("wrtbl")||"wood"}catch(e){}
 function setTbl(v){TBL=v;document.body.dataset.tbl=v;try{localStorage.setItem("wrtbl",v)}catch(e){}document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==v))}
 function setTm(v){TMS=v;try{localStorage.setItem("wrtm",v)}catch(e){}document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",+b.dataset.m==v))}
 function settings(){let p=$("setp");if(p){p.remove();return}p=document.createElement("div");p.id="setp";
-p.innerHTML=`<b>Stół</b><div class="tbls">${[["wood","Drewno"],["felt","Sukno"],["night","Noc"],["zima","Zima"],["kosmos","Kosmos"],["plaza","Plaża"],["retro","Retro"],["biblioteka","Biblioteka"],["sylwester","Sylwester"]].map(([k,n])=>`<button data-t="${k}" class="${TBL==k?"on":""}"><i class="pv pv-${k}"></i>${n}</button>`).join("")}</div><b>Czas na odpowiedź</b><div class="seg">${[[0,"Bez limitu"],[30,"30 s"],[45,"45 s"],[60,"60 s"]].map(([v,n])=>`<button data-m="${v}" class="${TMS==v?"on":""}">${n}</button>`).join("")}</div><b>Nachylenie planszy</b><div class="tlt"><input type="range" id="rt2" min="0" max="65" value="${$("rt").value}" aria-label="Nachylenie planszy"><span id="rt2v">${$("rt").value}°</span></div>`;
+p.innerHTML=`<b>Stół</b><div class="tbls">${[["wood","Drewno"],["felt","Sukno"],["night","Noc"],["kosmos","Kosmos"],["plaza","Plaża"],["retro","Retro"],["biblioteka","Biblioteka"],["sylwester","Sylwester"],["wiosna","Wiosna"],["lato","Lato"],["jesien","Jesień"],["zima","Zima"],["swieta","Święta"],["wielkanoc","Wielkanoc"]].map(([k,n])=>`<button data-t="${k}" class="${TBL==k?"on":""}"><i class="pv pv-${k}"></i>${n}</button>`).join("")}</div><b>Czas na odpowiedź</b><div class="seg">${[[0,"Bez limitu"],[30,"30 s"],[45,"45 s"],[60,"60 s"]].map(([v,n])=>`<button data-m="${v}" class="${TMS==v?"on":""}">${n}</button>`).join("")}</div><b>Nachylenie planszy</b><div class="tlt"><input type="range" id="rt2" min="0" max="65" value="${$("rt").value}" aria-label="Nachylenie planszy"><span id="rt2v">${$("rt").value}°</span></div>`;
 document.body.appendChild(p);{const r=p.querySelector("#rt2");r.oninput=()=>setTilt(+r.value)}p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>setTbl(b.dataset.t));p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setTm(+b.dataset.m));
 setTimeout(()=>{const off=e=>{if(!p.contains(e.target)&&e.target.closest("#set")==null){p.remove();removeEventListener("pointerdown",off)}};addEventListener("pointerdown",off)},0)}
 
@@ -911,6 +993,171 @@ let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""
  const B=[[12,22,"#ffd75e",190,0],[86,16,"#ff5fa8",210,1.1],[50,8,"#5fd0ff",160,2.2],[93,64,"#ffd75e",170,3.0],[6,70,"#b98cff",180,1.6],[70,40,"#7dffb0",150,3.6],[30,88,"#ff8a3c",170,2.7]];
  a.insertAdjacentHTML("beforeend",B.map(([x,y,c,r,d])=>{let sh=[];for(let k=0;k<28;k++){const t=k/28*Math.PI*2,rr=r*(k%2?.82:1);sh.push(`${(Math.cos(t)*rr).toFixed(1)}px ${(Math.sin(t)*rr).toFixed(1)}px 0 ${k%3?1.6:2.4}px ${c}`)}for(let k=0;k<10;k++){const t=(k+.5)/10*Math.PI*2;sh.push(`${(Math.cos(t)*r*.5).toFixed(1)}px ${(Math.sin(t)*r*.5).toFixed(1)}px 0 1.5px #fff8e0`)}
   return `<b style="left:${x}%;top:${y}%;background:${c};box-shadow:${sh.join(",")};animation-delay:${d}s"></b>`}).join(""))})();
+</script>
+<script>
+/* ===== Muzyka w tle: generowana na żywo (Web Audio), osobna dla każdego motywu ===== */
+const MUSIC=(function(){
+ let on=true,mv=35;try{on=localStorage.getItem("wrmus")!=="0";const v=localStorage.getItem("wrmusv");if(v!==null&&!isNaN(+v))mv=Math.max(0,Math.min(100,+v))}catch(e){}
+ const m2f=m=>440*Math.pow(2,(m-69)/12),R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
+ const Q={maj:[0,4,7],min:[0,3,7],maj7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],six:[0,4,7,9],sus:[0,5,7],m9:[0,3,7,10,14],add9:[0,4,7,14]};
+ const SC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],pen:[0,2,4,7,9],mpen:[0,3,5,7,10],lyd:[0,2,4,6,7,9,11],dor:[0,2,3,5,7,9,10]};
+ /* ---- instrumenty ---- */
+ const NB=new WeakMap();
+ function noise(c){let b=NB.get(c);if(!b){b=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;NB.set(c,b)}return b}
+ function flt(c,o,ty,f,q){const n=c.createBiquadFilter();n.type=ty;n.frequency.value=f;if(q)n.Q.value=q;n.connect(o);return n}
+ function vo(c,o,t,ty,f,v,a,hold,tau,det){const s=c.createOscillator(),g=c.createGain();s.type=ty;s.frequency.value=f;if(det)s.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);if(hold)g.gain.setValueAtTime(v,t+a+hold);g.gain.setTargetAtTime(0,t+a+hold,tau);s.connect(g);g.connect(o);s.start(t);s.stop(t+a+hold+tau*7);return s}
+ function nz(c,o,t,v,ty,f,q,tau,a){const s=c.createBufferSource();s.buffer=noise(c);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(a||.002));g.gain.setTargetAtTime(0,t+(a||.002),tau);s.connect(flt(c,g,ty,f,q));g.connect(o);const off=R()*.5;s.start(t,off);s.stop(t+tau*8+.01)}
+ const INS={
+  pluck:(c,o,t,f,d,v)=>vo(c,flt(c,o,"lowpass",Math.min(f*5,9000)),t,"triangle",f,v,.004,0,.22+d*.12),
+  guitar:(c,o,t,f,d,v)=>{const l=flt(c,o,"lowpass",Math.min(f*4,6000));vo(c,l,t,"triangle",f,v,.003,0,.45);vo(c,l,t,"sine",f*2,v*.25,.003,0,.2)},
+  uke:(c,o,t,f,d,v)=>{const l=flt(c,o,"lowpass",2600);vo(c,l,t,"triangle",f,v,.003,0,.28);vo(c,l,t,"sawtooth",f,v*.12,.003,0,.12)},
+  harp:(c,o,t,f,d,v)=>vo(c,flt(c,o,"lowpass",Math.min(f*5,7000)),t,"sawtooth",f,v*.55,.002,0,.16+d*.05),
+  bell:(c,o,t,f,d,v)=>{vo(c,o,t,"sine",f,v,.003,0,.9);vo(c,o,t,"sine",f*2.76,v*.22,.002,0,.3);vo(c,o,t,"sine",f*5.4,v*.07,.002,0,.12)},
+  cel:(c,o,t,f,d,v)=>{vo(c,o,t,"sine",f,v,.003,0,.55);vo(c,o,t,"sine",f*4,v*.12,.002,0,.15)},
+  ep:(c,o,t,f,d,v)=>{vo(c,o,t,"sine",f,v,.004,0,.8);vo(c,o,t,"triangle",f*2,v*.14,.003,0,.22)},
+  mar:(c,o,t,f,d,v)=>{vo(c,o,t,"sine",f,v,.003,0,.17);vo(c,o,t,"sine",f*4,v*.18,.002,0,.04)},
+  flute:(c,o,t,f,d,v)=>{const s=vo(c,flt(c,o,"lowpass",f*3),t,"sine",f,v,.07,Math.max(.05,d-.1),.12),l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.2;lg.gain.value=f*.007;l.connect(lg);lg.connect(s.frequency);l.start(t);l.stop(t+d+1)},
+  sq:(c,o,t,f,d,v)=>vo(c,flt(c,o,"lowpass",3200),t,"square",f,v*.35,.003,d*.55,.04),
+  tri:(c,o,t,f,d,v)=>vo(c,o,t,"triangle",f,v,.003,d*.7,.04),
+  bass:(c,o,t,f,d,v)=>{const l=flt(c,o,"lowpass",520);vo(c,l,t,"sine",f,v,.006,d*.45,.25);vo(c,l,t,"triangle",f,v*.35,.006,d*.3,.15)},
+  sbass:(c,o,t,f,d,v)=>vo(c,flt(c,o,"lowpass",380,2),t,"sawtooth",f,v*.6,.004,d*.5,.08),
+  sub:(c,o,t,f,d,v)=>vo(c,o,t,"sine",f,v,1.5,Math.max(0,d-2),1.2),
+  pad:(c,o,t,f,d,v,ty,cut)=>{const l=flt(c,o,"lowpass",cut||1200),a=Math.min(1.2,d*.3);vo(c,l,t,ty||"sawtooth",f,v,a,Math.max(0,d-a),.6,-7);vo(c,l,t,ty||"sawtooth",f,v,a,Math.max(0,d-a),.6,7)}
+ };
+ const PERC={
+  hat:(c,o,t,v)=>nz(c,o,t,v,"highpass",7500,.7,.022),
+  shk:(c,o,t,v)=>nz(c,o,t,v,"bandpass",5800,1.2,.035,.012),
+  brush:(c,o,t,v)=>nz(c,o,t,v,"bandpass",2600,.8,.07,.01),
+  kick:(c,o,t,v)=>{const s=c.createOscillator(),g=c.createGain();s.frequency.setValueAtTime(115,t);s.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.setTargetAtTime(0,t+.004,.09);s.connect(g);g.connect(o);s.start(t);s.stop(t+.6)},
+  sleigh:(c,o,t,v)=>{for(let i=0;i<3;i++)nz(c,o,t+i*.028,v*(1-i*.25),"highpass",8200,1,.025)},
+  bird:(c,o,t,v)=>{const n=2+Math.floor(R()*3),b=2400+R()*900;for(let i=0;i<n;i++){const s=c.createOscillator(),g=c.createGain(),u=t+i*.11;s.frequency.setValueAtTime(b,u);s.frequency.exponentialRampToValueAtTime(b*1.6,u+.06);g.gain.setValueAtTime(0,u);g.gain.linearRampToValueAtTime(v,u+.01);g.gain.setTargetAtTime(0,u+.05,.02);s.connect(g);g.connect(o);s.start(u);s.stop(u+.2)}}
+ };
+ /* ---- motywy muzyczne ---- */
+ const WALK={d:2};
+ function api(c,o,T,t,sd,s,mem){
+  const ch=s.chord,root=T.key+ch[0],iv=Q[ch[1]];
+  const A={
+   c:(i,oc)=>root+iv[((i%iv.length)+iv.length)%iv.length]+12*(Math.floor(i/iv.length)+(oc||0)),
+   s:(d,oc)=>{const sc=SC[T.sc||"maj"],n=sc.length;return T.key+sc[((d%n)+n)%n]+12*(Math.floor(d/n)+(oc||0))},
+   n:(ins,m,len,v,off)=>{if(m==null)return;INS[ins](c,o,t+(off||0)*sd,m2f(m),len*sd,v)},
+   ch:(ins,oc,len,v,strum)=>{iv.forEach((x,i)=>A.n(ins,root+x+12*(oc||0),len,v,Math.abs(strum||0)*(strum<0?iv.length-1-i:i)))},
+   pad:(len,v,ty,cut,oc)=>{iv.slice(0,4).forEach(x=>INS.pad(c,o,t,m2f(root+x+12*(oc||0)),len*sd,v,ty,cut))},
+   p:(k,v,off)=>PERC[k](c,o,t+(off||0)*sd,v),
+   walk:(oc,strong)=>{mem.d=Math.max(-2,Math.min(9,(mem.d==null?2:mem.d)+pick([-2,-1,-1,0,1,1,2])));let m=A.s(mem.d,oc);if(strong){let best=m,bd=99;for(let k=-1;k<=1;k++)iv.forEach(x=>{const y=root+x+12*(oc+k);if(Math.abs(y-m)<bd){bd=Math.abs(y-m);best=y}});m=best}return m},
+   nx:()=>T.key+s.next[0],
+   r:R
+  };return A}
+ const ALB=[[0,"maj"],[9,"min"],[5,"maj"],[7,"maj"]];
+ const TH={
+  wood:{bpm:80,key:60,prog:ALB,wet:.25,p(A,s){const st=s.st;if(s.newc)A.pad(16,.022,"triangle",1100,-1);
+    if(st==0)A.n("bass",A.c(0,-2),6,.15);if(st==8)A.n("bass",A.c(2,-2),6,.11);
+    if(st%2==0)A.n("guitar",A.c([0,2,1,2,3,2,1,2][st/2],0),4,.065);
+    if(st%4==0&&s.bar%4>=2&&A.r()<.4)A.n("pluck",A.walk(1,st%8==0),3,.05)}},
+  felt:{bpm:88,key:65,sw:.3,prog:[[0,"maj7"],[9,"m7"],[2,"m7"],[7,"d7"]],wet:.28,p(A,s){const st=s.st;
+    if(st==0||(st==6&&A.r()<.6)||(st==10&&A.r()<.35))A.ch("ep",0,4,.032);
+    if(st%4==0){const b=st/4,m=[A.c(0,-2),A.c(1,-2),A.c(2,-2),A.nx()-24+(A.r()<.5?1:-1)][b];A.n("bass",m,3,.15)}
+    if(st%4==0)A.p("brush",st%8==4?.05:.03);if(st%4==2)A.p("hat",.014);
+    if(st%2==0&&s.bar%2==1&&A.r()<.3)A.n("bell",A.walk(1,st%8==0),2,.028)}},
+  night:{g:1.8,bpm:96,key:57,sc:"min",prog:[[0,"min"],[-4,"maj"],[3,"maj"],[-2,"maj"]],wet:.35,p(A,s){const st=s.st;
+    if(s.newc)A.pad(16,.018,"sawtooth",1300,0);
+    if(st%2==0)A.n("sbass",A.c(0,-2)+(st%8==6?12:0),2,.1);
+    A.n("sq",A.c([0,1,2,1][st%4]+(st>=8?1:0),1),1,.022);
+    if(st%8==0)A.p("kick",.16);if(st%4==2)A.p("hat",.018)}},
+  zima:{g:1.2,bpm:62,key:62,prog:[[0,"maj7"],[9,"m7"],[5,"maj7"],[7,"sus"]],wet:.5,p(A,s){const st=s.st;
+    if(s.newc)A.pad(16,.02,"triangle",900,-1);
+    if(st%4==0)A.n("cel",A.c(st/4,1),6,.04);
+    if(st%8==2&&A.r()<.45)A.n("bell",A.walk(2,false),4,.022);
+    if(st==0)A.n("bass",A.c(0,-2),12,.09)}},
+  kosmos:{g:1.2,bpm:58,key:64,sc:"lyd",cb:2,prog:[[0,"maj7"],[2,"maj"],[-3,"m7"],[-5,"maj7"]],wet:.6,p(A,s){const st=s.st;
+    if(s.newc){A.pad(32,.022,"sawtooth",800,0);A.n("sub",A.c(0,-2),32,.07)}
+    if(st%4==0&&A.r()<.2)A.n("bell",A.s(Math.floor(A.r()*7),1+(A.r()<.4?1:0)),8,.03);
+    if(st==8&&A.r()<.3)A.n("cel",A.c(2,2),8,.02)}},
+  plaza:{g:1.05,bpm:104,key:67,prog:[[0,"maj"],[5,"maj"],[7,"maj"],[5,"maj"]],wet:.22,p(A,s){const st=s.st,ix=[0,3,6,8,10,13].indexOf(st);
+    if(ix>=0)A.n("mar",A.c([0,2,1,3,2,4][ix],0),2,.065);
+    if(st==0)A.n("bass",A.c(0,-2),5,.14);if(st==7)A.n("bass",A.c(2,-2),2,.1);if(st==10)A.n("bass",A.c(0,-2),4,.12);
+    A.p("shk",st%4==2?.02:.009);
+    if(st%4==0&&s.bar%2==1&&A.r()<.4)A.n("mar",A.walk(1,st%8==0),2,.05)}},
+  retro:{g:1.7,bpm:116,key:60,sc:"min",prog:[[0,"min"],[-4,"maj"],[3,"maj"],[-2,"maj"]],wet:.15,p(A,s){const st=s.st;
+    A.n("sq",A.c([0,1,2,1][st%4]+(st>=8?3:0),1),1,.028);
+    if(st%2==0)A.n("tri",A.c(0,-1)+(st%4==2?12:0),2,.08);
+    if(st%4==2)A.p("hat",.016);
+    if(st%4==0&&s.bar%4==3&&A.r()<.7)A.n("sq",A.walk(2,true),3,.04)}},
+  biblioteka:{g:5.5,bpm:70,key:62,sc:"min",prog:[[0,"min"],[5,"min"],[-2,"maj"],[3,"maj"],[-4,"maj"],[5,"min"],[7,"maj"],[0,"min"]],wet:.32,p(A,s){const st=s.st;
+    if(st%2==0)A.n("harp",A.c([0,2,1,2][(st/2)%4],0),2,.05);
+    if(st==0||st==8)A.n("harp",A.c(0,-1),6,.06);
+    if(st%4==0&&A.r()<.45)A.n("harp",A.walk(1,st%8==0),3,.045)}},
+  sylwester:{bpm:112,key:58,sw:.3,prog:[[0,"six"],[9,"d7"],[2,"m7"],[7,"d7"]],wet:.28,p(A,s){const st=s.st;
+    if(st==0||st==6)A.ch("ep",0,3,.03);
+    if(st%4==0){const b=st/4,m=[A.c(0,-2),A.c(1,-2),A.c(2,-2),A.nx()-24+(A.r()<.5?1:-1)][b];A.n("bass",m,3,.15)}
+    if(st%4==0)A.p("hat",.018);if(st%4==2)A.p("hat",.012);if(st==4||st==12)A.p("brush",.045);
+    if(st%4==0&&A.r()<.18)A.n("bell",A.c(Math.floor(A.r()*4),2),3,.022)}},
+  wiosna:{g:1.1,bpm:86,key:67,sc:"pen",prog:ALB,wet:.3,p(A,s){const st=s.st;
+    if(s.newc)A.pad(16,.016,"triangle",1000,-1);
+    if(st%2==0)A.n("pluck",A.c([0,1,2,1,3,1,2,1][st/2],0),2,.045);
+    if(st==0)A.n("bass",A.c(0,-2),8,.12);
+    if(st%4==0&&A.r()<.55)A.n("flute",A.walk(1,st%8==0),pick([3,4,6]),.05);
+    if(st==6&&A.r()<.18)A.p("bird",.02)}},
+  lato:{g:1.1,bpm:108,key:69,sc:"pen",prog:[[0,"maj"],[7,"maj"],[9,"min"],[5,"maj"]],wet:.2,p(A,s){const st=s.st;
+    const sm={0:.04,4:.035,6:-.025,10:-.025,12:.035,14:-.025};
+    if(st in sm)A.ch("uke",0,2,Math.abs(sm[st]),sm[st]>0?.05:-.05);
+    if(st==0)A.n("bass",A.c(0,-2),4,.14);if(st==8)A.n("bass",A.c(2,-2),4,.1);
+    if(st%2==0)A.p("shk",st%4==2?.018:.01);if(st==0||st==8)A.p("kick",.1);
+    if(st%4==0&&s.bar%2==1&&A.r()<.5)A.n("flute",A.walk(2,st%8==0),2,.035)}},
+  jesien:{g:2.1,bpm:68,key:64,sc:"min",prog:[[0,"min"],[-4,"maj"],[3,"maj"],[-2,"maj"]],wet:.35,p(A,s){const st=s.st;
+    if(s.newc)A.pad(16,.015,"triangle",800,-1);
+    if(st%2==0){const i=(st/2)%8;if(i==0||i==4)A.n("guitar",A.c(0,-1),8,.075);else A.n("guitar",A.c([0,2,1,2,0,3,1,2][i],0),3,.045)}
+    if(st%4==0&&A.r()<.3)A.n("ep",A.walk(1,st%8==0),4,.04)}},
+  wielkanoc:{g:1.9,bpm:84,key:65,sb:12,sc:"pen",prog:[[0,"maj"],[7,"maj"],[9,"min"],[5,"maj"]],wet:.35,p(A,s){const st=s.st;
+    if(st==0&&s.bar%2==0)A.n("bell",A.c(0,-1),12,.045);
+    if(s.newc)A.pad(12,.014,"triangle",900,-1);
+    if(st%2==0)A.n("pluck",A.c([0,1,2,3,2,1][st/2],0),2,.042);
+    if(st%4==0&&A.r()<.5)A.n("flute",A.walk(1,st==0),pick([3,4]),.045);
+    if(st==6&&A.r()<.12)A.p("bird",.018)}}
+ };
+ /* Boże Narodzenie: „Cicha noc” (F. X. Gruber, 1818 – utwór z domeny publicznej) */
+ const SN=[[[67,3],[69,1],[67,2]],[[64,6]],[[67,3],[69,1],[67,2]],[[64,6]],[[74,4],[74,2]],[[71,6]],[[72,4],[72,2]],[[67,6]],[[69,4],[69,2]],[[72,3],[71,1],[69,2]],[[67,3],[69,1],[67,2]],[[64,6]],[[69,4],[69,2]],[[72,3],[71,1],[69,2]],[[67,3],[69,1],[67,2]],[[64,6]],[[74,4],[74,2]],[[77,3],[74,1],[71,2]],[[72,6]],[[76,6]],[[72,3],[67,1],[64,2]],[[67,3],[65,1],[62,2]],[[60,6]],[]];
+ const SNC="CCCCGGCCFFCCFFCCGGCCCGCC".split("").map(x=>({C:[0,"maj"],G:[7,"d7"],F:[5,"maj"]})[x]);
+ TH.swieta={g:1.15,bpm:1,key:60,sb:6,sd:.34,prog:SNC,wet:.45,p(A,s){const st=s.st,b=s.bar%SN.length;
+   if(st==0){A.pad(6,.016,"triangle",1000,-1);A.n("bass",A.c(0,-2),6,.1)}
+   if(st==3)A.n("cel",A.c(1,0),3,.025);
+   A.p("sleigh",st==0?.02:st%2==0?.011:.005);
+   let o=0;for(const [m,l] of SN[b]){if(o==st)A.n(s.rep%2?"flute":"cel",m+(s.rep%2?0:12),l,s.rep%2?.05:.055);o+=l}}};
+ function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T.cb||1,ci=Math.floor(bar/cb)%T.prog.length;
+  const s={st,bar,newc:st==0&&bar%cb==0,chord:T.prog[ci],next:T.prog[(ci+1)%T.prog.length],rep:Math.floor(bar/(T===TH.swieta?SN.length:T.prog.length*cb))};
+  T.p(api(c,o,T,t,T.sd||60/T.bpm/4,s,mem),s)}
+ function sd(T){return T.sd||60/T.bpm/4}
+ function swing(T,k){return T.sw&&(k%4==2)?sd(T)*T.sw*2:0}
+ /* ---- odtwarzanie ---- */
+ let c=null,master=null,duckG=null,rev=null,bus=null,busT=null,cur=null,timer=null,k=0,next=0,mem={},armed=false;
+ function mkRev(cx){const n=cx.createConvolver(),L=Math.floor(cx.sampleRate*2.4),b=cx.createBuffer(2,L,cx.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(R()*2-1)*Math.pow(1-i/L,3)}n.buffer=b;return n}
+ function ensure(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();c=AC;if(!master){master=c.createGain();master.gain.value=0;duckG=c.createGain();duckG.connect(master);master.connect(c.destination);rev=mkRev(c);rev.connect(duckG)}}
+ function level(){return (SND&&on&&VOL>0)?Math.min(1.6,VOL/50)*(mv/100)*.85:0}
+ function newBus(name){const T=TH[name]||TH.wood,g=c.createGain(),w=c.createGain();g.gain.value=0;g.gain.setTargetAtTime(T.g||1,c.currentTime+.05,.5);g.connect(duckG);w.gain.value=T.wet==null?.3:T.wet;g.connect(w);w.connect(rev);
+  if(bus){const ob=bus;ob.gain.cancelScheduledValues(c.currentTime);ob.gain.setTargetAtTime(0,c.currentTime,.35);setTimeout(()=>{try{ob.disconnect()}catch(e){}},5000)}
+  bus=g;busT=T;cur=name;k=0;next=c.currentTime+.15;mem={}}
+ function tick(){if(!c||!bus)return;if(next<c.currentTime-.5)next=c.currentTime+.05;while(next<c.currentTime+.4){try{play(c,bus,busT,k,next+swing(busT,k),mem)}catch(e){}next+=sd(busT);k++}}
+ function stop(){if(timer){clearInterval(timer);timer=null}if(master){master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(0,c.currentTime,.25)}if(bus){const ob=bus;setTimeout(()=>{try{ob.disconnect()}catch(e){}},3000)}bus=null;cur=null}
+ function start(){if(!armed||document.hidden||level()<=0){stop();return}try{ensure();if(c.state=="suspended")c.resume();if(cur!==TBL||!bus)newBus(TBL);master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(level(),c.currentTime,.3);if(!timer)timer=setInterval(tick,80);tick()}catch(e){}}
+ function duck(kk){if(!duckG||!bus||kk=="step"||kk=="tick")return;const t=c.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setTargetAtTime(.4,t,.03);duckG.gain.setTargetAtTime(1,t+(kk=="roll"?1.3:kk=="win"?2.5:.6),.4)}
+ function ui(){const b=$("mus");if(!b)return;b.innerHTML=SV('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/>'+(on?"":'<path d="M3 3l18 18"/>'))+`<span>${on?"Muzyka: wł.":"Muzyka: wył."}</span>`;b.classList.toggle("off",!on||!SND)}
+ const arm=()=>{if(armed)return;armed=true;start()};
+ addEventListener("pointerdown",arm,true);addEventListener("keydown",arm,true);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
+ return {start,stop,duck,ui,TH,play,sd,swing,
+  toggle(){on=!on;try{localStorage.setItem("wrmus",on?"1":"0")}catch(e){}if(on&&!SND){const s=$("snd");if(s)s.click()}ui();start();toast(on?"♪ Muzyka w tle włączona":"Muzyka w tle wyłączona")},
+  setVol(v){mv=v;try{localStorage.setItem("wrmusv",v)}catch(e){}if(mv>0&&!on){on=true;try{localStorage.setItem("wrmus","1")}catch(e){}ui()}start()},
+  get vol(){return mv},get on(){return on}}
+})();
+(function(){
+ MUSIC.ui();const mb=$("mus");if(mb)mb.onclick=()=>MUSIC.toggle();
+ if(typeof setTbl=="function"){const _t=setTbl;setTbl=function(){const r=_t.apply(this,arguments);try{MUSIC.start()}catch(e){}return r}}
+ if(typeof sfx=="function"){const _s=sfx;sfx=function(k){try{MUSIC.duck(k)}catch(e){}return _s.apply(this,arguments)}}
+ const s=$("snd");if(s)s.addEventListener("click",()=>{MUSIC.ui();MUSIC.start()});
+ const v=$("vol");if(v)v.addEventListener("input",()=>MUSIC.start());
+ const st=$("set");if(st)st.addEventListener("click",()=>{const p=$("setp");if(!p||p.querySelector(".mvl"))return;
+  p.insertAdjacentHTML("beforeend",`<b>Muzyka w tle</b><div class="mvl"><input type="range" id="mvol" min="0" max="100" step="5" value="${MUSIC.vol}" aria-label="Głośność muzyki"><span id="mvolv">${MUSIC.vol}%</span></div>`);
+  const r=p.querySelector("#mvol");r.oninput=()=>{MUSIC.setVol(+r.value);p.querySelector("#mvolv").textContent=r.value+"%"}});
+})();
 </script>
 <script>
 /* ===== Wiele zapisanych gier pod nazwami ===== */
