@@ -1,13 +1,13 @@
 {
-  "version": "1.1.0",
-  "note": "Automatyczne aktualizacje, zwijana legenda, nachylenie w ustawieniach",
+  "version": "1.1.1",
+  "note": "Pasek przycisków na całą szerokość",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "4e7d8d939b92617ac732ac68b025eaf7f22cdd8729138b6ad7870ed803426a4d",
+    "index.html": "e75a8e69ea50e1072270f2e0879b5afa3ba6626e6762d1e3766341d1d4283ac1",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
