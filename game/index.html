@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.9.6"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 10200 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.9.7"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 10200 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1619,6 +1619,28 @@ body[data-tbl=night] .sbar button,body[data-tbl=nocne] .sbar button{background:r
 @media(min-width:901px){body:not(.ingame) .top .tools{display:none!important}}
 @media(max-width:900px){.sbar{display:none!important}}`;
  const s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
+})();
+</script>
+<script>
+/* ===== Pasek jako zwarta kapsuła ikon po prawej, z podpisami po najechaniu ===== */
+(function(){
+ const tools=document.querySelector(".tools");if(!tools)return;
+ const lab=()=>tools.querySelectorAll(":scope>.ib").forEach(b=>{const s=b.querySelector("span");const t=(s&&s.textContent.trim())||b.title||"";if(t){b.dataset.tip=t;b.setAttribute("aria-label",t)}});
+ lab();new MutationObserver(lab).observe(tools,{subtree:true,childList:true,characterData:true});
+ const css=`.top{justify-content:space-between!important}
+.tools{margin-left:auto!important;flex:0 0 auto!important;gap:2px!important;padding:4px!important;border-radius:999px;background:rgba(8,8,20,.5);border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 14px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html body .top .tools>.ib{position:relative;width:46px!important;min-width:46px!important;height:40px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:999px!important;transform:none!important}
+.tools>.ib>span{display:none!important}
+.tools>.ib svg{width:21px;height:21px}
+html body .top .tools>.ib:hover,html body .top .tools>.ib:focus-visible,html body .top .tools>.ib.on{background:rgba(255,255,255,.16)!important}html body .top .tools>.ib{color:#f2f4fa!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background .15s}
+.tools>.ib::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);padding:5px 10px;border-radius:8px;background:rgba(10,10,20,.92);color:#fff;font:600 13px 'Baloo 2',sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:70}
+.tools>.ib:hover::after,.tools>.ib:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.tools>.ib:last-child::after{left:auto;right:0;transform:translate(0,-4px)}
+.tools>.ib:last-child:hover::after,.tools>.ib:last-child:focus-visible::after{transform:none}
+@media(max-width:700px){.tools>.ib{width:40px!important;min-width:40px!important;height:36px!important}.tools>.ib::after{display:none}}`;
+ const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+ const mark=()=>{const g=$("gmenu"),p=$("setp");const gm=$("gm"),s=$("set");if(gm)gm.classList.toggle("on",!!g);if(s)s.classList.toggle("on",!!p)};
+ new MutationObserver(mark).observe(document.body,{childList:true});
 })();
 </script>
 <script>
