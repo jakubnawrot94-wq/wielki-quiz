@@ -1,13 +1,13 @@
 {
-  "version": "1.9.7",
-  "note": "Nowy pasek: zwarta kapsuła ikon po prawej z podpisami",
+  "version": "1.9.8",
+  "note": "+1800 pytań (po 300 na kategorię), razem 12000",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "92c5f9725c0735e705a7dba2a62ae1091cb962e354f7dae4ee0e0bfbd54a6a14",
+    "index.html": "d2774661c3b644246c3ab132c785c1c085d7c3362f96fa2c9037c99c6c4ebe5e",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
