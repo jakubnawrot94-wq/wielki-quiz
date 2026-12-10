@@ -1,13 +1,13 @@
 {
-  "version": "1.5.0",
-  "note": "Motywy pór roku, Boże Narodzenie, Wielkanoc i muzyka w tle",
+  "version": "1.5.1",
+  "note": "Nowy motyw: Nocne niebo",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "81cca386bfc85f310c80446df9d95f2a7510c17682f93f6b1ef94680cfa3fa9d",
+    "index.html": "d6aff7c54c01a702faa8a4f96969e0803d45ec21703b2b7501268db20af03763",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
