@@ -1,13 +1,13 @@
 {
-  "version": "1.8.5",
-  "note": "Ekran startowy mieści się na każdym ekranie",
+  "version": "1.8.6",
+  "note": "Panel boczny wypełnia całą wysokość ekranu",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "963f54243196ebfb3dbbbbe332b9cda07e2dc8e4d2ca2edc4225612609d8bd8b",
+    "index.html": "b4549dcb6f6bab55f90a2d85dbfbe570e24f58f94576c63c8ef3332cee0f6b71",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
