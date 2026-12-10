@@ -1,13 +1,13 @@
 {
-  "version": "1.8.6",
-  "note": "Panel boczny wypełnia całą wysokość ekranu",
+  "version": "1.8.7",
+  "note": "Bez przybliżania planszy przy ruchu pionka",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "b4549dcb6f6bab55f90a2d85dbfbe570e24f58f94576c63c8ef3332cee0f6b71",
+    "index.html": "1f2c3fc9173418efa03dce5dc53295cacf598c778579c645a697319f4867117f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
