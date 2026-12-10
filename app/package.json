@@ -1,0 +1,16 @@
+{
+  "name": "wielki-quiz",
+  "productName": "Wielki Quiz",
+  "version": "1.1.0",
+  "description": "Gra planszowa z pytaniami – gra przez internet, automatyczne aktualizacje",
+  "author": "Jakub Nawrot",
+  "main": "main.js",
+  "build": {
+    "appId": "pl.nowe-ksztalty.wielkiquiz",
+    "productName": "Wielki Quiz",
+    "files": ["main.js", "game/**/*"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "icon": "build/icon.png", "signExecutable": false, "target": ["dir"] }
+  },
+  "devDependencies": { "electron": "45.7.0", "electron-builder": "26.18.0" }
+}

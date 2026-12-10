@@ -1,0 +1,14 @@
+{
+  "version": "1.1.0",
+  "note": "Automatyczne aktualizacje, zwijana legenda, nachylenie w ustawieniach",
+  "files": [
+    "index.html",
+    "peerjs.min.js",
+    "icon.png"
+  ],
+  "sha256": {
+    "index.html": "4e7d8d939b92617ac732ac68b025eaf7f22cdd8729138b6ad7870ed803426a4d",
+    "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
+    "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
+  }
+}
