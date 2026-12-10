@@ -1,13 +1,13 @@
 {
-  "version": "1.3.3",
-  "note": "Przycisk Menu główne w trakcie gry",
+  "version": "1.3.4",
+  "note": "Przyciski liczby graczy w kolorach motywu",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "859826e4e6df7609ab622ecac45781420f792adb0c23a02e8eecfec3e3307d29",
+    "index.html": "3228eeb570364eaa3580c0c5d82459bd3473caf9516d683afec050c220d0264d",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
