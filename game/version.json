@@ -1,13 +1,13 @@
 {
-  "version": "1.2.0",
-  "note": "Wiele zapisanych gier pod nazwami, przycisk Wczytaj",
+  "version": "1.3.0",
+  "note": "Figurki 3D z reakcjami, ślad ruchu, fala podświetleń, kręcący się środek i złota poświata w finale, 5 nowych motywów",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "fc4e43d679254c2b70713e6391660e0e68e7f41b097db9c235a51ba1aecb48e8",
+    "index.html": "71a34c878ee1af00741eb112448046a9d74b41ff57c1dc099ec02bbc547efac5",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
