@@ -1,13 +1,13 @@
 {
-  "version": "1.3.1",
-  "note": "Bez figurek, płynniejsza gra, ekran startowy bez przewijania",
+  "version": "1.3.2",
+  "note": "Ekran startowy powiększa się na dużych ekranach",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "9b0c47eb228d61b012b234589b0f8201bc1564650f227f448440b7decfe9d305",
+    "index.html": "6183bade5745b6ed4c76ca30df725ca6e550ce6ed71590b05cf8cb731fbbc57a",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

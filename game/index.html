@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.3.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 6000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.3.2"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 6000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -827,7 +827,19 @@ try{if(localStorage.getItem("wrleg")=="1"){lg.classList.remove("col");b.setAttri
 let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""&&!isNaN(+tv))setTilt(+tv,1)})();
 </script>
 <script>
-(function(){const st=$("setup"),pr=$("prefs");if(st&&pr&&!$("startrow")){const r=document.createElement("div");r.id="startrow";st.parentNode.insertBefore(r,st);r.appendChild(st);r.appendChild(pr)}})();
+(function(){const st=$("setup"),pr=$("prefs");if(st&&pr&&!$("startrow")){const r=document.createElement("div");r.id="startrow";st.parentNode.insertBefore(r,st);r.appendChild(st);r.appendChild(pr)}
+ /* duże ekrany: powiększ ekran startowy, żeby wypełnił okno (bez przewijania) */
+ let busy=false;
+ window.startFit=function(){const h=$("hero"),r=$("startrow"),tp=document.querySelector(".top");if(!h||!r||!tp||busy)return;busy=true;
+  try{if(document.body.classList.contains("ingame")||innerWidth<=900){h.style.zoom=r.style.zoom="";return}
+   h.style.zoom=r.style.zoom="1";const top=tp.getBoundingClientRect().bottom,hb=h.getBoundingClientRect(),rb=r.getBoundingClientRect();
+   const natH=rb.bottom-hb.top+parseFloat(getComputedStyle(h).marginTop||0)+18,zH=(innerHeight-top-22)/natH,zW=(innerWidth-56)/Math.max(rb.width,1);
+   const z=Math.max(1,Math.min(1.8,zH,zW));h.style.zoom=r.style.zoom=z.toFixed(3)}finally{busy=false}};
+ let t=null;const later=()=>{clearTimeout(t);t=setTimeout(startFit,60)};
+ addEventListener("resize",later);
+ const st2=$("setup");if(st2)new MutationObserver(later).observe(st2,{childList:true,subtree:true});
+ new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:["class","data-tbl"]});
+ later();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(later,600)})();
 </script>
 <script>
 /* ===== Figurki, ślad ruchu, fala, ożywiony środek, efekty motywów ===== */
