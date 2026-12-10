@@ -1,13 +1,13 @@
 {
-  "version": "2.1.1",
-  "note": "Nowy motyw: Czarna dziura (grupa Kosmos)",
+  "version": "2.1.2",
+  "note": "Pełny przegląd pytań: 161 poprawek, 1140 wymienionych pytań (duplikaty, nieaktualne, błędne); cisza Czarnej dziury",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "582cc57ed0994d9e4e166e913a52dfe57aece52f3ed513e1cb356656a7b33a78",
+    "index.html": "ab66efedc7aa8e6502d347b8cbb1511104e36ea813906a6bad6f1993c2345656",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
