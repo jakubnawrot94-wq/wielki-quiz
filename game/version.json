@@ -1,13 +1,13 @@
 {
-  "version": "1.9.8",
-  "note": "+1800 pytań (po 300 na kategorię), razem 12000",
+  "version": "1.9.9",
+  "note": "Audyt: usunięto ~230 powtórek i błędów w pytaniach (uzupełnione nowymi, nadal 12000), poprawione sformułowania z datami, ikona Motywu dnia pokazuje dzisiejszą datę",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "d2774661c3b644246c3ab132c785c1c085d7c3362f96fa2c9037c99c6c4ebe5e",
+    "index.html": "235c50cef67e03759495e278a57448bd72dd704945e95d3e2f83e8ffc4408d63",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
