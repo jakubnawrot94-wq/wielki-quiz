@@ -1,13 +1,13 @@
 {
-  "version": "1.8.7",
-  "note": "Bez przybliżania planszy przy ruchu pionka",
+  "version": "1.9.0",
+  "note": "Sceny tematyczne w tle ekranu startowego",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "1f2c3fc9173418efa03dce5dc53295cacf598c778579c645a697319f4867117f",
+    "index.html": "46f4298266c43a5fc8acf87c08e90e8319e93b5de9e8e1a7941ae5363266a72b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
