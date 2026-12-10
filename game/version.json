@@ -1,13 +1,13 @@
 {
-  "version": "2.1.2",
-  "note": "Pełny przegląd pytań: 161 poprawek, 1140 wymienionych pytań (duplikaty, nieaktualne, błędne); cisza Czarnej dziury",
+  "version": "2.2.0",
+  "note": "5 nowych motywów: Noc Kupały, Karnawał, Teleturniej, Steampunk, Szachownica (z muzyką); grupa Tematyczne",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "ab66efedc7aa8e6502d347b8cbb1511104e36ea813906a6bad6f1993c2345656",
+    "index.html": "8e562a30fb656415f3524fb55130abc5f1aa5dae2eb6ee5e714a0ccc3ad24252",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
