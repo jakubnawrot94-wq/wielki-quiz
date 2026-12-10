@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.9.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 7200 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.9.2"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 7200 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -697,7 +697,7 @@ body[data-tbl=nocne] .b.o{color:#e8ecff}
 .pv-auto::after{content:"📅";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 #setp .pv-auto::after{font-size:15px}
 .tbls.big small.autonow{display:block!important;font-size:10px;color:var(--mut)}
-body:not(.ingame) #sv,body:not(.ingame) #rs,body:not(.ingame) #ld,body:not(.ingame) #set{display:none!important}
+body:not(.ingame) #sv,body:not(.ingame) #rs,body:not(.ingame) #ld{display:none!important}
 @media(max-width:700px) and (max-height:800px){#startrow .tbls.big small.autonow{display:none!important}#startrow .tbls.big{gap:4px!important}#prefs h3{font-size:16px!important}#startrow .tbls.big button{padding:3px 2px 4px!important}}
 .crt{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}.crt button{padding:6px 14px}
 #pod .pc.sum{max-width:860px}
@@ -1541,6 +1541,62 @@ body:not(.ingame) #scn{display:block}body:not(.ingame) #introbg{display:none!imp
   try{el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">${SC[t]()}</svg>`}catch(e){el.innerHTML="";console.error(e)}};
  if(typeof setTbl=="function"){const _t=setTbl;setTbl=function(){const r=_t.apply(this,arguments);try{drawScene()}catch(e){}return r}}
  drawScene();
+})();
+</script>
+<script>
+/* ===== Uporządkowany pasek: Gra ▾, Ustawienia, Statystyki, Zasady, Pełny ekran ===== */
+(function(){
+ const tools=document.querySelector(".tools");if(!tools)return;
+ const gm=document.createElement("button");gm.className="ib";gm.id="gm";gm.title="Zapisz, wczytaj, od nowa, menu główne";
+ gm.innerHTML=SV('<path d="M4 7h16M4 12h16M4 17h16"/>')+"<span>Gra</span>";tools.insertBefore(gm,tools.firstChild);
+ const set=$("set");if(set){set.title="Wygląd, dźwięk i muzyka";set.innerHTML=SV('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')+"<span>Ustawienia</span>"}
+ /* kolejność: Gra, Ustawienia, Statystyki, Zasady, Pełny ekran */
+ ["gm","set","stb","hlp","fs"].forEach(id=>{const e=$(id);if(e)tools.appendChild(e)});
+ const place=(el,btn)=>{const r=btn.getBoundingClientRect();el.style.left=Math.max(8,Math.min(r.left,innerWidth-el.offsetWidth-8))+"px";el.style.top=(r.bottom+8)+"px";el.style.right="auto"};
+ /* menu Gra */
+ function closeGm(){const m=$("gmenu");if(m)m.remove();removeEventListener("pointerdown",outG,true);removeEventListener("keydown",escG)}
+ function outG(e){const m=$("gmenu");if(m&&!m.contains(e.target)&&!gm.contains(e.target))closeGm()}
+ function escG(e){if(e.key=="Escape")closeGm()}
+ gm.onclick=()=>{if($("gmenu")){closeGm();return}const sp=$("setp");if(sp)sp.remove();
+  const m=document.createElement("div");m.id="gmenu";m.setAttribute("role","menu");
+  const it=[["sv",ICO.save,"Zapisz grę"],["ld",SV('<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),"Wczytaj grę"],["rs",ICO.rs,"Zacznij od nowa"],["mm",SV('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>'),"Menu główne"]];
+  m.innerHTML=it.map(([id,ic,t])=>`<button data-a="${id}" role="menuitem">${ic}<span>${t}</span></button>`).join("");
+  document.body.appendChild(m);place(m,gm);
+  m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+   if(a=="rs"||(a=="mm"&&ONL)){if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.querySelector("span").textContent=a=="rs"?"Na pewno? Kliknij jeszcze raz":"Opuścić grę online? Kliknij jeszcze raz";return}
+    const t=$(a);if(t){t.click();if(t.dataset.s||t.dataset.c)t.click()}closeGm();return}
+   closeGm();const t=$(a);if(t)t.click()});
+  setTimeout(()=>{addEventListener("pointerdown",outG,true);addEventListener("keydown",escG)},0)};
+ /* Ustawienia: dźwięk, muzyka i pozycja okienka */
+ if(set)set.addEventListener("click",()=>{const p=$("setp");if(!p)return;closeGm();
+  const ing=document.body.classList.contains("ingame");p.classList.toggle("start",!ing);
+  if(!p.querySelector(".sndrow")){const sl=(on)=>on?"Wł.":"Wył.";
+   p.insertAdjacentHTML("beforeend",`<b class="sndh">Dźwięki gry</b><div class="mvl sndrow"><button class="tg" id="sndt"></button><input type="range" id="vol2" min="0" max="100" step="5" aria-label="Głośność dźwięków"><span id="vol2v"></span></div>`);
+   const mv=p.querySelector(".mvl:not(.sndrow)");if(mv){mv.insertAdjacentHTML("afterbegin",`<button class="tg" id="must"></button>`);p.appendChild(mv.previousElementSibling);p.appendChild(mv)}
+   const sync=()=>{const s=$("sndt"),m=$("must"),v=$("vol2");if(s){s.textContent=sl(SND);s.classList.toggle("off",!SND)}if(v){v.value=VOL;$("vol2v").textContent=VOL+"%"}if(m){m.textContent=sl(MUSIC.on);m.classList.toggle("off",!MUSIC.on)}};
+   $("sndt").onclick=()=>{$("snd").click();sync()};
+   $("vol2").oninput=e=>{const v=$("vol");v.value=e.target.value;v.dispatchEvent(new Event("input"));sync()};
+   $("vol2").onchange=()=>sfx("ok");
+   const mt=$("must");if(mt)mt.onclick=()=>{MUSIC.toggle();sync()};sync()}
+  place(p,set)});
+ const css=`#mm,#snd,#mus,#volw,#sv,#ld,#rs{display:none!important}
+.top{justify-content:flex-start!important;flex-wrap:nowrap!important}
+.tools{flex:0 1 auto!important;justify-content:flex-start!important;gap:8px!important;margin-left:22px;flex-wrap:nowrap!important}
+.tools>.ib{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0 16px!important}
+@media(min-width:701px){.tools>.ib>span{display:inline!important}}
+body:not(.ingame) #gm{display:none!important}
+body:not(.ingame) #set{display:inline-flex!important}
+#gmenu{position:fixed;z-index:61;min-width:230px;background:var(--card);color:var(--fg);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);animation:qin .25s cubic-bezier(.2,.9,.3,1.15)}
+#gmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:0;border-radius:10px;background:none;color:inherit;font:600 15px 'Baloo 2',sans-serif;cursor:pointer;text-align:left}
+#gmenu button:hover{background:rgba(0,0,0,.07)}#gmenu button.warn{background:#b5361f;color:#fff}
+#setp{right:auto}
+#setp.start>b:nth-of-type(1),#setp.start>.tbls,#setp.start>b:nth-of-type(2),#setp.start>.seg,#setp.start>b:nth-of-type(3),#setp.start>.tlt{display:none}
+#setp .tg{min-width:56px;padding:6px 10px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;font:700 13px 'Baloo 2',sans-serif;cursor:pointer}
+#setp .tg.off{background:transparent;color:var(--mut);border-color:var(--line)}
+#setp .sndrow input{flex:1;accent-color:var(--acc)}
+body[data-tbl=night] #gmenu button:hover,body[data-tbl=nocne] #gmenu button:hover{background:rgba(255,255,255,.08)}
+@media(max-width:700px){.tools{margin-left:auto}.tools>.ib{padding:0 12px!important}}`;
+ const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 })();
 </script>
 <script>
