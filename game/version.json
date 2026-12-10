@@ -1,13 +1,13 @@
 {
-  "version": "1.3.0",
-  "note": "Figurki 3D z reakcjami, ślad ruchu, fala podświetleń, kręcący się środek i złota poświata w finale, 5 nowych motywów",
+  "version": "1.3.1",
+  "note": "Bez figurek, płynniejsza gra, ekran startowy bez przewijania",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "71a34c878ee1af00741eb112448046a9d74b41ff57c1dc099ec02bbc547efac5",
+    "index.html": "9b0c47eb228d61b012b234589b0f8201bc1564650f227f448440b7decfe9d305",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
