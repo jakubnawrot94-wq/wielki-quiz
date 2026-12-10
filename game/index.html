@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.1.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 6000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="1.2.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 6000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -69,7 +69,7 @@ button.ib:active{transform:translateY(1px)}
 #volw{gap:6px;padding:0 12px}#volw.off{opacity:.5}
 #vol{width:86px;accent-color:var(--acc);cursor:pointer;margin:0}
 #volv{min-width:32px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;opacity:.85}
-@media(max-width:1300px){.ib>span{display:none}.ib{padding:0;width:42px}#volw{width:auto;padding:0 10px}#volw>span{display:inline}}
+@media(max-width:1440px){.ib>span{display:none}.ib{padding:0;width:42px}#volw{width:auto;padding:0 10px}#volw>span{display:inline}}
 @media(max-width:700px){.logo h1{font-size:19px!important}.logo .lw{width:28px;height:28px}.ib{height:36px;width:36px}#volw{height:36px}#vol{width:64px}#volv{display:none!important}.tools{gap:5px}.top{margin-bottom:8px}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:90;background:#1c1007;color:var(--cream);border:1px solid rgba(243,165,28,.55);padding:10px 18px;border-radius:999px;font:600 15px Fredoka,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -353,10 +353,31 @@ body[data-tbl=night] #setp .tlt input{accent-color:#29e7ff}
 .tools>.ib{flex:1 1 auto;min-width:0}
 #volw{flex-grow:1.6}#vol{flex:1 1 auto;width:auto;min-width:50px}
 body:not(.ingame) .logo{display:none}
-@media(max-width:1300px){.tools>.ib{width:auto;min-width:40px}}
+@media(max-width:1440px){.tools>.ib{width:auto;min-width:40px}}
 @media(max-width:700px){.top{flex-wrap:wrap}.tools{flex:1 1 100%;gap:4px}.tools>.ib{min-width:32px;padding:0 4px}#volw{padding:0 8px}#vol{min-width:30px}}
+#svm{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:70;padding:12px}
+#svm .hc{background:#fff8ec;color:#2a1a0c;border-radius:18px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-size:15px;line-height:1.45}
+#svm h3{font-family:Fredoka,Nunito,sans-serif;margin:0 0 6px;font-size:22px}
+#svm .mut{color:#7a6248;margin:0 0 12px;font-size:14px}
+.svr{display:flex;gap:8px}.svr input{flex:1;min-width:0;font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid #d9c3a0;border-radius:10px;background:#fff;color:#2a1a0c}
+.svr input:focus{outline:none;border-color:#f3a51c}
+.svl{display:flex;flex-direction:column;gap:8px}
+.svi{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #e6d3b3;border-radius:12px;background:#fffdf8;text-align:left;font:inherit;color:inherit;box-sizing:border-box}
+button.svi{cursor:pointer;width:100%}button.svi:hover{border-color:#f3a51c}button.svi.warn{border-color:#d33;background:#fff0ee}
+.svi b{display:block;font-size:15px;overflow-wrap:anywhere}.svi span{font-size:12.5px;color:#7a6248}
+.svt{min-width:0;flex:1}.svb{display:flex;gap:6px;flex:none}.svb .b{padding:8px 14px;font-size:14px}
+.svb .b.warn{background:#d33!important;color:#fff!important;border-color:#d33!important}
+.sps{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}.sp{display:inline-flex;align-items:center;gap:5px;font-size:13px}.sp i{width:11px;height:11px;border-radius:50%;background:var(--pc);display:block;flex:none}.sp small{color:#7a6248}
+#svm .hx{margin-top:16px;display:flex;justify-content:flex-end}
+@media(max-width:560px){.svi:not(button){flex-direction:column;align-items:stretch}.svb{justify-content:flex-end}#svm .hc{padding:18px 16px}}
+body[data-tbl=night] #svm .hc{background:#141029;color:#eae6ff;box-shadow:0 0 40px rgba(120,90,255,.35)}
+body[data-tbl=night] #svm .mut,body[data-tbl=night] .svi span,body[data-tbl=night] .sp small{color:#b6addf}
+body[data-tbl=night] .svi{background:#1d1838;border-color:#3d3470}
+body[data-tbl=night] .svr input{background:#211a40;border-color:#5a4fa0;color:#eae6ff}
+body[data-tbl=night] button.svi.warn{background:#3a1424}
+@media(max-width:700px){#volw{flex:1.4 1 0;min-width:0;gap:4px}#vol{width:100%!important;min-width:0!important;flex:1 1 0}.tools>.ib:not(#volw){flex:1 1 0;min-width:30px}}
 </style></head><body><div id="introbg" aria-hidden="true"></div><div class="wrap">
-<header class="top"><div class="logo"><svg class="lw" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 22L22.00 2.00A20 20 0 0 1 39.32 12.00Z" fill="#2f7fd8"/><path d="M22 22L39.32 12.00A20 20 0 0 1 39.32 32.00Z" fill="#e11d9a"/><path d="M22 22L39.32 32.00A20 20 0 0 1 22.00 42.00Z" fill="#ffd60a"/><path d="M22 22L22.00 42.00A20 20 0 0 1 4.68 32.00Z" fill="#8b5a2b"/><path d="M22 22L4.68 32.00A20 20 0 0 1 4.68 12.00Z" fill="#2fa86a"/><path d="M22 22L4.68 12.00A20 20 0 0 1 22.00 2.00Z" fill="#ff7a00"/><circle cx="22" cy="22" r="20" fill="none" stroke="#f3d27a" stroke-width="2.5"/><circle cx="22" cy="22" r="5" fill="#fbf6ea" stroke="#f3d27a" stroke-width="1.5"/></svg><h1>Trivial <span>Pursuit</span></h1></div><nav class="tools"><button class="ib" id="hlp" title="Zasady i skróty klawiszowe"></button><button class="ib" id="set" title="Wygląd stołu i zegar"></button><button class="ib" id="snd" title="Dźwięk"></button><span id="volw" class="ib" title="Głośność"><span id="voli"></span><input type="range" id="vol" min="0" max="100" step="5" aria-label="Głośność"><span id="volv">50%</span></span><button class="ib" id="stb" title="Statystyki partii"></button><button class="ib" id="sv" title="Zapisz grę"></button><button class="ib" id="rs" title="Zacznij od nowa"></button><button class="ib" id="fs" title="Pełny ekran"></button></nav></header>
+<header class="top"><div class="logo"><svg class="lw" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 22L22.00 2.00A20 20 0 0 1 39.32 12.00Z" fill="#2f7fd8"/><path d="M22 22L39.32 12.00A20 20 0 0 1 39.32 32.00Z" fill="#e11d9a"/><path d="M22 22L39.32 32.00A20 20 0 0 1 22.00 42.00Z" fill="#ffd60a"/><path d="M22 22L22.00 42.00A20 20 0 0 1 4.68 32.00Z" fill="#8b5a2b"/><path d="M22 22L4.68 32.00A20 20 0 0 1 4.68 12.00Z" fill="#2fa86a"/><path d="M22 22L4.68 12.00A20 20 0 0 1 22.00 2.00Z" fill="#ff7a00"/><circle cx="22" cy="22" r="20" fill="none" stroke="#f3d27a" stroke-width="2.5"/><circle cx="22" cy="22" r="5" fill="#fbf6ea" stroke="#f3d27a" stroke-width="1.5"/></svg><h1>Trivial <span>Pursuit</span></h1></div><nav class="tools"><button class="ib" id="hlp" title="Zasady i skróty klawiszowe"></button><button class="ib" id="set" title="Wygląd stołu i zegar"></button><button class="ib" id="snd" title="Dźwięk"></button><span id="volw" class="ib" title="Głośność"><span id="voli"></span><input type="range" id="vol" min="0" max="100" step="5" aria-label="Głośność"><span id="volv">50%</span></span><button class="ib" id="stb" title="Statystyki partii"></button><button class="ib" id="sv" title="Zapisz grę pod nazwą"></button><button class="ib" id="ld" title="Wczytaj zapisaną grę"></button><button class="ib" id="rs" title="Zacznij od nowa"></button><button class="ib" id="fs" title="Pełny ekran"></button></nav></header>
 <section id="hero"><div class="hw"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#2a0d47" stroke="#e3bd62" stroke-width="5"/><path d="M100 100L100.00 16.00A84 84 0 0 1 172.75 58.00Z" fill="#2f7fd8" stroke="#fff" stroke-width="3"/><path d="M100 100L172.75 58.00A84 84 0 0 1 172.75 142.00Z" fill="#e11d9a" stroke="#fff" stroke-width="3"/><path d="M100 100L172.75 142.00A84 84 0 0 1 100.00 184.00Z" fill="#ffd60a" stroke="#fff" stroke-width="3"/><path d="M100 100L100.00 184.00A84 84 0 0 1 27.25 142.00Z" fill="#8b5a2b" stroke="#fff" stroke-width="3"/><path d="M100 100L27.25 142.00A84 84 0 0 1 27.25 58.00Z" fill="#2fa86a" stroke="#fff" stroke-width="3"/><path d="M100 100L27.25 58.00A84 84 0 0 1 100.00 16.00Z" fill="#ff7a00" stroke="#fff" stroke-width="3"/><path d="M108.27 71.16L120.84 78.42L131.00 46.31Z" fill="#fff" opacity=".9"/><path d="M129.11 92.74L129.11 107.26L162.00 100.00Z" fill="#fff" opacity=".9"/><path d="M120.84 121.58L108.27 128.84L131.00 153.69Z" fill="#fff" opacity=".9"/><path d="M91.73 128.84L79.16 121.58L69.00 153.69Z" fill="#fff" opacity=".9"/><path d="M70.89 107.26L70.89 92.74L38.00 100.00Z" fill="#fff" opacity=".9"/><path d="M79.16 78.42L91.73 71.16L69.00 46.31Z" fill="#fff" opacity=".9"/><circle cx="100" cy="100" r="22" fill="#fbf6ea" stroke="#e3bd62" stroke-width="4"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg></div><h2>Trivial <span>Pursuit</span></h2><p>Wielki quiz dla 1–6 graczy · 6 kategorii · <b id="qn">3600</b> trudnych pytań</p></section>
 <div id="setup" class="card"><h3>Ile osób gra?</h3><div id="nb"></div><hr><button class="b sec" onclick="lobby()">🌐 Gra online z innymi</button><div id="onm" class="mut" style="font-size:13px;margin-top:6px"></div></div>
 <div id="prefs" class="card"><h3>Wygląd stołu</h3><div class="tbls big"><button data-t="wood"><i class="pv pv-wood"></i><b>Drewno</b><small>ciepły drewniany stół</small></button><button data-t="felt"><i class="pv pv-felt"></i><b>Zielone sukno</b><small>jak w klubie gier</small></button><button data-t="night"><i class="pv pv-night"></i><b>Noc – neony</b><small>świecąca plansza</small></button></div><h3>Czas na odpowiedź</h3><div class="seg big"><button data-m="0">Bez limitu</button><button data-m="30">30 s</button><button data-m="45">45 s</button><button data-m="60">60 s</button></div><p class="mut" style="font-size:13px;margin:10px 0 0">Ustawienia możesz zmienić też w trakcie gry przyciskiem „Wygląd” na górze.</p></div>
@@ -548,7 +569,7 @@ function finalPick(){const n=G.p.length,me=G.p[G.cur];if(ONL&&n>1){const oi=(G.c
 const o=G.p[(G.cur+1)%n];$("act").innerHTML=`<p>🏆 <b>${me.n}</b> ma wszystkie 6 trójkącików! Pytanie finałowe – kategorię wybiera <b>${o.n}</b>:</p>`+CATS.map((c,i)=>`<button class="b" style="background:${c[1]}" onclick="ask(${i},'final')">${c[0]}</button>`).join("")}
 function pulse(i){const e=$("pw"+i).firstChild;e.classList.remove("pu");void e.offsetWidth;e.classList.add("pu")}
 function nextQ(c){const n=Q[c].length,all=[...Array(n).keys()];let H=HIST[c]=HIST[c].filter(i=>i<n),free=all.filter(i=>!H.includes(i));const k=free.length?free[rnd(free.length)]:H[0];H=HIST[c]=H.filter(i=>i!==k);H.push(k);try{localStorage.setItem("wrh"+c,JSON.stringify(H))}catch(e){}return k}
-function save(){try{localStorage.setItem("wr1",JSON.stringify({p:G.p,cur:G.cur}))}catch(e){}}
+function save(){try{localStorage.setItem("wr1",JSON.stringify({p:G.p,cur:G.cur,t:Date.now()}))}catch(e){}}
 function resume(){let s;try{s=JSON.parse(localStorage.getItem("wr1"))}catch(e){}if(!s||!s.p)return;G={p:s.p,cur:s.cur};$("pawns").innerHTML=G.p.map((p,i)=>`<div class="pw" id="pw${i}"><div class="pb"></div></div>`).join("");$("setup").style.display="none";$("game").style.display="grid";turn()}
 try{const sv=JSON.parse(localStorage.getItem("wr1"));if(sv&&sv.p)$("setup").insertAdjacentHTML("beforeend",`<hr><p>Masz zapisaną grę – graczy: ${sv.p.length}.</p><button class="b" onclick="resume()">▶ Wznów zapisaną grę</button>`)}catch(e){}
 let K=1;
@@ -659,6 +680,50 @@ try{if(localStorage.getItem("wrleg")=="1"){lg.classList.remove("col");b.setAttri
 let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""&&!isNaN(+tv))setTilt(+tv,1)})();
 </script>
 <script>
+/* ===== Wiele zapisanych gier pod nazwami ===== */
+const SVK="wrsaves";
+function getSaves(){try{const a=JSON.parse(localStorage.getItem(SVK)||"[]");return Array.isArray(a)?a.filter(x=>x&&Array.isArray(x.p)&&x.p.length):[]}catch(e){return[]}}
+function putSaves(a){try{localStorage.setItem(SVK,JSON.stringify(a.slice(0,60)));return true}catch(e){toast("Nie udało się zapisać – brak miejsca na dysku przeglądarki");return false}}
+const inGame=()=>!!(G&&G.p&&G.p.length&&document.body.classList.contains("ingame"));
+function fmtT(t){try{const d=new Date(t);return d.toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+const wcnt=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length;
+const plRow=p=>p.map(x=>`<span class="sp" style="--pc:${esc(x.c)}"><i></i>${esc(x.n)} <small>▲ ${wcnt(x.w)}/6</small></span>`).join("");
+function svModal(html){let m=$("svm");if(m)m.remove();m=document.createElement("div");m.id="svm";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.innerHTML=`<div class="hc">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);return m}
+function defName(){const d=new Date();return G.p.map(p=>p.n).join(", ").slice(0,24)+" – "+d.toLocaleDateString("pl-PL",{day:"numeric",month:"numeric"})+" "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}
+function saveDlg(){
+ if(!(G&&G.p&&G.p.length)){toast("Najpierw zacznij grę – wtedy będzie co zapisać");return}
+ if(ONL){toast("✓ Gra online jest zapisywana na bieżąco");return}
+ save();const list=getSaves();
+ const m=svModal(`<h3>Zapisz grę</h3><p class="mut">Nadaj nazwę, żeby później łatwo ją znaleźć w „Wczytaj”.</p><div class="svr"><input id="svn" maxlength="40" value="${esc(defName())}" aria-label="Nazwa zapisu"><button class="b" id="svok">Zapisz</button></div>${list.length?`<p class="mut" style="margin:16px 0 8px">Albo nadpisz istniejący zapis:</p><div class="svl">${list.map((s,i)=>`<button class="svi ow" data-i="${i}"><span class="svt"><b>${esc(s.name)}</b><span>${fmtT(s.t)}</span></span></button>`).join("")}</div>`:""}<div class="hx"><button class="b sec" id="svx">Anuluj</button></div>`);
+ const inp=$("svn");setTimeout(()=>{inp.focus();inp.select()},30);
+ const doSave=idx=>{const old=idx!=null?list[idx]:null;const name=(old?old.name:inp.value).replace(/\s+/g," ").trim().slice(0,40)||defName();
+  const rec={id:old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,t:Date.now(),p:JSON.parse(JSON.stringify(G.p)),cur:G.cur,v:GAME_VER};
+  const a=getSaves().filter(s=>s.id!==rec.id&&s.name!==name);a.unshift(rec);if(putSaves(a)){m.remove();toast("✓ Zapisano: „"+name+"”");sfx&&sfx("ok")}};
+ $("svok").onclick=()=>doSave(null);inp.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();doSave(null)}if(e.key=="Escape")m.remove()};
+ m.querySelectorAll(".ow").forEach(b=>b.onclick=()=>{if(b.dataset.c){doSave(+b.dataset.i);return}b.dataset.c=1;b.classList.add("warn");b.querySelector(".svt span").textContent="Kliknij jeszcze raz, aby nadpisać ten zapis"});
+ $("svx").onclick=()=>m.remove()}
+function loadSave(s){try{localStorage.setItem("wr1",JSON.stringify({p:s.p,cur:s.cur,t:Date.now()}))}catch(e){toast("Nie udało się wczytać");return}
+ const m=$("svm");if(m)m.remove();
+ if(inGame()){try{sessionStorage.setItem("wrgo","1")}catch(e){}location.reload()}else{resume();setTimeout(()=>toast("▶ Wczytano"+(s.name?": „"+s.name+"”":" grę")),400)}}
+function loadDlg(){
+ if(ONL){toast("W grze online nie można wczytać zapisu");return}
+ let auto=null;try{auto=JSON.parse(localStorage.getItem("wr1"))}catch(e){}
+ const showAuto=!!(auto&&auto.p&&auto.p.length&&!inGame());const list=getSaves();
+ const row=(s,key,title,del)=>`<div class="svi"><div class="svt"><b>${esc(title)}</b><span>${s.t?fmtT(s.t):""}</span><div class="sps">${plRow(s.p)}</div></div><div class="svb"><button class="b" data-l="${key}">Wczytaj</button>${del?`<button class="b sec" data-d="${key}" title="Usuń ten zapis">Usuń</button>`:""}</div></div>`;
+ const m=svModal(`<h3>Wczytaj grę</h3>${inGame()?'<p class="mut">Obecna partia zostanie zamknięta. Jest zapisana automatycznie jako „Ostatnia gra”.</p>':""}<div class="svl">${showAuto?row(auto,"a","Ostatnia gra (zapis automatyczny)",false):""}${list.map((s,i)=>row(s,i,s.name,true)).join("")}${!list.length&&!showAuto?'<p class="mut">Nie masz jeszcze zapisanych gier. W trakcie partii kliknij „Zapisz” i nadaj jej nazwę.</p>':""}</div><div class="hx"><button class="b sec" id="svx">Zamknij</button></div>`);
+ m.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const k=b.dataset.l;loadSave(k=="a"?auto:list[+k])});
+ m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.textContent="Na pewno?";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.classList.remove("warn");b.textContent="Usuń"}},3500);return}
+  const id=list[i].id;putSaves(getSaves().filter(s=>s.id!==id));toast("Usunięto zapis „"+list[i].name+"”");loadDlg();startList()});
+ $("svx").onclick=()=>m.remove()}
+function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().length;if(!n)return;const st=$("setup");if(!st||!$("nb"))return;
+ st.insertAdjacentHTML("beforeend",`<div id="ldst" style="margin-top:10px"><button class="b sec" onclick="loadDlg()">📂 Wczytaj zapisaną grę (${n})</button></div>`)}
+(function(){const ld=$("ld");if(ld){ld.innerHTML=SV('<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/>')+"<span>Wczytaj</span>";ld.onclick=loadDlg}
+ const sv=$("sv");if(sv){sv.onclick=saveDlg}
+ startList();
+ let go=null;try{go=sessionStorage.getItem("wrgo");sessionStorage.removeItem("wrgo")}catch(e){}if(go){setTimeout(()=>{resume();setTimeout(()=>toast("▶ Wczytano zapisaną grę"),400)},50)}
+ try{if(location.search&&history.replaceState)history.replaceState(null,"",location.pathname)}catch(e){}})();
+</script>
+<script>
 /* ===== Gra przez internet bez Claude: P2P (WebRTC, PeerJS). Organizator trzyma stan pokoju, pozostali łączą się kodem. ===== */
 const NET={P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false};
 const ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302","stun:stun2.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}];
@@ -737,6 +802,7 @@ addEventListener("keydown",e=>{
  const hm=document.getElementById("hlm");
  if(hm){if(k=="Escape"||k=="?"){e.preventDefault();hm.remove()}return}
  if(k=="?"){e.preventDefault();help();return}
+ const svm=document.getElementById("svm");if(svm){if(k=="Escape"){e.preventDefault();svm.remove()}return}
  if(document.getElementById("stm")||document.getElementById("pod")&&getComputedStyle(document.getElementById("pod")).display!="none")return;
  const sp=document.getElementById("setp");if(sp&&k=="Escape"){sp.remove();return}
  const onBtn=t&&t.tagName=="BUTTON";

@@ -1,13 +1,13 @@
 {
-  "version": "1.1.1",
-  "note": "Pasek przycisków na całą szerokość",
+  "version": "1.2.0",
+  "note": "Wiele zapisanych gier pod nazwami, przycisk Wczytaj",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "e75a8e69ea50e1072270f2e0879b5afa3ba6626e6762d1e3766341d1d4283ac1",
+    "index.html": "fc4e43d679254c2b70713e6391660e0e68e7f41b097db9c235a51ba1aecb48e8",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
