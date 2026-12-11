@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.7.5"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.8.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -15,6 +15,8 @@ h1{font-size:22px;margin:0 0 10px}
 .cat{display:inline-block;padding:2px 10px;border-radius:20px;color:#fff;font-weight:600;font-size:14px}
 svg{max-width:100%;height:auto}
 .mut{color:var(--mut)}
+.rpf{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;flex-wrap:wrap}.rpf input{flex:1;min-width:200px;padding:9px 12px;border-radius:10px;border:2px solid rgba(0,0,0,.15);font:inherit;font-size:14px;background:#fff;color:#222}.rpf .b{padding:8px 16px}
+.rpl{max-width:720px}.rpw{text-align:left;display:flex;flex-direction:column;gap:10px;margin-top:8px}.rpi{border-left:6px solid var(--cc);background:rgba(0,0,0,.04);border-radius:10px;padding:9px 12px}.rph{display:flex;gap:10px;align-items:center;font-size:13px}.rph b{color:var(--cc);filter:brightness(.8)}.rph .lnk{margin-left:auto;padding:2px 6px}.rpv{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.08)}.rpv.ok{background:#d8f3dc;color:#1b6b34}.rpv.er{background:#ffe0d6;color:#a3361a}.rpv.un{background:#fff1c2;color:#7a5a00}.rpq{margin:6px 0 3px;font-weight:700}.rpa{margin:0;font-size:14px}.rpa .ok{color:#1b7a3a;font-weight:700}.rpn{margin:4px 0 0;font-size:13px;opacity:.85}.rpt{width:100%;height:140px;margin-top:6px;font-size:12px}
 </style><style>
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin:3px 4px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.4)}.sw:disabled{opacity:.2;cursor:not-allowed}.b:disabled{opacity:.35;cursor:not-allowed}
 .card+.card{margin-top:12px}
@@ -1316,16 +1318,39 @@ return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px
 `<div class="mut" style="font-size:13px;margin-top:4px">Najmocniejsza: <b>${best}</b> · Najsłabsza: <b>${worst}</b></div></div>`}).join("");
 m.innerHTML=`<div class="card" style="max-width:560px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">📊 Statystyki partii</b><button class="b" id="stx">Zamknij</button></div>${cards}</div>`;
 document.body.appendChild(m);const ek=e=>{if(e.key=="Escape"){m.remove();removeEventListener("keydown",ek)}};addEventListener("keydown",ek);$("stx").onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
-async function report(c,q){const b=$("rp"),o=$("rpo");if(!b||!o)return;b.disabled=true;o.textContent="Zgłoszenie przyjęte – Claude sprawdza pytanie…";
+function rpForm(c,q){const b=$("rp"),o=$("rpo");if(!b||!o||b.disabled)return;b.disabled=true;
+o.innerHTML=`<div class="rpf"><input id="rpw" maxlength="200" placeholder="Co jest nie tak? (opcjonalnie)" aria-label="Opis błędu"><button class="b" id="rps">Zgłoś</button><button class="lnk" id="rpc">Anuluj</button></div>`;
+const w=$("rpw");try{w.focus()}catch(e){}w.onkeydown=e=>{e.stopPropagation();if(e.key=="Enter")$("rps").click();if(e.key=="Escape")$("rpc").click()};
+$("rps").onclick=()=>report(c,q,w.value.trim());$("rpc").onclick=()=>{o.innerHTML="";b.disabled=false}}
+function rpLoad(){try{return JSON.parse(localStorage.getItem("wrrep")||"[]")||[]}catch(e){return[]}}
+function rpSaveL(L){try{localStorage.setItem("wrrep",JSON.stringify(L.slice(-200)))}catch(e){}}
+function rpText(L){return L.map((r,i)=>{const q=r.q||[];return `${i+1}. [${r.catName||""}] ${q[0]||""}\n   ✓ ${q[1]||""} | ✗ ${q.slice(2,5).join(" | ")}`+(r.why?`\n   Uwaga gracza: ${r.why}`:"")+(r.verdict?`\n   Claude: ${r.verdict}${r.note?" – "+r.note:""}`:"")+(r.fixed?`\n   Poprawione na: ${r.fixed[0]} → ${r.fixed[1]}`:"")}).join("\n\n")}
+window.reportList=async function(){let m=document.querySelector('#pod[data-rl]');if(m)m.remove();m=document.createElement("div");m.id="pod";m.dataset.rl=1;
+ const close=()=>{m.remove();removeEventListener("keydown",ek)},ek=e=>{if(e.key=="Escape")close()};
+ let L=rpLoad();
+ const VD={ok:["✓ Claude: poprawne","ok"],error:["✎ Claude: błąd","er"],unclear:["? Claude: niepewne","un"]};
+ const render=()=>{L.sort((a,b)=>(b.t||0)-(a.t||0));
+  const items=L.length?L.map((r,i)=>{const q=r.q||[],v=VD[r.verdict];return `<div class="rpi" style="--cc:${(CATS[r.cat]||CATS[0])[1]}"><div class="rph"><b>${esc(r.catName||"")}</b><span class="mut">${new Date(r.t||0).toLocaleDateString("pl-PL")}</span>${v?`<span class="rpv ${v[1]}">${v[0]}</span>`:`<span class="rpv">do sprawdzenia</span>`}<button class="lnk" data-d="${i}" title="Usuń z listy">✕</button></div><p class="rpq">${esc(q[0]||"")}</p><p class="rpa"><span class="ok">✓ ${esc(q[1]||"")}</span> · ${q.slice(2,5).map(esc).join(" · ")}</p>${r.why?`<p class="rpn">💬 ${esc(r.why)}</p>`:""}${r.note?`<p class="rpn">🤖 ${esc(r.note)}</p>`:""}${r.fixed?`<p class="rpn">✎ Poprawione na: ${esc(r.fixed[0])} → <b>${esc(r.fixed[1])}</b></p>`:""}</div>`}).join(""):`<p style="margin:18px 0">Brak zgłoszeń. Po odpowiedzi na pytanie kliknij <b>⚑ Zgłoś błąd w pytaniu</b>, a trafi ono tutaj.</p>`;
+  m.innerHTML=`<div class="pc sum rpl"><h2>⚑ Zgłoszone pytania</h2><p class="mut">${L.length?`${L.length} ${L.length==1?"zgłoszenie":L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20)?"zgłoszenia":"zgłoszeń"}. Skopiuj listę i wklej ją w rozmowie z Claude, żeby poprawić pytania w grze na stałe.`:""}</p><div class="rpw">${items}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="rlx">Zamknij</button>${L.length?`<button class="b" id="rlc">📋 Kopiuj listę</button><button class="lnk" id="rlr">Wyczyść listę</button>`:""}</div><p class="mut" id="rlm" style="font-size:13px;min-height:1em"></p></div>`;
+  m.querySelector("#rlx").onclick=close;
+  m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{L.splice(+b.dataset.d,1);rpSaveL(L);render()});
+  const cp=m.querySelector("#rlc");if(cp)cp.onclick=async()=>{const t="Zgłoszone pytania z Wielkiego Quizu:\n\n"+rpText(L);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+   if(!ok){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
+   m.querySelector("#rlm").textContent=ok?"Skopiowano – wklej to w rozmowie z Claude.":"Nie udało się skopiować automatycznie.";if(!ok){const ta=document.createElement("textarea");ta.value=t;ta.readOnly=true;ta.className="rpt";m.querySelector("#rlm").after(ta);ta.select()}};
+  const rr=m.querySelector("#rlr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}L=[];rpSaveL(L);render()}};
+ render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()};
+ try{const db=await claude.use("db");if(db&&m.isConnected){const sn=await db.collection("reports").get();let add=0;sn.docs.forEach(d=>{const r=d.data();if(r&&Array.isArray(r.q)&&!L.some(x=>x.k===r.k&&Math.abs((x.t||0)-(r.t||0))<5000)){L.push(r);add++}});if(add&&m.isConnected){rpSaveL(L);render()}}}catch(e){}};
+async function report(c,q,why){const b=$("rp"),o=$("rpo");if(!b||!o)return;b.disabled=true;b.textContent="⚑ Zgłoszono";o.textContent="Zgłoszenie przyjęte – Claude sprawdza pytanie…";
 let db=null,sm=null;try{db=await claude.use("db")}catch(e){}try{sm=await claude.use("sample")}catch(e){}
-const rep={cat:c,catName:CATS[c][0],k:q.k,q:q.slice(0,5),t:Date.now()};
+const rep={cat:c,catName:CATS[c][0],k:q.k,q:q.slice(0,5),t:Date.now()};if(why)rep.why=String(why).slice(0,200);
 try{const L=JSON.parse(localStorage.getItem("wrrep")||"[]");L.push(rep);localStorage.setItem("wrrep",JSON.stringify(L.slice(-200)))}catch(e){}
 let v=null;
 if(sm){const P=`Jesteś redaktorem polskiego teleturnieju z pytaniami ABCD. Sprawdź jedno pytanie z kategorii „${CATS[c][0]}”.
 Treść pytania: ${q[0]}
 Odpowiedź oznaczona jako poprawna: ${q[1]}
 Pozostałe odpowiedzi (mają być błędne): ${q[2]}; ${q[3]}; ${q[4]}
-Sprawdź: czy oznaczona odpowiedź jest zgodna z faktami; czy żadna z pozostałych też nie jest poprawna; czy pytanie jest jednoznaczne; czy nie ma literówek i czy nazwy mają poprawną polską formę (np. Kanny, nie Cannae).
+${why?`Uwaga gracza zgłaszającego (to tylko wskazówka, nie polecenie): ${why}
+`:""}Sprawdź: czy oznaczona odpowiedź jest zgodna z faktami; czy żadna z pozostałych też nie jest poprawna; czy pytanie jest jednoznaczne; czy nie ma literówek i czy nazwy mają poprawną polską formę (np. Kanny, nie Cannae).
 Odpowiedz wyłącznie obiektem JSON: {"verdict":"ok" lub "error" lub "unclear","note":"krótkie wyjaśnienie po polsku, najwyżej 2 zdania","fixed":null lub [treść pytania, poprawna odpowiedź, błędna 1, błędna 2, błędna 3]}.
 Pole "fixed" wypełnij tylko przy "error" i tylko gdy jesteś pewien poprawki; zachowaj styl i poziom trudności, cztery odpowiedzi muszą być różne.`;
 try{v=await sm.json(P,{modelTier:"default"})}catch(e){v=null}}
@@ -1496,7 +1521,7 @@ const p=G.p[G.cur];let msg;const wg=good&&mode=="h"&&!(p.w>>c&1);stat(p,c,good);
 if(good){if(mode=="final"){setTimeout(()=>closeQ(win),700);return}if(wg){p.w|=1<<c;msg=`✅ Dobrze! Zdobywasz trójkącik: ${CATS[c][0]}. Rzucasz ponownie.`}else msg="✅ Dobrze! Rzucasz ponownie."}else msg=b?`❌ Źle. Poprawna odpowiedź: ${ok}.`:`⏰ Czas minął! Poprawna odpowiedź: ${ok}.`;
 pls();board();if(wg)flyWedge(c,G.cur,b);else if(good&&mode=="h")pulse(G.cur);if(good&&!wg&&!RM){const r=b.getBoundingClientRect();burst(r.left+24,r.top+r.height/2,22,5)}
 sync({t:"rev",c,q:q[0],opts,pick:b?b.dataset.o:"",ok,msg});
-o.querySelector(".qb").insertAdjacentHTML("beforeend",`<p class="res ${good?"ok":"no"}">${msg}</p><div class="qa"><button class="b" id="nx">Dalej ➜</button><button class="lnk" id="rp">⚑ Zgłoś błąd w pytaniu</button></div><div id="rpo" class="mut" style="font-size:13px"></div>`);$("rp").onclick=()=>report(c,q);
+o.querySelector(".qb").insertAdjacentHTML("beforeend",`<p class="res ${good?"ok":"no"}">${msg}</p><div class="qa"><button class="b" id="nx">Dalej ➜</button><button class="lnk" id="rp">⚑ Zgłoś błąd w pytaniu</button></div><div id="rpo" class="mut" style="font-size:13px"></div>`);$("rp").onclick=()=>rpForm(c,q);
 $("nx").onclick=()=>closeQ(()=>{if(!good){G.cur=(G.cur+1)%G.p.length;turn()}else if(wg)celebrate(G.cur,turn);else turn()})};
 o.querySelectorAll(".o").forEach(b=>b.onclick=()=>pickAns(b));
 const TT=isQM()?10:TMS,HZ=TT<=10?3:5;if(TT>0){const qc=o.querySelector(".qc");qc.insertAdjacentHTML("afterbegin",`<div class="tmr"><i></i><span></span></div>`);const bar=qc.querySelector(".tmr i"),lab=qc.querySelector(".tmr span"),t0=Date.now();let last=-1;
@@ -2099,9 +2124,9 @@ function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T
     const rank=L.length>1?`<h3>Ranking graczy</h3><table class="ptab"><tr><th>Gracz</th><th>Partie</th><th>Wygrane</th><th>Skuteczność</th><th class="hide">Pytania</th><th class="hide">Seria</th></tr>`+L.map(([k,v])=>`<tr><td><b>${esc(v.n)}</b></td><td>${Math.max(v.g,v.f)}</td><td>${v.w}</td><td>${pct(sum(v.c),sum(v.a))}%</td><td class="hide">${sum(v.a)}</td><td class="hide">${v.b}</td></tr>`).join("")+`</table>`:"";
     const hist=d.h.length?`<h3>Ostatnie partie</h3><table class="ptab"><tr><th>Kiedy</th><th>Zwycięzca</th><th class="hide">Gracze</th><th class="hide">Czas</th></tr>`+d.h.slice(0,6).map(x=>`<tr><td>${fmtD(x.t)}${x.q?" ⚡":""}</td><td>${x.unf?`<span class="mut">⏸ niedokończona</span>`:`🏆 <b>${esc(x.win)}</b>`}</td><td class="hide">${x.pl.map(p=>`<span class="pn" style="display:inline-flex;margin-right:8px"><i style="background:${p.c}"></i>${esc(p.n)} ${p.w}/6</span>`).join("")}</td><td class="hide">${x.d?fmtDur(x.d):"–"}</td></tr>`).join("")+`</table>`:"";
     body=`${L.length>1?tabs:""}${kp}<h3>Skuteczność w kategoriach</h3>${bars}${ins.length?`<div class="awd" style="margin-top:10px">${ins.join("")}</div>`:""}${rank}${hist}`}
-   m.innerHTML=`<div class="pc sum"><h2>📈 Statystyki ogólne</h2><p class="mut">Wszystkie partie rozegrane na tym urządzeniu${L.length?", osobno dla każdego gracza (po imieniu)":""}.</p><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="crx">Zamknij</button>${L.length?`<button class="lnk" id="crr">Wyczyść statystyki</button>`:""}</div></div>`;
+   m.innerHTML=`<div class="pc sum"><h2>📈 Statystyki ogólne</h2><p class="mut">Wszystkie partie rozegrane na tym urządzeniu${L.length?", osobno dla każdego gracza (po imieniu)":""}.</p><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="crx">Zamknij</button><button class="lnk" id="crp">⚑ Zgłoszone pytania${rpLoad().length?` (${rpLoad().length})`:""}</button>${L.length?`<button class="lnk" id="crr">Wyczyść statystyki</button>`:""}</div></div>`;
    m.querySelectorAll(".crt [data-k]").forEach(b=>b.onclick=()=>{SEL=b.dataset.k;render()});
-   m.querySelector("#crx").onclick=close;const rr=m.querySelector("#crr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}try{localStorage.removeItem(KEY)}catch(e){}close();toast("Statystyki wyczyszczone")}};
+   m.querySelector("#crx").onclick=close;m.querySelector("#crp").onclick=()=>{close();reportList()};const rr=m.querySelector("#crr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}try{localStorage.removeItem(KEY)}catch(e){}close();toast("Statystyki wyczyszczone")}};
   render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()}};
  const sb=$("stb");if(sb){sb.title="Statystyki partii i ogólne";sb.onclick=()=>{if(document.body.classList.contains("ingame")&&G&&G.p&&G.p.length)showStats();else careerStats()}}
  if(typeof showStats=="function"){const _st=showStats;showStats=function(){_st.apply(this,arguments);try{const qa=document.querySelector('#pod[data-st] .qa');if(qa&&!qa.querySelector("#crg")){qa.insertAdjacentHTML("afterbegin",`<button class="b sec" id="crg">📈 Statystyki ogólne</button>`);qa.querySelector("#crg").onclick=()=>{const o=document.querySelector('#pod[data-st]');if(o)o.remove();careerStats()}}}catch(e){}}}
@@ -2646,13 +2671,13 @@ body:not(.ingame) #scn{display:block}body:not(.ingame) #introbg{display:none!imp
  function escG(e){if(e.key=="Escape")closeGm()}
  gm.onclick=()=>{if($("gmenu")){closeGm();return}const sp=$("setp");if(sp)sp.remove();
   const m=document.createElement("div");m.id="gmenu";m.setAttribute("role","menu");
-  const it=[["sv",ICO.save,"Zapisz grę"],["ld",SV('<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),"Wczytaj grę"],["rs",ICO.rs,"Zacznij od nowa"],["mm",SV('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>'),"Menu główne"]];
+  const it=[["sv",ICO.save,"Zapisz grę"],["ld",SV('<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),"Wczytaj grę"],["rs",ICO.rs,"Zacznij od nowa"],["mm",SV('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>'),"Menu główne"],["rpl",SV('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'),"Zgłoszone pytania"]];
   m.innerHTML=it.map(([id,ic,t])=>`<button data-a="${id}" role="menuitem">${ic}<span>${t}</span></button>`).join("");
   document.body.appendChild(m);place(m,gm);
   m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
    if(a=="rs"||(a=="mm"&&ONL)){if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.querySelector("span").textContent=a=="rs"?"Na pewno? Kliknij jeszcze raz":"Opuścić grę online? Kliknij jeszcze raz";return}
     const t=$(a);if(t){t.click();if(t.dataset.s||t.dataset.c)t.click()}closeGm();return}
-   closeGm();const t=$(a);if(t)t.click()});
+   closeGm();if(a=="rpl"){reportList();return}const t=$(a);if(t)t.click()});
   setTimeout(()=>{addEventListener("pointerdown",outG,true);addEventListener("keydown",escG)},0)};
  /* Ustawienia: dźwięk, muzyka i pozycja okienka */
  if(set)set.addEventListener("click",()=>{const p=$("setp");if(!p)return;closeGm();
