@@ -1,13 +1,13 @@
 {
-  "version": "2.2.1",
-  "note": "Czas gry liczy tylko realną rozgrywkę; niedokończone i usunięte partie trafiają do statystyk ogólnych",
+  "version": "2.3.0",
+  "note": "Nowe, wyraźnie różne aranżacje muzyki w 25 motywach (14 nowych instrumentów, różne style, tempa i metrum)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "a4928bb1f0f565b09708fa97ad24989929a00e3e026d38d5ddc3e7c0032167f2",
+    "index.html": "f3bda14b8ef1bfc04fb38546e9800fece433729fb76cfcf12dbd372ce37a1b9c",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
