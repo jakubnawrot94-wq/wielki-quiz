@@ -1,13 +1,13 @@
 {
-  "version": "2.8.0",
-  "note": "Zgłaszanie pytań: opis błędu i lista zgłoszeń z kopiowaniem",
+  "version": "2.8.1",
+  "note": "Statystyki ogólne: łączenie graczy w jedną osobę (z cofnięciem)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "3b71635ddf58f3631e789d16fae904ffc51c2afe61e24a782df8ad7a17cda361",
+    "index.html": "ca1c5f25b23053d9f652a5497c36836c02f31c67dfbf880f10bfeb973f43042e",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
