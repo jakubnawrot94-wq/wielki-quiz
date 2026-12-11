@@ -1,13 +1,13 @@
 {
-  "version": "2.8.1",
-  "note": "Statystyki ogólne: łączenie graczy w jedną osobę (z cofnięciem)",
+  "version": "2.8.2",
+  "note": "Rohan: zielone łąki zamiast żółtej trawy",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "ca1c5f25b23053d9f652a5497c36836c02f31c67dfbf880f10bfeb973f43042e",
+    "index.html": "9a27fe077ff2bb28ec72371d09741a1c6b6717096a5a23a74298acde7e6b3456",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
