@@ -1,13 +1,13 @@
 {
-  "version": "3.0.1",
-  "note": "Audyt: poprawki pytań, flagi, czytelność, małe ekrany",
+  "version": "3.1.0",
+  "note": "Wyprawa przez Śródziemie: trudne pytania i ostrzejsze zasady",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "59c4afc77050766531e3b4bdfc71c27624659a5fec1a57069268027aab93c501",
+    "index.html": "8e4c7bb73d24566056e5b4e245e9ac4738bbca808e2622b72774434cb095b59d",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
