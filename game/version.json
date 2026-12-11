@@ -1,13 +1,13 @@
 {
-  "version": "2.5.0",
-  "note": "Tryb szybki: 10 sekund na każdą odpowiedź, wybierany na ekranie startowym",
+  "version": "2.5.1",
+  "note": "Rewanż: nowa partia z tymi samymi graczami jednym kliknięciem",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "c27544132d00b74140560f6d624ba610a0df6a02f3284606d73c631bbed03bfe",
+    "index.html": "f3a16da23a28ec84e97a9746cf1458bf407a09d460f4c4347294fb5f56ae8809",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
