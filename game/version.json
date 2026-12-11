@@ -1,13 +1,13 @@
 {
-  "version": "2.4.1",
-  "note": "Motyw dnia: Plaża w wakacje (1.07–15.08), Nocne niebo na Perseidy (11–13.08)",
+  "version": "2.5.0",
+  "note": "Tryb szybki: 10 sekund na każdą odpowiedź, wybierany na ekranie startowym",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "e24734809dc39dc563963f739a133531a549d70596c7cbeecf862cf7740b9ee1",
+    "index.html": "c27544132d00b74140560f6d624ba610a0df6a02f3284606d73c631bbed03bfe",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
