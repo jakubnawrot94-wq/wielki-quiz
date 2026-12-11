@@ -1,13 +1,13 @@
 {
-  "version": "2.6.0",
-  "note": "Zapamiętani gracze: wybór imienia i ulubionego koloru jednym kliknięciem",
+  "version": "2.7.0",
+  "note": "Nowa grupa motywów Władca Pierścieni: Shire, Rivendell, Bree, Lothlórien, Moria, Mordor, Rohan, Gondor, Ithilien, Szare Przystanie",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "c66fb57ff9d38358db6ff7f601214c810c8af0a399e1f4bee25c58ded8b0b176",
+    "index.html": "0a21bbd1c82e2c31e063529741eab0a14dc9ca1e50caf93b41d00140bedbf048",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
