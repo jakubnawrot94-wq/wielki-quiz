@@ -1,13 +1,13 @@
 {
-  "version": "2.7.1",
-  "note": "Władca Pierścieni: Isengard, Helmowy Jar, Mroczna Puszcza",
+  "version": "2.7.2",
+  "note": "Okno zwycięstwa: przycisk Menu główne; Nowa gra otwiera od razu wybór graczy",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "62965e5de0ed42fb20df1a15d95f457989330bbb684aa44836c29450a5d0e99d",
+    "index.html": "2037b5c66523a3373d85f8bc70aa2077c996996cd03429cb8a41911dadbebe22",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
