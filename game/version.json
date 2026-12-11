@@ -1,13 +1,13 @@
 {
-  "version": "2.4.0",
-  "note": "6 nowych motywów kalendarzowych: Jarmark świąteczny, Mikołajki, Zima w górach, Pierwszy dzień wiosny, Zaduszki, Listopadowa szaruga; nowy kalendarz Motywu dnia",
+  "version": "2.4.1",
+  "note": "Motyw dnia: Plaża w wakacje (1.07–15.08), Nocne niebo na Perseidy (11–13.08)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "54455a4a2a8fe4b781aecaf925927a22cdf7c8b01b343a5d18372ff409041bf1",
+    "index.html": "e24734809dc39dc563963f739a133531a549d70596c7cbeecf862cf7740b9ee1",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
