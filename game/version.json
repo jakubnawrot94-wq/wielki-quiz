@@ -1,13 +1,13 @@
 {
-  "version": "2.7.3",
-  "note": "Mniejsze okna statystyk i zwycięstwa (bez przewijania), tabela kategorii dla 3+ graczy",
+  "version": "2.7.4",
+  "note": "Tła motywów: usunięte postacie i zwierzęta, same krajobrazy",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "5d884568a9a6d2f4d73efc1873d29b9757041fb72a0d6c42b0b5a9e3fd1030bb",
+    "index.html": "ece2bbcdece4260f076903cd832490dd6594e068047acadda89071cab0e8f457",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
