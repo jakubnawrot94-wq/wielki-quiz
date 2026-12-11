@@ -1,13 +1,13 @@
 {
-  "version": "3.0.0",
-  "note": "Wyprawa przez Śródziemie (300 pytań o Tolkiena), pytania z flagami",
+  "version": "3.0.1",
+  "note": "Audyt: poprawki pytań, flagi, czytelność, małe ekrany",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "5796ab319e9e1cf07cc9bd4cc56bde57ba6a89c6fa4b37159bc60f01b0a2a22b",
+    "index.html": "59c4afc77050766531e3b4bdfc71c27624659a5fec1a57069268027aab93c501",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
