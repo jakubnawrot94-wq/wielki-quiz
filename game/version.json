@@ -1,13 +1,13 @@
 {
-  "version": "2.9.0",
-  "note": "Władca Pierścieni: nowa muzyka z prawdziwymi melodiami (12 motywów)",
+  "version": "3.0.0",
+  "note": "Wyprawa przez Śródziemie (300 pytań o Tolkiena), pytania z flagami",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "0d52c550013e724b4ba94918e5c3f83d7f3e5323b5605695f1db224eca0e2b44",
+    "index.html": "5796ab319e9e1cf07cc9bd4cc56bde57ba6a89c6fa4b37159bc60f01b0a2a22b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
