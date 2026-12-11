@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.2.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.2.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1684,7 +1684,7 @@ const MUSIC=(function(){
  const cnt=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length;
  window.summaryHTML=function(){
   const P=G.p,S=P.map(ST),A=S.map(s=>sum(s.a)),C=S.map(s=>sum(s.c)),TA=sum(A),TC=sum(C);
-  const t0=P[0]&&P[0].t0,dur=t0?Date.now()-t0:0,durS=dur>0&&dur<8*3600e3?(dur>=3600e3?Math.floor(dur/3600e3)+" h "+Math.round(dur%3600e3/60e3)+" min":Math.max(1,Math.round(dur/60e3))+" min"):"–";
+  const t0=P[0]&&P[0].t0,dur=P[0]&&P[0].pt!=null?P[0].pt:(t0?Date.now()-t0:0),durS=dur>0&&dur<8*3600e3?(dur>=3600e3?Math.floor(dur/3600e3)+" h "+Math.round(dur%3600e3/60e3)+" min":Math.max(1,Math.round(dur/60e3))+" min"):"–";
   let bs=-1,bsI=0;S.forEach((s,i)=>{if(s.b>bs){bs=s.b;bsI=i}});
   const kp=`<div class="kpis"><div class="kpi"><b>${durS}</b><span>czas gry</span></div><div class="kpi"><b>${TA}</b><span>zadanych pytań</span></div><div class="kpi"><b>${pct(TC,TA)}%</b><span>dobrych odpowiedzi</span></div><div class="kpi"><b>${bs>0?bs:"–"}</b><span>najdłuższa seria${bs>0?" ("+esc(P[bsI].n)+")":""}</span></div></div>`;
   const aw=[];const nm=i=>`<b>${esc(P[i].n)}</b>`;
@@ -1722,10 +1722,25 @@ const MUSIC=(function(){
  let QT=0;if(typeof qShow=="function"){const _q=qShow;qShow=function(){QT=Date.now();return _q.apply(this,arguments)}}
  if(typeof stat=="function"){const _s=stat;stat=function(p,c,good){const t=QT;const r=_s.apply(this,arguments);try{const d=load(),R=rec(d,p);R.a[c]++;if(good){R.c[c]++;R.cur++;if(R.cur>R.b)R.b=R.cur}else R.cur=0;const ms=Date.now()-t;if(t&&ms>300&&ms<600000){R.tm+=ms;R.q++}R.last=Date.now();R.n=String(p.n).slice(0,14);saveC(d)}catch(e){}QT=0;return r}}
  if(typeof go=="function"){const _g=go;go=function(){const r=_g.apply(this,arguments);try{const d=load();G.p.forEach(p=>rec(d,p).g++);saveC(d)}catch(e){}return r}}
- if(typeof podium=="function"){const _p=podium;podium=function(wi){try{if(G&&G.p&&!G.rec){G.rec=1;const d=load(),cw=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length,t0=G.p[0]&&G.p[0].t0;
+ if(typeof podium=="function"){const _p=podium;podium=function(wi){try{if(G&&G.p&&!G.rec){flush();G.rec=1;const d=load(),cw=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length,t0=G.p[0]&&G.p[0].t0;
    G.p.forEach((p,i)=>{const R=rec(d,p);R.f++;if(i==wi)R.w++});
-   d.h.unshift({t:Date.now(),d:t0&&Date.now()-t0<8*3600e3?Date.now()-t0:0,win:String(G.p[wi].n).slice(0,14),pl:G.p.map(p=>{const s=p.st||{a:Z(),c:Z()};return{n:String(p.n).slice(0,14),c:p.c,w:cw(p.w),a:s.a.reduce((x,y)=>x+y,0),k:s.c.reduce((x,y)=>x+y,0)}})});d.h=d.h.slice(0,40);saveC(d)}}catch(e){}return _p.apply(this,arguments)}}
+   const g=gidOf(G.p);d.h=d.h.filter(x=>x.gid!=g);d.h.unshift({t:Date.now(),gid:g,d:ptOf(G.p),win:String(G.p[wi].n).slice(0,14),pl:G.p.map(p=>{const s=p.st||{a:Z(),c:Z()};return{n:String(p.n).slice(0,14),c:p.c,w:cw(p.w),a:s.a.reduce((x,y)=>x+y,0),k:s.c.reduce((x,y)=>x+y,0)}})});d.h=d.h.slice(0,40);saveC(d)}}catch(e){}return _p.apply(this,arguments)}}
+ /* realny czas gry: liczy się tylko, gdy partia jest na ekranie i ktoś gra (bez bezczynności > 3 min) */
+ const gidOf=P=>P&&P[0]?(P[0].gid||"t"+(P[0].t0||0)):"";
+ const estPT=P=>{let tm=0,n=0;P.forEach(p=>{const s=p.st;if(s){tm+=s.tm||0;n+=(s.a||[]).reduce((x,y)=>x+y,0)}});const t0=P[0]&&P[0].t0,cap=t0?Math.max(0,Date.now()-t0):Infinity;return Math.min(cap,tm+n*10000)};
+ const ptOf=P=>P&&P[0]?(P[0].pt!=null?P[0].pt:estPT(P)):0;
+ let LA=Date.now(),PEND=0;["pointerdown","keydown","wheel","touchstart"].forEach(e=>addEventListener(e,()=>{LA=Date.now()},{passive:true,capture:true}));
+ const flush=()=>{try{if(!PEND||!G||!G.p)return;const d=load();G.p.forEach(p=>{const R=rec(d,p);R.pt=(R.pt||0)+PEND});saveC(d)}catch(e){}PEND=0};
+ setInterval(()=>{try{if(!G||!G.p||!G.p[0]||G.rec||document.hidden||!document.body.classList.contains("ingame"))return;if(Date.now()-LA>180000)return;const p0=G.p[0];if(p0.pt==null)p0.pt=estPT(G.p);p0.pt+=1000;PEND+=1000;if(PEND>=15000)flush()}catch(e){}},1000);
+ addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+ /* partia porzucona (usunięty zapis, nadpisana „Ostatnia gra”) też trafia do historii */
+ window.wqAbandon=function(P){try{if(!P||!P[0])return;const n=P.reduce((x,p)=>x+(p.st?p.st.a.reduce((a,b)=>a+b,0):0),0);if(!n)return;const g=gidOf(P);
+  const d=load();if(d.h.some(x=>x.gid==g))return;if(getSaves().some(s=>gidOf(s.p)==g))return;let a=null;try{a=JSON.parse(localStorage.getItem("wr1"))}catch(e){}if(a&&a.p&&gidOf(a.p)==g&&!(G&&G.p&&gidOf(G.p)==g&&G.rec))return;
+  if(G&&G.p&&gidOf(G.p)==g)flush();
+  const cw=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length;d.h.unshift({t:Date.now(),gid:g,unf:1,d:ptOf(P),win:"",pl:P.map(p=>{const s=p.st||{a:Z(),c:Z()};return{n:String(p.n).slice(0,14),c:p.c,w:cw(p.w),a:s.a.reduce((x,y)=>x+y,0),k:s.c.reduce((x,y)=>x+y,0)}})});d.h=d.h.slice(0,40);saveC(d)}catch(e){}};
+ if(typeof go=="function"){const _g2=go;go=function(){flush();let prev=null;try{prev=JSON.parse(localStorage.getItem("wr1"))}catch(e){}if(prev&&prev.p)wqAbandon(prev.p);const r=_g2.apply(this,arguments);try{G.p[0].gid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);G.p[0].pt=0;LA=Date.now();if(!ONL)save()}catch(e){}return r}}
  const sum=a=>a.reduce((x,y)=>x+y,0),pct=(c,a)=>a?Math.round(100*c/a):0,sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
+ const fmtDur=ms=>ms>=3600e3?Math.floor(ms/3600e3)+" h "+Math.round(ms%3600e3/60e3)+" min":Math.max(1,Math.round(ms/60e3))+" min";
  const fmtD=t=>{const d=new Date(t);return d.toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})};
  let SEL=null;
  window.careerStats=function(){const d=load(),L=Object.entries(d.pl).sort((a,b)=>sum(b[1].a)-sum(a[1].a));
@@ -1737,13 +1752,13 @@ const MUSIC=(function(){
     const idx=[0,1,2,3,4,5].filter(k=>R.a[k]>=1),r=k=>R.c[k]/R.a[k]+R.c[k]/1e4;
     const bk=idx.length?idx.reduce((x,y)=>r(y)>r(x)?y:x):-1,wk=idx.length>1?idx.reduce((x,y)=>r(y)<r(x)?y:x):-1;
     const tabs=`<div class="seg crt">`+L.map(([k,v])=>`<button data-k="${esc(k)}" class="${k==SEL?"on":""}">${esc(v.n)}</button>`).join("")+`</div>`;
-    const kp=`<div class="kpis"><div class="kpi"><b>${R.f}</b><span>ukończonych partii${R.g>R.f?" (zaczętych: "+R.g+")":""}</span></div><div class="kpi"><b>${R.w}</b><span>wygranych${R.f?" ("+pct(R.w,R.f)+"%)":""}</span></div><div class="kpi"><b>${pct(C,A)}%</b><span>dobrych z ${A} pytań</span></div><div class="kpi"><b>${R.b}</b><span>rekordowa seria</span></div></div>`;
+    const kp=`<div class="kpis"><div class="kpi"><b>${Math.max(R.g,R.f)}</b><span>rozegranych partii${Math.max(R.g,R.f)>R.f?" (ukończonych: "+R.f+")":""}</span></div><div class="kpi"><b>${R.w}</b><span>wygranych${R.f?" ("+pct(R.w,R.f)+"%)":""}</span></div><div class="kpi"><b>${pct(C,A)}%</b><span>dobrych z ${A} pytań</span></div><div class="kpi"><b>${R.b}</b><span>rekordowa seria</span></div></div>`;
     const bars=`<div class="cgr">`+[0,1,2,3,4,5].map(k=>{const v=pct(R.c[k],R.a[k]);return `<div class="cn" style="--cc:${CATS[k][1]}">${CIC(k,14,"#fff",2.2)}${CATS[k][0]}</div><div class="bars"><div><em><i style="width:${R.a[k]?Math.max(v,3):0}%;background:${CATS[k][1]}"></i></em><span>${R.a[k]?v+"% ("+R.c[k]+"/"+R.a[k]+")":"–"}</span></div></div>`}).join("")+`</div>`;
     const ins=[];if(bk>=0)ins.push(`<div><i>💪</i>Najmocniejsza: <b>${CATS[bk][0]}</b> <small>${pct(R.c[bk],R.a[bk])}%</small></div>`);if(wk>=0&&wk!==bk)ins.push(`<div><i>📖</i>Do poprawy: <b>${CATS[wk][0]}</b> <small>${pct(R.c[wk],R.a[wk])}%</small></div>`);
-    if(R.q)ins.push(`<div><i>⏱️</i>Średni czas odpowiedzi <small>${sec(R.tm/R.q)}</small></div>`);
+    if(R.pt>=60e3)ins.push(`<div><i>⏳</i>Łączny czas gry <small>${fmtDur(R.pt)}</small></div>`);if(R.q)ins.push(`<div><i>⏱️</i>Średni czas odpowiedzi <small>${sec(R.tm/R.q)}</small></div>`);
     const most=idx.length?idx.reduce((x,y)=>R.a[y]>R.a[x]?y:x):-1;if(most>=0)ins.push(`<div><i>🎲</i>Najczęściej losowana: <b>${CATS[most][0]}</b> <small>${R.a[most]} pytań</small></div>`);
-    const rank=L.length>1?`<h3>Ranking graczy</h3><table class="ptab"><tr><th>Gracz</th><th>Partie</th><th>Wygrane</th><th>Skuteczność</th><th class="hide">Pytania</th><th class="hide">Seria</th></tr>`+L.map(([k,v])=>`<tr><td><b>${esc(v.n)}</b></td><td>${v.f}</td><td>${v.w}</td><td>${pct(sum(v.c),sum(v.a))}%</td><td class="hide">${sum(v.a)}</td><td class="hide">${v.b}</td></tr>`).join("")+`</table>`:"";
-    const hist=d.h.length?`<h3>Ostatnie partie</h3><table class="ptab"><tr><th>Kiedy</th><th>Zwycięzca</th><th class="hide">Gracze</th><th class="hide">Czas</th></tr>`+d.h.slice(0,10).map(x=>`<tr><td>${fmtD(x.t)}</td><td>🏆 <b>${esc(x.win)}</b></td><td class="hide">${x.pl.map(p=>`<span class="pn" style="display:inline-flex;margin-right:8px"><i style="background:${p.c}"></i>${esc(p.n)} ${p.w}/6</span>`).join("")}</td><td class="hide">${x.d?Math.max(1,Math.round(x.d/60e3))+" min":"–"}</td></tr>`).join("")+`</table>`:"";
+    const rank=L.length>1?`<h3>Ranking graczy</h3><table class="ptab"><tr><th>Gracz</th><th>Partie</th><th>Wygrane</th><th>Skuteczność</th><th class="hide">Pytania</th><th class="hide">Seria</th></tr>`+L.map(([k,v])=>`<tr><td><b>${esc(v.n)}</b></td><td>${Math.max(v.g,v.f)}</td><td>${v.w}</td><td>${pct(sum(v.c),sum(v.a))}%</td><td class="hide">${sum(v.a)}</td><td class="hide">${v.b}</td></tr>`).join("")+`</table>`:"";
+    const hist=d.h.length?`<h3>Ostatnie partie</h3><table class="ptab"><tr><th>Kiedy</th><th>Zwycięzca</th><th class="hide">Gracze</th><th class="hide">Czas</th></tr>`+d.h.slice(0,10).map(x=>`<tr><td>${fmtD(x.t)}</td><td>${x.unf?`<span class="mut">⏸ niedokończona</span>`:`🏆 <b>${esc(x.win)}</b>`}</td><td class="hide">${x.pl.map(p=>`<span class="pn" style="display:inline-flex;margin-right:8px"><i style="background:${p.c}"></i>${esc(p.n)} ${p.w}/6</span>`).join("")}</td><td class="hide">${x.d?fmtDur(x.d):"–"}</td></tr>`).join("")+`</table>`:"";
     body=`${L.length>1?tabs:""}${kp}<h3>Skuteczność w kategoriach</h3>${bars}${ins.length?`<div class="awd" style="margin-top:10px">${ins.join("")}</div>`:""}${rank}${hist}`}
    m.innerHTML=`<div class="pc sum"><h2>📈 Statystyki ogólne</h2><p class="mut">Wszystkie partie rozegrane na tym urządzeniu${L.length?", osobno dla każdego gracza (po imieniu)":""}.</p><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="crx">Zamknij</button>${L.length?`<button class="lnk" id="crr">Wyczyść statystyki</button>`:""}</div></div>`;
    m.querySelectorAll(".crt [data-k]").forEach(b=>b.onclick=()=>{SEL=b.dataset.k;render()});
@@ -2185,9 +2200,10 @@ function saveDlg(){
  $("svok").onclick=()=>doSave(null);inp.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();doSave(null)}if(e.key=="Escape")m.remove()};
  m.querySelectorAll(".ow").forEach(b=>b.onclick=()=>{if(b.dataset.c){doSave(+b.dataset.i);return}b.dataset.c=1;b.classList.add("warn");b.querySelector(".svt span").textContent="Kliknij jeszcze raz, aby nadpisać ten zapis"});
  m.querySelectorAll(".svd").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.textContent="Na pewno?";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.classList.remove("warn");b.textContent="Usuń"}},3500);return}
-  const id=list[i].id,v=inp.value;putSaves(getSaves().filter(s=>s.id!==id));toast("Usunięto zapis „"+list[i].name+"”");startList();saveDlg();const n=$("svn");if(n)n.value=v});
+  const id=list[i].id,v=inp.value;putSaves(getSaves().filter(s=>s.id!==id));if(window.wqAbandon)wqAbandon(list[i].p);toast("Usunięto zapis „"+list[i].name+"”");startList();saveDlg();const n=$("svn");if(n)n.value=v});
  $("svx").onclick=()=>m.remove()}
-function loadSave(s){try{localStorage.setItem("wr1",JSON.stringify({p:s.p,cur:s.cur,t:Date.now()}))}catch(e){toast("Nie udało się wczytać");return}
+function loadSave(s){let prev=null;try{prev=JSON.parse(localStorage.getItem("wr1"))}catch(e){}try{localStorage.setItem("wr1",JSON.stringify({p:s.p,cur:s.cur,t:Date.now()}))}catch(e){toast("Nie udało się wczytać");return}
+ if(prev&&prev.p&&window.wqAbandon)wqAbandon(prev.p);
  const m=$("svm");if(m)m.remove();
  if(inGame()){try{sessionStorage.setItem("wrgo","1")}catch(e){}location.reload()}else{resume();setTimeout(()=>toast("▶ Wczytano"+(s.name?": „"+s.name+"”":" grę")),400)}}
 function loadDlg(){
@@ -2198,7 +2214,7 @@ function loadDlg(){
  const m=svModal(`<h3>Wczytaj grę</h3>${inGame()?'<p class="mut">Obecna partia zostanie zamknięta. Jest zapisana automatycznie jako „Ostatnia gra”.</p>':""}<div class="svl">${showAuto?row(auto,"a","Ostatnia gra (zapis automatyczny)",false):""}${list.map((s,i)=>row(s,i,s.name,true)).join("")}${!list.length&&!showAuto?'<p class="mut">Nie masz jeszcze zapisanych gier. W trakcie partii kliknij „Zapisz” i nadaj jej nazwę.</p>':""}</div><div class="hx"><button class="b sec" id="svx">Zamknij</button></div>`);
  m.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const k=b.dataset.l;loadSave(k=="a"?auto:list[+k])});
  m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.textContent="Na pewno?";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.classList.remove("warn");b.textContent="Usuń"}},3500);return}
-  const id=list[i].id;putSaves(getSaves().filter(s=>s.id!==id));toast("Usunięto zapis „"+list[i].name+"”");loadDlg();startList()});
+  const id=list[i].id;putSaves(getSaves().filter(s=>s.id!==id));if(window.wqAbandon)wqAbandon(list[i].p);toast("Usunięto zapis „"+list[i].name+"”");loadDlg();startList()});
  $("svx").onclick=()=>m.remove()}
 function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().length;if(!n)return;const st=$("setup");if(!st||!$("nb"))return;
  st.insertAdjacentHTML("beforeend",`<div id="ldst" style="margin-top:10px"><button class="b sec" onclick="loadDlg()">📂 Wczytaj zapisaną grę (${n})</button></div>`)}
