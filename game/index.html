@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.8.2"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="2.9.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1648,6 +1648,7 @@ const MUSIC=(function(){
    pad:(len,v,ty,cut,oc)=>{iv.slice(0,4).forEach(x=>INS.pad(c,o,t,m2f(root+x+12*(oc||0)),len*sd,v,ty,cut))},
    p:(k,v,off)=>PERC[k](c,o,t+(off||0)*sd,v),
    walk:(oc,strong)=>{mem.d=Math.max(-2,Math.min(9,(mem.d==null?2:mem.d)+pick([-2,-1,-1,0,1,1,2])));let m=A.s(mem.d,oc);if(strong){let best=m,bd=99;for(let k=-1;k<=1;k++)iv.forEach(x=>{const y=root+x+12*(oc+k);if(Math.abs(y-m)<bd){bd=Math.abs(y-m);best=y}});m=best}return m},
+   mel:(P,ins,oc,v,sh)=>{const b=P[s.bar%P.length];for(const e of b)if(e[0]==s.st)A.n(ins,A.s(e[1]+(sh||0),oc),e[2],v)},
    nx:()=>T.key+s.next[0],
    r:R
   };return A}
@@ -1926,78 +1927,102 @@ Object.assign(PERC,{
  anvil:(c,o,t,v)=>{[[1580,1],[2230,.6],[3110,.4]].forEach(([f,a])=>vo(c,o,t,"sine",f,v*a,.001,0,.45));nz(c,o,t,v*.5,"highpass",3000,.7,.02)},
  bodh:(c,o,t,v)=>{const s=c.createOscillator(),g=c.createGain();s.frequency.setValueAtTime(115,t);s.frequency.exponentialRampToValueAtTime(70,t+.08);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.setTargetAtTime(0,t+.005,.09);s.connect(g);g.connect(o);s.start(t);s.stop(t+.8);nz(c,o,t,v*.3,"lowpass",700,.7,.03)},
  waves:(c,o,t,v)=>{const s=c.createBufferSource();s.buffer=noise(c);s.loop=true;const g=c.createGain(),b=c.createBiquadFilter();b.type="lowpass";b.frequency.setValueAtTime(500,t);b.frequency.linearRampToValueAtTime(1300,t+1.6);b.frequency.linearRampToValueAtTime(400,t+4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.5);g.gain.linearRampToValueAtTime(0,t+4.5);s.connect(b);b.connect(g);g.connect(o);s.start(t,R()*.5);s.stop(t+5)}});
-/* Shire: skoczny jig 6/8 – flet irlandzki, gitara, bodhrán */
-TH.shire={g:1.2,bpm:120,key:67,sb:12,sc:"mix",prog:[[0,"maj"],[5,"maj"],[0,"maj"],[-2,"maj"]],wet:.22,p(A,s){const st=s.st;
-   if(st==0||st==6)A.ch("guitar",-1,3,.018,.03);if(st==0)A.n("bass",A.c(0,-2),5,.1);if(st==6)A.n("bass",A.c(2,-2),5,.08);
-   if(st==0||st==6)A.p("bodh",st?.06:.09);if(st==3||st==9)A.p("bodh",.03);
-   if(st%2==0&&A.r()<.85)A.n("whistle",A.walk(2,st%6==0),2,.03)}};
-/* Rivendell: elfickie kaskady harfy, chór, szum wodospadów */
-TH.rivendell={g:2.19,bpm:66,key:64,sc:"maj",prog:[[0,"maj7"],[4,"m7"],[5,"maj7"],[2,"m7"]],wet:.6,p(A,s){const st=s.st;
-   A.n("harp",A.c([4,3,2,1,0,1,2,3,4,3,2,1,0,1,0,2][st],1),2,.03);
-   if(s.newc){A.n("bass",A.c(0,-2),16,.06);A.n("vox",A.c(1,0),15,.008)}
-   if(st==8&&A.r()<.5)A.n("vox",A.walk(1,true),7,.008);if(st==0&&s.bar%2==0)A.p("rain",.018)}};
-/* Bree: karczma – mandolina, tupanie, tamburyn */
-TH.bree={g:1.3,bpm:146,key:62,sc:"maj",prog:[[0,"maj"],[0,"maj"],[5,"maj"],[7,"maj"]],wet:.2,p(A,s){const st=s.st;
-   if(st==0||st==8)A.n("bass",A.c(st?2:0,-2),3,.12);if(st==4||st==12)A.ch("mand",-1,1,.012);
-   if(st%2==0&&A.r()<.85)A.n("mand",A.walk(1,st%4==0),st%4==0?3:2,.03);
-   if(st==0||st==8)A.p("kick",.09);if(st==4||st==12)A.p("tamb",.03);if(st==14&&A.r()<.5)A.p("clap",.025)}};
-/* Lothlórien: tajemniczy chór i szklane dzwony, bardzo wolno */
-TH.lorien={g:2.24,bpm:50,key:66,sc:"min",prog:[[0,"min"],[-4,"maj"],[3,"maj"],[-2,"maj"]],wet:.7,p(A,s){const st=s.st;
-   if(s.newc){A.ch("vox",-1,16,.006);A.n("sub",A.c(0,-2),16,.04)}
-   if((st==0||st==8)&&A.r()<.7)A.n("glass",A.walk(1,st==0),8,.03);if(st%4==2&&A.r()<.2)A.n("glass",A.s(Math.floor(A.r()*7),2),6,.015)}};
-/* Moria: bębny w głębinach, niski męski chór, kowadło */
-TH.moria={g:2.24,bpm:60,key:38,sc:"phr",prog:[[0,"min"],[0,"min"],[1,"maj"],[0,"min"]],wet:.55,p(A,s){const st=s.st;
-   if(s.newc){A.n("vox",A.c(0,0),16,.012);A.n("vox",A.c(2,0),16,.009)}
-   if(st==0||st==8)A.p("surdo",.16);if(st==3||st==11)A.p("timp",.05);if(st==12&&s.bar%2==1)A.p("anvil",.03);
-   if(st==0&&s.bar%2==0)A.n("horn",A.c(0,0),14,.025)}};
-/* Mordor: groźne ostinato w 7/8 – niskie blachy, kowadło, kotły */
-TH.mordor={g:1.78,bpm:110,key:41,sb:14,sc:"hmin",prog:[[0,"min"],[1,"maj"],[0,"min"],[-4,"maj"]],wet:.35,p(A,s){const st=s.st;
-   if(st==0||st==4||st==8)A.n("brass",A.c(0,-1),st==8?5:3,.045);
-   if(s.newc)A.n("growl",A.c(0,-2),14,.06);
-   if(st==0||st==8)A.p("timp",.08);if(st==0&&s.bar%2==1)A.p("anvil",.03);if(st==11||st==12)A.p("snr",.03);
-   if(st==4&&s.bar%2==0&&A.r()<.6)A.n("brass",A.walk(0,true),6,.03)}};
-/* Rohan: galop koni, skrzypce i róg na równinach */
-TH.rohan={g:2.72,bpm:104,key:57,sb:12,sc:"min",prog:[[0,"min"],[-4,"maj"],[-2,"maj"],[0,"min"]],wet:.4,p(A,s){const st=s.st;
-   if([0,2,3,6,8,9].includes(st))A.p("dum",st%6==0?.08:.04);
-   if(s.newc)A.n("str",A.c(0,-2),12,.035);
-   if((st==0||st==6)&&A.r()<.85)A.n("fid",A.walk(1,st==0),5,.032);
-   if(st==0&&s.bar%2==1)A.n("horn",A.c(2,0),10,.03)}};
-/* Gondor: majestatyczne blachy, smyczki, kotły i dzwony wieży */
-TH.gondor={g:1.64,bpm:72,key:60,sc:"maj",prog:[[0,"maj"],[-4,"maj"],[5,"maj"],[7,"maj"]],wet:.45,p(A,s){const st=s.st;
-   if(s.newc){A.ch("str",-1,16,.01);A.n("bass",A.c(0,-2),16,.07)}
-   if(st==0||st==8)A.n("brass",A.walk(1,st==0),7,.03);
-   if(st==0&&s.bar%2==0)A.p("timp",.08);if(s.bar%4==3&&st>=12)A.p("timp",.04);
-   if(st==0&&s.bar%4==0)A.n("bell",A.c(0,0),14,.035)}};
-/* Ithilien: pastoralny obój, pizzicato, ptaki – walczyk 3/4 */
-TH.ithilien={g:5.07,bpm:84,key:67,sb:12,sc:"maj",prog:[[0,"maj"],[4,"min"],[5,"maj"],[7,"sus"]],wet:.35,p(A,s){const st=s.st;
-   if(st==0)A.n("pluck",A.c(0,-2),4,.08);if(st==4||st==8)A.ch("pluck",-1,2,.016);
-   if(st%4==0&&A.r()<.8)A.n("oboe",A.walk(1,st==0),st==0?6:4,.03);
-   if(st==2&&A.r()<.35)A.p("bird",.02)}};
-/* Szare Przystanie: pożegnanie – róg, smyczki, fale */
-TH.przystanie={g:1.72,bpm:56,key:62,sc:"min",prog:[[0,"min"],[5,"min"],[-2,"maj"],[3,"maj"]],wet:.6,p(A,s){const st=s.st;
-   if(st==0)A.p("waves",.05);
-   if(s.newc){A.ch("str",-1,16,.008);A.n("bass",A.c(0,-2),16,.06)}
-   if((st==0||st==8)&&A.r()<.8)A.n("horn",A.walk(1,st==0),8,.035);
-   if(st==12&&A.r()<.3)A.n("glass",A.c(2,2),6,.015)}};
 /* ---- Władca Pierścieni 2 ---- */
 Object.assign(Q,{aug:[0,4,8],dim:[0,3,6]});
 Object.assign(SC,{wt:[0,2,4,6,8,10]});
 INS.ther=(c,o,t,f,d,v)=>{const s=c.createOscillator(),g=c.createGain();s.type="sine";s.frequency.setValueAtTime(f*.94,t);s.frequency.exponentialRampToValueAtTime(f,t+.25);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.2);g.gain.setValueAtTime(v,t+Math.max(.2,d));g.gain.setTargetAtTime(0,t+Math.max(.2,d),.35);s.connect(g);g.connect(o);s.start(t);s.stop(t+d+2.5);vib8(c,s,t,f,6.5,.012,.3,d)};
-/* Isengard: kuźnie – młoty na kowadłach, marsz, ciężki sekwencer, 5/8 */
-TH.isengard={g:2.57,bpm:140,key:43,sb:10,sc:"hmin",prog:[[0,"min"],[0,"min"],[1,"maj"],[-1,"dim"]],wet:.25,p(A,s){const st=s.st;
-   A.n("seq",A.c([0,0,1,0,2,0,0,1,0,3][st],-1),1,.05);
-   if(st==0||st==4)A.p("anvil",st?.02:.03);if(st==0||st==6)A.p("kick",.12);if(st==4||st==8)A.p("snr",.04);if(st%2==1)A.p("hat",.008);
-   if(st==0&&s.bar%4==0)A.n("brass",A.c(0,-1),10,.03)}};
-/* Helmowy Jar: bitwa w deszczu – bębny wojenne 6/8, róg Helma, burdon */
-TH.helmowy={g:1.58,bpm:88,key:50,sc:"phr",prog:[[0,"min"],[1,"maj"],[0,"min"],[-2,"maj"]],wet:.42,p(A,s){const st=s.st;
-   if(st==0||st==8)A.p("surdo",.16);if(st==10)A.p("surdo",.09);if(st==4||st==12)A.p("timp",.05);if(s.bar%2==1&&st>=12)A.p("snr",.03+(st-12)*.008);
-   if(s.newc)A.n("str",A.c(0,-2),16,.04);
-   if(st==0&&s.bar%2==0)A.n("horn",A.c(0,0),14,.04);if(st==8&&s.bar%2==1&&A.r()<.7)A.n("horn",A.walk(0,true),7,.03);
-   if(st==0&&s.bar%2==0)A.p("rain",.03)}};
 /* Mroczna Puszcza: niepokojąca, skala całotonowa, „upiorny” theremin, skrzypienie gałęzi */
-TH.puszcza={g:1.8,bpm:58,key:52,sc:"wt",prog:[[0,"aug"],[2,"aug"],[0,"aug"],[-2,"aug"]],wet:.6,p(A,s){const st=s.st;
+/* Władca Pierścieni – skomponowane motywy (oryginalne melodie w stylu epickiej muzyki filmowej) */
+const SHI=[[[0,0,3],[3,1,1],[4,2,4],[8,4,4]],[[0,5,6],[6,4,2],[8,2,4]],[[0,1,3],[3,2,1],[4,4,4],[8,2,2],[10,1,2]],[[0,0,12]],[[0,4,4],[4,5,4],[8,7,4]],[[0,8,6],[6,7,2],[8,5,4]],[[0,4,3],[3,5,1],[4,4,4],[8,2,4]],[[0,1,4],[4,2,4],[8,0,4]]];
+const RIV=[[[0,4,8],[8,5,8]],[[0,3,12],[12,4,4]],[[0,4,8],[8,2,8]],[[0,1,16]]];
+const BRE=[[[0,4,2],[2,3,1],[3,2,1],[4,1,1],[5,0,1],[6,1,2],[8,2,1],[9,4,2],[11,3,1]],[[0,2,2],[2,1,1],[3,0,2],[5,1,1],[6,2,2],[8,3,1],[9,4,3]],[[0,5,2],[2,4,1],[3,3,2],[5,2,1],[6,3,2],[8,4,1],[9,1,3]],[[0,2,2],[2,1,1],[3,0,3],[6,0,1],[7,1,1],[8,2,1],[9,0,3]]];
+const LOR=[[[0,4,10],[10,3,3],[13,2,3]],[[0,3,8],[8,4,8]],[[0,5,6],[6,4,4],[10,3,6]],[[0,1,16]]];
+const MRI=[[[0,0,4],[4,0,4],[8,1,4],[12,0,4]],[[0,2,8],[8,1,8]],[[0,0,4],[4,0,4],[8,3,4],[12,2,4]],[[0,1,8],[8,0,8]]];
+const MDR=[[[0,0,4],[4,1,4],[8,0,6]],[[0,5,6],[6,4,4],[10,0,4]],[[0,0,4],[4,1,4],[8,2,6]],[[0,1,4],[4,-1,4],[8,0,6]]];
+const ROH=[[[0,0,6],[6,1,2],[8,2,8]],[[0,4,6],[6,3,2],[8,2,4],[12,1,4]],[[0,2,6],[6,3,2],[8,4,4],[12,5,4]],[[0,4,16]],[[0,7,6],[6,6,2],[8,4,8]],[[0,5,4],[4,4,4],[8,3,4],[12,2,4]],[[0,1,6],[6,2,2],[8,3,4],[12,1,4]],[[0,0,16]]];
+const HLM=[[[0,0,3],[3,0,1],[4,1,4],[8,0,8]],[[0,3,3],[3,2,1],[4,1,4],[8,2,8]],[[0,4,3],[3,3,1],[4,2,4],[8,1,8]],[[0,0,16]]];
+const ISE=[[[0,0,6],[6,0,6],[12,1,4],[16,2,4]],[[0,3,6],[6,2,6],[12,1,8]],[[0,0,6],[6,0,6],[12,-1,4],[16,0,4]],[[0,4,12],[12,3,8]]];
+const GON=[[[0,0,6],[6,4,2],[8,4,8]],[[0,5,4],[4,4,4],[8,3,4],[12,2,4]],[[0,1,6],[6,2,2],[8,4,8]],[[0,0,16]],[[0,7,8],[8,9,8]],[[0,8,6],[6,7,2],[8,5,8]],[[0,4,6],[6,5,2],[8,6,4],[12,4,4]],[[0,7,16]]];
+const ITH=[[[0,2,4],[4,4,4],[8,5,4]],[[0,4,8],[8,2,4]],[[0,1,4],[4,2,4],[8,3,4]],[[0,1,12]]];
+const HAV=[[[0,4,8],[8,2,4],[12,4,4]],[[0,5,12],[12,4,4]],[[0,7,8],[8,6,4],[12,5,4]],[[0,4,16]],[[0,2,8],[8,4,8]],[[0,3,8],[8,2,4],[12,1,4]],[[0,0,6],[6,1,2],[8,2,8]],[[0,0,16]]];
+/* Shire: flażolet, skrzypki, gitara i bodhrán – skoczny walczyk */
+TH.shire={g:1.32,bpm:126,key:67,sb:12,sc:"maj",prog:[[0,"maj"],[9,"min"],[7,"maj"],[0,"maj"],[5,"maj"],[2,"min"],[7,"maj"],[0,"maj"]],wet:.25,p(A,s){const st=s.st,se=Math.floor(s.bar/8)%3;
+   if(st==0)A.n("bass",A.c(0,-2),6,.1);if(st==8)A.n("bass",A.c(2,-2),4,.07);
+   if(st==0||st==4||st==8)A.ch("guitar",-1,3,st?.011:.017,.03);
+   if(st==0)A.p("bodh",.08);if(st==6)A.p("bodh",.035);if(st==8&&A.r()<.5)A.p("bodh",.03);
+   if(se==0)A.mel(SHI,"whistle",1,.035);
+   if(se==1){A.mel(SHI,"fid",0,.03);if(st==0&&s.bar%2==0)A.n("whistle",A.c(2,1),10,.01)}
+   if(se==2){if(st%2==0)A.n("harp",A.c([0,1,2,1,2,1][st/2],0),2,.024);A.mel(SHI,"flute",1,.022)}}};
+/* Rivendell: harfa, eteryczny chór, flet, celesta */
+TH.rivendell={g:1.74,bpm:66,key:64,sc:"lyd",prog:[[0,"maj7"],[2,"maj"],[9,"m7"],[7,"maj"]],wet:.6,p(A,s){const st=s.st,se=Math.floor(s.bar/8)%2;
+   A.n("harp",A.c([0,1,2,3,4,3,2,1,0,1,2,3,4,3,2,1][st],0),2,.024);
+   if(s.newc){A.n("bass",A.c(0,-2),16,.06);A.ch("vox",-1,16,.004)}
+   if(se==0)A.mel(RIV,"vox",1,.012);else A.mel(RIV,"flute",1,.028);
+   if(st%4==2&&A.r()<.15)A.n("cel",A.s(Math.floor(A.r()*7),2),4,.012);if(st==0&&s.bar%2==0)A.p("rain",.012)}};
+/* Bree: karczemny jig – skrzypki, akordeon, bodhrán */
+TH.bree={g:1.36,bpm:86,key:62,sb:12,sc:"dor",prog:[[0,"min"],[-2,"maj"],[7,"min"],[0,"min"]],wet:.18,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%3;
+   if(st==0||st==6)A.n("bass",A.c(st?2:0,-2),3,.11);if(st==3||st==9)A.ch("acc",-1,2,.011);
+   if(st%3==0)A.p("bodh",st%6==0?.06:.025);if(st==9&&A.r()<.5)A.p("tamb",.025);
+   if(se==0)A.mel(BRE,"fid",1,.032);if(se==1)A.mel(BRE,"acc",0,.022);
+   if(se==2){A.mel(BRE,"whistle",1,.022);if(st%3==0)A.n("mand",A.c([0,1,2,1][st/3],0),1,.02)}}};
+/* Lothlórien: lament – żeński wokal, szklane dzwonki, smyczki */
+TH.lorien={g:2.95,bpm:50,key:66,sc:"min",prog:[[0,"min"],[-4,"maj"],[3,"maj"],[-2,"maj"]],wet:.7,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%3;
+   if(s.newc){A.ch("str",-1,16,.006);A.n("sub",A.c(0,-2),16,.04)}
+   if(se==0)A.mel(LOR,"vox",1,.014);
+   if(se==1){A.mel(LOR,"glass",1,.026);if(s.newc)A.ch("vox",0,16,.004)}
+   if(se==2){if(st%4==0)A.n("harp",A.c([0,2,1,2][st/4],0),4,.02);if(st%4==2&&A.r()<.25)A.n("glass",A.s(Math.floor(A.r()*7),2),6,.014)}}};
+/* Moria: chór krasnoludów, bębny i kowadła w głębinach */
+TH.moria={g:1.84,bpm:64,key:38,sc:"phr",prog:[[0,"min"],[1,"maj"],[0,"min"],[0,"min"]],wet:.55,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%3;
+   if(st==0||st==8)A.p("surdo",.16);if(se>0&&(st==6||st==14))A.p("timp",.05);if(st==12&&s.bar%2==1)A.p("anvil",.025);
+   if(s.newc)A.n("sub",A.c(0,-1),16,.05);
+   if(se<2)A.mel(MRI,"vox",1,.018);if(se==1)A.mel(MRI,"horn",0,.03);
+   if(se==2&&st==0)A.n("horn",A.c(0,0),14,.025)}};
+/* Mordor: niespokojne 7/8, blachy, kotły, zawodzący obój */
+TH.mordor={g:1.76,bpm:110,key:41,sb:14,sc:"hmin",prog:[[0,"min"],[1,"maj"],[0,"min"],[0,"min"]],wet:.35,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%3;
+   if(st==0||st==4||st==8)A.n("brass",A.c(0,-1),st==8?5:3,.04);
+   if(s.newc)A.n("growl",A.c(0,-2),14,.06);
+   if(st==0||st==8)A.p("timp",.08);if(st==0&&s.bar%2==1)A.p("anvil",.03);if(st==11||st==12)A.p("snr",.03);
+   if(se==0)A.mel(MDR,"brass",0,.03);if(se==1)A.mel(MDR,"oboe",1,.03);if(se==2&&s.newc)A.ch("vox",0,14,.006)}};
+/* Rohan: samotne skrzypce, potem rogi i kotły – dumny, surowy dorycki */
+TH.rohan={g:4.84,bpm:76,key:57,sc:"dor",prog:[[0,"min"],[7,"min"],[5,"maj"],[7,"min"],[0,"min"],[5,"maj"],[-2,"maj"],[0,"min"]],wet:.4,p(A,s){const st=s.st,se=Math.floor(s.bar/8)%3;
+   if(s.newc)A.n("str",A.c(0,-2),16,.03);
+   if(se==0){A.mel(ROH,"fid",1,.035);if(st==0)A.p("dum",.05)}
+   if(se==1){A.mel(ROH,"horn",0,.036);A.mel(ROH,"brass",-1,.014);if(st==0||st==8)A.p("timp",st?.04:.07);if(s.newc)A.ch("str",-1,16,.008)}
+   if(se==2){if(s.newc)A.ch("str",-1,16,.01);A.mel(ROH,"fid",0,.022);if([0,6,8].includes(st))A.p("dum",st?.03:.05)}}};
+/* Helmowy Jar: bitwa – ostinato smyczków, bębny, blachy i chór */
+TH.helmowy={g:1.69,bpm:92,key:50,sc:"phr",prog:[[0,"min"],[1,"maj"],[-4,"maj"],[0,"min"]],wet:.42,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%2;
+   if(st==0||st==8)A.p("surdo",.16);if(st==10)A.p("surdo",.09);if(st==4||st==12)A.p("timp",.05);if(s.bar%2==1&&st>=12)A.p("snr",.03+(st-12)*.008);
+   if(st%2==0)A.n("str",A.c(0,-1),1,st%4==0?.022:.014);
+   if(se==0)A.mel(HLM,"horn",0,.04);else{A.mel(HLM,"brass",0,.034);if(s.newc)A.ch("vox",0,16,.006)}
+   if(st==0&&s.bar%4==0)A.p("rain",.025)}};
+/* Isengard: 5/4, kowadła, niskie blachy z trytonem, chór */
+TH.isengard={g:1.64,bpm:150,key:43,sb:20,sc:"hmin",prog:[[0,"min"],[0,"min"],[0,"min"],[0,"min"]],wet:.25,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%3,hit=st==0||st==6||st==12||st==16;
+   if(hit)A.p("anvil",st==0?.035:.022);if(st==0||st==12)A.p("surdo",.14);
+   if(hit)A.n("brass",A.c(0,-1)+(st==16&&s.bar%2==1?6:0),3,.035);
+   if(s.newc)A.n("growl",A.c(0,-2),20,.05);
+   if(se==1)A.mel(ISE,"horn",0,.032);if(se==2)A.mel(ISE,"vox",0,.016)}};
+/* Gondor: samotny róg, potem pełne blachy, kotły i dzwon wieży */
+TH.gondor={g:1.8,bpm:72,key:60,sc:"maj",prog:[[0,"maj"],[5,"maj"],[7,"maj"],[0,"maj"],[0,"maj"],[2,"min"],[7,"maj"],[0,"maj"]],wet:.45,p(A,s){const st=s.st,se=Math.floor(s.bar/8)%3;
+   if(s.newc){A.ch("str",-1,16,.009);A.n("bass",A.c(0,-2),16,.06)}
+   if(se==0)A.mel(GON,"horn",0,.034);
+   if(se==1){A.mel(GON,"brass",0,.032);A.mel(GON,"horn",-1,.016);if(st==0&&s.bar%2==0)A.p("timp",.08);if(s.bar%4==3&&st>=12)A.p("timp",.04);if(st==0&&s.bar%4==0)A.n("bell",A.c(0,0),14,.03)}
+   if(se==2){if(st%2==0)A.n("harp",A.c([0,1,2,3,2,1,2,1][st/2],0),2,.022);if(st==0)A.n("horn",A.c(2,0),14,.02)}}};
+/* Ithilien: pastoralny obój i flet, harfa, ptaki */
+TH.ithilien={g:4.12,bpm:84,key:67,sb:12,sc:"maj",prog:[[0,"maj"],[4,"min"],[5,"maj"],[7,"maj"]],wet:.35,p(A,s){const st=s.st,se=Math.floor(s.bar/4)%2;
+   if(st==0)A.n("pluck",A.c(0,-2),4,.08);if(st==4||st==8)A.ch("pluck",-1,2,.016);
+   A.mel(ITH,se?"flute":"oboe",1,se?.026:.03);
+   if(st==2&&A.r()<.35)A.p("bird",.02)}};
+/* Szare Przystanie: pożegnalna pieśń – głos, flet, smyczki i fale */
+TH.przystanie={g:2.09,bpm:58,key:62,sc:"maj",prog:[[0,"maj"],[9,"min"],[5,"maj"],[0,"maj"],[9,"min"],[5,"maj"],[7,"maj"],[0,"maj"]],wet:.6,p(A,s){const st=s.st,se=Math.floor(s.bar/8)%3;
+   if(st==0&&s.bar%2==0)A.p("waves",.05);
+   if(s.newc){A.ch("str",-1,16,.008);A.n("bass",A.c(0,-2),16,.06)}
+   if(se==0)A.mel(HAV,"vox",1,.014);
+   if(se==1){A.mel(HAV,"flute",1,.028);if(st%4==0)A.n("harp",A.c([0,1,2,1][st/4],0),4,.018)}
+   if(se==2)A.mel(HAV,"horn",0,.03)}};
+TH.puszcza={g:1.97,bpm:58,key:52,sc:"wt",prog:[[0,"aug"],[2,"aug"],[0,"aug"],[-2,"aug"]],wet:.6,p(A,s){const st=s.st;
    if(s.newc){A.n("sub",A.c(0,-2),16,.05);A.n("str",A.c(0,-1),16,.012)}
    if((st==0||st==10)&&A.r()<.65)A.n("ther",A.walk(1,st==0),6,.03);
+   if(st%4==0)A.n("pluck",A.c([0,1,0,2][st/4],-2),2,.035);
    if(st%4==2&&A.r()<.18)A.p("wb2",.02);if(st==8&&A.r()<.3)A.p("cricket",.004,A.r()*2)}};
 function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T.cb||1,ci=Math.floor(bar/cb)%T.prog.length;
   const s={st,bar,newc:st==0&&bar%cb==0,chord:T.prog[ci],next:T.prog[(ci+1)%T.prog.length],rep:Math.floor(bar/(T===TH.swieta?SN.length:T.prog.length*cb))};
