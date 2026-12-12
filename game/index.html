@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.2.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.2.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2081,8 +2081,9 @@ function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T
  function start(){if(!armed||document.hidden||level()<=0){stop();return}try{ensure();if(c.state=="suspended")c.resume();if(cur!==TBL||!bus)newBus(TBL);master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(level(),c.currentTime,.3);if(!timer)timer=setInterval(tick,80);tick()}catch(e){}}
  function duck(kk){if(!duckG||!bus||kk=="step"||kk=="tick")return;const t=c.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setTargetAtTime(.4,t,.03);duckG.gain.setTargetAtTime(1,t+(kk=="roll"?1.3:kk=="win"?2.5:.6),.4)}
  function ui(){const b=$("mus");if(!b)return;b.innerHTML=SV('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/>'+(on?"":'<path d="M3 3l18 18"/>'))+`<span>${on?"Muzyka: wł.":"Muzyka: wył."}</span>`;b.classList.toggle("off",!on||!SND)}
- const arm=()=>{if(armed)return;armed=true;start()};
- addEventListener("pointerdown",arm,true);addEventListener("keydown",arm,true);
+ const arm=()=>{armed=true;if(bus&&c&&c.state=="running")return;start()};
+ ["pointerdown","pointerup","click","touchend","keydown"].forEach(e=>addEventListener(e,arm,true));
+ setTimeout(()=>{armed=true;start();if(c)c.onstatechange=()=>{if(c.state=="running"&&!bus)start()}},400);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  return {start,stop,duck,ui,TH,play,sd,swing,
   toggle(){on=!on;try{localStorage.setItem("wrmus",on?"1":"0")}catch(e){}if(on&&!SND){const s=$("snd");if(s)s.click()}ui();start();toast(on?"♪ Muzyka w tle włączona":"Muzyka w tle wyłączona")},

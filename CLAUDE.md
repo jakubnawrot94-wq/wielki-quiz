@@ -20,3 +20,14 @@ Właściciel: Jakub. Komunikacja po polsku.
 ## Nowy instalator (tylko przy zmianach w `app/main.js` lub Electronie)
 `scripts/build-win.sh` (Linux + wine64). Wynik `app/dist/WielkiQuiz-Instalator-*.exe`;
 do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
+
+## Stan projektu (notatka robocza, 12.12.2026)
+- Gra: wersja 3.2.1 – 12 600 pytań (6 × 2100), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
+  pytania `MEQ`, etapy `MES`), 72 flagi, zgłaszanie błędnych pytań, łączenie graczy w statystykach.
+- Nowe pytania dodawane są blokiem `const ADDQ=[...]` tuż przed linią `Q.forEach(...hk(...))`.
+- Testy Playwright: /home/claude/work (qn, kb, endt, fitst, rt4, hdr3t, svdel, thc, mus, me/t2.py, rp/t.py, rp/mg.py);
+  przed testami `cp game/index.html /home/claude/work/game.html`.
+- Narzędzie do wykrywania duplikatów pytań: /home/claude/work/add/dd.py <plik> <kategoria>.
+- Artefakt: slug bf3bae24-d7c5-4502-8ec9-3b6ad15a2d53 (wersję bazową bierz z get_artifact).
+- Instalator 12.12.2026: app/dist/WielkiQuiz-Instalator-1.1.0.exe (gra 3.2.0), zip w /home/claude/work.
+  Sprawa zamknięta – Jakub ma instalator.
