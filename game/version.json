@@ -1,13 +1,13 @@
 {
-  "version": "3.3.0",
-  "note": "Wyprawa: trasa Froda (Emyn Muil, Martwe Bagna, Ithilien) i dokładniejsza mapa",
+  "version": "3.4.0",
+  "note": "Wyprawa: 300 nowych trudnych pytań o Śródziemie (razem 569)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "fbd56d3b770e2ce0299c6ccd9b62264919aef7807b32838eb7c4cab6ae6835f1",
+    "index.html": "366104179017a9329303727da2cb52b3064599583ccccf31d6eccbcb0f3a776b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
