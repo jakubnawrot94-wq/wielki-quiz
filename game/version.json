@@ -1,13 +1,13 @@
 {
-  "version": "3.2.4",
-  "note": "Mapa Śródziemia: wierniejsza geografia (wybrzeże, Białe Góry, Mordor, rzeki)",
+  "version": "3.3.0",
+  "note": "Wyprawa: trasa Froda (Emyn Muil, Martwe Bagna, Ithilien) i dokładniejsza mapa",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "45d55c3a2210fac1129a33644d364cd86b5f063544a5da1af3945553befd5665",
+    "index.html": "fbd56d3b770e2ce0299c6ccd9b62264919aef7807b32838eb7c4cab6ae6835f1",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

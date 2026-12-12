@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.2.4"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.3.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3030,9 +3030,9 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
   {k:"rivendell",q:7,need:5,n:"Rivendell",d:"Ostatni Przyjazny Dom. Elfowie, krasnoludy i ludzie zbierają się na Radzie, by zdecydować o losie Pierścienia.",c:[1,4,2],x:452,y:204},
   {k:"moria",lb:[-22,5,"end"],q:7,need:6,n:"Moria",d:"Ciemne korytarze dawnego królestwa krasnoludów. Gdzieś w głębi rozlega się odgłos bębnów.",c:[2],x:486,y:330},
   {k:"lorien",q:7,need:6,n:"Lothlórien",d:"Złoty Las i jego Pani. Chwila wytchnienia pod srebrnymi drzewami, zanim Drużyna ruszy w dół Wielkiej Rzeki.",c:[1],x:566,y:354},
-  {k:"rohan",lb:[0,-24,"middle"],q:7,need:6,n:"Rohan",d:"Bezkresne równiny Jeźdźców. W Złotym Dworze król siedzi pogrążony w mroku złych rad.",c:[3],x:572,y:504},
-  {k:"helmowy",lb:[-20,-12,"end"],q:8,need:7,n:"Helmowy Jar",d:"Noc, ulewa i nieprzeliczona armia pod murami twierdzy. Trzeba wytrwać do świtu.",c:[3,5,2],x:488,y:500},
-  {k:"gondor",lb:[0,36,"middle"],q:8,need:7,n:"Gondor",d:"Białe Miasto Minas Tirith stoi w obliczu największego oblężenia. Na szczytach gór płoną sygnały.",c:[3,4],x:706,y:518},
+  {k:"helmowy",lb:[20,5,"start"],q:7,need:6,n:"Emyn Muil",d:"Drużyna rozpada się nad wodospadem Rauros. Frodo i Sam błądzą wśród ostrych skał, a ktoś skrada się za nimi po nocach.",c:[0,4],x:642,y:408},
+  {k:"puszcza",lb:[0,-24,"middle"],q:8,need:7,n:"Martwe Bagna",d:"Gollum prowadzi hobbitów przez mokradła. W ciemnej wodzie migoczą blade światła i twarze dawno poległych.",c:[5,0],x:722,y:386},
+  {k:"ithilien",lb:[-22,5,"end"],q:8,need:7,n:"Ithilien",d:"Zielone lasy u stóp Gór Cienia. Na drodze czają się strażnicy Gondoru, a przed hobbitami wije się ścieżka do Cirith Ungol.",c:[3,5],x:748,y:476},
   {k:"mordor",lb:[0,-28,"middle"],n:"Mordor",d:"Ostatnie kroki są najcięższe. Góra Przeznaczenia dymi, a Oko szuka Powiernika Pierścienia.",c:[5,4],x:836,y:466,q:10,need:9}
  ];
  const KEY="wrme",BEST="wrmebest",LIVES=3;
@@ -3130,12 +3130,19 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
   T("ERIADOR",330,130,{s:20,o:.5});T("RHOVANION",860,150,{s:17,o:.5});T("MORDOR",935,500,{s:17,c:"#f3dcc0",o:.9,k:"#2a1610"});
   T("ANDUIN",624,290,{r:-82,s:11,c:"#3f6f86"});T("Brandywina",258,326,{r:-62,s:10,c:"#3f6f86"});T("Isena",352,528,{r:-22,s:10,c:"#3f6f86"});
   T("Fangorn",608,428,{s:10,o:.95});T("Isengard",510,466,{s:10.5,o:.95});T("Wichrowy Czub",366,198,{s:10,o:.9});
-  T("Samotna Góra",840,84,{s:10.5,o:.9});T("Morze Rhûn",932,304,{s:10,c:"#3f6f86"});T("Martwe Bagna",722,364,{s:10,o:.9});
-  T("Emyn Muil",642,388,{s:9.5,o:.85});T("Ithilien",748,616,{s:10,o:.85});
+  T("Samotna Góra",840,84,{s:10.5,o:.9});T("Morze Rhûn",932,304,{s:10,c:"#3f6f86"});
+  
   T("Barad-dûr",900,462,{s:10,c:"#f3dcc0",o:.95,k:"#2a1610"});T("Góra Przeznaczenia",836,508,{s:10,c:"#f3dcc0",o:.95,k:"#2a1610"});
   T("Góry Błękitne",138,330,{r:-86,s:10});T("BELEGAER",190,596,{s:14,c:"#3f6f86"});T("Zatoka Lune",44,214,{s:9,c:"#3f6f86"});s+=`<circle cx="114" cy="206" r="3" fill="#f7f3e8" stroke="#3a4a50" stroke-width="1.2"/>`;T("Szare Przystanie",118,188,{s:9,o:.9});T("Zatoka Belfalas",520,622,{s:11,c:"#3f6f86"});
   
   T("Góry Popielne",880,384,{s:10});T("Góry Cienia",792,568,{r:-88,s:10,c:"#f3dcc0",o:.95,k:"#2a1610"});T("Nurn",905,590,{s:10,c:"#f3dcc0",o:.95,k:"#2a1610"});T("Góry Szare",590,72,{s:10});T("Żelazne Wzgórza",930,108,{s:9.5});T("ENEDWAITH",330,470,{s:14,o:.5});T("Gwathló",300,372,{r:-50,s:9.5,c:"#3f6f86"});
+  const town=(x,y,c)=>s+=`<circle cx="${x}" cy="${y}" r="4.2" fill="${c||"#f7f1e2"}" stroke="#3a2a18" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.4" fill="#3a2a18"/>`;
+  town(572,504);town(488,500);town(704,518,"#fff");town(728,516,"#cbbfa8");
+  T("Edoras",572,492,{s:9.5});T("Helmowy Jar",478,488,{s:9.5});T("Minas Tirith",680,500,{s:9.5});
+  T("ROHAN",560,462,{s:16,o:.5});T("GONDOR",650,588,{s:16,o:.5});
+  s+=`<path d="M771 408 v-12 l3 -3 l3 3 v12z M783 408 v-12 l3 -3 l3 3 v12z M775 408 h8 v-7 h-8z" fill="#1b1410" stroke="#000" stroke-width=".6"/>`;T("Czarna Brama",752,424,{s:9,o:.95});
+  tw(772,530,13,"#4d6e62");T("Minas Morgul",742,548,{s:8.5,o:.95});
+  s+=`<ellipse cx="196" cy="130" rx="15" ry="7" fill="url(#mesea)" stroke="#5f7f86" stroke-width="1"/>`;T("Evendim",196,150,{s:9,c:"#3f6f86"});
   /* róża wiatrów */
   s+=`<g transform="translate(84 520)" opacity=".75"><circle r="26" fill="none" stroke="#6a5030" stroke-width="1"/><circle r="20" fill="none" stroke="#6a5030" stroke-width=".6"/><path d="M0 -32 L5 -5 L0 0 L-5 -5Z M0 32 L5 5 L0 0 L-5 5Z M-32 0 L-5 5 L0 0 L-5 -5Z M32 0 L5 5 L0 0 L5 -5Z" fill="#6a5030"/><path d="M0 -32 L5 -5 L0 0Z M0 32 L-5 5 L0 0Z M-32 0 L-5 -5 L0 0Z M32 0 L5 5 L0 0Z" fill="#c9a86a"/><text y="-36" class="mel2" style="font-size:11px;opacity:1">N</text></g>`;
   s+=`<rect x="8" y="8" width="984" height="624" rx="13" fill="none" stroke="#7a5a2e" stroke-width="1.4" opacity=".6"/><rect x="13" y="13" width="974" height="614" rx="10" fill="none" stroke="#7a5a2e" stroke-width=".6" opacity=".5"/>`;
@@ -3150,7 +3157,7 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
  function render(view){if(!el)return;el.className=view=="play"?"play":"";
   if(view=="play"){el.innerHTML=bar()+`<div class="mehud"><b>${MES[S.st].n}</b><span>pytanie ${R.i+1} z ${nq(MES[S.st])} · dobre: ${R.ok}</span></div>`;wire();return}
   const b=best();let side;
-  if(!S){side=`<h3>Wyprawa przez Śródziemie</h3><p>Poprowadź Powiernika Pierścienia z Shire aż do Góry Przeznaczenia. Na każdym z 9 etapów odpowiadasz na trudne pytania o świat Tolkiena – z „Hobbita”, „Władcy Pierścieni”, Dodatków i „Silmarillionu”.</p><ul class="meru"><li>Shire, Bree, Rivendell: 7 pytań, trzeba trafić 5.</li><li>Moria, Lórien, Rohan: 7 pytań, trzeba trafić 6.</li><li>Helmowy Jar, Gondor: 8 pytań, trzeba trafić 7.</li><li>Mordor: 10 pytań, wolno pomylić się tylko raz.</li><li>Na każdą odpowiedź masz najwyżej 20 sekund.</li><li>Nieudany etap kosztuje jedno <b>serce siły drużyny</b> – masz trzy. Gdy stracisz wszystkie, wyprawa zaczyna się od nowa.</li><li>Gwiazdki: 3 za bezbłędny etap, 2 za jeden błąd, 1 za zaliczenie z większą liczbą błędów.</li></ul>${b?`<p class="mut">Najlepszy wynik: ${b.done?"🏆 ukończona wyprawa, ":""}★ ${b.stars}/27</p>`:""}<button class="b big" id="mego">Rozpocznij wyprawę</button>`}
+  if(!S){side=`<h3>Wyprawa przez Śródziemie</h3><p>Poprowadź Powiernika Pierścienia z Shire aż do Góry Przeznaczenia. Na każdym z 9 etapów odpowiadasz na trudne pytania o świat Tolkiena – z „Hobbita”, „Władcy Pierścieni”, Dodatków i „Silmarillionu”.</p><ul class="meru"><li>Shire, Bree, Rivendell: 7 pytań, trzeba trafić 5.</li><li>Moria, Lórien, Emyn Muil: 7 pytań, trzeba trafić 6.</li><li>Martwe Bagna, Ithilien: 8 pytań, trzeba trafić 7.</li><li>Mordor: 10 pytań, wolno pomylić się tylko raz.</li><li>Na każdą odpowiedź masz najwyżej 20 sekund.</li><li>Nieudany etap kosztuje jedno <b>serce siły drużyny</b> – masz trzy. Gdy stracisz wszystkie, wyprawa zaczyna się od nowa.</li><li>Gwiazdki: 3 za bezbłędny etap, 2 za jeden błąd, 1 za zaliczenie z większą liczbą błędów.</li></ul>${b?`<p class="mut">Najlepszy wynik: ${b.done?"🏆 ukończona wyprawa, ":""}★ ${b.stars}/27</p>`:""}<button class="b big" id="mego">Rozpocznij wyprawę</button>`}
   else{const g=MES[S.st];side=`<p class="mut" style="margin:0">Etap ${S.st+1} z 9</p><h3>${g.n}</h3><p>${g.d}</p><p class="mut">Pytania: ${g.c.map(c=>MEC[c][0]).join(", ")}<br>${nq(g)} pytań · do zaliczenia: ${need(g)}</p><button class="b big" id="mego">Wyrusz: ${g.n}</button><button class="lnk" id="menew">Zacznij wyprawę od nowa</button>${b?`<p class="mut" style="font-size:12px">Najlepszy wynik: ${b.done?"🏆 ukończona, ":""}★ ${b.stars}/27</p>`:""}`}
   el.innerHTML=bar()+`<div class="mebody"><div class="mewrap">${mapSVG()}</div><div class="meside">${side}</div></div>`;wire();
   el.querySelector("#mego").onclick=()=>{if(!S){S=fresh();sv(S)}stage()};
