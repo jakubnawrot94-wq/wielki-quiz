@@ -1,13 +1,13 @@
 {
-  "version": "3.2.2",
-  "note": "Nowa, szczegółowa mapa Śródziemia w trybie Wyprawa",
+  "version": "3.2.3",
+  "note": "Mapa Śródziemia: poprawione wybrzeże, Góry Błękitne na lądzie, Szare Przystanie",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "7681382399fc4b0475f36e08f91d5e1c5269d4f9181938c5cf03dad6a0c4ae95",
+    "index.html": "91b85996167b5a18de294fc7e00f5774f151fc7a3a90710e4f87a54de69791fa",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

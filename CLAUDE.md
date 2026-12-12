@@ -22,7 +22,7 @@ Właściciel: Jakub. Komunikacja po polsku.
 do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Stan projektu (notatka robocza, 12.12.2026)
-- Gra: wersja 3.2.2 – 12 600 pytań (6 × 2100), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
+- Gra: wersja 3.2.3 – 12 600 pytań (6 × 2100), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
   pytania `MEQ`, etapy `MES`), 72 flagi, zgłaszanie błędnych pytań, łączenie graczy w statystykach.
 - Nowe pytania dodawane są blokiem `const ADDQ=[...]` tuż przed linią `Q.forEach(...hk(...))`.
 - Testy Playwright: /home/claude/work (qn, kb, endt, fitst, rt4, hdr3t, svdel, thc, mus, me/t2.py, rp/t.py, rp/mg.py);
