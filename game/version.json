@@ -1,13 +1,13 @@
 {
-  "version": "3.4.0",
-  "note": "Wyprawa: 300 nowych trudnych pytań o Śródziemie (razem 569)",
+  "version": "3.4.1",
+  "note": "Usunięty podpis pod przyciskiem Wyprawy",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "366104179017a9329303727da2cb52b3064599583ccccf31d6eccbcb0f3a776b",
+    "index.html": "a6bc4f5dab010c2f745a01b860bd43a0bcee7f311fce3c78ec024ef1c2b143d0",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
