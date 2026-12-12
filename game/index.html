@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.5.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.6.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2778,7 +2778,7 @@ body:not(.ingame) #scn{display:block}body:not(.ingame) #introbg{display:none!imp
   const ing=document.body.classList.contains("ingame");p.classList.toggle("start",!ing);
   if(!p.querySelector(".sndrow")){const sl=(on)=>on?"Wł.":"Wył.";
    p.insertAdjacentHTML("beforeend",`<b class="sndh">Dźwięki gry</b><div class="mvl sndrow"><button class="tg" id="sndt"></button><input type="range" id="vol2" min="0" max="100" step="5" aria-label="Głośność dźwięków"><span id="vol2v"></span></div>`);
-   const mv=p.querySelector(".mvl:not(.sndrow)");if(mv){mv.insertAdjacentHTML("afterbegin",`<button class="tg" id="must"></button>`);p.appendChild(mv.previousElementSibling);p.appendChild(mv)}
+   const mv=p.querySelector(".mvl:not(.sndrow)");if(mv){mv.insertAdjacentHTML("afterbegin",`<button class="tg" id="must"></button>`);p.appendChild(mv.previousElementSibling);p.appendChild(mv)}try{window.ttsRow&&ttsRow(p)}catch(e){}
    const sync=()=>{const s=$("sndt"),m=$("must"),v=$("vol2");if(s){s.textContent=sl(SND);s.classList.toggle("off",!SND)}if(v){v.value=VOL;$("vol2v").textContent=VOL+"%"}if(m){m.textContent=sl(MUSIC.on);m.classList.toggle("off",!MUSIC.on)}};
    $("sndt").onclick=()=>{$("snd").click();sync()};
    $("vol2").oninput=e=>{const v=$("vol");v.value=e.target.value;v.dispatchEvent(new Event("input"));sync()};
@@ -3194,6 +3194,32 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
 })();
 </script>
 
+<script>
+/* ===== Lektor pytań (synteza mowy przeglądarki / Windows) ===== */
+(function(){
+ const S=window.speechSynthesis;let on=false;try{on=localStorage.getItem("wrtts")==="1"}catch(e){}
+ let voice=null,warned=false;
+ function pickVoice(){if(!S)return;const v=S.getVoices()||[];voice=v.find(x=>/^pl(-|_|$)/i.test(x.lang)&&/natural|online/i.test(x.name))||v.find(x=>/^pl(-|_|$)/i.test(x.lang))||null}
+ if(S){pickVoice();try{S.addEventListener("voiceschanged",pickVoice)}catch(e){S.onvoiceschanged=pickVoice}}
+ function stop(){try{if(S)S.cancel()}catch(e){}}
+ function say(t){if(!S||!t)return;stop();const u=new SpeechSynthesisUtterance(t);u.lang="pl-PL";if(voice)u.voice=voice;u.rate=1;u.volume=Math.max(.2,Math.min(1,(typeof VOL=="number"?VOL:60)/60));try{if(typeof MUSIC!="undefined"&&MUSIC.duck)MUSIC.duck("win")}catch(e){}S.speak(u)}
+ function read(o){if(!on||!o||!o.isConnected)return;const qt=o.querySelector(".qt");if(!qt)return;
+  const q=qt.textContent.replace(/\s+/g," ").trim();const opts=[...o.querySelectorAll(".o")].map((b,i)=>{const c=b.cloneNode(true);const l=c.querySelector(".lt");if(l)l.remove();return "ABCD"[i]+": "+c.textContent.replace(/\s+/g," ").trim()+"."});
+  say(q+(/[.?!:]$/.test(q)?" ":". ")+opts.join(" "))}
+ const _qs=qShow;qShow=function(){const o=_qs.apply(this,arguments);stop();setTimeout(()=>read(o),350);return o};
+ const _cq=closeQ;closeQ=function(){stop();return _cq.apply(this,arguments)};
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#qov .o"))stop()},true);
+ document.addEventListener("keydown",e=>{const t=e.target;if(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA"))return;if(/^[abcd1-4]$/i.test(e.key)&&document.getElementById("qov"))stop()},true);
+ window.ttsRow=function(p){if(p.querySelector(".ttsrow"))return;
+  p.insertAdjacentHTML("beforeend",`<b class="sndh">Lektor pytań</b><div class="mvl ttsrow"><button class="tg" id="ttst"></button><span style="font-size:13px;opacity:.8;flex:1">czyta na głos pytanie i odpowiedzi</span><button class="tg" id="ttsp" title="Posłuchaj próbki">▶</button></div>`);
+  const t=p.querySelector("#ttst"),pr=p.querySelector("#ttsp");
+  const sync=()=>{t.textContent=on?"Wł.":"Wył.";t.classList.toggle("off",!on);pr.style.display=on?"":"none"};
+  t.onclick=()=>{if(!S){toast("Ta przeglądarka nie obsługuje czytania na głos.");return}on=!on;try{localStorage.setItem("wrtts",on?"1":"0")}catch(e){}sync();
+   if(on){pickVoice();if(!voice&&!warned){warned=true;toast("W systemie nie ma polskiego głosu – lektor może mówić z obcym akcentem.")}say("Lektor włączony.")}else{stop();toast("Lektor wyłączony")}};
+  pr.onclick=()=>say("Które jezioro jest najgłębsze na świecie? A: Bajkał. B: Tanganika. C: Wiktorii. D: Górne.");sync()};
+ const sp=document.getElementById("setp");if(sp&&sp.querySelector(".sndrow"))ttsRow(sp);
+})();
+</script>
 <style>
 #chb{position:fixed;right:14px;bottom:14px;z-index:70;width:52px;height:52px;border-radius:50%;border:none;background:#2f7fd8;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;display:none}
 #chb.on{display:block}#chb i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e11d48;color:#fff;font:700 12px/20px sans-serif;font-style:normal;display:none}#chb i.on{display:block}
