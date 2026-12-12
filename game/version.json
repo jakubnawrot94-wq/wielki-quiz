@@ -1,13 +1,13 @@
 {
-  "version": "3.2.1",
-  "note": "Muzyka startuje od razu po otwarciu gry (lub przy pierwszym kliknięciu w przeglądarce)",
+  "version": "3.2.2",
+  "note": "Nowa, szczegółowa mapa Śródziemia w trybie Wyprawa",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "bf09a11fa9f28e0d82d58b6deec4bcb5a96f92a8c17378e6deceab1407003239",
+    "index.html": "7681382399fc4b0475f36e08f91d5e1c5269d4f9181938c5cf03dad6a0c4ae95",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
