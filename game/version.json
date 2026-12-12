@@ -1,13 +1,13 @@
 {
-  "version": "3.4.1",
-  "note": "Usunięty podpis pod przyciskiem Wyprawy",
+  "version": "3.5.0",
+  "note": "Czat dla graczy w grze online",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "a6bc4f5dab010c2f745a01b860bd43a0bcee7f311fce3c78ec024ef1c2b143d0",
+    "index.html": "31de7262d66463a87ec0d6df5cb42f91fe9504f9f6d4dd0d9ee4756d982e06d7",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
