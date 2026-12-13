@@ -1,13 +1,13 @@
 {
-  "version": "3.8.0",
-  "note": "Lektor głosem Claude (w Claude), wysyłanie zgłoszeń pytań do Claude przez GitHub",
+  "version": "3.9.0",
+  "note": "600 nowych pytań (po 100 w każdej kategorii) i 300 nowych pytań do Wyprawy przez Śródziemie",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "2f59e4888276e04fbf10d63b8cc4bb630f9748fd3725be54b906a8ce99ef1fcb",
+    "index.html": "4dcf198a75848e8b0308f8689a5075324eb59a26451236a98108cec0f6f34d67",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
