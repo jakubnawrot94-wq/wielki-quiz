@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.7.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.8.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1364,19 +1364,26 @@ const w=$("rpw");try{w.focus()}catch(e){}w.onkeydown=e=>{e.stopPropagation();if(
 $("rps").onclick=()=>report(c,q,w.value.trim());$("rpc").onclick=()=>{o.innerHTML="";b.disabled=false}}
 function rpLoad(){try{return JSON.parse(localStorage.getItem("wrrep")||"[]")||[]}catch(e){return[]}}
 function rpSaveL(L){try{localStorage.setItem("wrrep",JSON.stringify(L.slice(-200)))}catch(e){}}
+const RP_REPO="https://github.com/jakubnawrot94-wq/wielki-quiz/issues/new";
+function rpIssue(L){const ver=(document.querySelector('meta[name="wq-version"]')||{}).content||"";let n=L.length,url="";
+ while(n>0){const part=L.slice(0,n),title=`Zgłoszenia pytań (${part.length}) – gra ${ver}`,body="Zgłoszone pytania z Wielkiego Quizu:\n\n"+rpText(part)+"\n\n— wysłane z gry, wersja "+ver;
+  url=RP_REPO+"?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);if(url.length<7800)break;n--}
+ return {url,n}}
+function rpSend(L){const {url,n}=rpIssue(L);if(!n)return 0;try{window.open(url,"_blank")}catch(e){return 0}const t=Date.now();L.slice(0,n).forEach(r=>r.sent=t);return n}
 function rpText(L){return L.map((r,i)=>{const q=r.q||[];return `${i+1}. [${r.catName||""}] ${q[0]||""}${r.img?" ("+r.img+")":""}\n   ✓ ${q[1]||""} | ✗ ${q.slice(2,5).join(" | ")}`+(r.why?`\n   Uwaga gracza: ${r.why}`:"")+(r.verdict?`\n   Claude: ${r.verdict}${r.note?" – "+r.note:""}`:"")+(r.fixed?`\n   Poprawione na: ${r.fixed[0]} → ${r.fixed[1]}`:"")}).join("\n\n")}
 window.reportList=async function(){let m=document.querySelector('#pod[data-rl]');if(m)m.remove();m=document.createElement("div");m.id="pod";m.dataset.rl=1;
  const close=()=>{m.remove();removeEventListener("keydown",ek)},ek=e=>{if(e.key=="Escape")close()};
- let L=rpLoad();
+ let L=rpLoad(),INCL=false;try{INCL=!!(await claude.use("db"))}catch(e){}if(!m.isConnected&&document.querySelector('#pod[data-rl]'))return;
  const VD={ok:["✓ Claude: poprawne","ok"],error:["✎ Claude: błąd","er"],unclear:["? Claude: niepewne","un"]};
  const render=()=>{L.sort((a,b)=>(b.t||0)-(a.t||0));
-  const items=L.length?L.map((r,i)=>{const q=r.q||[],v=VD[r.verdict];return `<div class="rpi" style="--cc:${(CATS[r.cat]||CATS[0])[1]}"><div class="rph"><b>${esc(r.catName||"")}</b><span class="mut">${new Date(r.t||0).toLocaleDateString("pl-PL")}</span>${v?`<span class="rpv ${v[1]}">${v[0]}</span>`:`<span class="rpv">do sprawdzenia</span>`}<button class="lnk" data-d="${i}" title="Usuń z listy">✕</button></div><p class="rpq">${esc(q[0]||"")}</p><p class="rpa"><span class="ok">✓ ${esc(q[1]||"")}</span> · ${q.slice(2,5).map(esc).join(" · ")}</p>${r.why?`<p class="rpn">💬 ${esc(r.why)}</p>`:""}${r.note?`<p class="rpn">🤖 ${esc(r.note)}</p>`:""}${r.fixed?`<p class="rpn">✎ Poprawione na: ${esc(r.fixed[0])} → <b>${esc(r.fixed[1])}</b></p>`:""}</div>`}).join(""):`<p style="margin:18px 0">Brak zgłoszeń. Po odpowiedzi na pytanie kliknij <b>⚑ Zgłoś błąd w pytaniu</b>, a trafi ono tutaj.</p>`;
-  m.innerHTML=`<div class="pc sum rpl"><h2>⚑ Zgłoszone pytania</h2><p class="mut">${L.length?`${L.length} ${L.length==1?"zgłoszenie":L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20)?"zgłoszenia":"zgłoszeń"}. Skopiuj listę i wklej ją w rozmowie z Claude, żeby poprawić pytania w grze na stałe.`:""}</p><div class="rpw">${items}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="rlx">Zamknij</button>${L.length?`<button class="b" id="rlc">📋 Kopiuj listę</button><button class="lnk" id="rlr">Wyczyść listę</button>`:""}</div><p class="mut" id="rlm" style="font-size:13px;min-height:1em"></p></div>`;
+  const items=L.length?L.map((r,i)=>{const q=r.q||[],v=VD[r.verdict];return `<div class="rpi" style="--cc:${(CATS[r.cat]||CATS[0])[1]}"><div class="rph"><b>${esc(r.catName||"")}</b><span class="mut">${new Date(r.t||0).toLocaleDateString("pl-PL")}</span>${v?`<span class="rpv ${v[1]}">${v[0]}</span>`:`<span class="rpv">do sprawdzenia</span>`}${r.sent?`<span class="rpv ok" title="Wysłane do Claude">📨 wysłane</span>`:""}<button class="lnk" data-d="${i}" title="Usuń z listy">✕</button></div><p class="rpq">${esc(q[0]||"")}</p><p class="rpa"><span class="ok">✓ ${esc(q[1]||"")}</span> · ${q.slice(2,5).map(esc).join(" · ")}</p>${r.why?`<p class="rpn">💬 ${esc(r.why)}</p>`:""}${r.note?`<p class="rpn">🤖 ${esc(r.note)}</p>`:""}${r.fixed?`<p class="rpn">✎ Poprawione na: ${esc(r.fixed[0])} → <b>${esc(r.fixed[1])}</b></p>`:""}</div>`}).join(""):`<p style="margin:18px 0">Brak zgłoszeń. Po odpowiedzi na pytanie kliknij <b>⚑ Zgłoś błąd w pytaniu</b>, a trafi ono tutaj.</p>`;
+  m.innerHTML=`<div class="pc sum rpl"><h2>⚑ Zgłoszone pytania</h2><p class="mut">${L.length?`${L.length} ${L.length==1?"zgłoszenie":L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20)?"zgłoszenia":"zgłoszeń"}. ${INCL?"Zgłoszenia z tej wersji gry trafiają do Claude automatycznie.":"Kliknij <b>📨 Wyślij do Claude</b> – otworzy się strona zgłoszenia na GitHubie (potrzebne konto GitHub), wystarczy kliknąć „Create”. Możesz też skopiować listę i wkleić ją w rozmowie z Claude."}`:""}</p><div class="rpw">${items}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="rlx">Zamknij</button>${L.length?`${INCL?"":`<button class="b" id="rls">📨 Wyślij do Claude${L.filter(r=>!r.sent).length?` (${L.filter(r=>!r.sent).length})`:""}</button>`}<button class="b" id="rlc">📋 Kopiuj listę</button><button class="lnk" id="rlr">Wyczyść listę</button>`:""}</div><p class="mut" id="rlm" style="font-size:13px;min-height:1em"></p></div>`;
   m.querySelector("#rlx").onclick=close;
   m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{L.splice(+b.dataset.d,1);rpSaveL(L);render()});
   const cp=m.querySelector("#rlc");if(cp)cp.onclick=async()=>{const t="Zgłoszone pytania z Wielkiego Quizu:\n\n"+rpText(L);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
    if(!ok){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
    m.querySelector("#rlm").textContent=ok?"Skopiowano – wklej to w rozmowie z Claude.":"Nie udało się skopiować automatycznie.";if(!ok){const ta=document.createElement("textarea");ta.value=t;ta.readOnly=true;ta.className="rpt";m.querySelector("#rlm").after(ta);ta.select()}};
+  const sb=m.querySelector("#rls");if(sb)sb.onclick=()=>{const U=L.filter(r=>!r.sent),T=U.length?U:L;const n=rpSend(T);if(n){rpSaveL(L);render();m.querySelector("#rlm").textContent=`Otworzono zgłoszenie z ${n} ${n==1?"pytaniem":"pytaniami"} – zatwierdź je na stronie GitHuba.`+(n<T.length?" Reszta się nie zmieściła – kliknij jeszcze raz.":"")}else m.querySelector("#rlm").textContent="Nie udało się otworzyć strony – użyj „Kopiuj listę”."};
   const rr=m.querySelector("#rlr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}L=[];rpSaveL(L);render()}};
  render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()};
  try{const db=await claude.use("db");if(db&&m.isConnected){const sn=await db.collection("reports").get();let add=0;sn.docs.forEach(d=>{const r=d.data();if(r&&Array.isArray(r.q)&&!L.some(x=>x.k===r.k&&Math.abs((x.t||0)-(r.t||0))<5000)){L.push(r);add++}});if(add&&m.isConnected){rpSaveL(L);render()}}}catch(e){}};
@@ -1401,7 +1408,8 @@ try{const F=JSON.parse(localStorage.getItem("wrfix")||"[]").filter(x=>x.k!==f.k)
 if(db)try{await db.doc("fixes/"+q.k).set(f)}catch(e){}}}
 if(db)try{await db.doc("reports/"+q.k+"_"+Date.now().toString(36)).set(rep)}catch(e){}
 o.textContent="";const add=t=>{const e=document.createElement("p");e.textContent=t;o.appendChild(e)};
-if(!v)add(sm?"Nie udało się teraz sprawdzić pytania – zgłoszenie zapisane do ręcznej weryfikacji.":"Automatyczne sprawdzanie działa, gdy grę otwierasz w Claude. Zgłoszenie zapisane do ręcznej weryfikacji.");
+if(!v)add(sm?"Nie udało się teraz sprawdzić pytania – zgłoszenie zapisane do ręcznej weryfikacji.":"Zgłoszenie zapisane na liście zgłoszeń.");
+if(!db){const s=document.createElement("button");s.className="lnk";s.textContent="📨 Wyślij od razu do Claude";s.onclick=()=>{const L=rpLoad(),me=L.filter(x=>x.k===rep.k&&x.t===rep.t);if(me.length&&rpSend(me)){rpSaveL(L);s.disabled=true;s.textContent="📨 Otworzono stronę zgłoszenia – kliknij tam „Create”"}};o.appendChild(s)}
 else if(v.verdict=="ok")add("✓ Claude sprawdził pytanie i uznał je za poprawne. "+rep.note);
 else if(applied)add("✎ Claude znalazł błąd i poprawił pytanie w grze. "+rep.note+" Poprawna odpowiedź: "+rep.fixed[1]+".");
 else add("? "+(rep.note||"Claude nie jest pewien.")+" Zgłoszenie zapisane do ręcznej weryfikacji.")}
@@ -3198,11 +3206,12 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
 /* ===== Lektor pytań (synteza mowy przeglądarki / Windows) ===== */
 (function(){
  const S=window.speechSynthesis;let on=false;try{on=localStorage.getItem("wrtts")==="1"}catch(e){}
- let voice=null,warned=false;
+ let voice=null,warned=false,CT=null;(async()=>{try{CT=await claude.use("tts")}catch(e){CT=null}})();
  function pickVoice(){if(!S)return;const v=S.getVoices()||[];voice=v.find(x=>/^pl(-|_|$)/i.test(x.lang)&&/natural|online/i.test(x.name))||v.find(x=>/^pl(-|_|$)/i.test(x.lang))||null}
  if(S){pickVoice();try{S.addEventListener("voiceschanged",pickVoice)}catch(e){S.onvoiceschanged=pickVoice}}
- function stop(){try{if(S)S.cancel()}catch(e){}}
- function say(t){if(!S||!t)return;stop();const u=new SpeechSynthesisUtterance(t);u.lang="pl-PL";if(voice)u.voice=voice;u.rate=1;u.volume=Math.max(.2,Math.min(1,(typeof VOL=="number"?VOL:60)/60));try{if(typeof MUSIC!="undefined"&&MUSIC.duck)MUSIC.duck("win")}catch(e){}S.speak(u)}
+ function stop(){try{if(CT)CT.stop()}catch(e){}try{if(S)S.cancel()}catch(e){}}
+ function say(t){if(!t)return;if(CT){stop();try{if(typeof MUSIC!="undefined"&&MUSIC.duck)MUSIC.duck("win")}catch(e){}CT.speak(t,{language:"pl"}).catch(e=>{const c=e&&e.code;if(c=="not_granted"||c=="unavailable")CT=null;if(c&&!/stop|replac|interrupt|cancel/.test(c))sys(t)});return}sys(t)}
+ function sys(t){if(!S||!t)return;stop();const u=new SpeechSynthesisUtterance(t);u.lang="pl-PL";if(voice)u.voice=voice;u.rate=1;u.volume=Math.max(.2,Math.min(1,(typeof VOL=="number"?VOL:60)/60));try{if(typeof MUSIC!="undefined"&&MUSIC.duck)MUSIC.duck("win")}catch(e){}S.speak(u)}
  function read(o){if(!on||!o||!o.isConnected)return;const qt=o.querySelector(".qt");if(!qt)return;
   const q=qt.textContent.replace(/\s+/g," ").trim();const opts=[...o.querySelectorAll(".o")].map((b,i)=>{const c=b.cloneNode(true);const l=c.querySelector(".lt");if(l)l.remove();return "ABCD"[i]+": "+c.textContent.replace(/\s+/g," ").trim()+"."});
   say(q+(/[.?!:]$/.test(q)?" ":". ")+opts.join(" "))}
@@ -3211,11 +3220,11 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#qov .o"))stop()},true);
  document.addEventListener("keydown",e=>{const t=e.target;if(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA"))return;if(/^[abcd1-4]$/i.test(e.key)&&document.getElementById("qov"))stop()},true);
  window.ttsRow=function(p){if(p.querySelector(".ttsrow"))return;
-  p.insertAdjacentHTML("beforeend",`<b class="sndh">Lektor pytań</b><div class="mvl ttsrow"><button class="tg" id="ttst"></button><span style="font-size:13px;opacity:.8;flex:1">czyta na głos pytanie i odpowiedzi</span><button class="tg" id="ttsp" title="Posłuchaj próbki">▶</button></div>`);
+  p.insertAdjacentHTML("beforeend",`<b class="sndh">Lektor pytań</b><div class="mvl ttsrow"><button class="tg" id="ttst"></button><span style="font-size:13px;opacity:.8;flex:1" id="ttsd">czyta na głos pytanie i odpowiedzi</span><button class="tg" id="ttsp" title="Posłuchaj próbki">▶</button></div>`);
   const t=p.querySelector("#ttst"),pr=p.querySelector("#ttsp");
-  const sync=()=>{t.textContent=on?"Wł.":"Wył.";t.classList.toggle("off",!on);pr.style.display=on?"":"none"};
-  t.onclick=()=>{if(!S){toast("Ta przeglądarka nie obsługuje czytania na głos.");return}on=!on;try{localStorage.setItem("wrtts",on?"1":"0")}catch(e){}sync();
-   if(on){pickVoice();if(!voice&&!warned){warned=true;toast("W systemie nie ma polskiego głosu – lektor może mówić z obcym akcentem.")}say("Lektor włączony.")}else{stop();toast("Lektor wyłączony")}};
+  const sync=()=>{const d=p.querySelector("#ttsd");if(d)d.textContent="czyta na głos pytanie i odpowiedzi"+(CT?" – głos Claude":"");t.textContent=on?"Wł.":"Wył.";t.classList.toggle("off",!on);pr.style.display=on?"":"none"};
+  t.onclick=()=>{if(!S&&!CT){toast("Ta przeglądarka nie obsługuje czytania na głos.");return}on=!on;try{localStorage.setItem("wrtts",on?"1":"0")}catch(e){}sync();
+   if(on){pickVoice();if(!CT&&!voice&&!warned){warned=true;toast("W systemie nie ma polskiego głosu – lektor może mówić z obcym akcentem.")}say("Lektor włączony.")}else{stop();toast("Lektor wyłączony")}};
   pr.onclick=()=>say("Które jezioro jest najgłębsze na świecie? A: Bajkał. B: Tanganika. C: Wiktorii. D: Górne.");sync()};
  const sp=document.getElementById("setp");if(sp&&sp.querySelector(".sndrow"))ttsRow(sp);
 })();

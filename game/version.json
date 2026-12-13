@@ -1,13 +1,13 @@
 {
-  "version": "3.7.1",
-  "note": "Przegląd pytań – ostatnie 3 zamiany duplikatów w Sporcie",
+  "version": "3.8.0",
+  "note": "Lektor głosem Claude (w Claude), wysyłanie zgłoszeń pytań do Claude przez GitHub",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "bff1040c2d484ebb64908d8e047754e05b993fd492507af9b1847fa57e993348",
+    "index.html": "2f59e4888276e04fbf10d63b8cc4bb630f9748fd3725be54b906a8ce99ef1fcb",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
