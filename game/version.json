@@ -1,13 +1,13 @@
 {
-  "version": "3.6.0",
-  "note": "Lektor pytań (włączany w Ustawieniach)",
+  "version": "3.6.1",
+  "note": "Poprawione pytania tenisowe (Wielki Szlem) – odpowiedzi tylko tej samej płci",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "9e018aacc0288c5d52698ceecc7963507ab883eb281e6c6fe15dab8cf3e3cbc1",
+    "index.html": "55ff2c6b892bbba4368d3b9a25eb14f883cc55df050eea0f48624639a5326dba",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
