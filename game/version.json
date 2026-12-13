@@ -1,13 +1,13 @@
 {
-  "version": "3.11.0",
-  "note": "Profile graczy Kuba i Mikołaj – dołączanie jednym kliknięciem",
+  "version": "3.11.1",
+  "note": "Przycisk Wyprawy: „Wyrusz do …”",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "a9523899380495fe1f2b54715b78a92ff5f631846cdd1935f1b131ff85e30116",
+    "index.html": "2dbffc291fb70ea1d6a95dc44c3d7afab875d7a71146698c03d8a9d547591725",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
