@@ -1,13 +1,13 @@
 {
-  "version": "3.9.0",
-  "note": "600 nowych pytań (po 100 w każdej kategorii) i 300 nowych pytań do Wyprawy przez Śródziemie",
+  "version": "3.9.1",
+  "note": "131 nowych pytań do Wyprawy przez Śródziemie (razem 1000)",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "4dcf198a75848e8b0308f8689a5075324eb59a26451236a98108cec0f6f34d67",
+    "index.html": "d31811672f1800e7cb4f73114ff0019811d07925d5ddcb6dab5f876bc5162f0d",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

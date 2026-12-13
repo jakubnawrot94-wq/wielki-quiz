@@ -22,8 +22,8 @@ Właściciel: Jakub. Komunikacja po polsku.
 do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Stan projektu (notatka robocza, 12.12.2026)
-- Gra: wersja 3.9.0 – 13 200 pytań (6 × 2200), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
-  pytania `MEQ` – 869 szt., etapy `MES`: Shire, Bree, Rivendell, Moria, Lórien, Emyn Muil, Martwe Bagna, Ithilien, Mordor), 72 flagi, zgłaszanie błędnych pytań (w Claude: db `reports`; w aplikacji: przycisk „Wyślij do Claude” otwiera issue na GitHubie – czytaj `gh api repos/jakubnawrot94-wq/wielki-quiz/issues`), łączenie graczy w statystykach, czat w grze online (kolekcja `rooms/KOD/chat`, skrypt „Czat w grze online” przed </body>), lektor pytań (w Claude: capability tts, poza Claude: speechSynthesis; `wrtts`, przełącznik w panelu Ustawienia).
+- Gra: wersja 3.9.1 – 13 200 pytań (6 × 2200), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
+  pytania `MEQ` – 1000 szt., etapy `MES`: Shire, Bree, Rivendell, Moria, Lórien, Emyn Muil, Martwe Bagna, Ithilien, Mordor), 72 flagi, zgłaszanie błędnych pytań (w Claude: db `reports`; w aplikacji: przycisk „Wyślij do Claude” otwiera issue na GitHubie – czytaj `gh api repos/jakubnawrot94-wq/wielki-quiz/issues`), łączenie graczy w statystykach, czat w grze online (kolekcja `rooms/KOD/chat`, skrypt „Czat w grze online” przed </body>), lektor pytań (w Claude: capability tts, poza Claude: speechSynthesis; `wrtts`, przełącznik w panelu Ustawienia).
 - Nowe pytania dodawane są blokiem `const ADDQ=[...]` tuż przed linią `Q.forEach(...hk(...))`.
 - Testy Playwright: /home/claude/work (qn, kb, endt, fitst, rt4, hdr3t, svdel, thc, mus, me/t2.py, rp/t.py, rp/mg.py);
   przed testami `cp game/index.html /home/claude/work/game.html`.
