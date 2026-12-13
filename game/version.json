@@ -1,13 +1,13 @@
 {
-  "version": "3.10.0",
-  "note": "Nowe motywy: Emyn Muil i Martwe Bagna (także jako etapy Wyprawy)",
+  "version": "3.11.0",
+  "note": "Profile graczy Kuba i Mikołaj – dołączanie jednym kliknięciem",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "06c951b59e0897ad74b0c0baa4606a9b626a21542b69551598e74a18a52d5a66",
+    "index.html": "a9523899380495fe1f2b54715b78a92ff5f631846cdd1935f1b131ff85e30116",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
