@@ -1,13 +1,13 @@
 {
-  "version": "3.6.1",
-  "note": "Poprawione pytania tenisowe (Wielki Szlem) – odpowiedzi tylko tej samej płci",
+  "version": "3.7.0",
+  "note": "Przegląd wszystkich pytań: poprawki błędów merytorycznych i zastąpienie duplikatów",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "55ff2c6b892bbba4368d3b9a25eb14f883cc55df050eea0f48624639a5326dba",
+    "index.html": "2612955e8d1de23b208195d7bca8231ecf99d567bbfa1f9f320fadefff2a637d",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
