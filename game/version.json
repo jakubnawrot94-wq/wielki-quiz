@@ -1,13 +1,13 @@
 {
-  "version": "3.13.0",
-  "note": "Pojedynki: bilans gier we dwóch w statystykach ogólnych",
+  "version": "3.13.1",
+  "note": "Karta Pojedynki widoczna zawsze",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "842d81247bf120cfeb564d9aeb6574a83720da9840b61bec20d34548c29b24ba",
+    "index.html": "b34b6ee6ec691a86e76b2499ca487104655a4661e7aa23c9c5f13fe3f78385a4",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
