@@ -1,13 +1,13 @@
 {
-  "version": "3.12.0",
-  "note": "Wymiana 264 starych pytań o zwycięzców sprzed lat na aktualne (2024–2026)",
+  "version": "3.13.0",
+  "note": "Pojedynki: bilans gier we dwóch w statystykach ogólnych",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "4d0eab519d0cdfa4ae6a9acede9fe788e0a25d7b9e78331cb976ad04b2e36c7f",
+    "index.html": "842d81247bf120cfeb564d9aeb6574a83720da9840b61bec20d34548c29b24ba",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

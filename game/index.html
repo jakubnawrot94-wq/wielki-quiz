@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.12.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.13.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -756,6 +756,14 @@ body:not(.ingame) #sv,body:not(.ingame) #rs,body:not(.ingame) #ld{display:none!i
 .bars em{flex:1;height:9px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden;font-style:normal}
 .bars em i{display:block;height:100%;border-radius:5px}
 .bars span{width:74px;font-size:11px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.duc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.05);cursor:pointer;font:inherit;color:inherit;text-align:left}
+.duc:hover{background:rgba(0,0,0,.09)}.duh{font-weight:700}.dus{flex:1;text-align:center;font-size:15px}.dus em{font:700 20px 'Baloo 2',sans-serif;font-style:normal;margin:0 8px}.dum{font-size:12px;color:var(--mut)}
+.dub{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:6px 0 10px}
+.dub>div:first-child,.dub>div:last-child{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.dub i{width:18px;height:18px;border-radius:50%;background:var(--pc);display:block}
+.dsc{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px;min-width:120px}.dsc b{font:700 40px/1 'Baloo 2',sans-serif}.dsc span{font-size:28px;color:var(--mut)}.dsc small{width:100%;text-align:center;font-size:12px;color:var(--mut)}
+.dut td,.dut th{text-align:center!important}.dut th{font-size:12px}.dut td{font-size:15px;font-variant-numeric:tabular-nums}.dut td.bt{font-weight:700;color:#1a8a3a}.dut small{font-size:11px;color:var(--mut)}
+.duf{margin-top:6px}
 .ptab{width:100%;border-collapse:collapse;font-size:13px}
 .ptab th,.ptab td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
 .ptab th{font-size:11px;color:var(--mut);font-weight:600}.ptab td:first-child,.ptab th:first-child{text-align:left}
@@ -2238,7 +2246,7 @@ function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T
    else x.pl=(x.pl||[]).map(p=>inM(p.n)?Object.assign({},p,{n:name}):p);if(x.win&&inM(x.win))x.win=name});
   M.g=Math.max(M.g,M.f,0);M.f=Math.max(M.f,0);M.pt=Math.max(M.pt,0);
   all.forEach(k=>delete d.pl[k]);d.pl[tk]=M;
-  try{localStorage.setItem(BAK,raw)}catch(e){}saveC(d);
+  try{localStorage.setItem(BAK,raw)}catch(e){}saveC(d);if(window.duelRename)duelRename(all,name);
   try{let a=JSON.parse(localStorage.getItem("wrkp")||"[]")||[];const ci=(a.find(x=>inM(x.n))||{}).ci;a=a.filter(x=>!inM(x.n));a.unshift({n:name,ci:ci>=0?ci:-1,t:Date.now()});localStorage.setItem("wrkp",JSON.stringify(a.slice(0,30)));
    let hs=JSON.parse(localStorage.getItem("wrkphide")||"[]")||[];hs=hs.filter(x=>x!=tk).concat(all.filter(k=>k!=tk));localStorage.setItem("wrkphide",JSON.stringify(hs))}catch(e){}
   return true};
@@ -2262,7 +2270,7 @@ function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T
     const most=idx.length?idx.reduce((x,y)=>R.a[y]>R.a[x]?y:x):-1;if(most>=0)ins.push(`<div><i>🎲</i>Najczęściej losowana: <b>${CATS[most][0]}</b> <small>${R.a[most]} pytań</small></div>`);
     const rank=L.length>1?`<h3>Ranking graczy</h3><table class="ptab"><tr><th>Gracz</th><th>Partie</th><th>Wygrane</th><th>Skuteczność</th><th class="hide">Pytania</th><th class="hide">Seria</th></tr>`+L.map(([k,v])=>`<tr><td><b>${esc(v.n)}</b></td><td>${Math.max(v.g,v.f)}</td><td>${v.w}</td><td>${pct(sum(v.c),sum(v.a))}%</td><td class="hide">${sum(v.a)}</td><td class="hide">${v.b}</td></tr>`).join("")+`</table>`:"";
     const hist=d.h.length?`<h3>Ostatnie partie</h3><table class="ptab"><tr><th>Kiedy</th><th>Zwycięzca</th><th class="hide">Gracze</th><th class="hide">Czas</th></tr>`+d.h.slice(0,6).map(x=>`<tr><td>${fmtD(x.t)}${x.q?" ⚡":""}</td><td>${x.unf?`<span class="mut">⏸ niedokończona</span>`:`🏆 <b>${esc(x.win)}</b>`}</td><td class="hide">${x.pl.map(p=>`<span class="pn" style="display:inline-flex;margin-right:8px"><i style="background:${p.c}"></i>${esc(p.n)} ${p.w}/6</span>`).join("")}</td><td class="hide">${x.d?fmtDur(x.d):"–"}</td></tr>`).join("")+`</table>`:"";
-    body=`${L.length>1?tabs:""}${kp}<h3>Skuteczność w kategoriach</h3>${bars}${ins.length?`<div class="awd" style="margin-top:10px">${ins.join("")}</div>`:""}${rank}${hist}`}
+    body=`${window.duelCard?duelCard():""}${L.length>1?tabs:""}${kp}<h3>Skuteczność w kategoriach</h3>${bars}${ins.length?`<div class="awd" style="margin-top:10px">${ins.join("")}</div>`:""}${rank}${hist}`}
    if(MG){m.innerHTML=`<div class="pc sum"><h2>🔗 Połącz graczy</h2><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="mgok">Połącz</button><button class="lnk" id="mgx">Anuluj</button></div></div>`;
     m.querySelector("#mgx").onclick=()=>{MG=false;render()};
     m.querySelector("#mgok").onclick=()=>{const ks=[...m.querySelectorAll(".mgl input:checked")].map(x=>x.value),nm=m.querySelector("#mgname").value.trim(),o=m.querySelector("#mgm");
@@ -2270,13 +2278,78 @@ function play(c,o,T,k,t,mem){const sb=T.sb||16,bar=Math.floor(k/sb),st=k%sb,cb=T
      if(mergeC(ks,nm)){MG=false;SEL=kn(nm);close();careerStats();toast("Połączono statystyki: "+nm)}};return}
    m.innerHTML=`<div class="pc sum"><h2>📈 Statystyki ogólne</h2><p class="mut">Wszystkie partie rozegrane na tym urządzeniu${L.length?", osobno dla każdego gracza (po imieniu)":""}.</p><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="crx">Zamknij</button>${L.length>1?`<button class="lnk" id="crm">🔗 Połącz graczy</button>`:""}${(()=>{try{return localStorage.getItem(BAK)}catch(e){}})()?`<button class="lnk" id="cru">↶ Cofnij połączenie</button>`:""}<button class="lnk" id="crp">⚑ Zgłoszone pytania${rpLoad().length?` (${rpLoad().length})`:""}</button>${L.length?`<button class="lnk" id="crr">Wyczyść statystyki</button>`:""}</div></div>`;
    m.querySelectorAll(".crt [data-k]").forEach(b=>b.onclick=()=>{SEL=b.dataset.k;render()});
-   m.querySelector("#crx").onclick=close;m.querySelector("#crp").onclick=()=>{close();reportList()};const cm=m.querySelector("#crm");if(cm)cm.onclick=()=>{MG=true;render()};
-   const cu=m.querySelector("#cru");if(cu)cu.onclick=()=>{try{const b=localStorage.getItem(BAK);if(b){localStorage.setItem(KEY,b);localStorage.removeItem(BAK)}}catch(e){}SEL=null;close();careerStats();toast("Przywrócono statystyki sprzed połączenia")};const rr=m.querySelector("#crr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}try{localStorage.removeItem(KEY)}catch(e){}close();toast("Statystyki wyczyszczone")}};
+   m.querySelector("#crx").onclick=close;const du=m.querySelector("#duo");if(du)du.onclick=()=>{close();duelStats(1)};m.querySelector("#crp").onclick=()=>{close();reportList()};const cm=m.querySelector("#crm");if(cm)cm.onclick=()=>{MG=true;render()};
+   const cu=m.querySelector("#cru");if(cu)cu.onclick=()=>{try{const b=localStorage.getItem(BAK);if(b){localStorage.setItem(KEY,b);localStorage.removeItem(BAK)}}catch(e){}SEL=null;if(window.duelUndo)duelUndo();close();careerStats();toast("Przywrócono statystyki sprzed połączenia")};const rr=m.querySelector("#crr");if(rr)rr.onclick=()=>{if(!rr.dataset.c){rr.dataset.c=1;rr.textContent="Na pewno? Kliknij jeszcze raz";return}try{localStorage.removeItem(KEY)}catch(e){}if(window.duelClear)duelClear();close();toast("Statystyki wyczyszczone")}};
   render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()}};
  const sb=$("stb");if(sb){sb.title="Statystyki partii i ogólne";sb.onclick=()=>{if(document.body.classList.contains("ingame")&&G&&G.p&&G.p.length)showStats();else careerStats()}}
  if(typeof showStats=="function"){const _st=showStats;showStats=function(){_st.apply(this,arguments);try{const qa=document.querySelector('#pod[data-st] .qa');if(qa&&!qa.querySelector("#crg")){qa.insertAdjacentHTML("afterbegin",`<button class="b sec" id="crg">📈 Statystyki ogólne</button>`);qa.querySelector("#crg").onclick=()=>{const o=document.querySelector('#pod[data-st]');if(o)o.remove();careerStats()}}}catch(e){}}}
 })();
 </script>
+<script>
+/* ===== Pojedynki (bilans gier 1 na 1 między dwoma graczami) ===== */
+(function(){
+ const KEY="wrduel",BAK="wrduelbak",Z=()=>[0,0,0,0,0,0],kn=n=>String(n||"").trim().toLowerCase(),sum=a=>a.reduce((x,y)=>x+y,0),pct=(c,a)=>a?Math.round(100*c/a):0;
+ const anon=n=>/^gracz( \d+)?$/i.test(String(n||"").trim());
+ const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
+ const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,1500)))}catch(e){}};
+ const cw=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length;
+ const gid=P=>P&&P[0]?(P[0].gid||"t"+(P[0].t0||0)):"";
+ const entry=(P,wi,unf)=>({t:Date.now(),gid:gid(P),o:ONL?1:0,q:P[0].qm?1:0,unf:unf?1:0,win:unf?"":String(P[wi].n).slice(0,14),
+   pl:P.map(p=>{const s=p.st||{a:Z(),c:Z()};return{n:String(p.n).slice(0,14),c:p.c,w:cw(p.w),a:s.a.slice(0,6),k:s.c.slice(0,6),A:sum(s.a),K:sum(s.c)}})});
+ const put=e=>{if(!e.gid||e.pl.length<2)return;const a=load(),i=a.findIndex(x=>x.gid==e.gid);if(i>=0){if(!a[i].unf)return;a.splice(i,1)}a.unshift(e);store(a)};
+ if(typeof podium=="function"){const _p=podium;podium=function(wi){try{if(G&&G.p&&G.p.length>1)put(entry(G.p,wi,0))}catch(e){}return _p.apply(this,arguments)}}
+ if(typeof window.wqAbandon=="function"){const _a=window.wqAbandon;window.wqAbandon=function(P){try{if(P&&P.length>1&&P.some(p=>p.st&&sum(p.st.a))){const a=load();if(!a.some(x=>x.gid==gid(P)))put(entry(P,0,1))}}catch(e){}return _a.apply(this,arguments)}}
+ /* jednorazowo: przenieś pasujące partie z dotychczasowej historii */
+ try{if(!localStorage.getItem("wrduelimp")){const c=JSON.parse(localStorage.getItem("wrcareer")||"null"),a=load();
+  if(c&&Array.isArray(c.h))c.h.forEach(x=>{if(!x||!x.gid||!x.pl||x.pl.length<2||a.some(y=>y.gid==x.gid))return;a.push({t:x.t,gid:x.gid,o:0,q:x.q||0,unf:x.unf?1:0,win:x.win||"",imp:1,pl:x.pl.map(p=>({n:p.n,c:p.c,w:p.w||0,A:p.a||0,K:p.k||0}))})});
+  a.sort((x,y)=>y.t-x.t);store(a);localStorage.setItem("wrduelimp","1")}}catch(e){}
+ /* łączenie / cofanie łączenia graczy w statystykach ogólnych */
+ window.duelRename=function(keys,name){try{const a=load();localStorage.setItem(BAK,JSON.stringify(a));const inM=n=>keys.includes(kn(n));
+  a.forEach(x=>{x.pl=x.pl.map(p=>inM(p.n)?Object.assign({},p,{n:name}):p);if(x.win&&inM(x.win))x.win=name});store(a)}catch(e){}};
+ window.duelUndo=function(){try{const b=localStorage.getItem(BAK);if(b){localStorage.setItem(KEY,b);localStorage.removeItem(BAK)}}catch(e){}};
+ window.duelClear=function(){try{localStorage.removeItem(KEY);localStorage.removeItem(BAK)}catch(e){}};
+ /* pary graczy: liczą się partie, w których grali tylko oni dwaj */
+ const pairs=()=>{const M={};load().forEach(x=>{if(x.pl.length!=2||x.pl.some(p=>anon(p.n)))return;const ks=x.pl.map(p=>kn(p.n));if(ks[0]==ks[1])return;ks.sort();const id=ks.join("|");(M[id]||(M[id]={id,ks,g:[]})).g.push(x)});return Object.values(M).sort((a,b)=>b.g.length-a.g.length)};
+ let SELP=null,FLT="all";
+ const defPair=P=>{const km=P.find(p=>p.ks.includes("kuba")&&(p.ks.includes("mikołaj")||p.ks.includes("mikolaj")));return(km||P[0]).id};
+ window.duelCard=function(){const P=pairs();if(!P.length)return "";const p=P.find(x=>x.id==(SELP||defPair(P)))||P[0];const S=calc(p,"all");const[a,b]=S.pl;
+  return `<button class="duc" id="duo" title="Szczegóły pojedynków"><span class="duh">⚔️ Pojedynki</span><span class="dus"><b style="color:${a.c}">${esc(a.n)}</b> <em>${a.w} : ${b.w}</em> <b style="color:${b.c}">${esc(b.n)}</b></span><span class="dum">${S.n} ${S.n==1?"pojedynek":S.n%10>=2&&S.n%10<=4&&(S.n%100<10||S.n%100>=20)?"pojedynki":"pojedynków"}${P.length>1?" · "+P.length+" pary":""} ›</span></button>`};
+ function calc(p,f){const G0=p.g.filter(x=>f=="all"||(f=="on"?x.o:!x.o));const nm={},col={};
+  p.g.slice().reverse().forEach(x=>x.pl.forEach(q=>{nm[kn(q.n)]=q.n;col[kn(q.n)]=q.c}));
+  const pl=p.ks.map(k=>({k,n:nm[k],c:col[k]||"#888",w:0,l:0,A:0,K:0,W:0,a:Z(),c6:Z(),has:0}));
+  let unf=0;G0.forEach(x=>{if(x.unf)unf++;x.pl.forEach(q=>{const r=pl.find(r=>r.k==kn(q.n));if(!r)return;r.A+=q.A||0;r.K+=q.K||0;if(!x.unf){r.W+=q.w||0;if(kn(x.win)==r.k)r.w++;else r.l++}if(q.a){r.has=1;for(let i=0;i<6;i++){r.a[i]+=q.a[i]||0;r.c6[i]+=q.k[i]||0}}})});
+  const fin=G0.filter(x=>!x.unf);let st=0,sk="";for(const x of fin){const w=kn(x.win);if(!sk)sk=w;if(w==sk)st++;else break}
+  return{pl,n:fin.length,unf,G:G0,on:p.g.filter(x=>x.o).length,off:p.g.filter(x=>!x.o).length,st,sk}}
+ const fmtD=t=>{const d=new Date(t);return d.toLocaleDateString("pl-PL",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})};
+ window.duelStats=function(back){const P=pairs();let m=document.querySelector('#pod[data-du]');if(m)m.remove();m=document.createElement("div");m.id="pod";m.dataset.du=1;
+  const close=()=>{m.remove();removeEventListener("keydown",ek)},ek=e=>{if(e.key=="Escape")close()};
+  const render=()=>{let body;
+   if(!P.length)body=`<p style="margin:18px 0">Nie ma jeszcze pojedynków. Liczą się partie, w których grały dokładnie dwie osoby (online albo na jednym urządzeniu) – po każdej ukończonej grze wynik trafi tutaj.</p>`;
+   else{if(!SELP||!P.some(x=>x.id==SELP))SELP=defPair(P);const p=P.find(x=>x.id==SELP);
+    const all=calc(p,"all");if(FLT!="all"&&!(all.on&&all.off))FLT="all";const S=calc(p,FLT),[a,b]=S.pl;
+    const tabs=P.length>1?`<div class="seg crt">${P.map(x=>{const c=calc(x,"all");return`<button data-p="${esc(x.id)}" class="${x.id==SELP?"on":""}">${esc(c.pl[0].n)} – ${esc(c.pl[1].n)}</button>`}).join("")}</div>`:"";
+    const flt=all.on&&all.off?`<div class="seg crt duf">${[["all","Wszystkie"],["on","🌐 Online"],["off","Na jednym urządzeniu"]].map(([k,t])=>`<button data-f="${k}" class="${FLT==k?"on":""}">${t}</button>`).join("")}</div>`:"";
+    const lead=a.w==b.w?"Remis w bilansie":(a.w>b.w?a:b).n+" prowadzi";
+    const board=`<div class="dub"><div style="--pc:${a.c}"><i></i><b>${esc(a.n)}</b></div><div class="dsc"><b>${a.w}</b><span>:</span><b>${b.w}</b><small>${S.n?lead:"brak ukończonych"}</small></div><div style="--pc:${b.c}"><i></i><b>${esc(b.n)}</b></div></div>`;
+    const row=(t,f,best)=>{const va=f(a),vb=f(b);let ca="",cb="";if(best&&va[1]!=vb[1]){const aw=best>0?va[1]>vb[1]:va[1]<vb[1];ca=aw?"bt":"";cb=aw?"":"bt"}return`<tr><td class="${ca}">${va[0]}</td><th>${t}</th><td class="${cb}">${vb[0]}</td></tr>`};
+    const n=S.n;
+    const tab=`<table class="ptab dut"><tr><td><b style="color:${a.c}">${esc(a.n)}</b></td><th></th><td><b style="color:${b.c}">${esc(b.n)}</b></td></tr>`+
+     row("Wygrane",r=>[r.w,r.w],1)+row("Przegrane",r=>[r.l,r.l],-1)+row("Skuteczność w wygrywaniu",r=>[n?pct(r.w,n)+"%":"–",n?r.w/n:0],1)+
+     row("Dobre odpowiedzi",r=>[r.A?pct(r.K,r.A)+"% <small>("+r.K+")</small>":"–",r.A?r.K/r.A:0],1)+row("Złe odpowiedzi",r=>[r.A?(100-pct(r.K,r.A))+"% <small>("+(r.A-r.K)+")</small>":"–",r.A?1-r.K/r.A:0],-1)+
+     row("Pytań łącznie",r=>[r.A,r.A],0)+row("Średnio klinów na partię",r=>[n?(r.W/n).toFixed(1).replace(".",","):"–",n?r.W/n:0],1)+`</table>`;
+    const ins=[];if(S.st>=2&&S.sk){const w=S.pl.find(r=>r.k==S.sk);if(w)ins.push(`<div><i>🔥</i><b>${esc(w.n)}</b> wygrywa ${S.st} razy z rzędu</div>`)}
+    if(S.unf)ins.push(`<div><i>⏸</i>Niedokończone: <b>${S.unf}</b> <small>(liczą się tylko odpowiedzi)</small></div>`);if(all.on&&FLT=="all")ins.push(`<div><i>🌐</i>Online: <b>${all.on}</b></div>`);
+    const cats=a.has||b.has?`<h3>Kategorie – procent dobrych odpowiedzi</h3><p class="mut" style="text-align:center;margin:-4px 0 8px;font-size:12px">${[a,b].map(r=>`<span style="display:inline-flex;align-items:center;gap:5px;margin:0 8px"><i style="width:14px;height:8px;border-radius:4px;background:${r.c};display:inline-block"></i>${esc(r.n)}</span>`).join("")}</p><div class="cgr">`+[0,1,2,3,4,5].map(k=>`<div class="cn" style="--cc:${CATS[k][1]}">${CIC(k,14,"#fff",2.2)}${CATS[k][0]}</div><div class="bars">${[a,b].map(r=>{const v=pct(r.c6[k],r.a[k]);return`<div title="${esc(r.n)}"><em><i style="width:${r.a[k]?Math.max(v,3):0}%;background:${r.c}"></i></em><span>${r.a[k]?v+"% ("+r.c6[k]+"/"+r.a[k]+")":"–"}</span></div>`}).join("")}</div>`).join("")+`</div>`:"";
+    const hist=S.G.length?`<h3>Ostatnie pojedynki</h3><table class="ptab"><tr><th>Kiedy</th><th>Wynik</th><th>Kliny</th><th class="hide">Dobre odp.</th></tr>`+S.G.slice(0,10).map(x=>{const q=r=>x.pl.find(y=>kn(y.n)==r.k)||{w:0,A:0,K:0};const qa=q(a),qb=q(b);return`<tr><td>${fmtD(x.t)}${x.o?" 🌐":""}${x.q?" ⚡":""}</td><td>${x.unf?`<span class="mut">⏸ niedokończona</span>`:`🏆 <b>${esc(x.win)}</b>`}</td><td>${qa.w} : ${qb.w}</td><td class="hide">${qa.A?pct(qa.K,qa.A)+"%":"–"} : ${qb.A?pct(qb.K,qb.A)+"%":"–"}</td></tr>`}).join("")+`</table>`:"";
+    body=`${tabs}${flt}${board}${ins.length?`<div class="awd" style="margin:8px 0">${ins.join("")}</div>`:""}${tab}${cats}${hist}`}
+   m.innerHTML=`<div class="pc sum"><h2>⚔️ Pojedynki</h2><p class="mut">Bilans partii rozegranych we dwóch (gry z tego urządzenia).</p><div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="dux">Zamknij</button>${back?`<button class="lnk" id="dubk">← Statystyki ogólne</button>`:""}</div></div>`;
+   m.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{SELP=b.dataset.p;FLT="all";render()});
+   m.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{FLT=b.dataset.f;render()});
+   m.querySelector("#dux").onclick=close;const bk=m.querySelector("#dubk");if(bk)bk.onclick=()=>{close();careerStats()}};
+  render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()}};
+})();
+</script>
+
 <script>
 /* ===== Sceny tła ekranu startowego (osobna dla każdego motywu) ===== */
 (function(){
