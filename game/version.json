@@ -1,6 +1,6 @@
 {
-  "version": "3.17.0",
-  "note": "Delikatny, powolny ruch w tle (wiatr, chmury, woda, śnieg, błędne ogniki), nowe Shire z okrągłymi domkami, nowe Rivendell, Emyn Muil, Rohan, góry i burza",
+  "version": "3.18.0",
+  "note": "Nowa muzyka i odgłosy otoczenia dla wszystkich 53 motywów, nowe dźwięki gry, jeden zwarty panel startowy i Gra online, biała kostka z wyraźnymi oczkami",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "17a38a98e81fd8616802d6d8d7bab3383f9f1e5c6c20e36e7e9d5e01aa88a6f9",
+    "index.html": "9fdc3a65ef092b14c3038958b6b642db70ad46ad1a545d3c636b6ddfb0420bf6",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "b55752b569812707e45746ed255a22ac61a66750a84bb55a5da62c1c7369f985"

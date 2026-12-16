@@ -1,0 +1,67 @@
+<!-- DŹWIĘK: początek (blok z dzwiek/modul.html – zmieniaj tam, potem dzwiek/pakuj.py) -->
+<script>
+/* ===== Dźwięk: nagrana muzyka, ciche odgłosy otoczenia i dźwięki gry. Gdy pliku nie ma (brak internetu) – gra dawna muzyka generowana na żywo ===== */
+window.DZW=(function(){
+ const MUZ=@@muz@@,OTO=@@oto@@,JED=@@jed@@,GRA=@@gra@@;
+ /* sceny: l = pętle [nazwa, dB], j = pojedyncze odgłosy [nazwa, co ile sekund od, do, dB]; 0 dB = ok. 11 dB ciszej od muzyki */
+ const SCENY={
+  wood:{l:[["ogien",-4],["zegar",-9]]},felt:{l:[["kasyno",0]],j:[["karty",30,75,-9],["zetony",18,50,-8]]},biblioteka:{l:[["ogien",-6],["zegar",-5]],j:[["strona1",18,50,-5],["strona2",25,60,-6]]},
+  kosmos:{l:[["statek",-1]],j:[["komputer",40,95,-16]]},kosmos2:{l:[["statek",-1]],j:[["przelot",28,70,-13]]},czarnadziura:{l:[["statek",2]]},nocne:{l:[["swierszcze",-5],["bryza",-12]],j:[["sowa",30,85,-9]]},
+  mars:{l:[["mars",0]],j:[["komputer",45,110,-17]]},stacja:{l:[["stacja",0]],j:[["komputer",18,55,-15]]},wiosna:{l:[["ptaki",-3],["bryza",-10]]},lato:{l:[["laka",0]]},jesien:{l:[["liscie",2]],j:[["kruk",50,120,-13]]},
+  szaruga:{l:[["deszcz_miasto",2]]},zima:{l:[["zima",1]]},gory:{l:[["zima",1]],j:[["wilk",70,160,-10]]},swieta:{l:[["ogien",-3]],j:[["sanie",40,100,-11]]},jarmark:{l:[["jarmark",0]],j:[["sanie",35,90,-11]]},mikolajki:{l:[["zima",-2]],j:[["sanie",18,50,-8]]},
+  sylwester:{l:[["fajerwerki",0]]},walentynki:{l:[["ogien",-7]]},karnawal:{l:[["karnawal",0]]},marzanna:{l:[["strumien",-3],["ptaki",-5]]},wielkanoc:{l:[["ptaki",-4]],j:[["dzwon",50,120,-13]]},kupala:{l:[["swierszcze",-8],["ogien",-2],["strumien",-9]],j:[["sowa",60,140,-13]]},
+  zaduszki:{l:[["liscie",-1]],j:[["dzwon",32,85,-9],["kruk",45,110,-12]]},plaza:{l:[["plaza",2]],j:[["mewa",14,42,-7]]},las:{l:[["puszcza",-1],["swierszcze",-9]],j:[["sowa",20,60,-7],["wilk",80,180,-12]]},zorza:{l:[["zima",0],["lorien",-13]],j:[["wilk",60,150,-11]]},
+  burza:{l:[["deszcz_morze",4]],g:1},pustynia:{l:[["ogien",-4],["bryza",-5]]},night:{l:[["neon",-1]]},retro:{l:[]},synthwave:{l:[["neon",-4]]},arcade:{l:[["arcade",-1]]},cyberpunk:{l:[["cyber",2],["deszcz_miasto",-3]]},teleturniej:{l:[["studio",0]]},
+  szachy:{l:[["zegar",-3],["ogien",-9]]},steampunk:{l:[["maszyny",0]]},shire:{l:[["las_dzien",-1]],j:[["wies",20,60,-10]]},rivendell:{l:[["wodospad",-3],["ptaki",-10]]},bree:{l:[["karczma",1]]},lorien:{l:[["lorien",-2],["bryza",-11]]},moria:{l:[["jaskinia",3]]},
+  mordor:{l:[["lawa",1]]},rohan:{l:[["bryza",0]],j:[["kon",28,80,-7]]},helmowy:{l:[["deszcz_miasto",3]],j:[["grzmot",30,80,-8]]},isengard:{l:[["kuznia",0]]},emynmuil:{l:[["skaly",0]],j:[["kruk",50,120,-11]]},bagna:{l:[["bagno",3]],j:[["szept",22,65,-10]]},
+  gondor:{l:[["choragwie",0]],j:[["dzwon",60,150,-13]]},ithilien:{l:[["wodospad",-6],["ptaki",-4]]},puszcza:{l:[["puszcza",2]],j:[["szept",45,120,-13]]},przystanie:{l:[["port",2]],j:[["mewa",16,50,-9]]}
+ };
+ const KROK={drewno:"drewno",skora:"drewno",marmur:"kamien",lupek:"kamien",lod:"kamien",metal:"metal",snieg:"snieg",piasek:"snieg",sukno:"miekko",len:"miekko"};
+ const MAT={wood:"skora",felt:"skora",night:"metal",kosmos:"metal",kosmos2:"metal",plaza:"piasek",biblioteka:"sukno",sylwester:"skora",wiosna:"len",lato:"len",jesien:"drewno",zima:"snieg",swieta:"sukno",wielkanoc:"len",nocne:"sukno",las:"drewno",zorza:"lod",burza:"lupek",pustynia:"piasek",mars:"lupek",stacja:"metal",czarnadziura:"lupek",walentynki:"len",synthwave:"metal",cyberpunk:"metal",kupala:"drewno",karnawal:"sukno",teleturniej:"metal",steampunk:"metal",szachy:"marmur",jarmark:"sukno",mikolajki:"sukno",gory:"snieg",marzanna:"len",zaduszki:"lupek",szaruga:"lupek",shire:"len",rivendell:"marmur",bree:"drewno",lorien:"sukno",moria:"lupek",mordor:"lupek",rohan:"len",gondor:"marmur",ithilien:"len",przystanie:"lupek",isengard:"lupek",helmowy:"lupek",puszcza:"drewno",emynmuil:"lupek",bagna:"lupek"};
+ const PLIK=location.protocol=="file:",BAZA=PLIK?"https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/audio/":"audio/",los=(a,b)=>a+Math.random()*(b-a),dB=x=>Math.pow(10,x/20);
+ let ov=50;try{const v=localStorage.getItem("wrotov");if(v!==null&&!isNaN(+v))ov=Math.max(0,Math.min(100,+v))}catch(e){}
+ /* ---- pliki: w aplikacji z GitHuba i potem z pamięci na dysku (działa bez internetu) ---- */
+ let db=null;const baza=()=>db||(db=new Promise(ok=>{try{const r=indexedDB.open("wqdzwiek",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch(e){ok(null)}}));
+ const zDysku=n=>baza().then(d=>d?new Promise(ok=>{try{const r=d.transaction("p").objectStore("p").get(n);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)}catch(e){ok(null)}}):null);
+ const naDysk=(n,b)=>baza().then(d=>{try{d&&d.transaction("p","readwrite").objectStore("p").put(b,n)}catch(e){}});
+ async function bajty(n,ms){if(PLIK){const b=await zDysku(n);if(b)return b}const c=new AbortController,t=setTimeout(()=>c.abort(),ms||25000);try{const r=await fetch(BAZA+n,{signal:c.signal});if(!r.ok)throw new Error(r.status);const b=await r.arrayBuffer();if(b.byteLength<500)throw new Error("pusty");if(PLIK)naDysk(n,b.slice(0));return b}finally{clearTimeout(t)}}
+ const ost=[],bufy={};
+ function buf(n){if(!bufy[n]){bufy[n]=bajty(n).then(b=>c.decodeAudioData(b));bufy[n].catch(()=>{delete bufy[n]})}const i=ost.indexOf(n);if(i>=0)ost.splice(i,1);ost.push(n);while(ost.length>9){const x=ost.shift();delete bufy[x]}return bufy[n]}
+ /* ---- tor dźwięku ---- */
+ let c=null,wyj=null,gm=null,go=null,gd=null,cur=null,gra=null,nr=0,synt={},warstwy=[],czas=[],blysk=0,gotoweGra={};
+ function tor(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();c=AC;if(wyj)return;wyj=c.createDynamicsCompressor();wyj.threshold.value=-10;wyj.ratio.value=3;wyj.attack.value=.01;wyj.release.value=.25;wyj.connect(c.destination);gd=c.createGain();gd.connect(wyj);gm=c.createGain();gm.gain.value=0;gm.connect(gd);go=c.createGain();go.gain.value=0;go.connect(wyj);
+  for(const k in GRA){const s=atob(GRA[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);c.decodeAudioData(u.buffer).then(b=>{gotoweGra[k]=b}).catch(()=>{})}}
+ const cel=(p,v,tau)=>{const t=c.currentTime;p.cancelScheduledValues(t);p.setTargetAtTime(v,t,tau)};
+ const glowna=()=>SND&&VOL>0?Math.min(1.6,VOL/50):0,pozM=()=>MUSIC.on?glowna()*Math.pow(MUSIC.vol/35,1.15)*.62:0,pozO=()=>glowna()*Math.pow(ov/50,1.3)*.62;
+ /* wygładzenie szwu: ostatnie 20 ms pętli przechodzi w to, co jest tuż przed jej początkiem */
+ const szyte=new WeakSet;function zszyj(b,q){if(szyte.has(b))return;szyte.add(b);const r=b.sampleRate,n=Math.floor(.02*r),s=Math.round(q[1]*r),e=Math.min(b.length,Math.round(q[2]*r));if(s<n)return;for(let k=0;k<b.numberOfChannels;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++){const w=(i+1)/n;d[e-n+i]=d[e-n+i]*(1-w)+d[s-n+i]*w}}}
+ function petla(b,q,g,dok,od){const s=c.createBufferSource(),w=c.createGain();zszyj(b,q);s.buffer=b;s.loop=true;s.loopStart=q[1];s.loopEnd=Math.min(q[2],b.duration);w.gain.value=0;s.connect(w);w.connect(dok);s.start(0,od==null?q[1]:od);return{s,w,g,cisza(tau){cel(w.gain,0,tau);const x=s;setTimeout(()=>{try{x.stop();w.disconnect()}catch(e){}},tau*6000+200)},wejdz(tau){cel(w.gain,g,tau)}}}
+ const potem=(f,s)=>{const t=setTimeout(()=>{czas=czas.filter(x=>x!=t);f()},s*1000);czas.push(t)};
+ function zgas(tau){nr++;czas.forEach(clearTimeout);czas=[];if(gra){gra.cisza(tau);gra=null}warstwy.forEach(w=>w.cisza(tau));warstwy=[];cur=null}
+ /* muzyka z oddechem: gra ok. 2–3 minuty, potem kilka sekund samego otoczenia i wraca */
+ function muzyka(t,my){const q=MUZ[t];return buf(q[0]).then(b=>{if(my!=nr||cur!=t)return;const graj=()=>{if(my!=nr)return;gra=petla(b,q,1,gm,0);gra.wejdz(.5);const l=q[2]-q[1],n=Math.max(2,Math.round(los(125,175)/l));potem(()=>{if(my!=nr||!gra)return;gra.cisza(1.3);gra=null;potem(graj,(SCENY[t].l||[]).length?los(7,11):1.5)},q[1]+l*n-2)};graj()})}
+ function odglos(n,g,pan,op){const p=JED[n];if(!p||!c||pozO()<=0)return;buf(p).then(b=>{const s=c.createBufferSource(),w=c.createGain(),P=c.createStereoPanner?c.createStereoPanner():null;s.buffer=b;s.playbackRate.value=los(.94,1.06)*(n=="grzmot"?los(.82,1.05):1);w.gain.value=dB(g+los(-2.5,1));if(P){P.pan.value=pan==null?los(-.7,.7):pan;s.connect(w);w.connect(P);P.connect(go)}else{s.connect(w);w.connect(go)}s.start(c.currentTime+(op||0))}).catch(()=>{})}
+ function otoczenie(t,my){const S=SCENY[t];(S.l||[]).forEach(([n,g])=>{const q=OTO[n];buf(q[0]).then(b=>{if(my!=nr||cur!=t)return;const w=petla(b,q,dB(g),go,q[1]+Math.random()*(q[2]-q[1])*.9);warstwy.push(w);w.wejdz(1.2)}).catch(()=>{})});
+  (S.j||[]).forEach(([n,a,b,g])=>{const raz=()=>{if(my!=nr)return;odglos(n,g);potem(raz,los(a,b))};potem(raz,los(a*.35,a))});
+  if(S.g){const raz=()=>{if(my!=nr)return;if(performance.now()-blysk>38000)odglos("grzmot",-5);potem(raz,los(26,48))};potem(raz,los(24,40))}}
+ function start(armed){if(!armed||document.hidden){if(cur)zgas(.25);return true}if(!MUZ[TBL])return false;
+  const m=pozM(),o=pozO();if(m<=0&&o<=0){if(cur)zgas(.25);return true}
+  try{tor();if(c.state=="suspended")c.resume()}catch(e){return false}
+  cel(gm.gain,m,.3);cel(go.gain,o,.3);
+  if(cur!=TBL){zgas(.6);cur=TBL;const my=nr,t=TBL;otoczenie(t,my);muzyka(t,my).then(()=>{if(synt[t]){delete synt[t];MUSIC.start()}}).catch(()=>{if(my!=nr||cur!=t)return;synt[t]=1;MUSIC.start()});zapas()}
+  return !synt[TBL]}
+ /* ciche doczytanie reszty plików na dysk (tylko aplikacja) */
+ let zap=0;function zapas(){if(!PLIK||zap)return;zap=1;setTimeout(async()=>{const W=[...Object.values(MUZ).map(q=>q[0]),...Object.values(OTO).map(q=>q[0]),...Object.values(JED)];try{const d=await baza();if(!d)return;const K=await new Promise(ok=>{const r=d.transaction("p").objectStore("p").getAllKeys();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok([])});K.filter(k=>!W.includes(k)).forEach(k=>{try{d.transaction("p","readwrite").objectStore("p").delete(k)}catch(e){}});let bl=0;for(const n of W){if(K.includes(n))continue;try{await bajty(n,60000)}catch(e){if(++bl>3)return}await new Promise(r=>setTimeout(r,700))}}catch(e){}},15000)}
+ function scisz(k){if(!gd||k=="step"||k=="tick")return;const t=c.currentTime,w=k=="roll"?1.1:k=="win"?4:k=="wedge"?1.8:.8;gd.gain.cancelScheduledValues(t);gd.gain.setTargetAtTime(k=="win"?.22:.42,t,.04);gd.gain.setTargetAtTime(1,t+w,.5)}
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&c&&cur)zgas(.25)});
+ /* ---- dźwięki gry ---- */
+ let kr=0;const NAZ={roll:["kostka",1],ok:["dobrze",.9],bad:["zle",.95],wedge:["trojkat",1],tp:["teleport",.9],win:["wygrana",1.05],tick:["tyk",.8]};
+ const stare=sfx;sfx=function(k){try{if(TBL!="retro"&&TBL!="arcade"&&c&&(k=="step"||NAZ[k])){const kn="krok_"+(KROK[MAT[TBL]]||"drewno"),n=k=="step"?kn:NAZ[k][0],b=gotoweGra[n];if(b){if(!SND||VOL<=0)return;if(c.state=="suspended")c.resume();MUSIC.duck(k);const s=c.createBufferSource(),w=c.createGain();s.buffer=b;w.gain.value=glowna()*(k=="step"?.85:NAZ[k][1]);s.connect(w);w.connect(c.destination);if(k=="step"){kr=(kr+1+Math.floor(Math.random()*2))%3;s.playbackRate.value=los(.95,1.06);s.start(0,kr*.4,.34)}else s.start();return}}}catch(e){}return stare.apply(this,arguments)};
+ const sd=MUSIC.duck;MUSIC.duck=function(k){try{scisz(k)}catch(e){}return sd(k)};
+ /* ---- suwak w Ustawieniach ---- */
+ const st=$("set");if(st)st.addEventListener("click",()=>{const p=$("setp");if(!p||p.querySelector("#ovol"))return;const h=`<b class="sndh">Odgłosy otoczenia</b><div class="mvl otor"><button class="tg" id="ovt"></button><input type="range" id="ovol" min="0" max="100" step="5" aria-label="Głośność odgłosów otoczenia"><span id="ovv"></span></div>`,m=p.querySelector("#mvol");(m?m.closest(".mvl"):p.lastElementChild).insertAdjacentHTML("afterend",h);
+  const r=p.querySelector("#ovol"),b=p.querySelector("#ovt");let pop=ov||50;const syn=()=>{r.value=ov;p.querySelector("#ovv").textContent=ov+"%";b.textContent=ov>0?"Wł.":"Wył.";b.classList.toggle("off",!(ov>0))},ust=v=>{ov=v;if(v>0)pop=v;try{localStorage.setItem("wrotov",v)}catch(e){}syn();MUSIC.start()};r.oninput=()=>ust(+r.value);b.onclick=()=>ust(ov>0?0:pop);syn()});
+ return{start,grzmot(x){blysk=performance.now();if(cur=="burza")odglos("grzmot",los(-2,2),Math.max(-.8,Math.min(.8,x*1.6-.8)),los(.5,2.2))},stan:()=>({cur,muzyka:!!gra,warstwy:warstwy.length,synt:Object.keys(synt),c:c&&c.state,gm:gm&&gm.gain.value,go:go&&go.gain.value}),MUZ,SCENY}
+})();
+</script>
+<!-- DŹWIĘK: koniec -->

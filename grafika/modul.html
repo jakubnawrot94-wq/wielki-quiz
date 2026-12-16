@@ -19,7 +19,7 @@ body.tlo.tlo.tlo #scn,body.tlo.tlo.tlo #amb{display:none!important}
 body.tlo .mtl{display:block}
 body.tlo:not([data-tbl=retro]) .pb::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(@@pionek@@) center/100% 100%;mix-blend-mode:hard-light}
 body.tlo:not([data-tbl=retro]) .pb::after{display:none}
-body.tlo:not([data-tbl=night]):not([data-tbl=synthwave]):not([data-tbl=arcade]):not([data-tbl=cyberpunk]) .cf[style*="--v"]{background:url(@@kostka@@) calc(var(--v)*20%) 0/600% 100%!important;border-color:#b9a781!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+body.tlo:not([data-tbl=night]):not([data-tbl=synthwave]):not([data-tbl=arcade]):not([data-tbl=cyberpunk]) .cf[style*="--v"]{background:url(@@kostka@@) calc(var(--v)*20%) 0/600% 100%!important;border-color:#cfcabd!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important}
 body.tlo:not([data-tbl=night]):not([data-tbl=synthwave]):not([data-tbl=arcade]):not([data-tbl=cyberpunk]) .cf[style*="--v"] i{visibility:hidden}
 svg .pio{display:none}body.tlo:not([data-tbl=retro]) svg .pio{display:inline;mix-blend-mode:hard-light}
 .gcup{display:none}body.tlo .gcup{display:block;width:132px;height:auto;margin:-4px auto 2px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:gcup 4s ease-in-out infinite}
@@ -27,7 +27,9 @@ svg .pio{display:none}body.tlo:not([data-tbl=retro]) svg .pio{display:inline;mix
 @media(max-height:760px){body.tlo .gcup{width:92px}}
 html.gfx .pv[class*="pv-"]:not(.pv-auto){background:url(@@mini@@) var(--mx) var(--my)/800% 700%!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)!important}
 @media(prefers-reduced-motion:reduce){#tlo canvas{display:none}}
-.gfxs{grid-template-columns:repeat(2,1fr)!important}
+.gfxs{grid-template-columns:repeat(2,1fr)!important;gap:5px!important}
+.gfxw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.gfxw b{display:block;font:600 15px 'Baloo 2',sans-serif;margin:4px 0 8px}#setp .gfxs button{padding-left:2px;padding-right:2px;font-size:11.5px;min-width:0}
+#setp{max-height:calc(100vh - 104px);max-width:calc(100vw - 44px);overflow:auto}
 @media(prefers-reduced-motion:reduce){#tlo i{transition:none}.gcup{animation:none!important}}
 </style>
 <script>
@@ -89,7 +91,7 @@ html.gfx .pv[class*="pv-"]:not(.pv-auto){background:url(@@mini@@) var(--mx) var(
    else if(k=="wiatr"){p.x+=p.v*dt;p.y+=Math.sin(s*.4*p.s+p.f)*3*dt*Q;X.globalAlpha=.34;X.fillStyle=p.c;X.fillRect(p.x,p.y,p.r*4,p.r*.8);out=p.x>W+20}
    else if(k=="gwiazdy"){const a=Math.sin(s*.55*p.s+p.f);X.globalAlpha=Math.max(0,a);X.fillStyle="#fff";X.beginPath();X.arc(p.x,p.y,p.r,0,7);X.fill();continue}
    if(out){const c=p.cs;P[i]=nowa(k,c,0);P[i].cs=c}}
-  if(nbl){if(t>nbl){bl=1;nbl=t+los(16000,34000);pior=piorun()}if(bl>.02){const a=Math.min(1,(1-bl)*9+.25)*bl,[x0,y0]=pior[0][0],r=520*skala.k;X.globalAlpha=a*.30;X.drawImage(plama("#c4d4ff"),x0-r,y0+60*skala.k-r*.62,2*r,r*1.24);X.lineCap=X.lineJoin="round";for(const[w,al,c]of[[7,.16,"#9db8ff"],[3,.35,"#c8d8ff"],[1.2,.95,"#ffffff"]]){X.strokeStyle=c;X.globalAlpha=a*al;pior.forEach((q,i)=>{X.lineWidth=w*skala.k*(i?.55:1);X.beginPath();q.forEach(([x,y],j)=>j?X.lineTo(x,y):X.moveTo(x,y));X.stroke()})}bl*=.94}}
+  if(nbl){if(t>nbl){bl=1;nbl=t+los(16000,34000);pior=piorun();try{window.DZW&&DZW.grzmot(pior[0][0][0]/W)}catch(e){}}if(bl>.02){const a=Math.min(1,(1-bl)*9+.25)*bl,[x0,y0]=pior[0][0],r=520*skala.k;X.globalAlpha=a*.30;X.drawImage(plama("#c4d4ff"),x0-r,y0+60*skala.k-r*.62,2*r,r*1.24);X.lineCap=X.lineJoin="round";for(const[w,al,c]of[[7,.16,"#9db8ff"],[3,.35,"#c8d8ff"],[1.2,.95,"#ffffff"]]){X.strokeStyle=c;X.globalAlpha=a*al;pior.forEach((q,i)=>{X.lineWidth=w*skala.k*(i?.55:1);X.beginPath();q.forEach(([x,y],j)=>j?X.lineTo(x,y):X.moveTo(x,y));X.stroke()})}bl*=.94}}
   if(nmet){if(t>nmet&&!met){met={x:los(W*.1,W*.7),y:los(0,H*.05),v:los(230,330)*Q,a:1};nmet=t+los(26000,60000)}if(met){const m=met;m.x+=m.v*dt;m.y+=m.v*.22*dt;m.a-=dt*.6;if(m.a<=0||m.y>H*.16)met=null;else{const g=X.createLinearGradient(m.x-90*Q,m.y-20*Q,m.x,m.y);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,`rgba(255,255,255,${m.a})`);X.globalAlpha=1;X.strokeStyle=g;X.lineWidth=2*Q;X.beginPath();X.moveTo(m.x-90*Q,m.y-20*Q);X.lineTo(m.x,m.y);X.stroke()}}}
   X.globalAlpha=1}
  function fxStop(){cancelAnimationFrame(raf);raf=0;X.clearRect(0,0,W,H)}
@@ -138,7 +140,8 @@ void main(){vec2 px=vec2(1./1600.,1./900.);vec3 m=texture2D(M,v).rgb;
  function przelacz(v){ON=!!v;try{localStorage.setItem(KEY,ON?"1":"0")}catch(e){}document.querySelectorAll("[data-gfx]").forEach(b=>b.classList.toggle("on",(b.dataset.gfx=="1")==ON));mini();ustaw()}
  function ruch(v){RUCH=!!v;try{localStorage.setItem("wrruch",RUCH?"1":"0")}catch(e){}document.querySelectorAll("[data-ruch]").forEach(b=>b.classList.toggle("on",(b.dataset.ruch=="1")==RUCH));if(!document.body.classList.contains("tlo"))return;wiatrStop();fxStart(teraz);if(RUCH)wiatrStart(teraz,seq)}
  window.setGfx=przelacz;window.setRuch=ruch;
- if(typeof settings=="function"){const _s=settings;settings=function(){const r=_s.apply(this,arguments),p=document.getElementById("setp");if(p&&!p.querySelector(".gfxs")){const t=p.querySelector(".tbls");if(t)t.insertAdjacentHTML("afterend",`<b>Grafika</b><div class="seg gfxs"><button data-gfx="1" class="${ON?"on":""}" onclick="setGfx(1)">Realistyczna</button><button data-gfx="0" class="${ON?"":"on"}" onclick="setGfx(0)">Rysowana</button></div><b>Ruch w tle</b><div class="seg gfxs"><button data-ruch="1" class="${RUCH?"on":""}" onclick="setRuch(1)">Delikatny</button><button data-ruch="0" class="${RUCH?"":"on"}" onclick="setRuch(0)">Wyłączony</button></div>`)}return r}}
+ const doPanelu=()=>{const p=document.getElementById("setp");if(!p||p.querySelector(".gfxw"))return;const t=p.querySelector(".tbls");if(t)t.insertAdjacentHTML("afterend",`<div class="gfxw"><div><b>Grafika</b><div class="seg gfxs"><button data-gfx="1" class="${ON?"on":""}" onclick="setGfx(1)">Realistyczna</button><button data-gfx="0" class="${ON?"":"on"}" onclick="setGfx(0)">Rysowana</button></div></div><div><b>Ruch w tle</b><div class="seg gfxs"><button data-ruch="1" class="${RUCH?"on":""}" onclick="setRuch(1)">Delikatny</button><button data-ruch="0" class="${RUCH?"":"on"}" onclick="setRuch(0)">Wyłączony</button></div></div></div>`)};
+ if(typeof settings=="function"){const _s=settings;settings=function(){const r=_s.apply(this,arguments);doPanelu();return r};const z=document.getElementById("set");if(z)z.addEventListener("click",doPanelu)}
  const _d=window.drawScene;window.drawScene=function(){const r=_d.apply(this,arguments);try{ustaw()}catch(e){}return r};
  mini();ustaw();
 })();

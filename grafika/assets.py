@@ -40,7 +40,7 @@ def faces():
         for x,y in P[k]:
             one(cyl(.222,.222,.003,48),mat('#b89a68',.5),(x*.5,y*.5,.0));one(sph(.2,40,20,.16),mat('#e2620a',.2,Coat_Weight=.7),(x*.5,y*.5,.004))
         p=f'{OUT}/f{k}.png';ortho(2.0,200,200,40,p);ims.append(cv2.imread(p))
-    cv2.imwrite(f'{OUT}/kostka.png',np.hstack(ims));from PIL import Image;Image.open(f'{OUT}/kostka.png').save(f'{OUT}/kostka.webp',quality=82,method=6)
+    cv2.imwrite(f'{OUT}/kostka.png',np.hstack(ims));import subprocess,sys;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'kostka_biala.py'),OUT],check=True)
 def wheel():
     """pionek: szary plastik -> mapa cieniowania"""
     kit.reset(1);world('#ffffff',.5);area((-3.2,3.4,4.5),(0,0,0),230,'#ffffff',1.6);area((4,-3,4),(0,0,0),40,'#ffffff',3);m=mat('#8a8a8a',.2,Coat_Weight=.8);b=MB();b.add(lathe(pro([(.84,.0),(.84,.16),(.87,.22),(.93,.24),(.985,.18),(1.0,.05),(1.0,-.2)],7),128),m)

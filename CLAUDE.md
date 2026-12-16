@@ -22,7 +22,7 @@ Właściciel: Jakub. Komunikacja po polsku.
 do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Stan projektu (notatka robocza, 12.12.2026)
-- Gra: wersja 3.15.0 – 13 200 pytań (6 × 2200), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
+- Gra (opis z 3.15.0; nowsze zmiany niżej) – 13 200 pytań (6 × 2200), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
   pytania `MEQ` – 1000 szt., etapy `MES`: Shire, Bree, Rivendell, Moria, Lórien, Emyn Muil, Martwe Bagna, Ithilien, Mordor), 72 flagi, zgłaszanie błędnych pytań (w Claude: db `reports`; w aplikacji: przycisk „Wyślij do Claude” otwiera issue na GitHubie – czytaj `gh api repos/jakubnawrot94-wq/wielki-quiz/issues`), łączenie graczy w statystykach, czat w grze online (kolekcja `rooms/KOD/chat`, skrypt „Czat w grze online” przed </body>), pojedynki (bilans gier 1 na 1, `wrduel`, karta „⚔️ Pojedynki” na górze statystyk ogólnych), stałe profile graczy `PROF` (Kuba, Mikołaj – przyciski na ekranie imion), lektor pytań (w Claude: capability tts, poza Claude: speechSynthesis; `wrtts`, przełącznik w panelu Ustawienia).
 - Gra online poza Claude (3.14.0): host i gość łączą się równolegle przez publiczne brokery MQTT po WebSocket (`MQB`: HiveMQ wss:8884, EMQX wss:8084; tematy `wielkiquiz-jn7/KOD/h` i `/c/<gid>`, własny klient `mqClient`) oraz przez WebRTC/PeerJS; wygrywa pierwsza droga, która odeśle stan pokoju (`NET.via`). Powód: WebRTC nie przechodził przez NAT u Jakuba i Mikołaja (timeout 20 s). Test lokalny: `python3 /home/claude/work/net/mqt.py mq|both|rtc` (broker amqtt `net/broker.py` na ws://127.0.0.1:18832, PeerServer `cd desk && npx peerjs --port 9000 --path / --host 127.0.0.1`). Nadpisanie listy brokerów: localStorage `wrmqb`. Test czatu (też po ponownym dołączeniu): `python3 net/chat.py mq --rejoin`.
 - Okno „Gra online” (3.15.0): wybór trybu (normalny/szybki) i czasu odpowiedzi (`oModeUI`, `oModeSave`); organizator zapisuje `qm`/`tm` w dokumencie pokoju, goście widzą je tylko do odczytu; przy starcie `P[0].qm`, `P[0].tm`, `P[0].gid`, `P[0].t0` (online timer bierze `G.p[0].tm`, nie lokalne TMS). Czat w poczekalni jest wbudowany w okno (`#olc`, klasa `#chp.inl`), po starcie gry wraca jako pływający przycisk. Test: `python3 net/lob.py`.
@@ -52,3 +52,20 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Test ruchu bez karty graficznej: kopia `index.html` z `sumdt/kl>70` zmienionym na `>9e9` i Chromium z `--use-angle=swiftshader --enable-unsafe-swiftshader`.
 - Przełącznik w Ustawieniach: „Grafika: Realistyczna / Rysowana” (`localStorage wrgfx`). Gdy pliku z tłem brakuje, gra pokazuje dawną rysowaną scenę.
 - Publikacja w Claude: `index.html` + wszystkie pliki z `grafika/artefakt/grafika/` pod ścieżką `grafika/` (bez `grafika.js`).
+
+## Dźwięk (3.18.0, 16.12.2026)
+- Najważniejsze dla Jakuba: muzyka i odgłosy mają **pasować** do motywu i do obrazu; odgłosy otoczenia są **ciche**, pod muzyką.
+- Moduł: `dzwiek/modul.html` (`window.DZW`), wstawiany do `game/index.html` między znacznikami „DŹWIĘK”. `SCENY` = odgłosy każdego motywu (`l` – pętle z głośnością w dB, `j` – pojedyncze dźwięki z odstępem w sekundach),
+  `MAT`/`KROK` – dźwięk pionka zależnie od planszy, `DZW.grzmot(x)` – grzmot po błyskawicy (wywołuje go moduł grafiki), `DZW.stan()` – podgląd do testów. Suwak „Odgłosy otoczenia”: `localStorage wrotov` (0–100, domyślnie 50).
+- Pliki: `game/audio/{m,o,j}-<nazwa>.<skrót>.mp3` (m – muzyka, o – pętla otoczenia, j – pojedynczy dźwięk). **Nie ma ich w `version.json`**: aplikacja pobiera je przy pierwszym użyciu z raw GitHub i trzyma w IndexedDB `wqdzwiek`,
+  a artefakt bierze je z `audio/`. Gdy pliku nie da się pobrać, gra dawna muzyka generowana na żywo (`MUSIC`). Efekty gry (kostka, odpowiedzi) są wbudowane w `index.html`.
+- Budowanie (pliki robocze poza repo, w `/home/claude/audio`): `graj.py` (40 utworów własnych), `zrob_el.py` (pętle z 13 utworów ElevenLabs), `otoczenie.py`, `gra.py`, potem
+  `python3 dzwiek/pakuj.py <muz> <oto> <gra>`, `python3 dzwiek/szwy.py` (kontrola złączeń pętli) i `grafika/wstaw.py`. Źródła i licencje: `dzwiek/ZRODLA.md`.
+- ElevenLabs: darmowe 10 000 kredytów miesięcznie (muzyka 15 kredytów/s, efekty ok. 3,3/s), odnawiają się 25. dnia. W grudniu 2026 zużyte ok. 9 400. **Nie przekraczać limitu bez zgody Jakuba.**
+- Publikacja w Claude: oprócz `index.html` i `grafika/*.webp` także wszystkie `game/audio/*.mp3` jako `audio/<nazwa>.mp3`.
+
+## Ekran startowy – jeden panel (3.18.0)
+- Na życzenie Jakuba menu, imiona graczy i „Gra online” są w **jednym** panelu: `#startrow` to karta i siatka 12 kolumn, a `#setup` i `#prefs` mają `display:contents`; kolejność ustala CSS `order` w bloku „JEDEN PANEL” w `index.html`.
+  Nowy element dodany do `#setup` trafia na całą szerokość (order 40). Skalowanie: `startFit()`.
+- Przełączniki „Grafika” i „Ruch w tle” dokłada `doPanelu()` z `grafika/modul.html` także po kliknięciu zębatki (do 3.17.0 nie było ich widać).
+- Kostka: biała, oczka wyraźnie pomarańczowe (`grafika/kostka_biala.py` po `assets.py`).
