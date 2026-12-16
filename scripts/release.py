@@ -12,7 +12,7 @@ html = idx.read_text(encoding="utf-8")
 html, n = re.subn(r'<meta name="wq-version" content="[^"]*">', f'<meta name="wq-version" content="{ver}">', html)
 assert n == 1, "brak meta wq-version w index.html"
 idx.write_text(html, encoding="utf-8")
-files = ["index.html", "peerjs.min.js", "icon.png"]
+files = ["index.html", "peerjs.min.js", "icon.png"] + (["grafika.js"] if (root / "grafika.js").exists() else [])
 sha = {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in files}
 (root / "version.json").write_text(json.dumps({"version": ver, "note": note, "files": files, "sha256": sha}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("wersja", ver, sha)

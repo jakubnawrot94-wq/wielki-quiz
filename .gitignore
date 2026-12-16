@@ -2,3 +2,5 @@ node_modules/
 app/dist/
 app/game/
 app/package-lock.json
+grafika/artefakt/
+__pycache__/

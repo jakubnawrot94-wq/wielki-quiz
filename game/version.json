@@ -1,14 +1,16 @@
 {
-  "version": "3.15.2",
-  "note": "Pojedynki: kolumna „Trójkąciki” zamiast „Kliny”",
+  "version": "3.16.0",
+  "note": "Nowa grafika 3D: tła wszystkich 53 motywów, faktury planszy, pionki, kostka i puchar",
   "files": [
     "index.html",
     "peerjs.min.js",
-    "icon.png"
+    "icon.png",
+    "grafika.js"
   ],
   "sha256": {
-    "index.html": "9fa84971badac3c7d9d6d710db72000216ca3b95a4b76396856b93d11352e2a6",
+    "index.html": "ab3456285636bac99b7d5d6bfadff62ce9dfadb2b4b91754795cf213e8f1b851",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
-    "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
+    "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
+    "grafika.js": "c6b65f2e4bc4e35e6270a9059689074f419dc9bedc6bd784a5696548d974cd3b"
   }
 }

@@ -33,3 +33,15 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Artefakt: slug bf3bae24-d7c5-4502-8ec9-3b6ad15a2d53 (wersję bazową bierz z get_artifact).
 - Instalator 12.12.2026: app/dist/WielkiQuiz-Instalator-1.1.0.exe (gra 3.2.0), zip w /home/claude/work.
   Sprawa zamknięta – Jakub ma instalator.
+
+## Grafika 3D (3.16.0, 16.12.2026)
+- Wszystkie 53 motywy mają tła wyrenderowane w Blenderze. Źródła: `grafika/` (`kit.py` – materiały, niebo, kamera, render i obróbka; `props.py` – rekwizyty;
+  `sc_*.py` – sceny `s_<motyw>`; `sc_biblioteka.py` – osobny skrypt „Biblioteki”; `assets.py` – faktury planszy, kostka, pionek, puchar; `lights.py` – pozycje płomieni do migotania).
+- Blender działa bez instalacji programu: `uv venv v && uv pip install --python v/bin/python bpy numpy OpenEXR opencv-python-headless pillow` (działało: bpy 5.3.1, Python 3.13).
+  Podgląd sceny: `v/bin/python -W ignore grafika/run.py plaza -o /tmp/prev` (ok. 10–20 s). Pełny render: `-w 1440 -s 14` (ok. 1 min na scenę na 2 rdzeniach).
+  Układ kadru 1600×900: plansza zasłania trapez (180,98) (965,98) (1130,783) (20,783), panele x 1156–1588. Rekwizyty stawiaj w wolnych miejscach przez `at(px,py)` / `scr(px,py)`.
+- `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji, jeden plik, bo aktualizacja ma 8 s),
+  zapisuje osobne `grafika/artefakt/grafika/*.webp` (dla artefaktu w Claude) i wstawia blok z `grafika/modul.html` do `game/index.html` (między znacznikami „GRAFIKA 3D”).
+  Zmiany w module rób w `grafika/modul.html`, nie w `index.html`.
+- Przełącznik w Ustawieniach: „Grafika: Realistyczna / Rysowana” (`localStorage wrgfx`). Gdy pliku z tłem brakuje, gra pokazuje dawną rysowaną scenę.
+- Publikacja w Claude: `index.html` + wszystkie pliki z `grafika/artefakt/grafika/` pod ścieżką `grafika/` (bez `grafika.js`).
