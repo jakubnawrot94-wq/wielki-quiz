@@ -1,13 +1,13 @@
 {
-  "version": "3.14.1",
-  "note": "Czat online: działa po ponownym dołączeniu do pokoju; blokada podwójnego kliknięcia Dołącz",
+  "version": "3.15.0",
+  "note": "Gra online: wybór trybu i czasu odpowiedzi w oknie gry online (ustala organizator), czat w poczekalni; pojedynki online liczą się poprawnie",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "c21a69b52464c927b11edde65455b4b33616d40d3b4a6096dcc78b400a40b744",
+    "index.html": "c0a0e5842d888fba1753b829c22ccdb692cdd0ee23a51b27b675cd70ef75cdbc",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
