@@ -1,13 +1,13 @@
 {
-  "version": "3.15.1",
-  "note": "Pojedynki: „Średnio trójkącików na partię” zamiast „klinów”",
+  "version": "3.15.2",
+  "note": "Pojedynki: kolumna „Trójkąciki” zamiast „Kliny”",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "8eeda9231829405e92001bffdfaf58f26080cec9bd9f4cadb333aedabc3ee97d",
+    "index.html": "9fa84971badac3c7d9d6d710db72000216ca3b95a4b76396856b93d11352e2a6",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }
