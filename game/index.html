@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.19.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.19.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1268,7 +1268,8 @@ body[data-tbl=pustynia] .ib{background:rgba(20,12,35,.6);border-color:rgba(217,1
 .game>div:nth-child(2).fill{display:flex!important;flex-direction:column}
 .fill>.card{flex:1 0 auto}
 .fill>#pls{flex-grow:1.25;display:flex;flex-direction:column;justify-content:center}
-.fill>#act{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.fill>#act{display:flex;flex-direction:column;justify-content:center;align-items:center}
+#act{text-align:center}#act .who{justify-content:center}#act .who i{flex:0 0 auto}#act .b{margin-left:4px;margin-right:4px}
 .fill>#act>*{max-width:100%}
 .fill>#leg{align-content:space-evenly}
 .fill>.dc{flex:0 0 auto}
@@ -1469,7 +1470,7 @@ const N=[];const add=(x,y,c,t)=>{N.push({x,y,c,t,adj:[]});return N.length-1};
 const lk=(a,b)=>{N[a].adj.push(b);N[b].adj.push(a)};
 const P=(r,a)=>[280+r*Math.cos(a*Math.PI/180),280+r*Math.sin(a*Math.PI/180)];
 add(280,280,-1,"c");
-for(let s=0;s<6;s++)for(let k=0;k<5;k++){const[x,y]=P(57+34*k,s*60-90);add(x,y,(s+k+1)%6,"")}
+for(let s=0;s<6;s++)for(let k=0;k<5;k++){const[x,y]=P(53.2+35.6*k,s*60-90);add(x,y,(s+k+1)%6,"")}
 for(let i=0;i<36;i++){const s=i/6|0,j=i%6,t=j?49.2+(j-1)*38.2:0,[x,y]=P(240,s*60-90+t/240*180/Math.PI);add(x,y,((i/6|0)+i%6)%6,i%6?(i%6==3?"t":""):"h")}
 for(let s=0;s<6;s++){lk(0,1+s*5);for(let k=0;k<4;k++)lk(1+s*5+k,2+s*5+k);lk(5+s*5,31+s*6)}
 for(let i=0;i<36;i++)lk(31+i,31+(i+1)%36);
@@ -1485,16 +1486,16 @@ function board(hl){let s=`<defs><filter id="ts" x="-30%" y="-30%" width="160%" h
 N.forEach((n,i)=>n.adj.forEach(m=>{if(m>i)s+=`<line x1="${n.x}" y1="${n.y}" x2="${N[m].x}" y2="${N[m].y}" class="gr" stroke="rgba(12,0,30,.42)" stroke-width="27" stroke-linecap="round"/>`}));
 s+=`<circle cx="280" cy="280" r="240" fill="none" stroke="rgba(255,220,140,.10)" stroke-width="1.2"/>`;
 let top="";
-N.forEach((n,i)=>{if(!i)return;const h=hl&&hl.has(i),a=Math.atan2(n.y-280,n.x-280)*180/Math.PI,col=CATS[n.c][1],hq=n.t=="h",w=hq?50:i<31?30:32,l=hq?50:i<31?28:34,b=hq?6:4;
+N.forEach((n,i)=>{if(!i)return;const h=hl&&hl.has(i),a=Math.atan2(n.y-280,n.x-280)*180/Math.PI,col=CATS[n.c][1],hq=n.t=="h",w=hq?50:32,l=hq?50:34,b=hq?6:4;
 s+=`<g class="tl" style="color:${col}" transform="translate(${n.x} ${n.y}) rotate(${a})" filter="url(#ts)"><rect x="${-w/2}" y="${-l/2}" width="${w}" height="${l}" rx="4" fill="${col}" stroke="#12071f" stroke-width="1.5"/><rect class="in" x="${-w/2+b}" y="${-l/2+b}" width="${w-2*b}" height="${l-2*b}" rx="2" fill="${n.t=="t"?"#1d0b36":"#fff"}" fill-opacity="${hq||n.t=="t"?1:.62}"/><rect x="${-w/2+1}" y="${-l/2+1}" width="${w-2}" height="${(l-2)/2}" rx="3" class="sh2" fill="url(#sh)" pointer-events="none"/></g>`;
 if(h)top+=`<g transform="translate(${n.x} ${n.y}) rotate(${a})"><rect class="hl" data-i="${i}" x="${-w/2-4}" y="${-l/2-4}" width="${w+8}" height="${l+8}" rx="6" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3.5" filter="url(#gl)" style="cursor:pointer;--hc:${col}"/></g>`;
 if(hq)s+=`<g class="hqi" style="color:${col}" pointer-events="none"><svg x="${n.x-15}" y="${n.y-15}" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${CIP[n.c]}</svg></g>`;
 if(n.t=="t")s+=`<path d="M${n.x+2} ${n.y-11}L${n.x-6} ${n.y+1.5}H${n.x-.5}L${n.x-2.5} ${n.y+11}L${n.x+6} ${n.y-1.5}H${n.x+.5}Z" fill="${col}" stroke="#fff" stroke-width=".8" stroke-linejoin="round" pointer-events="none"/>`});
-s+=`<circle class="hubg" cx="280" cy="280" r="86" fill="url(#hubgl)"/><circle cx="280" cy="280" r="41" fill="rgba(12,0,30,.45)"/><g class="hubw">`;
-for(let k=0;k<6;k++){const a=(k*60-90)*Math.PI/180,b=a+Math.PI/3,C=Math.cos,S=Math.sin;s+=`<path d="M280 280L${280+34*C(a)} ${280+34*S(a)}A34 34 0 0 1 ${280+34*C(b)} ${280+34*S(b)}Z" fill="${CATS[k][1]}" stroke="#fff" stroke-width="2"/>`}
-s+=`</g><circle cx="280" cy="280" r="34" fill="url(#sh)" opacity=".6" pointer-events="none"/>`;
-const h0=hl&&hl.has(0);s+=`<circle cx="280" cy="280" r="36" fill="none" stroke="#e8c76a" stroke-width="4"/><circle cx="280" cy="280" r="9" fill="url(#hub)" stroke="#8a6420" stroke-width="1" pointer-events="none"/>`;
-if(h0)top+=`<circle class="hl" data-i="0" cx="280" cy="280" r="38" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="4" filter="url(#gl)" style="cursor:pointer"/>`;
+s+=`<circle class="hubg" cx="280" cy="280" r="86" fill="url(#hubgl)"/><circle cx="280" cy="280" r="37" fill="rgba(12,0,30,.45)"/><g class="hubw">`;
+for(let k=0;k<6;k++){const a=(k*60-90)*Math.PI/180,b=a+Math.PI/3,C=Math.cos,S=Math.sin;s+=`<path d="M280 280L${280+30*C(a)} ${280+30*S(a)}A30 30 0 0 1 ${280+30*C(b)} ${280+30*S(b)}Z" fill="${CATS[k][1]}" stroke="#fff" stroke-width="2"/>`}
+s+=`</g><circle cx="280" cy="280" r="30" fill="url(#sh)" opacity=".6" pointer-events="none"/>`;
+const h0=hl&&hl.has(0);s+=`<circle cx="280" cy="280" r="32" fill="none" stroke="#e8c76a" stroke-width="4"/><circle cx="280" cy="280" r="8" fill="url(#hub)" stroke="#8a6420" stroke-width="1" pointer-events="none"/>`;
+if(h0)top+=`<circle class="hl" data-i="0" cx="280" cy="280" r="35" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="4" filter="url(#gl)" style="cursor:pointer"/>`;
 s+=top;
 $("bd").innerHTML=s;if(hl)$("bd").querySelectorAll("[data-i]").forEach(c=>c.onclick=()=>move(+c.dataset.i));
 if(G)G.p.forEach((p,i)=>{const e=$("pw"+i),n=N[p.pos];e.style.left=n.x/5.6+"%";e.style.top=n.y/5.6+"%";const g=G.p.map((q,k)=>k).filter(k=>G.p[k].pos==p.pos),m=g.length,j=g.indexOf(i),cols=Math.min(m,3),rows=Math.ceil(m/cols),r=j/cols|0,cn=Math.min(cols,m-r*cols),cl=j%cols;e.style.marginLeft=(cl-(cn-1)/2)*42*K+"px";e.style.marginTop=(r-(rows-1)/2)*42*K+"px";e.style.setProperty("--pc",p.c);e.classList.toggle("act",i==G.cur);e.firstChild.style.background=`radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),${pie(p.w,p.c)}`;e.firstChild.style.boxShadow=`0 1px 0 ${dk(p.c,.62)},0 2px 0 ${dk(p.c,.55)},0 3px 0 ${dk(p.c,.5)},0 4px 0 ${dk(p.c,.42)},0 7px 9px rgba(0,0,0,.55)`})}
@@ -1544,8 +1545,8 @@ function save(){try{localStorage.setItem("wr1",JSON.stringify({p:G.p,cur:G.cur,t
 function resume(){let s;try{s=JSON.parse(localStorage.getItem("wr1"))}catch(e){}if(!s||!s.p)return;G={p:s.p,cur:s.cur};$("pawns").innerHTML=G.p.map((p,i)=>`<div class="pw" id="pw${i}"><div class="pb"></div></div>`).join("");$("setup").style.display="none";$("game").style.display="grid";turn()}
 try{const sv=JSON.parse(localStorage.getItem("wr1"));if(sv&&sv.p)$("setup").insertAdjacentHTML("beforeend",`<hr><p>Masz zapisaną grę – graczy: ${sv.p.length}.</p><button class="b" onclick="resume()">▶ Wznów zapisaną grę</button>`)}catch(e){}
 let K=1;const PW=285; /* szerokosc paneli po prawej przy skali 1 */
-function fit(){const g=document.querySelector(".game");document.body.classList.toggle("ingame",!!(g&&g.style.display=="grid"));if(!g||!g.offsetWidth)return;const w=innerWidth,h=innerHeight,st=$("stage"),wide=w>=900,top=Math.max(0,g.getBoundingClientRect().top+scrollY),avh=h-top-12,sp=g.children[1];let z=1;if(wide){sp.style.zoom=1;sp.style.height="";sp.classList.remove("fill");g.style.setProperty("grid-template-columns","minmax(0,1fr) "+PW+"px","important");const nh=sp.scrollHeight+60;z=Math.min(2.2,w*.19/PW,avh/nh);z=Math.max(.92,Math.min(1.5,w*.165/PW),Math.min(z,2.2));z=Math.round(z*100)/100}
-sp.style.zoom=z;g.style.setProperty("grid-template-columns",wide?"minmax(0,1fr) "+Math.round(PW*z)+"px":"1fr","important");
+function fit(){const g=document.querySelector(".game");document.body.classList.toggle("ingame",!!(g&&g.style.display=="grid"));if(!g||!g.offsetWidth)return;if(innerWidth>=900&&innerHeight>=560&&scrollY)scrollTo(0,0);const w=innerWidth,h=innerHeight,st=$("stage"),wide=w>=900,top=Math.max(0,g.getBoundingClientRect().top+scrollY),avh=h-top-12,sp=g.children[1];let z=1;if(wide){sp.style.zoom=1;sp.style.height="";sp.classList.remove("fill");g.style.setProperty("grid-template-columns","minmax(0,1fr) "+PW+"px","important");const nh=sp.scrollHeight+60;z=Math.min(2.2,w*.19/PW,avh/nh);z=Math.max(.92,Math.min(1.5,w*.165/PW),Math.min(z,2.2));z=Math.round(z*100)/100}
+sp.style.zoom=z;g.style.setProperty("grid-template-columns",wide?"minmax(0,1fr) "+Math.round(PW*z)+"px":"1fr","important");document.documentElement.style.setProperty("--sw",Math.round(PW*z)+"px");
 const sc=document.querySelector(".scene");sc.style.paddingLeft=sc.style.paddingRight=(wide?26:4)+"px";
 const cw=g.children[0].clientWidth-24-(wide?52:8);const tv=parseFloat(getComputedStyle(st).getPropertyValue("--tx")),cs=Math.cos((isNaN(tv)?42:tv)*Math.PI/180);const sn=Math.sqrt(Math.max(0,1-cs*cs)),q=sn/3.8,ftp=1/(1+q),fbt=1/(1-q),vh=cs*(ftp+fbt)/2;let bw=wide?Math.min((cw+40)/fbt,(avh-24)/vh,2200):cw-26;bw=Math.max(260,bw);st.style.width=bw+"px";st.style.maxWidth="none";st.style.marginTop=(wide?-bw*.5*(1-cs*ftp):0)+"px";st.style.marginBottom=(wide?-bw*.5*(1-cs*fbt):0)+"px";sc.style.perspective=Math.max(1300,Math.round(bw*1.9))+"px";sp.style.maxHeight=wide?(avh/z)+"px":"none";sp.classList.toggle("fill",wide);sp.style.height=wide?((avh-12)/z)+"px":"";
 K=Math.max(.85,Math.min(bw/680,2.2));document.documentElement.style.setProperty("--k",K);if(G)board(G.R||null)}
@@ -1626,7 +1627,7 @@ const OR={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
 function roll(){const d=1+rnd(6);G.D=d;bdRoll(d);const c=$("cube"),w=c.parentNode,p=G.p[G.cur];$("act").innerHTML=`<p><b>${p.n}</b> rzuca kostką…</p>`;sync({t:"roll",d});sfx("roll");$("dtx").textContent="Kostka się toczy…";
 w.classList.remove("toss");void w.offsetWidth;w.classList.add("toss");
 c.style.transform=`rotateX(${OR[d][0]+360*(2+rnd(2))}deg) rotateY(${OR[d][1]+360*(2+rnd(2))}deg)`;
-setTimeout(()=>{$("dtx").innerHTML=`Wyrzucono: <b style="font-size:22px">${d}</b>`;G.R=reach(p.pos,d);board(G.R);sync({t:"move",d,hl:[...G.R]});$("stage").scrollIntoView({behavior:"smooth",block:"center"});$("act").innerHTML=`<p><b>${p.n}</b> wyrzucił(a) <b>${d}</b>.</p><p class="mut">Kliknij podświetlone pole na planszy, aby przesunąć pionek.</p>`},1500)}
+setTimeout(()=>{$("dtx").innerHTML=`Wyrzucono: <b style="font-size:22px">${d}</b>`;G.R=reach(p.pos,d);board(G.R);sync({t:"move",d,hl:[...G.R]});if(innerWidth<900)$("stage").scrollIntoView({behavior:"smooth",block:"center"});$("act").innerHTML=`<p><b>${p.n}</b> wyrzucił(a) <b>${d}</b>.</p><p class="mut">Kliknij podświetlone pole na planszy, aby przesunąć pionek.</p>`},1500)}
 function move(n){if(ONL&&G.cur!=ONL.me)return;if(!G.R||!G.R.has(n))return;const p=G.p[G.cur],path=pathTo(p.pos,n,G.D||1);G.R=null;board();sync({t:"hop",path});hopTo(G.cur,path,()=>{p.pos=n;board();arrive(n)})}
 function arrive(n){const p=G.p[G.cur],nd=N[n];if(n==0){if(p.w==63)finalPick();else{const c=rnd(6);sync({t:"msg",text:"🎯 Środek planszy – komputer losuje kategorię: "+CATS[c][0]});$("act").innerHTML=`<p>🎯 Środek planszy – komputer losuje kategorię: <b style="color:${CATS[c][1]}">${CATS[c][0]}</b></p>`;setTimeout(()=>ask(c,""),1300)}}else if(nd.t=="t"){teleport(n)}else ask(nd.c,nd.t)}
 function ask(c,mode){const q=Q[c][nextQ(c)],ok=q[1],opts=shuf(q.slice(1)),L="ABCD",P=G.p[G.cur];
@@ -1686,7 +1687,7 @@ let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""
  const amb=document.createElement("div");amb.id="amb";amb.innerHTML="<i></i><i></i>";document.body.prepend(amb);
  const amb2=document.createElement("div");amb2.id="amb2";document.body.appendChild(amb2);
  /* ślad ruchu */
- function trailAt(n){const pw=$("pawns"),nd=N[n];if(!pw||!nd||!n||RM)return;const hq=nd.t=="h",w=hq?50:n<31?30:32,l=hq?50:n<31?28:34,a=Math.atan2(nd.y-280,nd.x-280)*180/Math.PI;
+ function trailAt(n){const pw=$("pawns"),nd=N[n];if(!pw||!nd||!n||RM)return;const hq=nd.t=="h",w=hq?50:32,l=hq?50:34,a=Math.atan2(nd.y-280,nd.x-280)*180/Math.PI;
   const e=document.createElement("div");e.className="trl";e.style.cssText=`left:${nd.x/5.6}%;top:${nd.y/5.6}%;width:${w/5.6}%;height:${l/5.6}%;--a:${a}deg;--tc:${CATS[nd.c][1]}`;pw.appendChild(e);setTimeout(()=>e.remove(),1600)}
  if(typeof hopTo=="function"){const _h=hopTo;hopTo=function(i,path,done){try{if(path&&path.length&&!RM)path.forEach((n,k)=>setTimeout(()=>trailAt(n),k*240+40))}catch(e){}return _h.apply(this,arguments)}}
  /* fala podświetleń + środek */
@@ -3064,6 +3065,7 @@ html body .top .tools>.ib:hover,html body .top .tools>.ib:focus-visible,html bod
 .tools>.ib:hover::after,.tools>.ib:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .tools>.ib:last-child::after{left:auto;right:0;transform:translate(0,-4px)}
 .tools>.ib:last-child:hover::after,.tools>.ib:last-child:focus-visible::after{transform:none}
+@media(min-width:900px){html body.ingame .top .tools{width:var(--sw)!important;box-sizing:border-box;justify-content:space-evenly!important}html body.ingame .top .tools>.ib{flex:0 1 46px!important;min-width:0!important}}
 @media(max-width:700px){.tools>.ib{width:40px!important;min-width:40px!important;height:36px!important}.tools>.ib::after{display:none}}`;
  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  const mark=()=>{const g=$("gmenu"),p=$("setp");const gm=$("gm"),s=$("set");if(gm)gm.classList.toggle("on",!!g);if(s)s.classList.toggle("on",!!p)};

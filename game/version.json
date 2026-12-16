@@ -1,6 +1,6 @@
 {
-  "version": "3.19.0",
-  "note": "Trzy nowe motywy: Miasto Grabów nad Prosną, Halloween i 11 listopada; większa plansza, węższe panele po prawej, czas i liczba graczy tuż przy przyciskach",
+  "version": "3.19.1",
+  "note": "Pola na szprychach tej samej wielkości co na obręczy, wyśrodkowany panel tury, pasek ikon na szerokość paneli",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "561fb3c81f86f71b94ee7092b8efc03bedd3285da97bc93071a33703ea1e70b7",
+    "index.html": "a03df767bc0b19e3253a1fba4f54adf578c463f5fa3e6e072191cedb5a903ad8",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"
