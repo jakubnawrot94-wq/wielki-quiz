@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.14.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.14.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1567,7 +1567,8 @@ function swatches(){const taken=ONL.pl.map(x=>(+x.ci)||0);$("osw").innerHTML=CAT
 function lobbyUI(){const inp="font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)";
 $("setup").innerHTML=`<button class="bkh" onclick="backHome()">← Menu główne</button><p><b>🌐 Gra online</b></p><p class="mut" style="font-size:13px">Wpisz imię i wybierz kolor. Jedna osoba tworzy pokój i podaje kod pozostałym${ONL&&ONL.p2p?" (np. SMS-em lub na Messengerze). Organizator musi mieć grę otwartą do końca partii":""}.</p><div class="pl"><input id="on" placeholder="Twoje imię" maxlength="14" style="width:150px;${inp}"><span id="osw"></span></div><div class="pl"><button class="b" id="oc">Utwórz pokój</button><input id="ok" placeholder="KOD" maxlength="4" style="width:80px;text-transform:uppercase;${inp}"><button class="b" id="oj">Dołącz</button></div>${ONL&&ONL.p2p?'<div class="pl"><button class="b sec" id="otst">🔌 Sprawdź połączenie</button></div>':""}<div id="ol"></div><div id="oe" class="mut"></div>`;
 swatches();$("oc").onclick=()=>enter(1);$("oj").onclick=()=>enter(0);if($("otst"))$("otst").onclick=netTest}
-async function enter(create){const name=($("on").value||"").replace(/[<>&"'`]/g,"").trim()||"Gracz";let code=create?"":($("ok").value||"").toUpperCase().trim();const db=ONL.db,uid=ONL.uid;
+let ENTB=0;async function enter(create){if(ENTB)return;ENTB=1;try{return await enter0(create)}finally{ENTB=0}}
+async function enter0(create){const name=($("on").value||"").replace(/[<>&"'`]/g,"").trim()||"Gracz";let code=create?"":($("ok").value||"").toUpperCase().trim();const db=ONL.db,uid=ONL.uid;
 if(create){const A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(let i=0;i<4;i++)code+=A[rnd(A.length)]}else if(!/^[A-Z]{4}$/.test(code)){oerr("Podaj 4-literowy kod pokoju.");return}
 if(ONL.p2p){oerr(create?"Tworzę pokój…":"Łączę z pokojem…");let ok=0,err=null;for(let a=0;a<3&&!ok;a++){try{await netOpen(code,create);ok=1}catch(e){err=e;const t=e&&e.type;if(create&&t=="unavailable-id"){code="";const A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(let i=0;i<4;i++)code+=A[rnd(A.length)]}else if(t=="server-error"||t=="socket-error"||t=="network"){await new Promise(r=>setTimeout(r,1500))}else break}}if(!ok){oerr(netErr(err));return}oerr("")}
 if(!ONL)return;ONL.code=code;ONL.ref=db.doc("rooms/"+code);
@@ -3459,7 +3460,7 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
  const $c=id=>document.getElementById(id);
  document.body.insertAdjacentHTML("beforeend",`<button id="chb" title="Czat z graczami" aria-label="Czat">💬<i></i></button><div id="chp" role="dialog" aria-label="Czat"><header><span>💬 Czat pokoju</span><button id="chx" aria-label="Zamknij czat">✕</button></header><div id="chl"></div><div class="chq">${["👍","😂","😮","👏","🔥","😅"].map(e=>`<button>${e}</button>`).join("")}</div><form id="chf"><input id="chi" maxlength="200" placeholder="Napisz wiadomość…" autocomplete="off"><button>Wyślij</button></form></div>`);
  const B=$c("chb"),P=$c("chp"),L=$c("chl"),I=$c("chi"),badge=B.querySelector("i");
- let code=null,un=null,msgs=[],seen=0,last=0,unread=0,first=true;
+ let code=null,un=null,att=null,msgs=[],seen=0,last=0,unread=0,first=true;
  const isOpen=()=>P.classList.contains("on");
  function setBadge(){badge.textContent=unread>9?"9+":unread;badge.classList.toggle("on",unread>0)}
  function render(){const near=L.scrollHeight-L.scrollTop-L.clientHeight<60;L.textContent="";
@@ -3467,14 +3468,14 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
   msgs.forEach(m=>{const d=document.createElement("div");d.className="m"+(m.u===ONL.uid?" me":"");if(m.u!==ONL.uid){const b=document.createElement("b");b.textContent=m.n;if(m.c)b.style.color=m.c;d.appendChild(b)}d.appendChild(document.createTextNode(m.x));L.appendChild(d)});
   if(near||first)L.scrollTop=L.scrollHeight}
  function myName(){const p=(ONL.pl||[]).find(x=>x.id===ONL.uid);return p?{n:String(p.n||"Gracz").slice(0,14),c:CATS[((+p.ci)||0)%6][1]}:{n:"Gracz",c:""}}
- function attach(){detach();code=ONL.code;first=true;seen=Date.now()-1;
+ function attach(){detach();code=ONL.code;att=ONL.uns;first=true;seen=Date.now()-1;
   try{un=ONL.db.collection("rooms/"+code+"/chat").onSnapshot(sn=>{
    msgs=sn.docs.map(d=>d.data()).filter(m=>m&&typeof m.x=="string").map(m=>({u:String(m.u||""),n:String(m.n||"Gracz").slice(0,14),c:/^#[0-9a-f]{3,8}$/i.test(m.c||"")?m.c:"",x:m.x.slice(0,200),t:+m.t||0})).sort((a,b)=>a.t-b.t).slice(-80);
    const fresh=msgs.filter(m=>m.t>seen&&m.u!==ONL.uid);
    if(fresh.length&&!first){if(!isOpen()){unread+=fresh.length;setBadge();const m=fresh[fresh.length-1];try{toast("💬 "+m.n+": "+m.x.slice(0,60))}catch(e){}}try{sfx("step")}catch(e){}}
    if(msgs.length)seen=Math.max(seen,msgs[msgs.length-1].t);render();first=false})}catch(e){un=null}
   B.classList.add("on")}
- function detach(){try{if(typeof un=="function")un()}catch(e){}un=null;code=null;msgs=[];unread=0;setBadge();B.classList.remove("on");P.classList.remove("on")}
+ function detach(){try{if(typeof un=="function")un()}catch(e){}un=null;code=null;att=null;msgs=[];unread=0;setBadge();B.classList.remove("on");P.classList.remove("on")}
  function send(x){x=String(x||"").replace(/\s+/g," ").trim().slice(0,200);if(!x||!ONL||!code)return;const now=Date.now();if(now-last<400)return;last=now;const me=myName();
   const id=now.toString(36)+"-"+String(ONL.uid).slice(-6);ONL.db.doc("rooms/"+code+"/chat/"+id).set({u:ONL.uid,n:me.n,c:me.c,x,t:now}).catch(()=>{try{toast("Nie udało się wysłać wiadomości")}catch(e){}})}
  B.onclick=()=>{P.classList.toggle("on");if(isOpen()){unread=0;setBadge();L.scrollTop=L.scrollHeight;setTimeout(()=>I.focus(),50)}};
@@ -3482,7 +3483,7 @@ const MEQ=[[["W którym roku Trzeciej Ery odbyło się pożegnalne przyjęcie ur
  $c("chf").onsubmit=e=>{e.preventDefault();send(I.value);I.value="";I.focus()};
  P.querySelectorAll(".chq button").forEach(b=>b.onclick=()=>send(b.textContent));
  I.addEventListener("keydown",e=>{e.stopPropagation();if(e.key=="Escape")P.classList.remove("on")});
- setInterval(()=>{const ok=typeof ONL!=="undefined"&&ONL&&ONL.code&&ONL.uns&&ONL.db;if(ok&&code!==ONL.code)attach();else if(!ok&&code)detach()},500);
+ setInterval(()=>{const ok=typeof ONL!=="undefined"&&ONL&&ONL.code&&ONL.uns&&ONL.db;if(ok&&(code!==ONL.code||att!==ONL.uns))attach();else if(!ok&&code)detach()},500);
 })();
 </script>
 </body></html>
