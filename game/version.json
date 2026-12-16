@@ -1,6 +1,6 @@
 {
-  "version": "3.16.0",
-  "note": "Nowa grafika 3D: tła wszystkich 53 motywów, faktury planszy, pionki, kostka i puchar",
+  "version": "3.17.0",
+  "note": "Delikatny, powolny ruch w tle (wiatr, chmury, woda, śnieg, błędne ogniki), nowe Shire z okrągłymi domkami, nowe Rivendell, Emyn Muil, Rohan, góry i burza",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "ab3456285636bac99b7d5d6bfadff62ce9dfadb2b4b91754795cf213e8f1b851",
+    "index.html": "17a38a98e81fd8616802d6d8d7bab3383f9f1e5c6c20e36e7e9d5e01aa88a6f9",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
-    "grafika.js": "c6b65f2e4bc4e35e6270a9059689074f419dc9bedc6bd784a5696548d974cd3b"
+    "grafika.js": "b55752b569812707e45746ed255a22ac61a66750a84bb55a5da62c1c7369f985"
   }
 }

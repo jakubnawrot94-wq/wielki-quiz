@@ -1,5 +1,8 @@
 from kit import *
 import kit as K
+def rr(o,k):
+    """znacznik ruchu: drzewo, trawa, ogien, ognisko, tkanina, woda, zorza"""
+    o['ruch']=k;return o
 def basis(d):
     d=d/np.linalg.norm(d,axis=-1,keepdims=True);u=np.cross(d,np.array([0,0,1.]));n=np.linalg.norm(u,axis=-1,keepdims=True);u=np.where(n<1e-5,np.array([1.,0,0]),u/np.maximum(n,1e-6));return d,u,np.cross(u,d)
 # ---------- drzewa i rosliny
@@ -15,7 +18,7 @@ def conifer(h=6,m=None,bark='#3a2a1c',snow=None,dens=1.0,link=True,seed=0):
                 w=(.06+.28*l*(1-t)*.55+.04)*s;nx=-sa*w+ca*.07;ny=ca*w+sa*.07;tz=-np.abs(w)*.35-.02;hw=.035+.012*h/6
                 P=np.stack([px,py,pz],-1);E_=P+np.stack([nx,ny,tz*np.ones(st)],-1);D=np.array([ca*hw,sa*hw,0.02]);Q.append(np.stack([P-D,P+D,E_+D*.5,E_-D*.5],1))
         
-    b.quads(np.concatenate(Q),m);return b.obj(link=link)
+    b.quads(np.concatenate(Q),m);return rr(b.obj(link=link),'drzewo')
 def branches(h,lv=4,spread=.55,seed=0,r0=None,up=.25,segs=5,kids=3):
     rs=random.Random(seed);out=[];tips=[]
     def go(p,d,l,r,k):
@@ -32,14 +35,14 @@ def tree(h=6,c=('#3f7a2a','#7fae3a'),bark='#4a3826',lv=4,seed=0,n=26,ls=.13,link
     for p,r in B:b.add(tube(p,r,7 if r[0]>.05 else 4,False),bm)
     if leaves:
         rs=np.random.RandomState(seed);P=np.array([t[0] for t in tips]);N=len(P)*n;c0=np.repeat(P,n,0)+rs.normal(0,clump*h/12,(N,3));a=rs.normal(0,1,(N,3));d,u,v=basis(a);s=ls*rs.uniform(.6,1.3,(N,1));b.quads(np.stack([c0-u*s*.55,c0-v*s*1.1,c0+u*s*.55,c0+v*s*1.1],1),leaf(*c,tr=tr))
-    return b.obj(link=link)
+    return rr(b.obj(link=link),'drzewo')
 def tuft(h=.35,n=16,c=('#3f6b1e','#86a83c'),w=.018,spread=.12,seed=0,bend=.5,link=True):
     rs=np.random.RandomState(seed);Q=[]
     for i in range(n):
         a=rs.uniform(0,2*pi);r=spread*rs.rand()**.5;x,y=r*math.cos(a),r*math.sin(a);b=rs.uniform(0,2*pi);l=h*rs.uniform(.55,1.15);be=bend*rs.uniform(.2,1)*l;dx,dy=math.cos(b),math.sin(b);px,py=-dy*w,dx*w;pr=None
         for k in range(4):
             t0,t1=k/4,(k+1)/4;f=lambda t:np.array([x+dx*be*t*t,y+dy*be*t*t,l*t*(1-.18*t*t)]);W0=np.array([px,py,0])*(1-t0)**.7;W1=np.array([px,py,0])*(1-t1)**.7+1e-4;Q.append([f(t0)-W0,f(t0)+W0,f(t1)+W1,f(t1)-W1])
-    return MB().quads(np.array(Q),leaf(*c)).obj(link=link)
+    return rr(MB().quads(np.array(Q),leaf(*c)).obj(link=link),'trawa')
 def grass(area_,n,h=.3,c=('#3f6b1e','#86a83c'),z=None,avoid=None,kinds=3,w=.018,bend=.5,s=(.7,1.3),spread=.12,blades=16):
     x0,x1,y0,y1=area_;P=[[] for _ in range(kinds)];z=z or (lambda x,y:0)
     X=np.random.uniform(x0,x1,n*2);Y=y0+(y1-y0)*np.random.rand(n*2)**1.5;Z=z(X,Y)*np.ones_like(X);k=0
@@ -72,7 +75,7 @@ def flower(kind='daisy',c='#ffffff',c2='#f2b705',h=.3,link=True):
         for i in range(n):
             a=2*pi*i/n;d=np.array([math.cos(a),math.sin(a),0]);p=np.array([-d[1],d[0],0]);c0=np.array([0,0,h]);cu=.25 if kind=='poppy' else .06;Q.append([c0+d*.015-p*w*.4,c0+d*L*.65-p*w+np.array([0,0,L*cu]),c0+d*L+np.array([0,0,L*cu*2]),c0+d*L*.65+p*w+np.array([0,0,L*cu])])
         b.quads(np.array(Q),pm);b.add(sph({'sun':.09}.get(kind,.022),10,6,.5),mat(c2,.7),True,(0,0,h+.008))
-    return b.obj(link=link)
+    return rr(b.obj(link=link),'trawa')
 def flowers(area_,n,specs,z=None,avoid=None,s=(.8,1.3)):
     x0,x1,y0,y1=area_;z=z or (lambda x,y:0)
     for sp in specs:
@@ -110,7 +113,7 @@ def candle(x,y,z=0,h=.8,r=.145,e=200,stick=False,c='#f1dcb8',light=True):
     b.add(lathe(pro([(0,0),(r*1.1,0),(r*1.04,.1*h),(r,h*.5),(r*1.02,h*.9),(r*1.06,h),(r*.82,h+.015),(r*.5,h-.05),(0,h-.06)]),28),waxm(c),True,(x,y,z))
     for q in range(3):
         a=U(0,6.28);L=U(.2,.55)*h;b.add(lathe(pro([(0,0),(.035,.03),(.026,L*.5),(.022,L),(0,L+.03)],4),10),waxm(c),True,(x+r*.98*math.cos(a),y+r*.98*math.sin(a),z+h-L))
-    o=b.obj();f=MB();k=min(1,r/.12);flame(f,x,y,z+h-.02,k);f=f.obj();f.visible_shadow=False
+    o=b.obj();f=MB();k=min(1,r/.12);flame(f,x,y,z+h-.02,k);f=rr(f.obj(),'ogien');f.visible_shadow=False
     if light:pt((x,y,z+h+.26*k),e,(1,.56,.24),.08,.25)
     return o
 def BRASS(c='#d9a654',r=.22): return mat(c,r,1)
@@ -138,7 +141,7 @@ def bonfire(x,y,z=0,s=1,e=900,logs=True,n=16):
     fb=MB();fm=fade([(0,(1,.75,.3)),(.35,(1,.42,.07)),(1,(.9,.1,.01))],9,2,((0,.9),(.5,.75),(1,0)),.3,2.2)
     for i in range(n):
         a=U(0,6.28);r=.42*R();h=U(.9,2.1)*(1-r);w=U(.16,.3);lx,ly=U(-.15,.15),U(-.15,.15);fb.add(tube([(r*math.cos(a),r*math.sin(a),.1),(r*math.cos(a)*1.1+lx*.4,r*math.sin(a)*1.1+ly*.4,h*.35),(r*math.cos(a)*.7+lx,r*math.sin(a)*.7+ly,h*.7),(r*math.cos(a)*.4+lx*1.6,r*math.sin(a)*.4+ly,h)],[w*.8,w,w*.55,.01],10,False),fm)
-    f=fb.obj((x,y,z),sc=s);f.visible_shadow=False;pt((x,y,z+1.0*s),e,(1,.45,.13),.4*s,.3);return f
+    f=rr(fb.obj((x,y,z),sc=s),'ognisko');f.visible_shadow=False;pt((x,y,z+1.0*s),e,(1,.45,.13),.4*s,.3);return f
 def ball(loc,r,m,seg=48): return one(sph(r,seg,seg//2),m,loc)
 def moon(az,el,d=900,r=22,c='#f3ecd4',s=3,gl=True):
     a=math.radians(az);b=math.radians(el);p=(d*math.sin(a)*math.cos(b),d*math.cos(a)*math.cos(b),d*math.sin(b));m=bpy.data.materials.new('mo');m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;tc=N('ShaderNodeTexCoord');n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=.09;n.inputs['Detail'].default_value=7;t.links.new(tc.outputs['Object'],n.inputs['Vector']);q=col(c);rr=ramp(t,[(.36,tuple(x*.45 for x in q)),(.6,q)]);t.links.new(n.outputs[0],rr.inputs[0]);e=N('ShaderNodeEmission');e.inputs[1].default_value=s;t.links.new(rr.outputs[0],e.inputs[0]);o=N('ShaderNodeOutputMaterial');t.links.new(e.outputs[0],o.inputs[0]);ob=ball(p,r,m,64);ob.visible_shadow=False
@@ -268,7 +271,7 @@ def palm(x,y,h=6,s=1,lean=.25,rz=0,c=('#2f6b2a','#6fa33c'),n=13,dark=False):
         for k in range(K_):
             t=k/(K_-1);p=tp+d*L*t*(1-.15*t)+np.array([0,0,L*(el*t-.95*t*t)]);wd=.30*L*math.sin(pi*min(1,t*.86+.1))**.7;s_=np.array([-d[1],d[0],0])
             for q in(-1,1):e=p+s_*q*wd+d*wd*.45+np.array([0,0,-wd*.45]);hw=d*L/K_*.42;Q.append([p-hw,p+hw,e+hw*.15,e-hw*.15])
-    b.quads(np.array(Q),leaf(*c) if not dark else mat('#050308',1));return b.obj((x,y,0),(0,0,rz),s)
+    b.quads(np.array(Q),leaf(*c) if not dark else mat('#050308',1));return rr(b.obj((x,y,0),(0,0,rz),s),'drzewo')
 def pumpkin(x,y,s=.5,c='#d2691e',rz=0):
     n=72;k=18;V=[];F=[]
     for i in range(n):
@@ -291,9 +294,27 @@ def umbrella(x,y,z,c=('#c22a2a','#f3efe6'),s=1,rot=(0,0,0),pole=2.2,n=8):
 # ---------- architektura
 def win(w=1.2,h=1.5,c='#ffb956',s=6): return em(c,s)
 def house(w=4,d=4,h=3,rh=2.2,wall='#d8c8a8',roof='#5a2c20',wins=2,lit=.7,timber=None,snow=False,floors=1,wc='#ffb050',ws=5,door=True,chim=True):
-    b=MB();wm=nm([(.3,wall),(.7,tuple(min(1,x*.78) for x in col(wall)))],2,6,.9,.3);rm=nm([(.3,roof),(.7,tuple(x*.55 for x in col(roof)))],6,4,.8,.6,.06,stretch=(1,6,1),snow=.25 if snow else None);tm=mat(timber or '#3a2616',.8);b.add(box(w,d,h,0),wm,False);ov=.35
-    V=[(-w/2-ov,-d/2-ov,h-.1),(w/2+ov,-d/2-ov,h-.1),(w/2+ov,d/2+ov,h-.1),(-w/2-ov,d/2+ov,h-.1),(-w/2-ov,0,h+rh),(w/2+ov,0,h+rh)];V+= [(x,y,z+.18) for x,y,z in V];b.add((np.array(V),[(6,7,11,10),(8,9,10,11),(0,1,7,6),(2,3,9,8),(0,4,5,1),(2,5,4,3),(1,5,11,7),(2,8,11,5),(0,6,10,4),(3,4,10,9)]),rm,False)
-    for s in(-1,1):b.add((np.array([(s*w/2,-d/2,h-.05),(s*w/2,d/2,h-.05),(s*w/2,0,h+rh*.9)]),[(0,1,2)]),wm,False)
+    b=MB();wm=nm([(.3,wall),(.7,tuple(min(1,x*.78) for x in col(wall)))],2,6,.9,.3);rm=nm([(.3,roof),(.7,tuple(x*.55 for x in col(roof)))],6,4,.8,.6,.06,stretch=(1,6,1));tm=mat(timber or '#3a2616',.8);b.add(box(w,d,h,0),wm,False);ov=.45;nu,nv=12,16;jit=U(-.1,.1)
+    def dach(du,off,ns=0):
+        V=[]
+        for a in range(nu+1):
+            u=-1+2*a/nu
+            for c in range(nv+1):
+                v=-1+2*c/nv;q=1-math.sqrt(v*v+.006);z=h-.12+(rh+.1)*(.35*q+.65*q**1.55)+.16*abs(v)**6*(1 if du==0 else .6)-.14*rh*.5*(1-u*u)*.5+jit*u*.3+off
+                if ns:z+=ns*(.5+float(fbm(np.array(u*2.1+w*3),np.array(v*2.3+h),3,5)))*(1-.55*abs(v)**8)*(1-.5*abs(u)**8)
+                V.append((u*(w/2+ov+du),v*(d/2+ov+du),z))
+        return V
+    def plat(A,B,m,sm=True):
+        n=len(A);V=A+B;F=[];k=nv+1
+        for a in range(nu):
+            for c in range(nv):q=a*k+c;F+=[(q,q+k,q+k+1,q+1),(n+q+1,n+q+k+1,n+q+k,n+q)]
+        for a in range(nu):F+=[(a*k,n+a*k,n+(a+1)*k,(a+1)*k),((a+1)*k+nv,n+(a+1)*k+nv,n+a*k+nv,a*k+nv)]
+        for c in range(nv):F+=[(c+1,n+c+1,n+c,c),(nu*k+c,n+nu*k+c,n+nu*k+c+1,nu*k+c+1)]
+        b.add((np.array(V),F),m,sm)
+    plat(dach(0,.16),dach(0,0),rm)
+    if snow:plat(dach(.06,.2,.34),dach(.02,.12),mat('#eef4ff',.75,Subsurface_Weight=.1))
+    for s in(-1,1):
+        pr=[(v*d/2,h-.12+(rh+.1)*(.35*(1-abs(v))+.65*(1-abs(v))**1.55)) for v in np.linspace(-1,1,13)];V=[(s*w/2,-d/2,h-.15)]+[(s*w/2,y_,z_) for y_,z_ in pr]+[(s*w/2,d/2,h-.15)];b.add((np.array(V),[tuple(range(len(V)))]),wm,False)
     if timber:
         for x in np.linspace(-w/2,w/2,wins*2+1):b.add(box(.14,.08,h,0),tm,False,(x,-d/2-.02,0))
         for z in [.05]+[h*(k+1)/floors-.1 for k in range(floors)]:b.add(box(w+.1,.1,.16,z-.05),tm,False,(0,-d/2-.02,0))
@@ -347,11 +368,66 @@ def text(s,m,loc,rot=(pi/2,0,0),size=1,ext=.04,bev=.01,align='CENTER'):
     for f in('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',):
         if os.path.exists(f):c.font=bpy.data.fonts.load(f,check_existing=True)
     return o
+EROZJA_C=r"""
+#include <math.h>
+#include <stdlib.h>
+static unsigned q=12345;static float rn(){q^=q<<13;q^=q>>17;q^=q<<5;return (q&0xffffff)/16777216.f;}
+void osyp(float*h,int W,int H,int n,float T){for(int k=0;k<n;k++){int r=k&1;for(int a=1;a<H-1;a++){int j=r?H-1-a:a;for(int b=1;b<W-1;b++){int i=r?W-1-b:b;float*p=h+j*W+i;const int o[4]={1,-1,W,-W};for(int q=0;q<4;q++){float d=p[0]-p[o[q]]-T;if(d>0){p[0]-=d*.25f;p[o[q]]+=d*.25f;}}}}}}
+void erozja(float*h,int W,int H,int n,unsigned seed){q=seed*2654435761u+1;const int R=2;
+ for(int k=0;k<n;k++){float x=rn()*(W-3)+1,y=rn()*(H-3)+1,dx=0,dy=0,v=1,w=1,s=0;
+  for(int l=0;l<64;l++){int i=x,j=y;float u=x-i,t=y-j;float*p=h+j*W+i;float a=p[0],b=p[1],c=p[W],d=p[W+1];
+   float gx=(b-a)*(1-t)+(d-c)*t,gy=(c-a)*(1-u)+(d-b)*u,z=a*(1-u)*(1-t)+b*u*(1-t)+c*(1-u)*t+d*u*t;
+   dx=dx*.08f-gx*.92f;dy=dy*.08f-gy*.92f;float L=sqrtf(dx*dx+dy*dy);if(L<1e-6f)break;dx/=L;dy/=L;x+=dx;y+=dy;if(x<3||y<3||x>=W-4||y>=H-4)break;
+   int i2=x,j2=y;float u2=x-i2,t2=y-j2;float*p2=h+j2*W+i2;float z2=p2[0]*(1-u2)*(1-t2)+p2[1]*u2*(1-t2)+p2[W]*(1-u2)*t2+p2[W+1]*u2*t2,dz=z2-z;
+   float cap=fmaxf(-dz,.01f)*v*w*5.f;
+   if(s>cap||dz>0){float e=dz>0?fminf(dz,s):(s-cap)*.3f;s-=e;p[0]+=e*(1-u)*(1-t);p[1]+=e*u*(1-t);p[W]+=e*(1-u)*t;p[W+1]+=e*u*t;}
+   else{float e=fminf((cap-s)*.3f,-dz);float sum=0;for(int m=-R;m<=R;m++)for(int o=-R;o<=R;o++){float f=R+.5f-sqrtf(m*m+o*o);if(f>0)sum+=f;}
+    for(int m=-R;m<=R;m++)for(int o=-R;o<=R;o++){float f=R+.5f-sqrtf(m*m+o*o);int X=i+o,Y=j+m;if(f>0&&X>=0&&Y>=0&&X<W&&Y<H)h[Y*W+X]-=e*f/sum;}s+=e;}
+   v=sqrtf(fmaxf(v*v-dz*1.5f,0.f));w*=.985f;}}}
+"""
+_ER=[]
+def erozja(Z,n,seed=1,T=1.7):
+    """krople wody zlobia w gorach zleby i granie"""
+    import ctypes,subprocess,tempfile
+    if not _ER:
+        d=tempfile.mkdtemp();open(d+'/e.c','w').write(EROZJA_C);subprocess.check_call(['gcc','-O3','-ffast-math','-shared','-fPIC',d+'/e.c','-o',d+'/e.so','-lm']);_ER.append(ctypes.CDLL(d+'/e.so'))
+    a=np.ascontiguousarray(Z,np.float32).copy();_ER[0].osyp(a.ctypes.data_as(ctypes.c_void_p),a.shape[1],a.shape[0],80,ctypes.c_float(T));_ER[0].erozja(a.ctypes.data_as(ctypes.c_void_p),a.shape[1],a.shape[0],int(n),ctypes.c_uint(seed+1));return a
+def rzezba(x0,x1,y0,y1,res,fn,m,seed=1,T=3.2,pads=(),krople=1.2,bez=None):
+    """wyrzezbiony teren (zleby, granie, polki pod budynki); zwraca funkcje wysokosci z(x,y)"""
+    H_={}
+    def f(X,Y):
+        k=X[0,1]-X[0,0];Z0=fn(X,Y)*np.ones_like(X);Z=erozja(Z0/k,X.size*krople,seed,T)*k
+        if bez is not None:w=bez(X,Y);Z=Z0*w+Z*(1-w)
+        for a,b,c,r in pads:w=smooth(r*1.75,r,np.hypot(X-a,Y-b));Z=Z*(1-w)+c*w
+        H_['z']=Z;return Z
+    terrain(x0,x1,y0,y1,res,f,m,True);Z=H_['z']
+    def z(x,y):
+        a=np.clip((x-x0)/(x1-x0)*(Z.shape[1]-1),0,Z.shape[1]-1.001);b=np.clip((y-y0)/(y1-y0)*(Z.shape[0]-1),0,Z.shape[0]-1.001);i,j=int(a),int(b);u,v=a-i,b-j;return float((Z[j,i]*(1-u)+Z[j,i+1]*u)*(1-v)+(Z[j+1,i]*(1-u)+Z[j+1,i+1]*u)*v)
+    return z
+def kaskada(z,x,y,w=1.2,zk=-8,c='#eaf4ff',s=1.0,n=400,seed=1):
+    """wodospad splywajacy po skale najstromsza droga"""
+    P=[];vx=vy=0
+    for i in range(n):
+        h=z(x,y);P.append((x,y,h))
+        if h<zk:break
+        e=.5;gx=(z(x+e,y)-z(x-e,y))/(2*e);gy=(z(x,y+e)-z(x,y-e))/(2*e);vx=vx*.6-gx*.4;vy=vy*.6-gy*.4;L=math.hypot(vx,vy) or 1;x+=vx/L*.22;y+=vy/L*.22
+    if len(P)<8:return
+    P=np.array(P);k=np.ones(7)/7
+    for a in range(2):P[3:-3,a]=np.convolve(P[:,a],k,'valid')
+    P[:,2]=np.maximum.reduce([P[:,2]]+[np.r_[P[j:,2],np.full(j,P[-1,2])] for j in(1,2,3)]);m=10;V=[];F=[];rs=np.random.RandomState(seed)
+    for i,p in enumerate(P):
+        d=P[min(i+2,len(P)-1),:2]-P[max(0,i-2),:2];d=d/(np.hypot(*d) or 1);q=np.array([-d[1],d[0]]);ww=w*(.55+.75*i/len(P))*(1+.22*math.sin(i*.21+seed))
+        for j in range(m+1):u=j/m-.5;V.append((p[0]+q[0]*u*ww,p[1]+q[1]*u*ww-.12,max(p[2],z(p[0]+q[0]*u*ww,p[1]+q[1]*u*ww))+.16+.10*math.sin(j*2.1+i*.13)))
+    for i in range(len(P)-1):
+        for j in range(m):k=i*(m+1)+j;F.append((k,k+1,k+m+2,k+m+1))
+    o=one((np.array(V),F),fade(c,s,2,((0,.75),(.5,.9),(1,.8)),.30,3.2),(0,0,0));o.visible_shadow=False;rr(o,'woda');return P
 def mountains(y,h,w=260,res=1.6,seed=0,m=None,dep=60,sharp=1.6,x0=None,base=-1,fr=.018):
     m=m or nm([(.35,'#4a4f58'),(.65,'#7a7f88')],.05,9,.9,.6,.8,coords='World',snow=.62)
     def f(X,Y):
-        t=(Y-y)/dep;env=np.sin(np.clip(t,0,1)*pi)**.8;r=np.clip(ridge(X*fr,Y*fr,7,seed,.5)*.6+.45,0,2)**sharp;return base+h*env*r
-    return terrain(-w,w,y,y+dep,res,f,m,False)
+        t=(Y-y)/dep;env=np.sin(np.clip(t,0,1)*pi)**.8;wx=X+9*fbm(X*.03,Y*.03,3,seed+31);wy=Y+9*fbm(X*.03,Y*.03,3,seed+32)
+        r=np.clip(ridge(wx*fr,wy*fr,5,seed,.46)*.6+.45,0,2)**sharp;r=r*(1+.13*ridge(wx*fr*7,wy*fr*7,5,seed+5));Z=env*r*h
+        k=X[0,1]-X[0,0];return base+erozja(Z/k,X.size*1.1,seed)*k
+    return terrain(-w,w,y,y+dep,res*.34,f,m,True)
 def stringlights(P,n=24,cs=('#ffcf70',),s=14,r=.05,sag=.6,e=0):
     p0,p1=np.array(P[0],float),np.array(P[1],float);b=MB();Q=[]
     for i in range(n+1):t=i/n;q=p0+(p1-p0)*t-np.array([0,0,sag*4*t*(1-t)]);Q.append(tuple(q))

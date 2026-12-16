@@ -180,9 +180,7 @@ def s_cyberpunk():
     st=MB();[st.add(box(.4,2.4,.012,0),mat('#b8bcc8',.5),False,(-6.6+i*1.1,12.5,.004)) for i in range(13)];st.obj()
     for a,b_,c in((45,620,Cc[1]),(1105,640,Cc[0])):x,y=at(a,b_);q=MB();q.add(cyl(.14,.12,1.1,18),mat('#1a1a24',.4,.6));q.add(cyl(.145,.145,.12,18),em(c,16),True,(0,0,.85));q.obj((x,y,0));pt((x,y-.3,.9),50,c,.2)
     for a,b_,r in((80,862,.3),(1060,858,-.4)):x,y=at(a,b_);q=MB();q.add(box(.9,.6,.5,0),mat('#20222e',.35,.6),False);q.add(box(.92,.06,.06,.22),em(RC(Cc),12),False);q.obj((x,y,0),(0,0,r),.8,bevel=.03)
-    b=MB()
-    for i in range(700):y=U(-5,30);x=U(-.9,.9)*(y+9);z=U(0,10);b.add(box(.006+.0006*(y+9),.006,U(.25,.6)),mat('#9ab0d0',.3,Emission_Color='#a0b8e0',Emission_Strength=.35),False,(x,y,z),(0,.06,0))
-    b.obj();return dict(fog=('#3a1c58',.012,18,0),bloom=.26,vig=.35,exp=.55)
+    return dict(fog=('#3a1c58',.012,18,0),bloom=.26,vig=.35,exp=.55)
 def s_retro():
     cam_land(5.2,20,20);sky([(0,'#ff8ac0'),(.12,'#b84ac0'),(.3,'#4a2a9a'),(1,'#140a3a')],.9,1,stars=.8);sun(-40,38,3.4,'#ffe0c0',1);B=MB();q=.5;gc=[mat(c,.8) for c in('#4ac85a','#3ab04a','#5ad86a')];dc=mat('#8a5a34',.9);sc=mat('#f0d880',.9);wc=mat('#2a7ae8',.15,Coat_Weight=.5)
     for i in range(-44,45):
@@ -247,6 +245,4 @@ def s_szaruga():
     def lamp(x,y,s=1):b=MB();k=mat('#15171a',.4,.7);b.add(lathe(pro([(0,0),(.25,0),(.22,.3),(.09,.5),(.07,3.6),(.12,3.75),(0,3.8)],4),14),k);b.add(lathe([(.14,3.8),(.26,4.35),(.1,4.4)],6),em('#ffd08a',7),False);b.add(lathe([(.3,4.35),(0,4.75)],6),k,False);b.obj((x,y,0),sc=s);pt((x,y-.1,4.0*s),420,'#ffc070',.25,.5)
     lamp(*at(62,560));lamp(*at(1085,520));lamp(*at(150,300));lamp(*at(980,300))
     def bench(x,y,rz):b=MB();w=wood('#5a3a24','#2e1c10',.4,.3);[b.add(box(2.2,.16,.06,.5),w,False,(0,q*.2,0)) for q in(-1,0,1)];[b.add(box(2.2,.05,.16,.75+.24*q),w,False,(0,.36+.04*q,0)) for q in(0,1)];k=mat('#15171a',.4,.7);[b.add(box(.07,.6,.5,0),k,False,(q*.9,.05,0)) for q in(-1,1)];[b.add(box(.07,.07,.65,.5),k,False,(q*.9,.34,0)) for q in(-1,1)];b.obj((x,y,0),(0,0,rz),bevel=.012)
-    bench(*at(50,740),.6);umbrella(*at(1085,800),.62,('#d8323c','#b8202c'),.9,(1.05,0,.45),1.3);petals((-12,12,-5.5,14),420,('#a8642a','#d8a03a'),.09,.018);b=MB()
-    for i in range(900):y=U(-5,30);x=U(-.9,.9)*(y+9);b.add(box(.005+.0005*(y+9),.005,U(.25,.55)),mat('#c8d0dc',.3,Emission_Color='#c8d4e8',Emission_Strength=.25),False,(x,y,U(0,10)),(0,.08,0))
-    b.obj();return dict(fog=('#8a9098',.016,14,0),bloom=.1,vig=.3,exp=.1,sat=.85)
+    bench(*at(50,740),.6);umbrella(*at(1085,800),.62,('#d8323c','#b8202c'),.9,(1.05,0,.45),1.3);petals((-12,12,-5.5,14),420,('#a8642a','#d8a03a'),.09,.018);return dict(fog=('#8a9098',.016,14,0),bloom=.1,vig=.3,exp=.1,sat=.85)

@@ -2,9 +2,13 @@ from props import *
 from sc_a import meadow,bolt
 def gz(f,x,y):return float(f(np.array(x,float),np.array(y,float)))
 ROCK=lambda a='#5a5a60',b='#8c8c92',s=1.2,w=True:nm([(.3,a),(.7,b)],s,9,.9,.6,.08,coords='World' if w else 'Object')
-def clif(x0,x1,y0,y1,h,seed,m,fr=.09,res=.5,fx=None):
-    """skalna sciana"""
-    nx=int((x1-x0)/res)+1;nz=int(h/res)+1;X,Z=np.meshgrid(np.linspace(x0,x1,nx),np.linspace(0,h,nz));d=3.2*ridge(X*fr,Z*fr*.5,6,seed)+.8*fbm(X*.5,Z*.35,5,seed+3);Y=y0-d+(Z/h)*(y1-y0);top=1-.0*Z;H_=Z*(1+.25*fbm(X*.12,X*0+seed,4,seed));V=np.stack([X if fx is None else X+fx(Z),Y,H_-1],-1).reshape(-1,3);i=np.arange((nz-1)*nx).reshape(nz-1,nx)[:,:-1].ravel();F=np.stack([i,i+1,i+nx+1,i+nx],-1);return one((V,F.tolist()),m,smooth=False)
+def clif(x0,x1,y0,y1,h,seed,m,fr=.09,res=.5,fx=None,amp=1.0):
+    """skalna sciana: duze, zaokraglone bryly zamiast plaskiej kurtyny"""
+    res=res*.7;nx=int((x1-x0)/res)+1;nz=int(h*1.15/res)+1;X,Z=np.meshgrid(np.linspace(x0,x1,nx),np.linspace(0,h*1.15,nz));t=Z/(h*1.15)
+    col=np.abs(fbm(X*fr*1.1+Z*.02,Z*fr*.22+seed,3,seed));big=fbm(X*fr*.45,Z*fr*.3,3,seed+7);d=h*.16*amp*(1.9*col**.75+1.6*big)+.55*ridge(X*fr*3.2,Z*fr*1.3,4,seed+3)+.3*fbm(X*.9,Z*.6,4,seed+4);terr=np.round(t*5+.8*fbm(X*.1,X*0+seed,3,seed+2))/5
+    Y=y0-d+(.62*t+.38*terr)*(y1-y0)*1.2;top=h*(.74+.5*fbm(X*fr*.9,X*0+seed*3,4,seed+1));over=np.clip((Z-top)/(h*.28),0,1);ZZ=np.where(Z>top,top+(Z-top)*.22,Z);Y=Y+over*over*h*.75
+    V=np.stack([X if fx is None else X+fx(Z),Y,ZZ-1],-1).reshape(-1,3);i=np.arange((nz-1)*nx).reshape(nz-1,nx)[:,:-1].ravel();F=np.stack([i,i+1,i+nx+1,i+nx],-1);return one((V,F.tolist()),m,smooth=True)
+def ROCKM(a='#5c5a50',b='#98948a',s=1.2,mech='#5c7a2e',prog=.55):return nm([(.3,a),(.7,b)],s,9,.9,.7,.1,coords='World',snow=prog,snowc=mech)
 def fall(x,y,z0,z1,w,s=1.4,rz=0,c='#eaf4ff'):
     n=40;m=40;V=[];F=[]
     for j in range(m+1):
@@ -12,7 +16,7 @@ def fall(x,y,z0,z1,w,s=1.4,rz=0,c='#eaf4ff'):
         for i in range(n+1):u=i/n-.5;V.append((u*w*(1+.35*(1-t))+.12*math.sin(u*30+t*4),-.9*(1-t)**.6-.18*abs(math.sin(u*23)),z0+(z1-z0)*t))
     for j in range(m):
         for i in range(n):k=j*(n+1)+i;F.append((k,k+1,k+n+2,k+n+1))
-    o=one((np.array(V),F),fade(c,s,2,((0,.5),(.1,.95),(1,.9)),.32,2.5),(x,y,0),(0,0,rz));o.visible_shadow=False
+    o=one((np.array(V),F),fade(c,s,2,((0,.5),(.1,.95),(1,.9)),.32,2.5),(x,y,0),(0,0,rz));o.visible_shadow=False;rr(o,'woda')
     b=MB();[b.add(sph(U(.3,.9)*w*.3,12,8),halo(c,s*.35,2.2) if 0 else HZ(c,s*.28),True,(x+U(-.6,.6)*w,y-1.1+U(-.4,.4),z0+U(0,.5))) for _ in range(9)];q=b.obj();q.visible_shadow=False;return o
 _hz={}
 def HZ(c,s):
@@ -41,18 +45,28 @@ def s_rivendell():
     cam_land(4.6,17,20);sky([(0,'#ffe2b0'),(.2,'#f0c090'),(.5,'#b8b0c8'),(1,'#7a90c0')],1,1,clouds=(.3,'#ffe8cc',.5),glow=(0,12,'#ffd8a0',1.4,20));sun(-35,26,4,'#ffcf90',2);st=nm([(.3,'#cfc4ae'),(.7,'#ece4d2')],1.4,7,.6,.15,.02,coords='World')
     b=MB();[b.add(box(1.56,1.56,.2),st,False,(i*1.6,j*1.6,-.1)) for i in range(-9,10) for j in range(-5,7) if math.hypot(i*1.6*.8,j*1.6-.5)<11.5];b.obj(bevel=.03,seg=2)
     for i in range(1,4):one(torus(3.1*i,.04,120,6),mat('#b8944a',.3,.9),(-.6,1.2,.0))
-    ro=ROCK('#6a5e58','#a09286',.5);f=lambda X,Y:-9+7*smooth(8,30,np.abs(X-1-.1*Y))+smooth(30,60,Y)*6+1.2*fbm(X*.08,Y*.08,5,2);terrain(-80,80,9,90,.8,f,nm([(.35,'#5a4a2c'),(.65,'#8a7a44')],.6,8,.95,.6,.1,coords='World'));plane(water('#3a6a7a',.06,1,.3,.1),60,-8.6)
-    clif(-70,-13,34,50,32,1,ro);clif(13,70,34,52,30,5,ro);clif(-30,40,66,78,24,9,ro);mountains(110,52,220,2,4,nm([(.35,'#6a6a7a'),(.65,'#9a98a4')],.06,9,.9,.7,1,coords='World',snow=.6),80,1.4)
-    for x,y,z0,z1,w in((-18,29.5,-6,21,2.2),(-26,30,-4,20,1.4),(17.5,30,-6,19,2.0),(25,31,-4,17,1.3),(4,61,-6,14,2.6),(-5,62,-6,15,1.6)):fall(x,y,z0,z1,w,1.1)
+    PA=[(-19,25,-1,1.2),(20.5,26,-1.2,1.2),(-9.5,45,.2,1.45),(13,47,1.2,1.5)]
+    def dol(X,Y):
+        u=X+7*fbm(X*.05,Y*.05,3,3);q=Y+9*fbm(X*.045,Y*.045,3,4);a=smooth(11,27,np.abs(u-1))*smooth(6,24,q);c=smooth(47,74,q);k=1-(1-a)*(1-c)
+        return -9+k*(13+13*smooth(16,46,np.abs(u-1))+7*fbm(X*.045,Y*.045,3,8))+k*5*(ridge(X*.07,Y*.07,5,2)-.3)+1.1*fbm(X*.12,Y*.12,5,5)
+    z=rzezba(-62,64,9.5,92,.36,dol,nm([(.3,'#8a7868'),(.7,'#cdbba4')],.5,9,.9,.7,.1,coords='World',snow=.74,snowc='#7f8a34'),3,2.4,[(a,b,c,3.6*d) for a,b,c,d in PA],1.1);f=lambda X,Y:np.vectorize(z)(X,Y);plane(water('#3a6a7a',.06,1,.3,.1),60,-8.2)
+    mountains(112,50,200,2,4,nm([(.35,'#6a6a7a'),(.65,'#9a98a4')],.06,9,.9,.7,1,coords='World',snow=.6),80,1.4)
+    for k,(x,y,w) in enumerate(((-27,37,2.6),(-33,30,1.8),(30,38,2.5),(37,32,1.9),(6,72,3.2),(-5,74,2.5))):kaskada(z,x,y,w,-7.9,s=.95,seed=k)
+    T3=[tree(5.5,c,'#5a4a3c',4,k+3,30,.2) for k,c in enumerate((('#d9741a','#f0a838'),('#c8a52a','#f0d060'),('#b8501c','#e0802c')))];[setattr(t,'location',(0,-60,-20)) for t in T3];rs=random.Random(7);nn=0
+    for _ in range(900):
+        x,y=rs.uniform(-42,44),rs.uniform(15,72);h=z(x,y);g=math.hypot(z(x+.8,y)-z(x-.8,y),z(x,y+.8)-z(x,y-.8))/1.6
+        if h<-7.6 or g>1.45 or any(math.hypot(x-a,y-b)<4.1*d for a,b,_c,d in PA) or (abs(x)<13 and y<24):continue
+        inst(T3[rs.randrange(3)],(x,y,h-.15),rs.uniform(0,6.28),rs.uniform(.5,.95));nn+=1
+        if nn>120:break
     wm=mat('#f2ecdf',.4,Coat_Weight=.2);rf=nm([(.3,'#5a7a86'),(.7,'#84a4ac')],6,4,.5,.3)
     def pav(x,y,z,s=1,n=6):
         b=MB();b.add(lathe([(0,0),(3.0,0),(3.0,.35),(0,.35)],n*2),wm,False)
         for i in range(n):
             a=2*pi*i/n+.5;a2=2*pi*(i+1)/n+.5;p=(2.5*math.cos(a),2.5*math.sin(a));q=(2.5*math.cos(a2),2.5*math.sin(a2));b.add(lathe(pro([(.2,.35),(.15,.6),(.12,2.2),(.13,3.2),(.22,3.5)],4),12),wm,True,(*p,0));P=[(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,3.0+1.5*math.sin(pi*t)**.65) for t in np.linspace(0,1,14)];b.add(tube(P,.09,7),wm)
         b.add(lathe(pro([(3.1,4.4),(2.6,4.8),(1.5,5.8),(.5,7.2),(.08,8.6),(0,9.2)],6),n*4),rf);b.add(torus(3.05,.1,40,7),GOLD(),True,(0,0,4.42));b.obj((x,y,z),sc=s);pt((x,y,z+2.2*s),160*s*s,'#ffcf80',.4,.2)
-    pav(*at(52,395),0,.95);pav(*at(1096,395),0,.95);pav(-19,24,-1,1.2);pav(20,25,-1.5,1.2);pav(-10,44,-1,1.5);pav(13,46,0,1.5)
+    pav(*at(52,395),0,.95);pav(*at(1096,395),0,.95);[pav(*p) for p in PA]
     br=MB();P=[(x,27+0*x,1.2+2.2*math.cos((x-1)/14*pi/2)) for x in np.linspace(-13,15,30)];br.add(tube(P,.35,8),wm);[br.add(tube([(p[0],27,p[2]),(p[0],27,p[2]+.9)],.06,6),wm) for p in P[::2]];br.add(tube([(a,b_,c+.95) for a,b_,c in P],.07,6),wm);br.obj()
-    for i,(x,y,h) in enumerate(((-14,17,7),(14,17,7.5),(-24,24,9),(25,22,9),(-12,30,8),(11,32,8),(-30,34,9),(32,32,9),(5,48,8),(-3,50,9))):t=tree(h,(('#d9741a','#f0a838'),('#c8a52a','#f0d060'),('#b8501c','#e0802c'))[i%3],'#5a4a3c',4,i+2,46,.17);t.location=(x,y,gz(f,x,y)-.2)
+    for i,(x,y,h) in enumerate(((-14,17,7),(14,17,7.5),(-26,21,8),(27,21,8))):t=tree(h,(('#d9741a','#f0a838'),('#c8a52a','#f0d060'),('#b8501c','#e0802c'))[i%3],'#5a4a3c',4,i+2,46,.17);t.location=(x,y,gz(f,x,y)-.2)
     for a,b in((60,850),(1080,845)):lantern(*at(a,b),0,.75,45,m=mat('#d8cdb0',.4,.3));petals((-13,13,-5.3,12),420,('#d9741a','#f0c048'),.085,.012);return dict(fog=('#f0d0a0',.003,20,0),bloom=.09,vig=.22,exp=-.05,sat=1.12)
 def cobble(a='#3a3a40',b='#62626a',rr=(.25,.7),x=20,y0=-6,y1=26):
     m=nm([(.3,a),(.7,b)],1.2,6,.6,.3,.02,rr=rr,coords='World');B=[];rs=np.random.RandomState(4);o=one(rockvf(2,2,.12,(1,.8,.34)),m,(0,-70,-9));P=[]
@@ -83,11 +97,11 @@ def s_lorien():
             for k in range(16):a=-pi/2+(k-8)*.3;z=1.8+k*.42;one(box(.5,.9,.08),mat('#c8ccc4',.5),((x+(r+.35)*math.cos(a)),y+(r+.35)*math.sin(a),z),(0,0,a)) if abs(k-8)<7 else None
     for i,(a,b,r) in enumerate(((8,400,1.0),(118,290,.95),(255,215,.9),(430,190,.9),(640,180,.8),(830,190,.9),(985,262,.95),(1102,350,1.05),(1240,250,.95),(1430,240,1),(330,172,.8),(730,170,.8))):mal(*at(a,b),r)
     for i in range(26):mal(U(-50,50),U(32,60),U(.6,.9),34) if i<14 else None
-    L_.obj();petals((-13,13,-5.4,16),900,('#e0a820','#f8d860'),.08,.02,f,.03)
+    rr(L_.obj(),'drzewo');petals((-13,13,-5.4,16),900,('#e0a820','#f8d860'),.08,.02,f,.03)
     for a,b,z in((60,430,3.2),(150,300,4),(1060,420,3.4),(1120,330,4.4),(960,280,3.6),(230,240,4.6),(560,230,4),(40,520,2.6),(1095,560,2.4)):
         x,y=at(a,b);c='#9ad8ff';q=MB();q.add(lathe(pro([(0,0),(.14,.06),(.2,.24),(.12,.42),(0,.5)],5),14),em(c,9));q.add(tube([(0,0,.5),(0,0,3)],.008,4),STEEL());q.obj((x,y,z));pt((x,y-.3,z+.2),150,c,.3)
     for a,b in((55,850),(110,866),(1080,846),(1020,866),(560,866)):x,y=at(a,b);q=MB();[q.add(lathe(pro([(0,0),(.012,0),(.01,.16+.03*j),(0,.18+.03*j)],3),5),leaf('#4a7a4a'),True,(.06*math.cos(j*2),.06*math.sin(j*2),0)) for j in range(5)];[q.add(star2(.07),mat('#f6fbff',.5,Emission_Color='#d0ecff',Emission_Strength=1.4),False,(.06*math.cos(j*2),.06*math.sin(j*2),.2+.03*j)) for j in range(5)];q.obj((x,y,0),sc=1.5)
-    b=MB();[b.add(sph(.02+.0015*R()*9,6,4),em('#c8ecff',26),True,(U(-13,13),U(-4,18),U(.3,4))) for _ in range(80)];b.obj();area((0,10,14),(0,10,0),2600,'#ffcf70',16);area((-9,0,7),(-6,10,2),500,'#ffd890',5);return dict(fog=('#3c5458',.014,16,0),bloom=.22,vig=.28,exp=.95)
+    area((0,10,14),(0,10,0),2600,'#ffcf70',16);area((-9,0,7),(-6,10,2),500,'#ffd890',5);return dict(fog=('#3c5458',.014,16,0),bloom=.22,vig=.28,exp=.95)
 def star2(r):return prism([((r if i%2==0 else r*.4)*math.sin(i*pi/6),(r if i%2==0 else r*.4)*math.cos(i*pi/6)) for i in range(12)],.01)
 def s_moria():
     cam_land(4.4,15,20);daylight0(.03,'#4a5a8a');st=nm([(.3,'#23252c'),(.7,'#4a4d58')],1,9,.45,.4,.04,coords='World',rr=(.2,.6));b=MB();[b.add(box(2.14,2.14,.2),st,False,(i*2.2,j*2.2,-.1)) for i in range(-12,13) for j in range(-4,30)];b.obj(bevel=.03,seg=2);ps=nm([(.3,'#2c2e36'),(.7,'#5c5f6a')],.9,9,.7,.4,.05)
@@ -105,7 +119,7 @@ def s_moria():
 def daylight0(w,c):
     wd=bpy.data.worlds.new('w');K.S.world=wd;wd.use_nodes=True;g=next(n for n in wd.node_tree.nodes if n.type=='BACKGROUND');g.inputs[0].default_value=(*col(c),1);g.inputs[1].default_value=w
 def lavamat(th=.5,s=9,sc=.22):
-    m=bpy.data.materials.new('lv');m.use_nodes=True;t=m.node_tree;b=K._bsdf(m);N=t.nodes.new;L=t.links.new;g=N('ShaderNodeNewGeometry');v=N('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=sc;n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=.5;n.inputs['Detail'].default_value=6;a=N('ShaderNodeVectorMath');a.operation='MULTIPLY_ADD';a.inputs[1].default_value=(2.6,2.6,0);L(n.outputs['Color'],a.inputs[0]);L(g.outputs['Position'],a.inputs[2]);L(g.outputs['Position'],n.inputs['Vector']);L(a.outputs[0],v.inputs['Vector']);r=ramp(t,[(0,(1,.42,.07)),(.010,(1,.15,.01)),(.024,(.08,.006,0)),(.045,(0,0,0))]);L(v.outputs['Distance'],r.inputs[0]);L(r.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=s*.3
+    m=bpy.data.materials.new('lv');m.use_nodes=True;t=m.node_tree;b=K._bsdf(m);N=t.nodes.new;L=t.links.new;g=N('ShaderNodeNewGeometry');v=N('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=sc;n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=.5;n.inputs['Detail'].default_value=6;a=N('ShaderNodeVectorMath');a.operation='MULTIPLY_ADD';a.inputs[1].default_value=(2.6,2.6,0);L(n.outputs['Color'],a.inputs[0]);L(g.outputs['Position'],a.inputs[2]);L(g.outputs['Position'],n.inputs['Vector']);L(a.outputs[0],v.inputs['Vector']);r=ramp(t,[(0,(1,.42,.07)),(.010,(1,.15,.01)),(.024,(.08,.006,0)),(.045,(0,0,0))]);L(v.outputs['Distance'],r.inputs[0]);L(r.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=s*.3;m['ruch']='woda'
     n2=N('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=2;n2.inputs['Detail'].default_value=9;L(g.outputs['Position'],n2.inputs['Vector']);r2=ramp(t,[(.3,'#120c0b'),(.7,'#332623')]);L(n2.outputs[0],r2.inputs[0]);L(r2.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.85;bp=N('ShaderNodeBump');bp.inputs['Strength'].default_value=.8;bp.inputs['Distance'].default_value=.08;L(n2.outputs[0],bp.inputs['Height']);L(bp.outputs[0],b.inputs['Normal']);return m
 def s_mordor():
     cam_land(4.2,15,20);sky([(0,'#7a2a10'),(.12,'#3a140e'),(1,'#0c0606')],.9,1,clouds=[(.7,'#1a0c0a',.8),(.3,'#5a1e10',1.4)],glow=(-6,9,'#ff5a18',2.2,40));f=lambda X,Y:.2*fbm(X*.4,Y*.4,6,1)+smooth(18,50,Y)*3*(ridge(X*.05,Y*.05,5,3)+.3);terrain(-90,90,-8,100,.25,f,lavamat());ro=nm([(.3,'#1a1211'),(.7,'#40302c')],1.5,9,.9,.7,.08)
@@ -115,11 +129,11 @@ def s_mordor():
         P=[]
         for d in np.linspace(5,70,50):aa=a+.12*math.sin(d*.16+k*2);x,y=-22+d*math.cos(aa),165+d*math.sin(aa);P.append((x,y,gz(vol,x,y)+.3))
         lv.add(tube(P,[1.3*(.35+.65*R()) for _ in P],6),em((1,.2,.02),14))
-    o=lv.obj();o.visible_shadow=False;h=ball((-22,168,52),30,halo('#ff5a14',2.2,2.6));h.visible_shadow=False;pt((-22,150,60),300000,'#ff5a18',8,.2)
+    o=rr(lv.obj(),'woda');o.visible_shadow=False;h=ball((-22,168,52),30,halo('#ff5a14',2.2,2.6));h.visible_shadow=False;pt((-22,150,60),300000,'#ff5a18',8,.2)
     def spire(x,y,s):b=MB();m=mat('#0c0a0c',.6);b.add(lathe([(3.4,0),(2.4,3),(2.0,14),(2.7,15),(2.4,16),(1.5,17),(1.2,27),(1.8,28),(.9,29),(.5,36),(0,38)],7),m,False);[b.add(lathe([(.5,0),(.25,4),(0,7)],5),m,False,(2.2*math.cos(a),2.2*math.sin(a),15),(.2*math.sin(a)*-1,.2*math.cos(a),0)) for a in np.linspace(0,2*pi,7)[:-1]];[b.add(box(.35,.2,.9),em('#ff5a18',8),False,(1.9*math.sin(q),-1.9*math.cos(q),6+i*3.2)) for i,q in enumerate((-.3,.25,-.1,.35))];b.obj((x,y,-1),sc=s)
     spire(25.5,62,.82);spire(-52,90,.7);spire(50,100,.9)
     for i,(a,b,s) in enumerate(((45,850,.75),(150,872,.4),(1090,846,.7),(1000,868,.34),(20,560,1.2),(1115,540,1.1),(90,360,1.6),(1060,350,1.5),(480,870,.25),(760,870,.28))):rock((*at(a,b),-.05),s,i,ro,(.8,.8,1.5),3,.6)
-    b=MB();[b.add(sph(.018+.0015*R()*9,5,4),em('#ff7a20',40),True,(U(-13,13),U(-4,20),U(.2,6))) for _ in range(170)];b.obj();area((0,8,10),(0,4,0),700,'#ff8a58',10);return dict(fog=('#4a1a0e',.006,20,0),bloom=.16,vig=.36,exp=.55)
+    area((0,8,10),(0,4,0),700,'#ff8a58',10);return dict(fog=('#4a1a0e',.006,20,0),bloom=.16,vig=.36,exp=.55)
 def s_rohan():
     cam_land(4.0,17,20);sky([(0,'#f6ecd4'),(.15,'#c8dcea'),(.6,'#6aa0d4'),(1,'#3a74b8')],1,1.1,clouds=(.45,'#ffffff',.45));sun(-40,30,4.4,'#ffe6b8');H_=lambda X,Y:7.5*np.exp(-(((X-15.5)/9)**2+((Y-38)/8)**2));f=lambda X,Y:.1*fbm(X*.3,Y*.3,4,1)+smooth(14,60,Y)*3.2*(fbm(X*.04,Y*.04,3,3)+.4)+H_(X,Y);terrain(-110,110,-8,130,.7,f,nm([(.3,'#6a5c28'),(.7,'#a89648')],2,6,.95,.4,coords='World'));grass((-28,28,-5.5,44),30000,.36,('#8a7a30','#d8c468'),f,bend=1.0);mountains(120,50,230,1.8,7,nm([(.35,'#3c4658'),(.65,'#667084')],.06,10,.9,.8,1,coords='World',snow=.66),90,1.5)
     th=nm([(.3,'#a8842c'),(.7,'#e0bc58')],3,8,.9,.7,.05,stretch=(8,1,1));w=wood('#7a4a24','#3e2210',.6,.1)
@@ -158,14 +172,26 @@ def s_gondor():
             for j in range(8):u=i/n;V.append((.05+u*1.5,.14*math.sin(u*7+j*.3)*u,4.45-j*.24-.08*u))
         for i in range(n):
             for j in range(7):F.append((i*8+j,(i+1)*8+j,(i+1)*8+j+1,i*8+j+1))
-        q.add((np.array(V),F),mat('#15171f',.8,Sheen_Weight=.4));q.add(star2(.3),mat('#f4f4fa',.5),False,(.8,-.04,3.6),(pi/2,0,0));q.obj((x,y,0))
+        q.add((np.array(V),F),mat('#15171f',.8,Sheen_Weight=.4));kl=lambda u,v,e=-.035:(.05+u*1.5,.14*math.sin(u*7+v/.24*.3)*u+e,4.45-v-.08*u)
+        for L_ in([(.5,1.45),(.49,1.2),(.5,.95),(.5,.6)],[(.49,1.1),(.40,.9),(.31,.8),(.25,.62)],[(.5,1.1),(.6,.9),(.69,.8),(.75,.62)],[(.5,.9),(.43,.7),(.40,.45)],[(.5,.9),(.57,.7),(.60,.45)],[(.5,1.45),(.42,1.53)],[(.5,1.45),(.58,1.53)]):
+            for e in(-.035,.035):q.add(tube([kl(u,v,e) for u,v in L_],.022,6),mat('#f4f4fa',.5))
+        for u,v in((.25,.58),(.75,.58),(.40,.4),(.60,.4),(.5,.53),(.33,.74),(.67,.74)):
+            for e in(-.035,.035):q.add(sph(.05,10,6,.9),mat('#f4f4fa',.5),True,kl(u,v,e))
+        rr(q.obj((x,y,0)),'tkanina')
     bl=MB();[bl.add(lathe(pro([(0,0),(.2,0),(.1,.1),(.17,.45),(.09,.75),(.16,.85),(0,.9)],4),14),W,True,(x,12.6,0)) for x in np.arange(-22,23,.75)];bl.add(box(46,.4,.16,.9),W,False,(0,12.6,0));bl.obj()
     for a,b_ in((55,852),(1090,850)):x,y=at(a,b_);q=MB();q.add(lathe(pro([(0,0),(.3,0),(.14,.12),(.36,.5),(.42,.56),(.3,.5),(0,.45)],5),26),W);q.obj((x,y,0),sc=.8);t=tuft(.35,60,('#4a7a3a','#8ab45a'),.015,.2);t.location=(x,y,.36);[setattr(fl,'location',(x+U(-.2,.2),y+U(-.2,.2),.32)) for fl in [flower('daisy','#ffffff','#f2d24a',.26) for _ in range(5)]]
     return dict(fog=('#d8b0b8',.0012,30,0),bloom=.08,vig=.22,exp=-.15)
 def s_ithilien():
     cam_land(4.0,17,20);sky([(0,'#eaf4ea'),(.2,'#b8dce8'),(1,'#4f98d0')],1,1.05,clouds=(.35,'#ffffff',.5));sun(-40,38,4.2,'#fff0c8',1.5);pond=lambda X,Y:smooth(1.15,.8,np.hypot((X-7.6)/4.6,(Y-9.0)/5.4));st=lambda X,Y:smooth(1.1,.5,np.abs(X-(6.2-.2*(Y-3)-.5*np.sin(Y*.9))))*smooth(6,4,Y);f=lambda X,Y:.12*fbm(X*.3,Y*.3,4,1)-.75*np.maximum(pond(X,Y),st(X,Y)*.7)+smooth(18,60,Y)*3*(fbm(X*.05,Y*.05,3,3)+.4);A=lambda x,y:max(float(pond(np.array(x),np.array(y))),float(st(np.array(x),np.array(y))))>.15
     terrain(-90,90,-8,110,.25,f,nm([(.3,'#35601c'),(.7,'#628a30')],2,6,.95,.4,coords='World'));plane(water('#1c5a5a',.04,1.4,.25,.05),30,-.28);grass((-24,24,-5.5,34),24000,.26,('#3f7a24','#8ab844'),f,A);flowers((-18,18,-5.2,18),2300,[('daisy','#ffffff','#f2b705',.3),('crocus','#7a6af0','#f2d24a',.24),('daisy','#f6c431','#c8780a',.28),('poppy','#e8487a','#f6e07a',.32)],f,A)
-    ro=ROCK('#5c5a50','#98948a',.8);clif(2.6,24,17.5,21,7.5,3,ro,.14,.3);fall(8.2,14.1,-.2,6.6,1.7,1.0);fall(10.6,14.4,-.2,6.4,.8,.9)
+    ro=ROCKM('#5c5a50','#a09c90',.8,'#5f8a2e',.5);rs=random.Random(5)
+    for k in range(74):
+        t=k/74;x=2.2+21*rs.random();h_=6.2*math.sin(min(1,max(0,(x-1.2)/6))*pi/2)*(1-.25*max(0,(x-15)/8));z=h_*rs.random();s=rs.uniform(1.1,2.3)
+        if abs(x-9.2)<2.0 and z>.8:z=rs.uniform(0,1);
+        rock((x,16.8+z*.42+rs.uniform(-.5,.9)+(1.6 if abs(x-9.2)<1.9 else 0),z-.3),s,k%12,ro,(1.15,.95,.8),4,.4)
+    for x,s in((7.0,1.7),(11.6,1.8),(8.6,1.5),(10.1,1.5)):rock((x,17.6,5.3),s,int(x),ro,(1.2,1,.6),4,.35)
+    fall(9.2,15.6,-.2,5.6,1.9,1.0);fall(11.1,15.5,-.2,4.6,.7,.9)
+    for k in range(9):xx=3.2+2.3*k;t=tree(U(2.6,4.2),('#3f7a2a','#86b440'),seed=k+40,n=40,ls=.15);t.location=(xx,18.6+U(0,1.5),5.0+U(-.6,.6))
     for k in range(34):a=U(0,2*pi);rock((7.6+4.7*math.cos(a)*U(.95,1.1),9+5.5*math.sin(a)*U(.95,1.1),-.15),U(.18,.6),k%9,ro,(1,.9,.7),3,.5)
     def col_(x,y,h,rz=0,fallen=False):
         b=MB();m=nm([(.35,'#b8b2a0'),(.65,'#e0dac8')],1.4,8,.8,.4,.04);V=[];n=40;b.add(box(1.2,1.2,.25,0),m,False);pr=lambda z:.42*(1-.12*z/h);K_=10
@@ -176,8 +202,13 @@ def s_ithilien():
     for i,(a,b,h) in enumerate(((5,300,7),(170,230,8),(330,190,9),(520,178,9),(700,176,8.5),(1165,230,8),(1300,210,9),(1480,230,9),(880,178,9),(1010,185,9))):x,y=at(a,b);t=tree(h,('#2f6a2a','#79a83c'),seed=i+1,n=46,ls=.17);t.location=(x,y+(6 if a>800 else 0),gz(f,x,y))
     return dict(fog=('#dceee0',.005,18,0),bloom=.06,vig=.17)
 def s_przystanie():
-    cam_land(4.2,15,20);sky([(0,'#ffc890'),(.08,'#f0a0a0'),(.3,'#8a78b8'),(1,'#2c3a78')],1,1,clouds=(.4,'#f8b8a8',.55),glow=(4,3,'#ffd8a0',2.6,60));sun(4,11,3.2,'#ffc088',2);w=nm([(.3,'#2a3a5a'),(.7,'#3a4a6a')],.2,4,.06,.35,.1,0,(1,2.8,1),0,1.0,coords='World',Specular_IOR_Level=.7);plane(w,900,-.9);st=nm([(.35,'#8a8c98'),(.65,'#b8bac4')],1,8,.55,.25,.03,coords='World',rr=(.25,.6));b=MB();[b.add(box(1.96,1.96,.9),st,False,(i*2.0,j*2.0,-.45)) for i in range(-9,10) for j in range(-4,5)];b.obj(bevel=.04,seg=2)
-    ro=ROCK('#4a4a5c','#7c7c90',.4);clif(-80,-26,70,92,30,2,ro,.07,.8);clif(30,90,76,98,34,6,ro,.07,.8);W=mat('#e8e6ea',.45,Coat_Weight=.2)
+    cam_land(4.2,15,20);sky([(0,'#ffc890'),(.08,'#f0a0a0'),(.3,'#8a78b8'),(1,'#2c3a78')],1,1,clouds=(.4,'#f8b8a8',.55),glow=(4,3,'#ffd8a0',2.6,60));sun(4,11,3.2,'#ffc088',2);w=woda([(.3,'#2a3a5a'),(.7,'#3a4a6a')],.2,4,.06,.35,.1,0,(1,2.8,1),0,1.0,coords='World',Specular_IOR_Level=.7);plane(w,900,-.9);st=nm([(.35,'#8a8c98'),(.65,'#b8bac4')],1,8,.55,.25,.03,coords='World',rr=(.25,.6));b=MB();[b.add(box(1.96,1.96,.9),st,False,(i*2.0,j*2.0,-.45)) for i in range(-9,10) for j in range(-4,5)];b.obj(bevel=.04,seg=2)
+    ro=ROCKM('#4a4a5c','#8a8a9e',.4,'#6a6a58',.62);
+    def lad(X,Y):
+        u=X+6*fbm(X*.05,Y*.05,3,6);q=Y+8*fbm(X*.05,Y*.05,3,9);a=np.maximum(smooth(-25,-52,u),smooth(29,56,u))*smooth(50,72,q)
+        return -4+a*(34+9*fbm(X*.03,Y*.03,3,2))+a*8*(ridge(X*.06,Y*.06,5,4)-.3)
+    rzezba(-100,108,46,120,.5,lad,nm([(.3,'#5a5868'),(.7,'#9a96a8')],.4,9,.9,.7,.15,coords='World',snow=.9,snowc='#7a7a62'),5,2.8,(),1.2)
+    W=mat('#e8e6ea',.45,Coat_Weight=.2)
     def twr(x,y,h,s=1,z=-1):b=MB();b.add(lathe([(1.5,0),(1.15,1),(1.0,h*.8),(1.35,h*.86),(1.35,h*.92),(.9,h*.94),(.8,h*1.1),(0,h*1.5)],20),W,False);[b.add(box(.3,.1,.9),em('#ffd890',6),False,(1.08*math.sin(q),-1.08*math.cos(q),h*(.25+.14*i))) for i,q in enumerate((-.4,.3,-.1,.4))];b.obj((x,y,z),sc=s)
     twr(-21,48,13);twr(-27,55,18);twr(-33,50,11);twr(27,52,15);twr(34,58,20);twr(22.5,60,10)
     def ship(x,y,rz,s=1):
@@ -220,10 +251,10 @@ def s_isengard():
         b.add(box(2.4,2.4,.1,3.25),w,False);b.obj((x,y,0),(0,0,rz),s)
     scaf(*at(40,340),1,.3);scaf(*at(1110,340),1,-.3);scaf(*at(380,250),1,.2);st=MB();w=nm([(.3,'#3a2a1c'),(.7,'#6a4e34')],4,6,.9,.5)
     for a,b in((55,852),(150,868),(1080,848),(1000,868),(30,640),(1115,660)):x,y=at(a,b);s=U(.2,.32);st.add(lathe([(s*1.5,0),(s*1.1,s*.5),(s,s*1.5),(0,s*1.5)],12),w,False,(x,y,0));st.add(cyl(s*.85,s*.85,.01,12),mat('#b08a5c',.9),False,(x,y,s*1.5))
-    st.obj();b=MB();[b.add(sph(.018+.0015*R()*9,5,4),em('#ff8a30',36),True,(U(-13,13),U(-4,20),U(.2,6))) for _ in range(120)];b.obj();area((0,0,10),(0,3,0),320,'#a8a0d0',9);return dict(fog=('#4a3028',.012,18,0),bloom=.2,vig=.36,exp=.75)
+    st.obj();area((0,0,10),(0,3,0),320,'#a8a0d0',9);return dict(fog=('#4a3028',.012,18,0),bloom=.2,vig=.36,exp=.75)
 def s_helmowy():
     cam_land(4.0,15,20);sky([(0,'#3a4658'),(.2,'#222b3a'),(1,'#0a0e16')],1,1,clouds=[(.7,'#161c28',.8)],glow=(-30,9,'#7a90c0',.8,20));sun(-30,40,.9,'#a8bce8',6);st=nm([(.3,'#34383f'),(.7,'#646a74')],1,9,.5,.5,.04,rr=(.12,.55),coords='World');b=MB();[b.add(box(1.76,1.16,.2),st,False,(i*1.8+(j%2)*.9,j*1.2,-.1)) for i in range(-20,21) for j in range(-6,30)];b.obj(bevel=.04,seg=2);ws=nm([(.3,'#3a3e46'),(.7,'#6c727c')],.9,9,.7,.5,.05)
-    ro=ROCK('#2c3038','#565c66',.3);clif(-90,-22,48,66,44,3,ro,.06,.8);clif(24,90,48,66,46,8,ro,.06,.8);clif(-40,50,72,84,40,5,ro,.06,.9)
+    ro=ROCK('#2c3038','#5c626c',.3);clif(-90,-22,48,66,44,3,ro,.06,.8);clif(24,90,48,66,46,8,ro,.06,.8);clif(-40,50,72,84,40,5,ro,.06,.9)
     w=MB();[w.add(box(3.0,1.6,6.2,0),ws,False,(-24+i*3.02,30+.02*(i-8)**2,0)) for i in range(17)];[w.add(box(.9,1.9,1.1,6.2),ws,False,(-25+i*1.5,30+.005*(i-16)**2,0)) for i in range(34)];w.obj(bevel=.05,seg=2)
     tower(4.2,14,'#6a707a',None,wins=9,lit=.8,wc='#ffb050').location=(16.5,33,0);tower(2.4,20,'#6a707a',None,wins=8,lit=.8).location=(21.5,37,0);tower(2.0,10,'#6a707a',None,wins=5,lit=.8).location=(-21,31,0)
     def torch(x,y,z=0,s=1,e=260,h=2.4):
@@ -232,9 +263,7 @@ def s_helmowy():
     def shield(x,y,c,rz,s=1):b=MB();b.add(lathe(pro([(0,.22),(.2,.2),(.6,.1),(.72,0),(.68,-.02),(0,.14)],5),40),mat(c,.5));b.add(torus(.7,.04,40,8),STEEL('#8a8a90',.35));b.add(sph(.15,18,10,.7),BRASS(),True,(0,0,.22));[b.add(sph(.035,8,6),BRASS(),True,(.56*math.cos(a),.56*math.sin(a),.13)) for a in np.linspace(0,2*pi,9)[:-1]];b.obj((x,y,.1),(.12,0,rz),s)
     shield(*at(70,856),'#2a5a34',.4,.62);shield(*at(1085,850),'#2a5a34',-.2,.62)
     def sword(x,y,rz,s=1):b=MB();b.add(prism([(-.05,0),(.05,0),(.045,1.7),(0,1.9),(-.045,1.7)],.02,-.01),STEEL('#c8ccd4',.15),False);b.add(box(.5,.07,.07),BRASS(),False);b.add(cyl(.03,.03,.34,10),mat('#3a2014',.8),True,(0,-.36,0),(-pi/2,0,0));b.add(sph(.06,12,8),BRASS(),True,(0,-.4,0));b.obj((x,y,.06),(0,0,rz),s)
-    sword(*at(160,860),-1.35,.8);sword(*at(1010,858),1.4,.8);b=MB()
-    for i in range(900):y=U(-5,28);x=U(-.9,.9)*(y+9);b.add(box(.005+.0005*(y+9),.005,U(.25,.6)),mat('#a8b8d0',.3,Emission_Color='#a8bce0',Emission_Strength=.3),False,(x,y,U(0,10)),(0,.12,0))
-    b.obj();return dict(fog=('#2c3648',.012,16,0),bloom=.2,vig=.36,exp=.95)
+    sword(*at(160,860),-1.35,.8);sword(*at(1010,858),1.4,.8);return dict(fog=('#2c3648',.012,16,0),bloom=.2,vig=.36,exp=.95)
 def s_puszcza():
     cam_land(3.4,14,20);sky([(0,'#22332a'),(.3,'#121d18'),(1,'#050a08')],1,.8);f=lambda X,Y:.22*fbm(X*.3,Y*.3,5,1);terrain(-60,60,-8,70,.25,f,nm([(.35,'#161a10'),(.65,'#2e3420')],2,8,.95,.7,.05,coords='World'));petals((-14,14,-5.5,18),1600,('#4a3a1c','#6a5a2a'),.085,.015,f,.04);bk=nm([(.3,'#14110d'),(.7,'#3a3226')],2,9,.95,.8,.08,stretch=(1,1,.3))
     def tw(x,y,r,h=16,sd=0):
@@ -259,13 +288,14 @@ def s_puszcza():
         x,y=at(a,b_);[b.add(sph(.05,8,6),em('#ffe23a',26),True,(x+q,y,z)) for q in(-.11,.11)]
     b.obj();sun(10,55,.8,'#8ac0a0',10);area((0,0,11),(0,3,0),260,'#6ab090',8);return dict(fog=('#1c3028',.032,11,0),bloom=.28,vig=.36,exp=1.15)
 def s_emynmuil():
-    cam_land(4.0,15,20);sky([(0,'#8a86a0'),(.2,'#5a5876'),(1,'#23223a')],1,.95,clouds=(.55,'#6a6884',.8));moon(18.4,8.5,r=18,c='#f0eef8',s=1.8);sun(20,32,1.9,'#c8ccf0',3);f=lambda X,Y:.35*np.round(fbm(X*.35,Y*.35,4,1)*3)/3+.14*fbm(X*.9,Y*.9,5,2)-.05;g=nm([(.35,'#3e3c4a'),(.65,'#6c6a7a')],1.1,10,.9,.8,.08,coords='World');terrain(-70,70,-8,80,.18,f,g,False);k=nm([(.35,'#3a3846'),(.65,'#706e80')],.5,10,.9,.7,.1,coords='World')
-    def spike(x,y,h,w,i):
-        V,F=rockvf(i,4,.55,(1,.8,1));V=V.copy();t=np.clip((V[:,2]+1)/2,0,1);V[:,:2]*=(1.15-.8*t**1.3)[:,None];V[:,2]=t*h/ w;V[:,0]+=t*.35*math.sin(i*2.1);one((V,F),k,(x,y,-.4),(0,0,i*1.3),w,False)
-    for i,(a,b,h,w) in enumerate(((8,460,4.5,1.0),(85,330,7,1.5),(150,262,8,1.8),(1085,420,5.5,1.1),(1140,330,8,1.6),(1020,280,7,1.5),(260,215,8,2.0),(430,195,7,2),(620,185,8.5,2.2),(820,190,7,2),(950,205,9,2),(1300,290,8,2),(1480,300,9,2.2),(1200,230,9,2.2))):spike(*at(a,b),h,w,i)
-    for i in range(44):spike(U(-55,55),U(28,62),U(6,15),U(1.8,3.6),i%14)
-    for i,(a,b,s) in enumerate(((50,848,.55),(150,868,.28),(1085,846,.55),(1000,868,.28),(30,640,.6),(1110,640,.65),(480,870,.18),(760,870,.2))):rock((*at(a,b),0),s,i,k,(.9,.8,1.1),3,.6)
-    P=spl([(0,0,.03),(.5,.2,.05),(.3,.6,.04),(-.3,.5,.05),(-.4,0,.04),(.1,-.3,.06),(.8,-.2,.05),(1.5,.1,.04),(2.2,-.1,.04)],8);one(tube(P,.028,7),mat('#c8ccd4',.6,Sheen_Weight=.5,Emission_Color='#c0c8e0',Emission_Strength=.12),(*at(260,862),.06),sc=.8);t=tree(3.4,bark='#2a2630',seed=5,leaves=False,lv=4,spread=.6);t.location=(*at(1060,560),0);return dict(fog=('#77748e',.024,12,0),bloom=.1,vig=.32,exp=.35)
+    cam_land(4.0,15,20);sky([(0,'#8a86a0'),(.2,'#5a5876'),(1,'#23223a')],1,.95,clouds=(.55,'#6a6884',.8));moon(18.4,8.5,r=18,c='#f0eef8',s=1.8);sun(20,32,1.9,'#c8ccf0',3);
+    def mul(X,Y):
+        v=fbm(X*.22,Y*.3,4,1)*2.6+.35*fbm(X*.9,Y*.9,3,6);te=np.floor(v)+smooth(.3,.75,v-np.floor(v));m=np.maximum(smooth(15,30,Y),smooth(11,20,np.abs(X)-.22*np.maximum(Y,0)))
+        r=np.clip(ridge((X+3*fbm(X*.1,Y*.1,3,4))*.085,(Y+3*fbm(X*.1,Y*.1,3,5))*.085,5,13,.5)*.75+.32,0,2)**2.6
+        return .30*te+.16*ridge(X*.55,Y*.55,5,2)+m*(13.5*r+1.2*smooth(20,60,Y))
+    g=nm([(.35,'#3e3c4a'),(.65,'#6c6a7a')],1.1,10,.9,.8,.08,coords='World');z_=rzezba(-62,62,-8,78,.2,mul,g,4,3.4,(),.9,lambda X,Y:smooth(17,9,np.hypot(X*.8,Y-1)));f=lambda X,Y:np.vectorize(z_)(X,Y);k=nm([(.35,'#3a3846'),(.65,'#706e80')],.5,10,.9,.7,.1,coords='World')
+    for i,(a,b,s) in enumerate(((50,848,.55),(150,868,.28),(1085,846,.55),(1000,868,.28),(30,640,.6),(1110,640,.65),(480,870,.18),(760,870,.2))):rock((*at(a,b),gz(f,*at(a,b))-.1*s),s,i,k,(.9,.8,1.1),4,.6)
+    P=spl([(0,0,.03),(.5,.2,.05),(.3,.6,.04),(-.3,.5,.05),(-.4,0,.04),(.1,-.3,.06),(.8,-.2,.05),(1.5,.1,.04),(2.2,-.1,.04)],8);one(tube(P,.028,7),mat('#c8ccd4',.6,Sheen_Weight=.5,Emission_Color='#c0c8e0',Emission_Strength=.12),(*at(260,862),gz(f,*at(260,862))+.1),sc=.8);t=tree(3.4,bark='#2a2630',seed=5,leaves=False,lv=4,spread=.6);t.location=(*at(1060,560),gz(f,*at(1060,560))-.05);return dict(fog=('#77748e',.024,12,0),bloom=.1,vig=.28,exp=.55)
 def s_bagna():
     cam_land(3.8,14,20);sky([(0,'#5a6a58'),(.2,'#38473e'),(1,'#121a18')],1,.9,clouds=(.55,'#2c3830',.8));f=lambda X,Y:.42*fbm(X*.22,Y*.28,4,3)+.05*fbm(X*1.2,Y*1.2,4,5)-.02;terrain(-70,70,-8,80,.2,f,nm([(.35,'#1e2212'),(.65,'#3c4022')],1.5,8,.9,.6,.05,coords='World'));plane(water('#0c1814',.03,1.6,.12,.03),80,-.02);A=lambda x,y:gz(f,x,y)<.0;sun(10,40,.8,'#b8d0b0',10)
     grass((-20,20,-5.5,26),9000,.4,('#4a5428','#8a8a4a'),f,A,bend=.9);re=tuft(1.5,14,('#5a6230','#9a9450'),.016,.25,3,.25);P=[]
@@ -275,6 +305,6 @@ def s_bagna():
     scatter(re,P);ct=MB();[ct.add(tube([(.1*math.cos(i*2),.1*math.sin(i*2),0),(.16*math.cos(i*2),.16*math.sin(i*2),1.3+.1*i)],.012,5),mat('#6a7038',.9)) for i in range(4)];[ct.add(cyl(.04,.04,.3,10),mat('#4a2a14',.95),True,(.16*math.cos(i*2),.16*math.sin(i*2),1.2+.1*i)) for i in range(4)];scatter(ct.obj(),P[::4])
     for i,(a,b,h) in enumerate(((20,400,7),(120,300,8),(1100,360,7.5),(1010,262,8),(260,225,9),(1300,300,9),(700,200,8),(500,205,9),(1450,280,8))):t=tree(h,bark='#1e1c16',seed=i+8,leaves=False,lv=4,spread=.62);t.location=(*at(a,b),-.1)
     for a,b,z in((90,620,.5),(45,480,.6),(1085,560,.55),(1040,420,.7),(1105,760,.4),(130,862,.22),(980,866,.22),(560,868,.2),(250,300,.9),(780,280,.9),(600,250,1),(1200,330,.8),(1400,420,.7)):
-        x,y=at(a,b);c=RC(['#8affc0','#a8ffe0']);s=.6 if b>800 else 1;b_=MB();b_.add(lathe(pro([(0,0),(.05,.05),(.07,.14),(.04,.27),(0,.42)],5),12),em(c,16),True,sc=s);o=b_.obj((x,y,z));o.visible_shadow=False;h=ball((x,y,z+.15*s),.42*s,HZ(c,.8),24);h.visible_shadow=False;pt((x,y,z+.2),34*s,c,.15,.5)
+        x,y=at(a,b);c=RC(['#8affc0','#a8ffe0']);s=.6 if b>800 else 1;pt((x,y,z+.2),34*s,c,.15,.5).visible_glossy=False
     for a,b,r_ in((200,852,.3),(880,860,-.2)):x,y=at(a,b);one(tube(spl([(-.9,0,.05),(0,.1,.14),(.9,-.1,.02)],6),[.1,.12,.13,.13,.13,.12,.12,.11,.1,.09,.08,.07,.05],9),nm([(.3,'#2a2418'),(.7,'#4e4630')],4,6,.9,.6),(x,y,0),(0,0,r_))
     return dict(fog=('#4e6052',.026,10,0),bloom=.24,vig=.34,exp=.75)

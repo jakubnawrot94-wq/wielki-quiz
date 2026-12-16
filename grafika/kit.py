@@ -75,6 +75,8 @@ def nm(stops,scale=4,detail=6,rough=.6,bump=.2,dist=.05,metal=0,stretch=(1,1,1),
         q=N('ShaderNodeMapRange');q.inputs[1].default_value=snow;q.inputs[2].default_value=snow+.12;L(ad.outputs[0],q.inputs[0])
         mx=N('ShaderNodeMix');mx.data_type='RGBA';L(q.outputs[0],mx.inputs[0]);L(cout,mx.inputs[6]);mx.inputs[7].default_value=(*col(snowc),1);cout=mx.outputs[2]
     L(cout,b.inputs['Base Color']);_M[key]=m;return m
+def woda(*a,**k):
+    m=nm(*a,**k);m['ruch']='woda';return m
 def wood(c1='#7a4a22',c2='#3a1e0b',rough=.42,coat=.16,stretch=(.55,6,6),bump=.12): return nm([(.3,c2),(.72,c1)],1.6,9,rough,bump,.03,0,stretch,.9,14,Coat_Weight=coat,Coat_Roughness=.2)
 def leaf(c,c2=None,tr=.35):
     key=('lf',str(c),str(c2),tr)
@@ -84,7 +86,7 @@ def leaf(c,c2=None,tr=.35):
     L(g.outputs['Random Per Island'],ad.inputs[0]);L(oi.outputs['Random'],ad.inputs[1]);L(ad.outputs[0],fr.inputs[0]);L(fr.outputs[0],r.inputs[0])
     d=N('ShaderNodeBsdfDiffuse');x=N('ShaderNodeBsdfTranslucent');mx=N('ShaderNodeMixShader');mx.inputs[0].default_value=tr;L(r.outputs[0],d.inputs[0]);L(r.outputs[0],x.inputs[0]);L(d.outputs[0],mx.inputs[1]);L(x.outputs[0],mx.inputs[2])
     o=N('ShaderNodeOutputMaterial');L(mx.outputs[0],o.inputs[0]);_M[key]=m;return m
-def water(c='#0a2a33',rough=.06,scale=1.5,bump=.25,dist=.1,stretch=(1,2.2,1)): return nm([(.3,c),(.7,c)],scale,5,rough,bump,dist,0,stretch,0,scale,coords='World',Specular_IOR_Level=.6)
+def water(c='#0a2a33',rough=.06,scale=1.5,bump=.25,dist=.1,stretch=(1,2.2,1)): return woda([(.3,c),(.7,c)],scale,5,rough,bump,dist,0,stretch,0,scale,coords='World',Specular_IOR_Level=.6)
 def fade(c,s,axis=2,stops=((0,0),(.2,1),(1,0)),noise=0,nscale=2):
     """swiecenie z przezroczystoscia wzdluz osi (Generated)"""
     m=bpy.data.materials.new('fade');m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new
@@ -183,7 +185,7 @@ class MB:
         return o
 def one(vf,m,loc=(0,0,0),rot=(0,0,0),sc=1,smooth=True,**k): return MB().add(vf,m,smooth).obj(loc,rot,sc,**k)
 def inst(o,loc,rz=0,sc=1,rot=None):
-    q=bpy.data.objects.new('i',o.data);C.objects.link(q);q.location=loc;q.rotation_euler=rot or (0,0,rz);q.scale=sc if hasattr(sc,'__len__') else (sc,)*3
+    q=bpy.data.objects.new('i',o.data);q['ruch']=o.get('ruch','');C.objects.link(q);q.location=loc;q.rotation_euler=rot or (0,0,rz);q.scale=sc if hasattr(sc,'__len__') else (sc,)*3
     for m in o.modifiers:
         n=q.modifiers.new(m.name,m.type)
         for a in('width','segments','limit_method','angle_limit','levels','render_levels'):
@@ -241,7 +243,7 @@ def sky(stops,light=1,vis=1,stars=0,clouds=None,nebula=None,glow=None,flat=None)
             v=N('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=sc;L(g,v.inputs['Vector']);sp=N('ShaderNodeSeparateColor');L(v.outputs['Color'],sp.inputs[0]);k=M('MULTIPLY',M('LESS_THAN',v.outputs['Distance'],M('MULTIPLY',th,M('ADD',M('MULTIPLY',sp.outputs[0],.8),.35))),M('MULTIPLY',M('POWER',sp.outputs[1],3),br*stars));c=MIX(1,c,MIX(k,(0,0,0),(stars*3,stars*3,stars*3.3)),'ADD')
     if clouds:
         for am,cc,cs in (clouds if isinstance(clouds,list) else [clouds]):
-            n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=1;n.inputs['Detail'].default_value=9;n.inputs['Roughness'].default_value=.56;n.inputs['Distortion'].default_value=.25;L(proj(cs),n.inputs['Vector']);f=N('ShaderNodeMapRange');f.inputs[1].default_value=.62-am*.3;f.inputs[2].default_value=.86-am*.3;L(n.outputs[0],f.inputs[0]);c=MIX(f.outputs[0],c,cc)
+            n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=1;n.inputs['Detail'].default_value=9;n.inputs['Roughness'].default_value=.56;n.inputs['Distortion'].default_value=.25;L(proj(cs),n.inputs['Vector']);f=N('ShaderNodeMapRange');f.inputs[1].default_value=.62-am*.3;f.inputs[2].default_value=.86-am*.3;L(n.outputs[0],f.inputs[0]);hz=N('ShaderNodeMapRange');hz.interpolation_type='SMOOTHSTEP';hz.inputs[1].default_value=.0;hz.inputs[2].default_value=.09;L(s.outputs[2],hz.inputs[0]);c=MIX(M('MULTIPLY',f.outputs[0],hz.outputs[0]),c,cc)
     lp=N('ShaderNodeLightPath');b1=N('ShaderNodeBackground');b2=N('ShaderNodeBackground');L(c,b1.inputs[0]);L(c,b2.inputs[0]) if not flat else None
     if flat:b2.inputs[0].default_value=(*col(flat),1)
     b1.inputs[1].default_value=vis;b2.inputs[1].default_value=light;mx=N('ShaderNodeMixShader');L(lp.outputs['Is Camera Ray'],mx.inputs[0]);L(b2.outputs[0],mx.inputs[1]);L(b1.outputs[0],mx.inputs[2]);o=N('ShaderNodeOutputWorld');L(mx.outputs[0],o.inputs[0])
@@ -293,3 +295,40 @@ def post_img(out,P):
     a=a*np.array(P['tint'],np.float32)
     y,x=np.mgrid[0:h,0:w];r=np.hypot((x/w-.5)*1.1,(y/h-.5))/.74;a=a*(1-P['vig']*np.clip(r,0,1)[...,None]**2.4)
     o=agx(a,P['con'],P['sat']);n=np.random.RandomState(1).normal(0,.0035,o.shape[:2])[...,None];o=np.clip(o+n,0,1);cv2.imwrite(out+'.png',(o[...,::-1]*255+.5).astype(np.uint8))
+
+def maska(out,W=480,Hh=270):
+    """R = ile pikseli (na 1600) moze sie wychylic (x/6), G = woda/lawa, B = niebo"""
+    import OpenEXR
+    def mk(kind):
+        m=bpy.data.materials.new('maska');m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new;e=N('ShaderNodeEmission');o=N('ShaderNodeOutputMaterial')
+        if kind=='brak':e.inputs[0].default_value=(0,0,0,1)
+        elif kind=='pusto':
+            tr=N('ShaderNodeBsdfTransparent');L(tr.outputs[0],o.inputs[0]);return m
+        elif kind=='woda':e.inputs[0].default_value=(0,1,0,1)
+        else:
+            e.inputs[0].default_value=(1,0,0,1)
+            if kind in('zorza',):e.inputs[1].default_value=1.0
+            else:
+                K_={'drzewo':.0135,'trawa':.085,'ogien':.10,'ognisko':.06,'tkanina':.05}[kind];tc=N('ShaderNodeTexCoord');s=N('ShaderNodeSeparateXYZ');L(tc.outputs['Object'],s.inputs[0]);cd=N('ShaderNodeCameraData');a=N('ShaderNodeMath');a.operation='MULTIPLY';a.inputs[1].default_value=K_*888/6;b=N('ShaderNodeMath');b.operation='DIVIDE';c=N('ShaderNodeMath');c.operation='MAXIMUM';c.inputs[1].default_value=0
+                if kind=='tkanina':L(s.outputs[0],c.inputs[0])
+                elif kind=='ogien':c.inputs[0].default_value=.35
+                else:L(s.outputs[2],c.inputs[0])
+                L(c.outputs[0],a.inputs[0]);L(a.outputs[0],b.inputs[0]);L(cd.outputs['View Distance'],b.inputs[1]);q=N('ShaderNodeMath');q.operation='MINIMUM';q.inputs[1].default_value=1;L(b.outputs[0],q.inputs[0]);L(q.outputs[0],e.inputs[1])
+        L(e.outputs[0],o.inputs[0]);return m
+    MM={k:mk(k) for k in('brak','pusto','woda','zorza','drzewo','trawa','ogien','ognisko','tkanina')}
+    for o in list(bpy.data.objects):
+        if o.type=='LIGHT':bpy.data.objects.remove(o);continue
+        if o.type not in('MESH','CURVE','FONT'):continue
+        r=o.get('ruch','');D=o.data
+        for s in o.material_slots:
+            m=s.material;mr=(m.get('ruch','') if m else '');k='brak'
+            if r:k=r
+            elif mr:k=mr
+            elif m and m.name.split('.')[0] in('fade','halo','rim','bh'):k='pusto'
+            s.link='OBJECT';s.material=MM[k]
+    w=bpy.data.worlds.new('mw');S.world=w;w.use_nodes=True;g=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');g.inputs[0].default_value=(0,0,1,1);g.inputs[1].default_value=1
+    if S.camera.data.dof.use_dof:S.camera.data.dof.use_dof=False
+    S.render.engine='CYCLES';cy=S.cycles;cy.device='CPU';cy.samples=12;cy.use_adaptive_sampling=False;cy.use_denoising=False;cy.max_bounces=0;cy.transparent_max_bounces=20
+    S.render.resolution_x=W;S.render.resolution_y=Hh;S.render.resolution_percentage=100;S.render.image_settings.media_type='MULTI_LAYER_IMAGE';S.render.image_settings.file_format='OPEN_EXR_MULTILAYER';S.render.image_settings.use_exr_interleave=True;S.render.filepath=out+'.exr';bpy.ops.render.render(write_still=True)
+    with OpenEXR.File(out+'.exr',separate_channels=True) as f:ch={k:np.array(c.pixels) for k,c in f.channels().items()}
+    g=lambda s:next(v for k,v in ch.items() if k.endswith(s));a=np.stack([g('Combined.R'),g('Combined.G'),g('Combined.B')],-1);os.remove(out+'.exr');np.save(out+'.npy',np.clip(a,0,1).astype(np.float32))

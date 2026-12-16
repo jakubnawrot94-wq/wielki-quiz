@@ -34,7 +34,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Instalator 12.12.2026: app/dist/WielkiQuiz-Instalator-1.1.0.exe (gra 3.2.0), zip w /home/claude/work.
   Sprawa zamknięta – Jakub ma instalator.
 
-## Grafika 3D (3.16.0, 16.12.2026)
+## Grafika 3D (3.16.0 i 3.17.0, 16.12.2026)
 - Wszystkie 53 motywy mają tła wyrenderowane w Blenderze. Źródła: `grafika/` (`kit.py` – materiały, niebo, kamera, render i obróbka; `props.py` – rekwizyty;
   `sc_*.py` – sceny `s_<motyw>`; `sc_biblioteka.py` – osobny skrypt „Biblioteki”; `assets.py` – faktury planszy, kostka, pionek, puchar; `lights.py` – pozycje płomieni do migotania).
 - Blender działa bez instalacji programu: `uv venv v && uv pip install --python v/bin/python bpy numpy OpenEXR opencv-python-headless pillow` (działało: bpy 5.3.1, Python 3.13).
@@ -43,5 +43,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji, jeden plik, bo aktualizacja ma 8 s),
   zapisuje osobne `grafika/artefakt/grafika/*.webp` (dla artefaktu w Claude) i wstawia blok z `grafika/modul.html` do `game/index.html` (między znacznikami „GRAFIKA 3D”).
   Zmiany w module rób w `grafika/modul.html`, nie w `index.html`.
+- „Shire” i „Rohan” (3.17.0) to obrazy z generatora na Hugging Face (Z-Image Turbo, 2048×1152), źródła w `grafika/zrodla/`; darmowy limit konta Jakuba to ok. 4 obrazy na dobę.
+  Reszta to nadal Blender. Jakub nie chce kanciastych, „minecraftowych” brył – domki, skały i góry mają być zaokrąglone, organiczne (`clif()`, `mountains()` z erozją, `house()` z giętym dachem).
+- Ruch w tle (3.17.0): ma być **delikatny i powolny** (wprost życzenie Jakuba). WebGL w `modul.html` (`FS`) kołysze sam obraz według maski `ruch-<motyw>.webp` (480×270):
+  R = wychylenie drzew/trawy/tkanin, G = woda i lawa, B = niebo (chmury płyną `CHMURY[motyw]` px). Siła wiatru: `SILAW`. Cząsteczki: `FXT`. Błędne ogniki na Martwych Bagnach: `BLEDNE` (pozycje z `lights.py`), dym z kominów w Shire: `DYM`.
+  Maski: `v/bin/python -W ignore grafika/run.py --maska -o <maski> <motywy>` (obiekty oznaczone `rr(o,'drzewo')` / `woda()`), a dla obrazów z generatora i „Biblioteki” `maski_reczne.py`. `wstaw.py` szuka ich w katalogu `maski` obok katalogu dodatków.
+  Gdy WebGL nie działa, jest za wolno (średnio > 70 ms na klatkę) albo system ma ograniczony ruch, zostaje nieruchomy obraz. Przełącznik: Ustawienia → „Ruch w tle” (`localStorage wrruch`).
+  Test ruchu bez karty graficznej: kopia `index.html` z `sumdt/kl>70` zmienionym na `>9e9` i Chromium z `--use-angle=swiftshader --enable-unsafe-swiftshader`.
 - Przełącznik w Ustawieniach: „Grafika: Realistyczna / Rysowana” (`localStorage wrgfx`). Gdy pliku z tłem brakuje, gra pokazuje dawną rysowaną scenę.
 - Publikacja w Claude: `index.html` + wszystkie pliki z `grafika/artefakt/grafika/` pod ścieżką `grafika/` (bez `grafika.js`).
