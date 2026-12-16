@@ -22,8 +22,9 @@ Właściciel: Jakub. Komunikacja po polsku.
 do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Stan projektu (notatka robocza, 12.12.2026)
-- Gra: wersja 3.13.1 – 13 200 pytań (6 × 2200), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
+- Gra: wersja 3.14.0 – 13 200 pytań (6 × 2200), tryb „Wyprawa przez Śródziemie” (20 s na pytanie,
   pytania `MEQ` – 1000 szt., etapy `MES`: Shire, Bree, Rivendell, Moria, Lórien, Emyn Muil, Martwe Bagna, Ithilien, Mordor), 72 flagi, zgłaszanie błędnych pytań (w Claude: db `reports`; w aplikacji: przycisk „Wyślij do Claude” otwiera issue na GitHubie – czytaj `gh api repos/jakubnawrot94-wq/wielki-quiz/issues`), łączenie graczy w statystykach, czat w grze online (kolekcja `rooms/KOD/chat`, skrypt „Czat w grze online” przed </body>), pojedynki (bilans gier 1 na 1, `wrduel`, karta „⚔️ Pojedynki” na górze statystyk ogólnych), stałe profile graczy `PROF` (Kuba, Mikołaj – przyciski na ekranie imion), lektor pytań (w Claude: capability tts, poza Claude: speechSynthesis; `wrtts`, przełącznik w panelu Ustawienia).
+- Gra online poza Claude (3.14.0): host i gość łączą się równolegle przez publiczne brokery MQTT po WebSocket (`MQB`: HiveMQ wss:8884, EMQX wss:8084; tematy `wielkiquiz-jn7/KOD/h` i `/c/<gid>`, własny klient `mqClient`) oraz przez WebRTC/PeerJS; wygrywa pierwsza droga, która odeśle stan pokoju (`NET.via`). Powód: WebRTC nie przechodził przez NAT u Jakuba i Mikołaja (timeout 20 s). Test lokalny: `python3 /home/claude/work/net/mqt.py mq|both|rtc` (broker amqtt `net/broker.py` na ws://127.0.0.1:18832, PeerServer `cd desk && npx peerjs --port 9000 --path / --host 127.0.0.1`). Nadpisanie listy brokerów: localStorage `wrmqb`.
 - Nowe pytania dodawane są blokiem `const ADDQ=[...]` tuż przed linią `Q.forEach(...hk(...))`.
 - Testy Playwright: /home/claude/work (qn, kb, endt, fitst, rt4, hdr3t, svdel, thc, mus, me/t2.py, rp/t.py, rp/mg.py);
   przed testami `cp game/index.html /home/claude/work/game.html`.

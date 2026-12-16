@@ -1,13 +1,13 @@
 {
-  "version": "3.13.1",
-  "note": "Karta Pojedynki widoczna zawsze",
+  "version": "3.14.0",
+  "note": "Naprawa gry online: połączenie przez serwer przekaźnikowy MQTT (działa przez każdy router), WebRTC jako druga droga",
   "files": [
     "index.html",
     "peerjs.min.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "b34b6ee6ec691a86e76b2499ca487104655a4661e7aa23c9c5f13fe3f78385a4",
+    "index.html": "497f056228789b98572162bbf896ddee9f76f9f18686db02e410bc484e938bea",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8"
   }

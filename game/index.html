@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.13.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.14.0"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3094,19 +3094,47 @@ function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().
 </script>
 <script>
 /* ===== Gra przez internet bez Claude: P2P (WebRTC, PeerJS). Organizator trzyma stan pokoju, pozostali łączą się kodem. ===== */
-const NET={P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false};
+const NET={P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false,mq:[],via:""};
 const ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302","stun:stun2.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}];
 function netCfg(){let c={};try{c=JSON.parse(localStorage.getItem("wrpeer")||"{}")||{}}catch(e){}return Object.assign({debug:0,config:{iceServers:ICE,sdpSemantics:"unified-plan"}},c)}
-async function netTest(){const b=$("otst");if(b)b.disabled=true;const e=$("oe");const say=(t,c)=>{if(e){e.textContent=t;e.style.color=c||""}};say("Sprawdzam połączenie z serwerem pośredniczącym…");
- try{await loadPeer()}catch(x){say("❌ "+netErr(x),"#d33");if(b)b.disabled=false;return}
- const cfg=netCfg(),id="trv6k-T"+Math.random().toString(36).slice(2,8).toUpperCase(),t0=Date.now();let H=null,C=null;
- const r=await new Promise(res=>{const to=setTimeout(()=>res({e:{type:"timeout"}}),20000);
-  try{H=new Peer(id,cfg)}catch(x){res({e:x});return}H.on("error",x=>{clearTimeout(to);res({e:x})});
-  H.on("open",()=>{H.on("connection",c=>c.on("data",()=>{try{c.send("pong")}catch(x){}}));C=new Peer(cfg);C.on("error",x=>{clearTimeout(to);res({e:x})});
-   C.on("open",()=>{const c=C.connect(id,{reliable:true});c.on("open",()=>c.send("ping"));c.on("data",()=>{clearTimeout(to);res({ok:1})})})})});
- try{if(H)H.destroy();if(C)C.destroy()}catch(x){}
- if(r.ok)say("✅ Połączenie działa ("+((Date.now()-t0)/1000).toFixed(1)+" s): serwer pośredniczący odpowiada, a gra potrafi zestawić połączenie. Możesz tworzyć pokój.","#1f9d55");
- else say("❌ "+netErr(r.e),"#d33");if(b)b.disabled=false}
+/* --- Przekaźnik MQTT przez WebSocket (wss, jak zwykła strona WWW). Działa też tam, gdzie bezpośrednie połączenie WebRTC
+   nie przebije się przez router/operatora (NAT). Gra łączy się równolegle wszystkimi drogami i używa tej, która odpowie pierwsza. --- */
+const MQB=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"],MQP="wielkiquiz-jn7/";
+function mqList(){try{const c=JSON.parse(localStorage.getItem("wrmqb")||"null");if(Array.isArray(c)&&c.length)return c}catch(e){}return MQB}
+function mqClient(url){const te=new TextEncoder(),td=new TextDecoder();
+ const u16=n=>new Uint8Array([n>>8&255,n&255]),us=s=>{const b=te.encode(s),o=new Uint8Array(b.length+2);o.set(u16(b.length));o.set(b,2);return o};
+ const pk=(h,parts)=>{let n=0;parts.forEach(p=>n+=p.length);const L=[];let x=n;do{let d=x%128;x=Math.floor(x/128);if(x>0)d|=128;L.push(d)}while(x>0);
+  const o=new Uint8Array(1+L.length+n);o[0]=h;o.set(L,1);let i=1+L.length;parts.forEach(p=>{o.set(p,i);i+=p.length});return o};
+ const C={url,ok:false,dead:false,subs:new Set(),q:[],onmsg:null,onstate:null,ws:null,buf:new Uint8Array(0),pid:1,tries:0,ka:null,ct:null,w:[]};
+ const raw=b=>{try{if(C.ws&&C.ws.readyState==1){C.ws.send(b);return true}}catch(e){}return false};
+ const subPk=t=>{C.pid=C.pid%65000+1;return pk(0x82,[u16(C.pid),us(t),new Uint8Array([0])])};
+ const setOk=v=>{if(C.ok===v)return;C.ok=v;if(v){C.tries=0;C.w.splice(0).forEach(f=>f.res())}if(C.onstate)try{C.onstate(v)}catch(e){}};
+ const parse=()=>{let b=C.buf;for(;;){if(b.length<2)break;let m=1,v=0,i=1,d;do{if(i>=b.length){C.buf=b.slice();return}d=b[i++];v+=(d&127)*m;m*=128}while(d&128&&i<6);
+   const end=i+v;if(b.length<end)break;const ty=b[0]>>4,fl=b[0]&15,body=b.subarray(i,end);
+   if(ty==2){if(body[1]===0){clearTimeout(C.ct);C.subs.forEach(t=>raw(subPk(t)));const q=C.q.splice(0);q.forEach(x=>raw(x));setOk(true)}else{try{C.ws.close()}catch(e){}}}
+   else if(ty==3){const qos=fl>>1&3,tl=body[0]<<8|body[1],t=td.decode(body.subarray(2,2+tl)),off=2+tl+(qos?2:0);if(qos==1)raw(new Uint8Array([0x40,2,body[2+tl],body[3+tl]]));
+    if(C.onmsg)try{C.onmsg(t,td.decode(body.subarray(off)))}catch(e){}}
+   b=b.subarray(end)}C.buf=b.length?b.slice():new Uint8Array(0)};
+ const retry=()=>{if(C.dead)return;C.tries++;setTimeout(open,Math.min(8000,700*2**Math.min(C.tries,4)))};
+ const open=()=>{if(C.dead)return;let ws;try{ws=new WebSocket(url,"mqtt")}catch(e){retry();return}C.ws=ws;ws.binaryType="arraybuffer";
+  C.ct=setTimeout(()=>{try{ws.close()}catch(e){}},9000);
+  ws.onopen=()=>raw(pk(0x10,[us("MQTT"),new Uint8Array([4,2]),u16(30),us("wq"+Math.random().toString(36).slice(2,12))]));
+  ws.onmessage=e=>{if(C.ws!==ws)return;const d=new Uint8Array(e.data),n=new Uint8Array(C.buf.length+d.length);n.set(C.buf);n.set(d,C.buf.length);C.buf=n;parse()};
+  ws.onclose=()=>{if(C.ws!==ws)return;clearTimeout(C.ct);C.ws=null;C.buf=new Uint8Array(0);setOk(false);retry()};ws.onerror=()=>{}};
+ C.ready=ms=>C.ok?Promise.resolve():new Promise((res,rej)=>{const f={res:()=>{clearTimeout(t);res()}},t=setTimeout(()=>{const i=C.w.indexOf(f);if(i>=0)C.w.splice(i,1);rej({type:"network"})},ms);C.w.push(f)});
+ C.ka=setInterval(()=>{if(C.ok)raw(new Uint8Array([0xC0,0]))},20000);
+ C.sub=t=>{if(C.subs.has(t))return;C.subs.add(t);if(C.ok)raw(subPk(t))};
+ C.pub=(t,o)=>{const p=pk(0x30,[us(t),te.encode(typeof o=="string"?o:JSON.stringify(o))]);if(C.ok&&raw(p))return true;if(!C.dead){C.q.push(p);if(C.q.length>300)C.q.shift()}return false};
+ C.end=()=>{if(C.dead)return;C.dead=true;clearInterval(C.ka);clearTimeout(C.ct);raw(new Uint8Array([0xE0,0]));const ws=C.ws;C.ws=null;C.w.splice(0);C.ok=false;try{if(ws)ws.close()}catch(e){}};
+ open();return C}
+const mqT=code=>MQP+code+"/";
+async function netTest(){const b=$("otst");if(b)b.disabled=true;const e=$("oe");const say=(t,c)=>{if(e){e.textContent=t;e.style.color=c||""}};say("Sprawdzam połączenie z serwerami gry…");
+ const L=mqList(),T=MQP+"test/"+Math.random().toString(36).slice(2,10)+"/";
+ const R=await Promise.all(L.map((u,i)=>new Promise(res=>{const t0=Date.now(),cl=mqClient(u);let fin=0;const done=r=>{if(fin)return;fin=1;clearTimeout(to);cl.end();res(r)},to=setTimeout(()=>done(0),12000);
+   cl.sub(T+i);cl.onmsg=()=>done(Date.now()-t0);cl.ready(10000).then(()=>cl.pub(T+i,"ping"),()=>done(0))})));
+ const det=R.map((x,i)=>"serwer "+(i+1)+": "+(x?"✅ "+(x/1000).toFixed(1).replace(".",",")+" s":"❌")).join(", ");
+ if(R.some(x=>x))say("✅ Połączenie działa ("+det+"). Możesz tworzyć pokój albo dołączać.","#1f9d55");
+ else say("❌ Brak połączenia z serwerami gry ("+det+"). Sprawdź internet, a jeśli działa – zaporę lub antywirusa.","#d33");if(b)b.disabled=false}
 function loadPeer(){if(window.Peer)return Promise.resolve();
  const srcs=(location.protocol=="file:"?["peerjs.min.js"]:[]).concat(["https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"]);
  return srcs.reduce((p,src)=>p.catch(()=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=()=>window.Peer?res():rej();s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)})),Promise.reject()).catch(()=>{throw{type:"lib"}})}
@@ -3122,27 +3150,54 @@ const NETDB={
  doc:p=>({get:async()=>{const v=NET.store[p];return{exists:v!==undefined,data:()=>ncl(v)}},set:v=>netSet(p,v),
   onSnapshot:cb=>{const s={doc:1,p,fire:()=>{const v=NET.store[p];cb({exists:v!==undefined,data:()=>ncl(v)})}};NET.subs.push(s);s.fire();return()=>{const i=NET.subs.indexOf(s);if(i>=0)NET.subs.splice(i,1)}}}),
  collection:p=>({onSnapshot:cb=>{const s={p,fire:()=>cb({docs:netKids(p).map(k=>({id:k.slice(p.length+1),data:()=>ncl(NET.store[k])}))})};NET.subs.push(s);s.fire();return()=>{const i=NET.subs.indexOf(s);if(i>=0)NET.subs.splice(i,1)}}})};
-function netClose(){const P=NET.P;Object.assign(NET,{P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false});try{if(P)P.destroy()}catch(e){}}
+function netClose(){const P=NET.P,M=NET.mq,C=NET.conn;try{if(C&&C.bye)C.bye()}catch(e){}
+ Object.assign(NET,{P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false,mq:[],via:""});try{if(P)P.destroy()}catch(e){}(M||[]).forEach(c=>{try{c.end()}catch(e){}})}
 function netHostMsg(c,m){if(!m||m.t!="set"||typeof m.p!="string"||!m.p.startsWith("rooms/"+NET.code))return;
  const mm=m.p.match(/\/pl\/([^/]+)$/);if(mm)c.uid=mm[1];netApply(m.p,m.v);netBroadcast({t:"set",p:m.p,v:m.v})}
 function netGone(c){if(!NET.conns.has(c.peer))return;NET.conns.delete(c.peer);if(!c.uid)return;
  const st=NET.store["rooms/"+NET.code],pp="rooms/"+NET.code+"/pl/"+c.uid,pl=NET.store[pp];
  if(st&&st.status=="lobby")netSet(pp,null);else if(pl){const x="⚠ "+pl.n+" rozłączył(a) się. Może wrócić: „Gra online” → ten sam kod.";toast(x);netBroadcast({t:"msg",x})}}
 function netLost(){if(NET.lost||NET.host)return;NET.lost=true;toast("⚠ Utracono połączenie z organizatorem gry.");oerr("Utracono połączenie z organizatorem. Spróbuj dołączyć ponownie tym samym kodem.")}
-async function netOpen(code,create){await loadPeer();netClose();const cfg=netCfg();NET.code=code;
- if(create)return new Promise((res,rej)=>{const P=new Peer("trv6k-"+code,cfg);NET.P=P;NET.host=true;let ok=0;
-  P.on("open",()=>{ok=1;res()});P.on("error",e=>{if(!ok)rej(e)});
-  P.on("disconnected",()=>{setTimeout(()=>{try{if(NET.P===P&&!P.destroyed)P.reconnect()}catch(e){}},1500)});
-  P.on("connection",c=>{c.on("open",()=>{NET.conns.set(c.peer,c);c.send({t:"all",s:NET.store})});c.seen=Date.now();c.on("data",m=>{c.seen=Date.now();netHostMsg(c,m)});c.on("close",()=>netGone(c));c.on("error",()=>netGone(c))})});
- return new Promise((res,rej)=>{const P=new Peer(cfg);NET.P=P;let done=0;const fin=(e)=>{if(done)return;done=1;clearTimeout(to);e?rej(e):res()};const to=setTimeout(()=>fin({type:"timeout"}),20000);
-  P.on("error",e=>{if(NET.P!==P)return;if(!done)fin(e);else if(e&&e.type=="peer-unavailable")netLost()});
-  P.on("open",()=>{const c=P.connect("trv6k-"+code,{reliable:true});NET.conn=c;
-   c.on("data",m=>{NET.seen=Date.now();if(!m)return;if(m.t=="all"){NET.store=m.s||{};Object.keys(NET.store).forEach(netEmit);fin()}else if(m.t=="set")netApply(m.p,m.v);else if(m.t=="msg")toast(String(m.x||"").slice(0,140))});
-   c.on("close",()=>{if(NET.conn!==c)return;if(done)netLost();else fin({type:"peer-unavailable"})});c.on("error",()=>{if(!done)fin({type:"peer-unavailable"})})})})}
-setInterval(()=>{if(!NET.P)return;const now=Date.now();
+function netGuestMsg(m){if(m.t=="all"){NET.store=m.s||{};Object.keys(NET.store).forEach(netEmit)}else if(m.t=="set")netApply(m.p,m.v);else if(m.t=="msg")toast(String(m.x||"").slice(0,140))}
+async function netOpen(code,create){netClose();const cfg=netCfg();NET.code=code;const T=mqT(code);let lib=true;try{await loadPeer()}catch(e){lib=false}
+ if(create)return new Promise((res,rej)=>{NET.host=true;let done=0,nf=0;const N=mqList().length+(lib?1:0);
+  const to=setTimeout(()=>{if(!done){done=1;rej({type:"timeout"})}},20000);
+  const ok=()=>{if(!done){done=1;clearTimeout(to);res()}};
+  const bad=e=>{if(done)return;if(e&&e.type=="unavailable-id"){done=1;clearTimeout(to);rej(e);return}if(++nf>=N){done=1;clearTimeout(to);rej(e||{type:"network"})}};
+  NET.mq=mqList().map((u,bi)=>{const cl=mqClient(u);cl.sub(T+"h");
+   cl.onmsg=(t,txt)=>{let e;try{e=JSON.parse(txt)}catch(x){return}if(!e||typeof e.f!="string"||!e.m||NET.mq.indexOf(cl)<0)return;const gid=e.f,id="m"+bi+":"+gid;let c=NET.conns.get(id);
+    if(e.m.t=="hi"){if(!c){c={peer:id,open:true,mq:cl,send:m=>cl.pub(T+"c/"+gid,m),close(){this.open=false}};NET.conns.set(id,c)}c.open=true;c.seen=Date.now();c.send({t:"all",s:NET.store});return}
+    if(!c)return;c.seen=Date.now();if(e.m.t=="bye"){c.open=false;netGone(c);return}netHostMsg(c,e.m)};
+   cl.onstate=v=>{if(v)NET.conns.forEach(c=>{if(c.mq===cl&&c.open)c.send({t:"all",s:NET.store})})};
+   cl.ready(12000).then(ok,()=>bad({type:"network"}));return cl});
+  if(lib){try{const P=new Peer("trv6k-"+code,cfg);NET.P=P;let op=0;
+   P.on("open",()=>{op=1;ok()});P.on("error",e=>{if(!op)bad(e)});
+   P.on("disconnected",()=>{setTimeout(()=>{try{if(NET.P===P&&!P.destroyed)P.reconnect()}catch(e){}},1500)});
+   P.on("connection",c=>{c.on("open",()=>{NET.conns.set(c.peer,c);c.send({t:"all",s:NET.store})});c.seen=Date.now();c.on("data",m=>{c.seen=Date.now();netHostMsg(c,m)});c.on("close",()=>netGone(c));c.on("error",()=>netGone(c))})}catch(e){bad(e)}}});
+ return new Promise((res,rej)=>{let done=0;const ch=[],errs=[],gid=Math.random().toString(36).slice(2,10);
+  const fin=e=>{if(done)return;done=1;clearTimeout(to);ch.forEach(c=>clearInterval(c.hi));if(e){ch.forEach(c=>c.kill());rej(e)}else res()};
+  const to=setTimeout(()=>fin(errs.find(x=>x&&x.type=="peer-unavailable")||{type:"timeout"}),20000);
+  const fail=(c,e)=>{if(c.failed||done)return;c.failed=1;errs.push(e);if(ch.every(o=>o.failed))fin(errs.find(x=>x&&x.type=="peer-unavailable")||errs.find(x=>x&&x.type!="network")||errs[0]||{type:"network"})};
+  const onM=(c,m)=>{if(!m||c.dead)return;NET.seen=Date.now();
+   if(!done){if(m.t!="all")return;ch.forEach(o=>{if(o!==c)o.kill()});NET.conn=c.conn;NET.via=c.name;NET.mq=c.cl?[c.cl]:[];if(c.name!="rtc"&&NET.P){try{NET.P.destroy()}catch(e){}NET.P=null}}
+   if(NET.conn!==c.conn)return;netGuestMsg(m);if(m.t=="all")fin()};
+  mqList().forEach((u,bi)=>{const cl=mqClient(u),c={name:"mq"+bi,cl};ch.push(c);NET.mq.push(cl);
+   const hi=()=>cl.pub(T+"h",{f:gid,m:{t:"hi"}});
+   c.conn={peer:"host",open:true,send:m=>cl.pub(T+"h",{f:gid,m}),bye:()=>cl.pub(T+"h",{f:gid,m:{t:"bye"}}),close(){}};
+   c.kill=()=>{if(c.dead)return;c.dead=1;clearInterval(c.hi);try{if(cl.ok)c.conn.bye()}catch(e){}setTimeout(()=>cl.end(),300)};
+   cl.sub(T+"c/"+gid);cl.onmsg=(t,txt)=>{let m;try{m=JSON.parse(txt)}catch(x){return}onM(c,m)};
+   cl.onstate=v=>{if(v&&!c.dead)hi()};
+   cl.ready(12000).then(()=>{let n=0;c.hi=setInterval(()=>{if(done||c.dead){clearInterval(c.hi);return}if(++n>=5){clearInterval(c.hi);fail(c,{type:"peer-unavailable"});return}hi()},2000)},()=>fail(c,{type:"network"}))});
+  if(lib){const c={name:"rtc",kill(){}};ch.push(c);let P=null;try{P=new Peer(cfg)}catch(e){fail(c,e)}
+   if(P){NET.P=P;c.kill=()=>{if(c.dead)return;c.dead=1;try{P.destroy()}catch(e){}if(NET.P===P)NET.P=null};
+    P.on("error",e=>{if(c.dead)return;if(!done)fail(c,e);else if(NET.conn===c.conn&&e&&e.type=="peer-unavailable")netLost()});
+    P.on("open",()=>{if(c.dead)return;const k=P.connect("trv6k-"+code,{reliable:true});c.conn=k;
+     k.on("data",m=>onM(c,m));
+     k.on("close",()=>{if(c.dead)return;if(done){if(NET.conn===k)netLost()}else fail(c,{type:"peer-unavailable"})});k.on("error",()=>{if(!done)fail(c,{type:"peer-unavailable"})})})}}})}
+setInterval(()=>{if(!NET.P&&!(NET.mq&&NET.mq.length))return;const now=Date.now();
  if(NET.host){NET.conns.forEach(c=>{if(c.seen&&now-c.seen>15000){try{c.close()}catch(e){}netGone(c)}});netBroadcast({t:"hb"})}
  else if(NET.conn&&NET.conn.open&&!NET.lost){try{NET.conn.send({t:"hb"})}catch(e){}if(NET.seen&&now-NET.seen>15000)netLost()}},4000);
-function netErr(e){const t=String(e&&(e.type||e.message)||e);return t=="peer-unavailable"?"Nie ma takiego pokoju – sprawdź kod (organizator musi mieć grę otwartą).":t=="unavailable-id"?"Ten kod jest zajęty – kliknij „Utwórz pokój” jeszcze raz.":t=="lib"?"Nie udało się wczytać modułu sieciowego – sprawdź połączenie z internetem.":t=="timeout"?"Nie udało się połączyć w 20 s – sprawdź internet i kod pokoju.":t=="network"||t=="server-error"||t=="socket-error"?"Brak połączenia z serwerem pośredniczącym – sprawdź internet.":(/limit/i.test(String(e&&e.message))?"Darmowy serwer pośredniczący jest przeciążony – spróbuj za kilka minut.":"Nie udało się połączyć ("+t+").")}
+function netErr(e){const t=String(e&&(e.type||e.message)||e);return t=="peer-unavailable"?"Nie ma takiego pokoju – sprawdź kod (organizator musi mieć grę otwartą).":t=="unavailable-id"?"Ten kod jest zajęty – kliknij „Utwórz pokój” jeszcze raz.":t=="lib"?"Nie udało się wczytać modułu sieciowego – sprawdź połączenie z internetem.":t=="timeout"?"Nie udało się połączyć w 20 s – sprawdź internet i kod pokoju.":t=="network"||t=="server-error"||t=="socket-error"?"Brak połączenia z serwerami gry – sprawdź internet (albo zaporę/antywirusa).":(/limit/i.test(String(e&&e.message))?"Serwer pośredniczący jest przeciążony – spróbuj za kilka minut.":"Nie udało się połączyć ("+t+").")}
 </script>
 <script>
 (function(){
