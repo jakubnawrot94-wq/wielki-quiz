@@ -35,11 +35,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Sprawa zamknięta – Jakub ma instalator.
 
 ## Grafika 3D (3.16.0 i 3.17.0, 16.12.2026)
-- Wszystkie 53 motywy mają tła wyrenderowane w Blenderze. Źródła: `grafika/` (`kit.py` – materiały, niebo, kamera, render i obróbka; `props.py` – rekwizyty;
+- Wszystkie motywy (56 od 3.19.0) mają tła wyrenderowane w Blenderze. Źródła: `grafika/` (`kit.py` – materiały, niebo, kamera, render i obróbka; `props.py` – rekwizyty;
   `sc_*.py` – sceny `s_<motyw>`; `sc_biblioteka.py` – osobny skrypt „Biblioteki”; `assets.py` – faktury planszy, kostka, pionek, puchar; `lights.py` – pozycje płomieni do migotania).
 - Blender działa bez instalacji programu: `uv venv v && uv pip install --python v/bin/python bpy numpy OpenEXR opencv-python-headless pillow` (działało: bpy 5.3.1, Python 3.13).
   Podgląd sceny: `v/bin/python -W ignore grafika/run.py plaza -o /tmp/prev` (ok. 10–20 s). Pełny render: `-w 1440 -s 14` (ok. 1 min na scenę na 2 rdzeniach).
-  Układ kadru 1600×900: plansza zasłania trapez (180,98) (965,98) (1130,783) (20,783), panele x 1156–1588. Rekwizyty stawiaj w wolnych miejscach przez `at(px,py)` / `scr(px,py)`.
+  Układ kadru 1600×900 od 3.19.0: plansza zasłania trapez ok. (205,80) (1080,80) (1265,850) (15,850), panele x 1283–1588 (sceny sprzed 3.19.0 projektowano pod mniejszą planszę: (180,98) (965,98) (1130,783) (20,783), panele od x 1156). Rekwizyty stawiaj w wolnych miejscach przez `at(px,py)` / `scr(px,py)`.
 - `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji, jeden plik, bo aktualizacja ma 8 s),
   zapisuje osobne `grafika/artefakt/grafika/*.webp` (dla artefaktu w Claude) i wstawia blok z `grafika/modul.html` do `game/index.html` (między znacznikami „GRAFIKA 3D”).
   Zmiany w module rób w `grafika/modul.html`, nie w `index.html`.
@@ -61,7 +61,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   a artefakt bierze je z `audio/`. Gdy pliku nie da się pobrać, gra dawna muzyka generowana na żywo (`MUSIC`). Efekty gry (kostka, odpowiedzi) są wbudowane w `index.html`.
 - Budowanie (pliki robocze poza repo, w `/home/claude/audio`): `graj.py` (40 utworów własnych), `zrob_el.py` (pętle z 13 utworów ElevenLabs), `otoczenie.py`, `gra.py`, potem
   `python3 dzwiek/pakuj.py <muz> <oto> <gra>`, `python3 dzwiek/szwy.py` (kontrola złączeń pętli) i `grafika/wstaw.py`. Źródła i licencje: `dzwiek/ZRODLA.md`.
-- ElevenLabs: darmowe 10 000 kredytów miesięcznie (muzyka 15 kredytów/s, efekty ok. 3,3/s), odnawiają się 25. dnia. W grudniu 2026 zużyte ok. 9 400. **Nie przekraczać limitu bez zgody Jakuba.**
+- ElevenLabs: darmowe 10 000 kredytów miesięcznie (muzyka 15 kredytów/s, efekty ok. 3,3/s), odnawiają się 25. dnia. W grudniu 2026 zużyte 9 966 z 10 000 (następne dopiero po 25.12). **Nie przekraczać limitu bez zgody Jakuba.**
 - Publikacja w Claude: oprócz `index.html` i `grafika/*.webp` także wszystkie `game/audio/*.mp3` jako `audio/<nazwa>.mp3`.
 
 ## Ekran startowy – jeden panel (3.18.0)
@@ -69,3 +69,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Nowy element dodany do `#setup` trafia na całą szerokość (order 40). Skalowanie: `startFit()`.
 - Przełączniki „Grafika” i „Ruch w tle” dokłada `doPanelu()` z `grafika/modul.html` także po kliknięciu zębatki (do 3.17.0 nie było ich widać).
 - Kostka: biała, oczka wyraźnie pomarańczowe (`grafika/kostka_biala.py` po `assets.py`).
+
+## Nowe motywy i układ (3.19.0, 16.12.2026)
+- Motywy: `grabow` („Miasto Grabów nad Prosną” – rynek po remoncie według zdjęć: biała fontanna z granitową kulą, czarne latarnie, kamienice, hełmy wież, chorągiew z pelikanem z herbu: `grafika/herb.py`), `halloween` (25–31.10 w „Motywie dnia”),
+  `niepodleglosc` („11 listopada”, 10–11.11). Sceny: `grafika/sc_e.py`, rysowane wersje w `SC` w `index.html`, muzyka: `dzwiek/utwory3.py` (Grabów – walc własny, 11 listopada – polonez „Pożegnanie Ojczyzny”), Halloween – ElevenLabs.
+- Dodanie motywu: scena `s_<nazwa>` → `run.py` (render i `--maska`) → `lights.py <nazwa>`; `wstaw.py` (lista `K`; arkusz miniatur ma 8×7 = 56 miejsc i jest **pełny** – przy 57. motywie zwiększyć), `modul.html` grafiki (`MAT`, `FXT`, `CHMURY`, `SILAW`),
+  `modul.html` dźwięku (`SCENY`, `MAT`), `pakuj.py` (lista `K`), a w `index.html`: `TNAMES`, `dayTbl`, lista w ustawieniach, kafelek `data-t` w `#prefs`, grupy motywów, style `data-tbl`, `SC`, `TH`.
+- Ekran gry: panele po prawej mają 285 px przy skali 1 (`PW` w `fit()`), czyli ok. 19% szerokości okna (wcześniej 27%), a plansza bierze resztę – wprost życzenie Jakuba, żeby plansza była jak największa.
+- „Czas na odpowiedź” i „Ile osób gra?”: etykieta stoi tuż przy przyciskach (`.rz`, `--lw`), też w oknie „Gra online”.

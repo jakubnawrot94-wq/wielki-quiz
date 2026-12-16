@@ -6,7 +6,7 @@ Użycie: python3 grafika/wstaw.py <rendery> <dodatki> [jakość]"""
 import sys,base64,io,json,pathlib,re
 from PIL import Image
 R=pathlib.Path(__file__).resolve().parent;G=R.parent/"game";REN,DOD=map(pathlib.Path,sys.argv[1:3]);QL=int(sys.argv[3]) if len(sys.argv)>3 else 74
-K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie".split()
+K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc".split()
 out=R/"artefakt"/"grafika";out.mkdir(parents=True,exist_ok=True);[p.unlink() for p in out.glob("*.webp")]
 b64=lambda b:base64.b64encode(b).decode();pack={};mini=Image.new("RGB",(8*112,7*63));mam=[]
 for i,k in enumerate(K):

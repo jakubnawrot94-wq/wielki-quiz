@@ -6,7 +6,7 @@ from kit import *
 import kit
 SC={}
 for f in sorted(os.listdir(os.path.dirname(os.path.abspath(__file__)))):
-    if f.startswith('sc_') and f.endswith('.py'):SC.update({k[2:]:v for k,v in vars(__import__(f[:-3])).items() if k.startswith('s_')})
+    if f.startswith('sc_') and f.endswith('.py') and f!='sc_biblioteka.py':SC.update({k[2:]:v for k,v in vars(__import__(f[:-3])).items() if k.startswith('s_')})
 for n in (A.names or SC):
     out=f'{A.o}/{n}'
     if A.skip and os.path.exists(out+('.npy' if A.maska else '.png')):continue

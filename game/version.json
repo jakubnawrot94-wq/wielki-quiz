@@ -1,6 +1,6 @@
 {
-  "version": "3.18.0",
-  "note": "Nowa muzyka i odgłosy otoczenia dla wszystkich 53 motywów, nowe dźwięki gry, jeden zwarty panel startowy i Gra online, biała kostka z wyraźnymi oczkami",
+  "version": "3.19.0",
+  "note": "Trzy nowe motywy: Miasto Grabów nad Prosną, Halloween i 11 listopada; większa plansza, węższe panele po prawej, czas i liczba graczy tuż przy przyciskach",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "9fdc3a65ef092b14c3038958b6b642db70ad46ad1a545d3c636b6ddfb0420bf6",
+    "index.html": "561fb3c81f86f71b94ee7092b8efc03bedd3285da97bc93071a33703ea1e70b7",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
-    "grafika.js": "b55752b569812707e45746ed255a22ac61a66750a84bb55a5da62c1c7369f985"
+    "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"
   }
 }

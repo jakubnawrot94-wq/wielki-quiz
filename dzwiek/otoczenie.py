@@ -20,7 +20,7 @@ P=dict( # petle: zrodlo, poczatek, dlugosc (None = calosc), dol, gora, kompresja
  choragwie=(E+'choragwie.mp3',0,None,80,None,.3),port=(E+'port.mp3',0,None,80,None,.4),kuznia=(E+'kuznia.mp3',0,None,60,2400,.5),bagno=(E+'bagno.mp3',0,None,50,None,.2))
 J=dict( # pojedyncze: zrodlo, dol, gora
  grzmot=(E+'grzmot.mp3',35,1600),mewa=(E+'mewa.mp3',300,6000),sowa=(E+'sowa.mp3',200,None),wilk=(E+'wilk.mp3',200,None),kruk=(E+'kruk.mp3',250,5000),kon=(E+'kon.mp3',120,None),dzwon=(E+'dzwon.mp3',80,4000),sanie=(E+'sanie.mp3',600,9000),szept=(E+'szept.mp3',200,None),wies=(E+'wies.mp3',250,7000),
- strona1=(K+'kenney_rpgaudio/Audio/bookFlip1.ogg',120,7000),strona2=(K+'kenney_rpgaudio/Audio/bookFlip3.ogg',120,7000),karty=(K+'kenney_casinoaudio/Audio/cardShuffle.ogg',200,8000),zetony=(K+'kenney_casinoaudio/Audio/chipsHandle3.ogg',200,8000),komputer=(K+'sci-fi-sounds/Audio/computerNoise_002.ogg',200,2600),przelot=(K+'sci-fi-sounds/Audio/forceField_004.ogg',60,1500))
+ strona1=(K+'kenney_rpgaudio/Audio/bookFlip1.ogg',120,7000),strona2=(K+'kenney_rpgaudio/Audio/bookFlip3.ogg',120,7000),karty=(K+'kenney_casinoaudio/Audio/cardShuffle.ogg',200,8000),zetony=(K+'kenney_casinoaudio/Audio/chipsHandle3.ogg',200,8000),komputer=(K+'sci-fi-sounds/Audio/computerNoise_002.ogg',200,2600),przelot=(K+'sci-fi-sounds/Audio/forceField_004.ogg',60,1500),skrzyp=(K+'kenney_rpgaudio/Audio/creak1.ogg',120,5200))
 def na(x,l):return x*10**((l-glosn(x))/20)
 def petle():
     for k,(f,a,d,hp,lp,c) in P.items():
@@ -34,12 +34,16 @@ def synt():
     """cichy szum statku i glebia kosmosu z nagran silnikow (Kenney, CC0)"""
     for k,f,r,lp in(('statek','spaceEngineLow_003',.5,420),('stacja','spaceEngineLow_000',.7,700)):
         x=wczytaj(K+f'sci-fi-sounds/Audio/{f}.ogg');x=np.stack([librosa.resample(x[:,c],orig_sr=int(SR*r),target_sr=SR) for c in(0,1)],1).astype(np.float32);x=ton(x,35,lp);y,i=petla(x,muz=False,xf=1.5);n=len(y);t=np.arange(n*2)/SR;y=np.concatenate([y,y]);y*=(.8+.2*np.sin(2*np.pi*t/(n*2/SR)))[:,None];y=szerzej(y);y=y+.5*kolo(y,'hala');y=limit(na(y,-30),.5);zapisz(y,f'{OUT}/{k}.ogg',40);sf.write(f'{OUT}/{k}.wav',y,SR);print(k,len(y)/SR,flush=True)
-def jedn():
+def jedn(tylko=None):
     for k,(f,hp,lp) in J.items():
+        if tylko and k not in tylko:continue
         x=wczytaj(f);x=ton(x,hp,lp);e=np.abs(x).max(1);i=np.where(e>e.max()*.01)[0];x=x[max(0,i[0]-960):i[-1]+4800];
-        if k in('strona1','strona2','karty','zetony','komputer','przelot','mewa','kruk','wies'):
+        if k in('strona1','strona2','karty','zetony','komputer','przelot','mewa','kruk','wies','skrzyp'):
             p=np.concatenate([x,np.zeros((int(1.5*SR),2),np.float32)]);x=p*.8+.35*kolo(p,'plener' if k in('mewa','kruk','wies') else 'salon')
         if k=='komputer':x=x[:int(1.6*SR)]
         n=int(.01*SR);x[:n]*=np.linspace(0,1,n)[:,None];n=min(len(x)//3,int(.6*SR));x[-n:]*=np.linspace(1,0,n)[:,None]**2
         h=int(.4*SR);m=np.sqrt(np.convolve((x**2).mean(1),np.ones(h)/h,'same').max());x=x*(10**(-26/20)/m);x=limit(x,.8);w=f'{OUT}/{k}.wav';sf.write(w,x,SR);os.system(f'ffmpeg -y -loglevel error -i {w} -c:a libopus -b:a 48k {OUT}/{k}.ogg');print('1x',k,round(len(x)/SR,2),os.path.getsize(f'{OUT}/{k}.ogg')//1024,'kB',flush=True)
-if __name__=='__main__':petle();synt();jedn()
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]:jedn(sys.argv[1:])
+    else:petle();synt();jedn()
