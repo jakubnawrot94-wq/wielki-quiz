@@ -78,7 +78,8 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Ekran gry: panele po prawej mają 285 px przy skali 1 (`PW` w `fit()`), czyli ok. 19% szerokości okna (wcześniej 27%), a plansza bierze resztę – wprost życzenie Jakuba, żeby plansza była jak największa.
 - „Czas na odpowiedź” i „Ile osób gra?”: etykieta stoi tuż przy przyciskach (`.rz`, `--lw`), też w oknie „Gra online”.
 
-## Poprawki wyglądu (3.19.1, 17.12.2026)
+## Poprawki wyglądu (3.19.1 i 3.19.2, 17.12.2026)
 - Panel tury (`#act`): wszystko wyśrodkowane. Czarny pasek ikon ma w grze dokładnie szerokość paneli pod nim (`--sw` ustawiane w `fit()`, od 900 px szerokości okna).
 - Pola na szprychach mają ten sam rozmiar co na obręczy (32×34; środki w odległości `53.2+35.6*k` od środka planszy), dlatego koło w środku jest nieco mniejsze (pierścień r=32). Rozmiar pola jest w dwóch miejscach: `board()` i efekt śladu pionka.
 - Na dużym ekranie gra nie przewija strony po rzucie (`scrollIntoView` tylko poniżej 900 px), bo przy płaskiej planszy ucinało to górny pasek.
+- Ekran startowy: wiersz „Masz zapisaną grę” + przyciski to jedna wyśrodkowana grupa `.wzn` (`wznRow()`, 3.19.2); pokazuje się też po powrocie z „Gry online” (wcześniej znikał).

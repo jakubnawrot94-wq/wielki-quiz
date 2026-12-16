@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.19.1"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.19.2"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1543,7 +1543,8 @@ function pulse(i){const e=$("pw"+i).firstChild;e.classList.remove("pu");void e.o
 function nextQ(c){const n=Q[c].length,all=[...Array(n).keys()];let H=HIST[c]=HIST[c].filter(i=>i<n),free=all.filter(i=>!H.includes(i));const k=free.length?free[rnd(free.length)]:H[0];H=HIST[c]=H.filter(i=>i!==k);H.push(k);try{localStorage.setItem("wrh"+c,JSON.stringify(H))}catch(e){}return k}
 function save(){try{localStorage.setItem("wr1",JSON.stringify({p:G.p,cur:G.cur,t:Date.now()}))}catch(e){}}
 function resume(){let s;try{s=JSON.parse(localStorage.getItem("wr1"))}catch(e){}if(!s||!s.p)return;G={p:s.p,cur:s.cur};$("pawns").innerHTML=G.p.map((p,i)=>`<div class="pw" id="pw${i}"><div class="pb"></div></div>`).join("");$("setup").style.display="none";$("game").style.display="grid";turn()}
-try{const sv=JSON.parse(localStorage.getItem("wr1"));if(sv&&sv.p)$("setup").insertAdjacentHTML("beforeend",`<hr><p>Masz zapisaną grę – graczy: ${sv.p.length}.</p><button class="b" onclick="resume()">▶ Wznów zapisaną grę</button>`)}catch(e){}
+function wznRow(){try{const sv=JSON.parse(localStorage.getItem("wr1"));if(sv&&sv.p)$("setup").insertAdjacentHTML("beforeend",`<hr><div class="wzn"><p>Masz zapisaną grę – graczy: ${sv.p.length}.</p><button class="b" onclick="resume()">▶ Wznów zapisaną grę</button></div>`)}catch(e){}}
+wznRow();
 let K=1;const PW=285; /* szerokosc paneli po prawej przy skali 1 */
 function fit(){const g=document.querySelector(".game");document.body.classList.toggle("ingame",!!(g&&g.style.display=="grid"));if(!g||!g.offsetWidth)return;if(innerWidth>=900&&innerHeight>=560&&scrollY)scrollTo(0,0);const w=innerWidth,h=innerHeight,st=$("stage"),wide=w>=900,top=Math.max(0,g.getBoundingClientRect().top+scrollY),avh=h-top-12,sp=g.children[1];let z=1;if(wide){sp.style.zoom=1;sp.style.height="";sp.classList.remove("fill");g.style.setProperty("grid-template-columns","minmax(0,1fr) "+PW+"px","important");const nh=sp.scrollHeight+60;z=Math.min(2.2,w*.19/PW,avh/nh);z=Math.max(.92,Math.min(1.5,w*.165/PW),Math.min(z,2.2));z=Math.round(z*100)/100}
 sp.style.zoom=z;g.style.setProperty("grid-template-columns",wide?"minmax(0,1fr) "+Math.round(PW*z)+"px":"1fr","important");document.documentElement.style.setProperty("--sw",Math.round(PW*z)+"px");
@@ -1552,7 +1553,7 @@ const cw=g.children[0].clientWidth-24-(wide?52:8);const tv=parseFloat(getCompute
 K=Math.max(.85,Math.min(bw/680,2.2));document.documentElement.style.setProperty("--k",K);if(G)board(G.R||null)}
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));
 let ONL=null,OC=0;
-function homeSetup(){const s=$("setup");s.innerHTML=`<div class="mdr"><button data-qm="0" onclick="setQM(0)"><b>🎲 Tryb normalny</b><small>czas wybierasz niżej</small></button><button data-qm="1" onclick="setQM(1)"><b>⚡ Tryb szybki</b><small>10 sekund na odpowiedź</small></button></div><div class="rz"><h3>Ile osób gra?</h3><div id="nb"></div></div><hr><button class="b meb" onclick="meOpen()"><b>🗺️ Wyprawa przez Śródziemie</b></button><button class="b sec" onclick="lobby()">🌐 Gra online</button><div id="onm" class="mut" style="font-size:13px;margin-top:6px"></div>`;setQM(QM);$("nb").innerHTML=[1,2,3,4,5,6].map(n=>`<button class="b" onclick="start(${n})">${n}</button>`).join("");try{startList()}catch(e){}}
+function homeSetup(){const s=$("setup");s.innerHTML=`<div class="mdr"><button data-qm="0" onclick="setQM(0)"><b>🎲 Tryb normalny</b><small>czas wybierasz niżej</small></button><button data-qm="1" onclick="setQM(1)"><b>⚡ Tryb szybki</b><small>10 sekund na odpowiedź</small></button></div><div class="rz"><h3>Ile osób gra?</h3><div id="nb"></div></div><hr><button class="b meb" onclick="meOpen()"><b>🗺️ Wyprawa przez Śródziemie</b></button><button class="b sec" onclick="lobby()">🌐 Gra online</button><div id="onm" class="mut" style="font-size:13px;margin-top:6px"></div>`;setQM(QM);$("nb").innerHTML=[1,2,3,4,5,6].map(n=>`<button class="b" onclick="start(${n})">${n}</button>`).join("");wznRow();try{startList()}catch(e){}}
 async function backHome(){const o=ONL;ONL=null;if(o){try{(o.uns||[]).forEach(f=>{try{typeof f=="function"&&f()}catch(e){}})}catch(e){}
  if(!o.p2p&&o.code&&o.uid&&(!o.st||o.st.status!="play")){try{const d=o.db.doc("rooms/"+o.code+"/pl/"+o.uid);if(d.delete)await d.delete()}catch(e){}}
  if(o.p2p){try{netClose()}catch(e){}}}homeSetup()}
@@ -3138,7 +3139,7 @@ function loadDlg(){
  m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.textContent="Na pewno?";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.classList.remove("warn");b.textContent="Usuń"}},3500);return}
   const id=list[i].id;putSaves(getSaves().filter(s=>s.id!==id));if(window.wqAbandon)wqAbandon(list[i].p);toast("Usunięto zapis „"+list[i].name+"”");loadDlg();startList()});
  $("svx").onclick=()=>m.remove()}
-function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().length;if(!n)return;const st=$("setup");if(!st||!$("nb"))return;
+function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().length;if(!n)return;const st=document.querySelector("#setup>.wzn")||$("setup");if(!st||!$("nb"))return;
  st.insertAdjacentHTML("beforeend",`<div id="ldst" style="margin-top:10px"><button class="b sec" onclick="loadDlg()">📂 Wczytaj zapisaną grę (${n})</button></div>`)}
 (function(){const ld=$("ld");if(ld){ld.innerHTML=SV('<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/>')+"<span>Wczytaj</span>";ld.onclick=loadDlg}
  const sv=$("sv");if(sv){sv.onclick=saveDlg}
@@ -3567,8 +3568,9 @@ body.ingame #startrow.card{display:none!important}
 #startrow.card .meb{order:16;grid-column:1/7;width:100%!important;height:100%;justify-content:center;padding:9px 10px!important}#startrow.card .meb b{font-size:16.5px}
 #startrow.card #setup>.b[onclick="lobby()"]{order:16;grid-column:7/-1;width:100%!important;height:100%;min-height:48px;font-size:16.5px!important}
 #startrow.card #onm{order:17}
-#startrow.card #setup>p:has(+button[onclick="resume()"]){order:18;grid-column:1/5;text-align:left;font-size:13.5px;opacity:1;color:var(--mut)}#startrow.card #setup>button.b[onclick="resume()"],#startrow.card #ldst{order:18;justify-self:center}#startrow.card #setup>button.b[onclick="resume()"],#startrow.card #ldst>button{font-size:14px!important;padding:8px 12px!important;white-space:nowrap}
-#startrow.card #setup>button.b[onclick="resume()"]{grid-column:5/9;justify-self:start}#startrow.card #setup:has(button[onclick="resume()"])>#ldst{grid-column:9/-1;justify-self:end}
+/* wiersz z zapisaną grą: napis i przyciski razem na środku */
+#startrow.card #setup>.wzn{order:18;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px}#startrow.card .wzn>p{margin:0;font-size:13.5px;color:var(--mut)}#startrow.card #ldst{order:18;justify-self:center;margin:0!important}
+#startrow.card .wzn>.b,#startrow.card #ldst>button{width:auto!important;margin:0!important;font-size:14px!important;padding:8px 12px!important;white-space:nowrap}
 #startrow.card #prefs>h3.hstol{order:30;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}#tblnow{font:600 14px Nunito,system-ui,sans-serif;color:var(--mut);text-align:right}
 #startrow.card #prefs>.tbls{order:31;margin-top:-4px!important}
 body.ingame .top{margin-bottom:3px}
@@ -3619,7 +3621,7 @@ body:is([data-tbl=night],[data-tbl=nocne],[data-tbl=synthwave],[data-tbl=arcade]
  #startrow.card #setup>.pl:has(#on),#startrow.card #setup>.pl:has(#oc),#startrow.card #setup>.pl:has(#otst),#startrow.card #setup>#olc.has,#startrow.card #setup>#ol,#startrow.card #olc{grid-column:1/-1!important}
  #startrow.card #setup>.pl:has(#oc),#startrow.card #setup>.pl:has(#otst){justify-content:center}
  
- #startrow.card #setup>p:has(+button[onclick="resume()"]){display:none}#startrow.card #setup>button.b[onclick="resume()"]{grid-column:1/7}#startrow.card #setup>button.b[onclick="resume()"],#startrow.card #ldst>button{font-size:12.5px!important;padding:8px 8px!important}#startrow.card #setup:has(button[onclick="resume()"])>#ldst{grid-column:7/-1}
+ #startrow.card .wzn>p{display:none}#startrow.card #setup>.wzn{gap:8px}#startrow.card .wzn>.b,#startrow.card #ldst>button{font-size:12.5px!important;padding:8px 8px!important}
 }
 </style>
 <script>
