@@ -157,3 +157,6 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Testy: `wyprawa/test/gra.py` (cała wyprawa, porażki, czas, klawiatura), `inne.py` (Claude, telefon, rozmiary ekranów), `foto.py`.
 - `sy4.py` używa teraz adresów https, bo na `file://` gubił zapisy przed przeładowaniem (wada testu, ta sama co wyżej).
 - Pierwsze aplikacje Wyprawy zbudowane 17.12.2026: Android 1.0, Windows 1.0.0 (do wysłania przez czat w .zip). Instalatora Windows nie da się tu uruchomić (wine bez 32 bitów); sprawdzona jest jego zawartość i sam program (`main.js` pod Electronem na Linuksie, także pobranie nowszej wersji z GitHuba).
+
+## „Zagraj jeszcze raz” w grze jednoosobowej (3.24.1, 17.12.2026)
+- Wprost życzenie Jakuba: gdy gra jedna osoba, po wygranej przycisk nazywa się „Zagraj jeszcze raz” (`rmNap()` przy `rematch()`; okno po partii, panel tury i dymek nowej partii). „Rewanż” jest tylko przy 2+ graczach i online. Test: `synchro/test/jeszcze.py`.
