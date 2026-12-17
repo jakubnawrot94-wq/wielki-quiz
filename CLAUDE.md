@@ -142,3 +142,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - **Odznaki** (`window.ODZ`, 31 szt.): też tylko z `WD`, więc działają wstecz i synchronizują się same. Warunki muszą być rosnące (raz zdobyta nie może zniknąć) – żadnych procentów z całej kariery. Nowe ogłasza okno po partii (porównanie z `migawka()` sprzed partii), serie 5/10/20 także od razu dymkiem. Gracze „Gracz 1” itp. bez odznak.
   Wpisy `wrduel` mają od tej wersji także `d` (czas gry) i `pl[].b` (najdłuższa seria w partii).
 - Testy: `synchro/test/rem.py dwa|wyj|siec|trzech`, `remcl.py` (gra w Claude, atrapa bazy z powiadomieniami), `sez.py` (sezony i odznaki kontra niezależne liczenie w Pythonie).
+
+## Pionek dokładnie na środku pola (3.23.1, 17.12.2026)
+- Wprost życzenie Jakuba: pionek ma zawsze stać symetrycznie na środku pola. Wyśrodkowana jest cała sylwetka (krążek + bok 4 px): `.pb{top:calc(-17px - 2px*var(--k,1))}`, a pionek w spoczynku leży tuż nad planszą (`translateZ(1px)`, obwódka `.5px`), bo przy 5 px perspektywa odsuwała go na zewnątrz.
+  Zmieniając grubość boku (`boxShadow` w `board()`) albo `translateZ`, popraw też `top` i puść `synchro/test/srodek.py` (mierzy wszystkie 67 pól przy czterech pochyleniach i na telefonie; norma: do 0,2 px na płasko, poniżej 1 px w pochyleniu).
