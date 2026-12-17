@@ -163,3 +163,9 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Podpis na ekranie startowym (3.24.2, 17.12.2026)
 - Wprost życzenie Jakuba: pod „Trivial Pursuit” ma być „Quiz dla 1–6 graczy”, bez słowa „Wielki”.
+
+## Puchar roku i roczne podsumowanie (3.25.0, 17.12.2026)
+- Wprost życzenie Jakuba: w „Pojedynkach” obok serii i pucharu miesiąca jest rok, liczony **dopiero od 1 stycznia 2027** (`ROK0`); gry z 2026 się do niego nie liczą, ale dalej liczą się do serii, miesiąca i ogólnego bilansu.
+- `sezon()` zwraca `lata` (wynik, procent dobrych, najdłuższa seria wygranych w roku, wygrane zamknięte miesiące, wyniki 12 miesięcy), kartę rysuje `rokHTML()`. Remis rozstrzyga procent dobrych odpowiedzi, jak w miesiącu. Po Nowym Roku, dopóki nikt nie zagrał, widać podsumowanie minionego roku; od drugiego roku są przyciski lat.
+  Po zakończonym roku mistrz trafia do „Historii mistrzów”, a w pucharach pojawia się 👑. Nic nie jest zapisywane osobno.
+- `wrduel` trzyma do 4000 pojedynków (było 1500), żeby rok nie został ucięty. Test: `synchro/test/rok.py` (zegar strony ustawiany, wynik porównany z liczeniem w Pythonie).

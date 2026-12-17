@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.24.2"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.25.0"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
 window.APKA=location.protocol=="file:"||!!window.WQApp;
 /* tryb lekki: telefony i małe ekrany dotykowe; localStorage wrlekko "1"/"0" wymusza */
 window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
@@ -720,6 +720,8 @@ body:not(.ingame) #sv,body:not(.ingame) #rs,body:not(.ingame) #ld{display:none!i
 #pod .pc.sum{max-width:860px}
 /* sezony i odznaki */
 .sez{display:grid;grid-template-columns:1fr 1fr;gap:8px}.szk{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.04);padding:8px 12px}.szk h4{font:600 15px/1.25 'Baloo 2',sans-serif;margin:0 0 6px}.szk h4 small{font:500 12px Nunito,sans-serif;color:var(--mut);margin-left:4px}.szk p{margin:2px 0 0;font-size:13px}
+.szk.rok{grid-column:1/-1;border-color:#d99a2b;background:rgba(243,165,28,.1);padding:10px 14px 12px}.szk.rok h4{font-size:17px}.szk.rok .crt{margin:0 0 6px}.rkn{font-size:18px;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn:first-child{text-align:right}.rkn:last-child{text-align:left}.szk.rok .szm{font-size:32px}.szk.rok .rkl{font-size:14px;margin-bottom:6px;text-align:center}
+.rkm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:8px}.rkm>div{text-align:center;min-width:0}.rkm span{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:50px;border-bottom:1px solid var(--line)}.rkm em{display:flex;flex-direction:column;align-items:center;width:12px;font-style:normal}.rkm u{text-decoration:none;font:700 11px/1.2 Nunito,sans-serif}.rkm i{display:block;width:100%;border-radius:3px 3px 0 0}.rkm small{font-size:11.5px;color:var(--mut)}@media(max-width:640px){.rkm{gap:3px}.rkm span{gap:1px}.rkm em{width:9px}.rkm u{font-size:10px}.rkm small{font-size:10.5px}}
 .szp{display:grid;grid-template-columns:minmax(58px,auto) 1fr 22px;align-items:center;gap:8px;font-size:13px;text-align:left;margin:4px 0}.szp em{height:10px;border-radius:6px;background:rgba(0,0,0,.12);overflow:hidden;display:block}.szp i{display:block;height:100%;border-radius:6px}.szp b{font-size:15px;text-align:right}
 .szm{display:flex;justify-content:center;align-items:center;gap:8px;font:700 26px/1.1 'Baloo 2',sans-serif}.szu{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;margin:8px 0 2px;font-size:14px}.szu div{display:flex;gap:10px;align-items:center}.szh{font-size:12.5px!important;margin:6px 0 2px!important}
 .szw{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;margin:8px auto 2px;padding:5px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.05);font-size:14.5px}.szw em{font:700 19px 'Baloo 2',sans-serif;font-style:normal;margin:0 5px}.szw.kon{background:rgba(243,165,28,.22);border-color:#d99a2b;font-size:16.5px}
@@ -2419,7 +2421,7 @@ window.WD=(function(){
  const KEY="wrduel",BAK="wrduelbak",Z=()=>[0,0,0,0,0,0],kn=n=>String(n||"").trim().toLowerCase(),sum=a=>a.reduce((x,y)=>x+y,0),pct=(c,a)=>a?Math.round(100*c/a):0;
  const anon=n=>/^gracz( \d+)?$/i.test(String(n||"").trim());
  const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
- const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,1500)))}catch(e){}window.wqVer=(window.wqVer||0)+1};
+ const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,4000)))}catch(e){}window.wqVer=(window.wqVer||0)+1};
  const cw=w=>[0,1,2,3,4,5].filter(k=>w>>k&1).length;
  const gid=P=>P&&P[0]?(P[0].gid||"t"+(P[0].t0||0)):"";
  const entry=(P,wi,unf)=>({t:Date.now(),gid:gid(P),o:ONL?1:0,q:P[0].qm?1:0,unf:unf?1:0,win:unf?"":String(P[wi].n).slice(0,14),d:P[0].pt||0,
@@ -2447,20 +2449,35 @@ window.WD=(function(){
   const fin=G0.filter(x=>!x.unf);let st=0,sk="";for(const x of fin){const w=kn(x.win);if(!sk)sk=w;if(w==sk)st++;else break}
   return{pl,n:fin.length,unf,G:G0,on:p.g.filter(x=>x.o).length,off:p.g.filter(x=>!x.o).length,st,sk}}
  /* ---- sezony: wszystko liczy się z zapisanych partii, więc jest takie samo na każdym połączonym urządzeniu ----
-    seria = kto pierwszy wygra SERIA partii (potem zaczyna się następna), miesiąc = kto wygrał więcej w danym miesiącu (przy remisie: lepszy procent odpowiedzi) */
- const SERIA=10,MIE=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
- const sezon=p=>{const F=p.g.filter(x=>!x.unf).slice().sort((x,y)=>x.t-y.t||(x.gid<y.gid?-1:1)),S=[],M=new Map();let c={nr:1,w:[0,0],od:0,d:0,win:-1};
+    seria = kto pierwszy wygra SERIA partii (potem zaczyna się następna), miesiąc = kto wygrał więcej w danym miesiącu (przy remisie: lepszy procent odpowiedzi),
+    rok = to samo dla całego roku, liczone dopiero od 1 stycznia ROK0 (życzenie Jakuba: końcówka 2026 się nie liczy) */
+ const ROK0=2027,SERIA=10,MIE=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
+ const lepszy=m=>{const pr=j=>m.A[j]?m.K[j]/m.A[j]:0;return m.w[0]!=m.w[1]?(m.w[0]>m.w[1]?0:1):pr(0)!=pr(1)?(pr(0)>pr(1)?0:1):-1},nowyRok=r=>({r,w:[0,0],A:[0,0],K:[0,0],s:[0,0],m:Array.from({length:12},()=>[0,0]),c:0,ci:-1,d:0});
+ const sezon=p=>{const F=p.g.filter(x=>!x.unf).slice().sort((x,y)=>x.t-y.t||(x.gid<y.gid?-1:1)),S=[],M=new Map(),Y=new Map();let c={nr:1,w:[0,0],od:0,d:0,win:-1};
   F.forEach(x=>{const i=p.ks.indexOf(kn(x.win));if(i<0)return;if(!c.od)c.od=x.t;c.w[i]++;c.d=x.t;if(c.w[i]>=SERIA){c.win=i;S.push(c);c={nr:c.nr+1,w:[0,0],od:0,d:0,win:-1}}
-   const D=new Date(x.t),k=D.getFullYear()*12+D.getMonth();let m=M.get(k);if(!m)M.set(k,m={k,w:[0,0],A:[0,0],K:[0,0],d:0});m.w[i]++;m.d=x.t;x.pl.forEach(q=>{const j=p.ks.indexOf(kn(q.n));if(j>=0){m.A[j]+=q.A||0;m.K[j]+=q.K||0}})});
-  const N=new Date(),tk=N.getFullYear()*12+N.getMonth(),L=[...M.values()].sort((x,y)=>x.k-y.k);L.forEach(m=>{const pr=j=>m.A[j]?m.K[j]/m.A[j]:0;m.naz=MIE[m.k%12]+" "+Math.floor(m.k/12);m.lid=m.w[0]!=m.w[1]?(m.w[0]>m.w[1]?0:1):pr(0)!=pr(1)?(pr(0)>pr(1)?0:1):-1;m.win=m.k<tk?m.lid:-1;m.kon=m.k<tk});
-  const ter=L.find(m=>m.k==tk)||{k:tk,w:[0,0],naz:MIE[tk%12]+" "+Math.floor(tk/12),lid:-1,win:-1,kon:false},zost=new Date(N.getFullYear(),N.getMonth()+1,0).getDate()-N.getDate()+1;
-  return{serie:S,trwa:c,mies:L.filter(m=>m.kon),ter,zost,puch:[0,1].map(j=>({s:S.filter(x=>x.win==j).length,m:L.filter(m=>m.win==j).length}))}};
+   const D=new Date(x.t),k=D.getFullYear()*12+D.getMonth();let m=M.get(k);if(!m)M.set(k,m={k,w:[0,0],A:[0,0],K:[0,0],d:0});m.w[i]++;m.d=x.t;x.pl.forEach(q=>{const j=p.ks.indexOf(kn(q.n));if(j>=0){m.A[j]+=q.A||0;m.K[j]+=q.K||0}});
+   const r=D.getFullYear();if(r>=ROK0){let y=Y.get(r);if(!y)Y.set(r,y=nowyRok(r));y.w[i]++;y.d=x.t;y.m[D.getMonth()][i]++;y.c=y.ci==i?y.c+1:1;y.ci=i;y.s[i]=Math.max(y.s[i],y.c);x.pl.forEach(q=>{const j=p.ks.indexOf(kn(q.n));if(j>=0){y.A[j]+=q.A||0;y.K[j]+=q.K||0}})}});
+  const N=new Date(),tk=N.getFullYear()*12+N.getMonth(),L=[...M.values()].sort((x,y)=>x.k-y.k);L.forEach(m=>{m.naz=MIE[m.k%12]+" "+Math.floor(m.k/12);m.lid=lepszy(m);m.win=m.k<tk?m.lid:-1;m.kon=m.k<tk});
+  const ter=L.find(m=>m.k==tk)||{k:tk,w:[0,0],naz:MIE[tk%12]+" "+Math.floor(tk/12),lid:-1,win:-1,kon:false},zost=new Date(N.getFullYear(),N.getMonth()+1,0).getDate()-N.getDate()+1,tr=N.getFullYear();
+  if(tr>=ROK0&&!Y.has(tr))Y.set(tr,nowyRok(tr));const lata=[...Y.values()].sort((x,y)=>x.r-y.r);lata.forEach(y=>{y.lid=lepszy(y);y.kon=y.r<tr;y.win=y.kon?y.lid:-1;y.mw=[0,1].map(j=>L.filter(m=>Math.floor(m.k/12)==y.r&&m.win==j).length)});
+  return{serie:S,trwa:c,mies:L.filter(m=>m.kon),ter,zost,lata,puch:[0,1].map(j=>({s:S.filter(x=>x.win==j).length,m:L.filter(m=>m.win==j).length,r:lata.filter(y=>y.win==j).length}))}};
  const dzien=t=>new Date(t).toLocaleDateString("pl-PL",{day:"numeric",month:"short"}),ile=(n,a,b,c)=>n+" "+(n==1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
+ /* karta roku: wynik, porównanie i słupki miesięcy; w styczniu, dopóki nikt nie zagrał, pokazuje podsumowanie minionego roku */
+ let ROKW=null;
+ const rokHTML=(Z,a,b)=>{const R=[a,b],N=new Date(),dni=(x,y)=>Math.round((Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())-Date.UTC(y.getFullYear(),y.getMonth(),y.getDate()))/864e5);
+  if(N.getFullYear()<ROK0){const d=dni(new Date(ROK0,0,1),N);return`<div class="szk rok"><h4>👑 Rok ${ROK0} <small>start 1 stycznia, ${d==1?"już jutro":"za "+d+" dni"}</small></h4><p>Roczne podsumowanie zacznie się od zera. Pojedynki z ${ROK0-1} roku się do niego nie liczą.</p></div>`}
+  const L=Z.lata,ost=L[L.length-1],gry=y=>y.w[0]+y.w[1],y=L.find(x=>x.r==ROKW)||(!gry(ost)&&L.length>1?L[L.length-2]:ost),n=gry(y),d=dni(new Date(y.r+1,0,1),N),mx=Math.max(1,...y.m.map(m=>Math.max(m[0],m[1])));
+  const row=(t,f,v)=>{const x=v(0),w=v(1);return`<tr><td class="${x>w?"bt":""}">${f(0)}</td><th>${t}</th><td class="${w>x?"bt":""}">${f(1)}</td></tr>`},pr=j=>y.A[j]?y.K[j]/y.A[j]:0;
+  return`<div class="szk rok"><h4>👑 Rok ${y.r} <small>${y.kon?"zakończony":d==1?"ostatni dzień":"jeszcze "+ile(d,"dzień","dni","dni")}</small></h4>${L.length>1?`<div class="seg crt">${L.map(x=>`<button data-r="${x.r}" class="${x.r==y.r?"on":""}">${x.r}</button>`).join("")}</div>`:""}
+   <div class="szm"><span class="rkn" style="color:${a.c}">${esc(a.n)}</span><b style="color:${a.c}">${y.w[0]}</b><span>:</span><b style="color:${b.c}">${y.w[1]}</b><span class="rkn" style="color:${b.c}">${esc(b.n)}</span></div>
+   <p class="rkl">${!n?y.kon?"W tym roku nie było pojedynków":"W tym roku jeszcze nie graliście":y.lid<0?y.kon?"Rok zakończony remisem":"Na razie remis":(y.kon?"👑 Mistrz roku: ":"Tytuł mistrza roku na razie dla: ")+"<b>"+esc(R[y.lid].n)+"</b>"}${n?" · "+ile(n,"pojedynek","pojedynki","pojedynków"):""}</p>
+   ${n?`<table class="ptab dut">${row("Wygrane miesiące",j=>y.mw[j],j=>y.mw[j])}${row("Dobre odpowiedzi",j=>y.A[j]?pct(y.K[j],y.A[j])+"%":"–",pr)}${row("Najwięcej wygranych z rzędu",j=>y.s[j],j=>y.s[j])}</table>
+   <div class="rkm">${y.m.map((m,i)=>`<div title="${MIE[i]}: ${m[0]} : ${m[1]}"><span>${[0,1].map(j=>`<em>${m[0]+m[1]?`<u>${m[j]}</u>`:""}<i style="height:${m[j]*34/mx}px;background:${R[j].c}"></i></em>`).join("")}</span><small>${MIE[i].slice(0,3)}</small></div>`).join("")}</div>`:""}</div>`};
  const sezonHTML=(p,a,b)=>{const Z=sezon(p),R=[a,b],t=Z.trwa,m=Z.ter;
   const pas=(r,w)=>`<div class="szp"><span>${esc(r.n)}</span><em><i style="width:${w*100/SERIA}%;background:${r.c}"></i></em><b>${w}</b></div>`;
-  const puch=j=>{const q=Z.puch[j];return`<div><b style="color:${R[j].c}">${esc(R[j].n)}</b><span title="Wygrane serie">🥇 ${q.s}</span><span title="Wygrane miesiące">🏆 ${q.m}</span></div>`};
-  const H=Z.serie.map(x=>({t:x.d,i:"🥇",n:"Seria "+x.nr,k:dzien(x.od)+" – "+dzien(x.d),w:x.w,win:x.win})).concat(Z.mies.map(x=>({t:x.d,i:"🏆",n:x.naz[0].toUpperCase()+x.naz.slice(1),k:ile(x.w[0]+x.w[1],"partia","partie","partii"),w:x.w,win:x.win}))).sort((x,y)=>y.t-x.t);
-  return`<h3>Sezony</h3><div class="sez"><div class="szk"><h4>🥇 Seria ${t.nr} <small>kto pierwszy wygra ${SERIA}</small></h4>${pas(a,t.w[0])}${pas(b,t.w[1])}</div><div class="szk"><h4>🏆 ${m.naz[0].toUpperCase()+m.naz.slice(1)} <small>${Z.zost==1?"ostatni dzień":"jeszcze "+Z.zost+" dni"}</small></h4><div class="szm"><b style="color:${a.c}">${m.w[0]}</b><span>:</span><b style="color:${b.c}">${m.w[1]}</b></div><p>${m.w[0]+m.w[1]?m.lid<0?"Na razie remis":"Puchar na razie dla: <b>"+esc(R[m.lid].n)+"</b>":"W tym miesiącu jeszcze nie graliście"}</p></div></div><div class="szu">${puch(0)}${puch(1)}</div>`+
+  const puch=j=>{const q=Z.puch[j];return`<div><b style="color:${R[j].c}">${esc(R[j].n)}</b><span title="Wygrane serie">🥇 ${q.s}</span><span title="Wygrane miesiące">🏆 ${q.m}</span>${Z.lata.some(y=>y.kon)?`<span title="Wygrane lata">👑 ${q.r}</span>`:""}</div>`};
+  const H=Z.serie.map(x=>({t:x.d,i:"🥇",n:"Seria "+x.nr,k:dzien(x.od)+" – "+dzien(x.d),w:x.w,win:x.win})).concat(Z.mies.map(x=>({t:x.d,i:"🏆",n:x.naz[0].toUpperCase()+x.naz.slice(1),k:ile(x.w[0]+x.w[1],"partia","partie","partii"),w:x.w,win:x.win}))).concat(Z.lata.filter(y=>y.kon&&y.d).map(y=>({t:y.d+1,i:"👑",n:"Rok "+y.r,k:ile(y.w[0]+y.w[1],"partia","partie","partii"),w:y.w,win:y.win}))).sort((x,y)=>y.t-x.t);
+  return`<h3>Sezony</h3><div class="sez"><div class="szk"><h4>🥇 Seria ${t.nr} <small>kto pierwszy wygra ${SERIA}</small></h4>${pas(a,t.w[0])}${pas(b,t.w[1])}</div><div class="szk"><h4>🏆 ${m.naz[0].toUpperCase()+m.naz.slice(1)} <small>${Z.zost==1?"ostatni dzień":"jeszcze "+Z.zost+" dni"}</small></h4><div class="szm"><b style="color:${a.c}">${m.w[0]}</b><span>:</span><b style="color:${b.c}">${m.w[1]}</b></div><p>${m.w[0]+m.w[1]?m.lid<0?"Na razie remis":"Puchar na razie dla: <b>"+esc(R[m.lid].n)+"</b>":"W tym miesiącu jeszcze nie graliście"}</p></div>${rokHTML(Z,a,b)}</div><div class="szu">${puch(0)}${puch(1)}</div>`+
    (H.length?`<h3>Historia mistrzów</h3><table class="ptab"><tr><th>Sezon</th><th>Mistrz</th><th>Wynik</th><th class="hide">Kiedy</th></tr>${H.slice(0,12).map(x=>`<tr><td>${x.i} ${x.n}</td><td>${x.win<0?`<span class="mut">remis</span>`:`<b style="color:${R[x.win].c}">${esc(R[x.win].n)}</b>`}</td><td>${x.w[0]} : ${x.w[1]}</td><td class="hide">${x.k}</td></tr>`).join("")}</table>`:`<p class="mut szh">Pierwszy mistrz trafi tutaj, gdy ktoś wygra ${SERIA} partii albo skończy się miesiąc.</p>`)};
  /* dla okna po partii i dla odznak */
  window.DUEL={SERIA,
@@ -2493,6 +2510,7 @@ window.WD=(function(){
    m.innerHTML=`<div class="pc sum"><h2>⚔️ Pojedynki</h2><p class="mut">${window.SY&&SY.opis?SY.opis("Bilans partii rozegranych we dwóch"):"Bilans partii rozegranych we dwóch na tym urządzeniu"}.</p>${window.SY&&SY.pasek?SY.pasek():""}<div class="sumw" style="border:0;margin-top:4px;padding-top:0">${body}</div><div class="qa" style="justify-content:center;margin-top:14px"><button class="b" id="dux">Zamknij</button>${back?`<button class="lnk" id="dubk">← Statystyki ogólne</button>`:""}</div></div>`;
    m.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{SELP=b.dataset.p;FLT="all";render()});
    m.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{FLT=b.dataset.f;render()});
+   m.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const t=m.scrollTop,pc=m.querySelector(".pc"),q=pc.scrollTop;ROKW=+b.dataset.r;render();m.scrollTop=t;m.querySelector(".pc").scrollTop=q});
    m.querySelector("#dux").onclick=close;const bk=m.querySelector("#dubk");if(bk)bk.onclick=()=>{close();careerStats()}};
   render();document.body.appendChild(m);addEventListener("keydown",ek);m.onclick=e=>{if(e.target===m)close()}};
 })();
