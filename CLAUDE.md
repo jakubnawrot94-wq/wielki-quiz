@@ -117,3 +117,4 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Gra w Claude: CSP blokuje internet, więc zapis idzie do prywatnej części bazy artefaktu (`data/users/<id>/…`, wspólna dla wszystkich miejsc, gdzie Jakub otwiera Claude), a z aplikacjami dane przenosi się wklejeniem tekstu `WQ1.…` (Ustawienia → Synchronizacja).
   Most przez Hugging Face odpadł: darmowe konto nie może już uruchamiać programów (Gradio/Docker wymagają PRO).
 - Testy: `synchro/test/` (`node relay.mjs 19201 19202 19203` w katalogu z `ws` i `@noble/curves`, potem `sy2.py` dwa urządzenia, `sy3.py` Claude, `sy4.py` prawdziwa gra online, `sy5.py` duże dane). Nadpisanie listy serwerów: localStorage `wrsyn`.
+  Uwaga na testy z `file://`: skrypt startowy (`add_init_script`), który dotyka `localStorage`, sprawia, że Chromium gubi zapisy zrobione tuż przed przeładowaniem (także na pustej stronie; bez niego 0 na 96). `przyg()` to sprawdza i powtarza.
