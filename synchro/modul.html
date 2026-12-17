@@ -76,12 +76,12 @@ window.SY=(function(){
 
  /* ---- dokumenty tego urządzenia ---- */
  async function wlasne(){const c=gj("wrcareer",null)||{},g=WD.wlasne(),R={},M=gj("wrsym",{}),Mo={};Object.keys(M).sort().forEach(k=>{Mo[k]=M[k]});const n=Math.ceil(g.length/150);
-  R.c={v:1,nm:NAZWA,ev:c.ev||[],pl:c.pl||{},E:WD.zdarz(),M:Mo,H:bity(),mb:gj("wrmebest",null),gn:n};
+  R.c={v:1,nm:NAZWA,ev:c.ev||[],pl:c.pl||{},E:WD.zdarz(),M:Mo,H:bity(),mb:gj("wrmebest",null),O:WQO.lista(),gn:n};
   for(let i=0;i<n;i++)R["g"+i]={v:1,g:g.slice(i*150,i*150+150)};
   let sv=zapisy();if(sv.length||S.h&&S.h.s){while(sv.length&&(await pakuj(sv)).length>44000)sv=sv.slice(0,-1);R.s={v:1,S:sv}}
   return R}
  function wchlon(L){const D=dok(),no=[];L.forEach(x=>{if(!x||!x.p||x.p.v!==1||x.d.startsWith(DEV()+".")||!/^[0-9a-z]{6,12}\.(c|s|g\d+)$/.test(x.d)||(D[x.d]&&D[x.d].t>=x.t))return;D[x.d]={t:x.t,p:x.p};if(x.np)D[x.d].np=1;no.push(x)});
-  if(no.length){sj("wrsyd",D);ver();no.forEach(({d,p})=>{if(!d.endsWith(".c"))return;WD.zlacz(p.E);scalM(p.M);try{scalH(p.H)}catch(e){}if(p.mb&&lepszy(gj("wrmebest",null),p.mb))sj("wrmebest",p.mb)})}
+  if(no.length){sj("wrsyd",D);ver();no.forEach(({d,p})=>{if(!d.endsWith(".c"))return;WD.zlacz(p.E);scalM(p.M);try{scalH(p.H);WQO.zlacz(p.O)}catch(e){}if(p.mb&&lepszy(gj("wrmebest",null),p.mb))sj("wrmebest",p.mb)})}
   if(wprowadz()||no.length)odswiez();return no.length}
 
  /* ---- serwery ---- */

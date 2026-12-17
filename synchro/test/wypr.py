@@ -1,6 +1,6 @@
 from sy1 import *
 with sync_playwright() as p:
-    b=tl.chrom(p);k=tl.komputer(b,18832,E=E,nm='wyp');k.evaluate("()=>{MEQ.forEach(L=>L.length=40)}");W=[]
+    b=tl.chrom(p);k=tl.telefon(b,18832,E=E,nm='wyp');k.evaluate("()=>{MEQ.forEach(L=>L.length=40)}");W=[]
     U="()=>{const s=JSON.parse(localStorage.getItem('wrme')||'null');return s?s.used.map(x=>x.length).reduce((a,b)=>a+b,0):0}"
     k.evaluate("meOpen()");k.wait_for_timeout(500)
     def klik(rx):return k.evaluate("rx=>{const b=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&new RegExp(rx,'i').test(x.textContent)).pop();if(b)b.click();return b?b.textContent.trim().slice(0,40):''}",rx)

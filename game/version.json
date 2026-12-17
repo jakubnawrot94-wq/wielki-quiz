@@ -1,6 +1,6 @@
 {
-  "version": "3.22.1",
-  "note": "pytania nie powtarzają się w jednej partii, także online",
+  "version": "3.22.2",
+  "note": "odstęp co najmniej 5 partii online, zanim pytanie wróci do puli",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "48bf783201ec23147c8876e9e16c58820be7f2268fc72c9de1c4054232716a75",
+    "index.html": "5a5a57d35cc3a4622a0a684a691af095af01b8b94b8f9376685a535bd53903ed",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"

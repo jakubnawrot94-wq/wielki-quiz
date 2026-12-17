@@ -123,3 +123,9 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Wprost życzenie Jakuba: pytanie, które padło w danej partii (u dowolnego gracza), nie może w niej paść drugi raz. Lista zadanych jest w stanie gry: `G.p[0].uq` (po 5 znaków na pytanie: kategoria + 4 ostatnie znaki `q.k`), więc wędruje z zapisem gry i online.
   `nextQ(c)` najpierw odrzuca pytania z `uq`, potem wybiera nieznane z historii `HIST`, a gdy historia jest pełna, najdawniej zadane. Do 3.22.0 online każde urządzenie patrzyło tylko na swoją historię, stąd powtórki.
 - Wyprawa: pytanie trafia do `S.used` w chwili pokazania, nie dopiero po odpowiedzi. Testy: `synchro/test/pyt.py [stara]`, `wypr.py`.
+
+## Odstęp 5 partii online między pytaniami (3.22.2, 17.12.2026)
+- Wprost życzenie Jakuba: pytanie, które padło w partii online (komukolwiek), wraca do losowania dopiero po `ODST`=5 kolejnych **ukończonych** partiach online; przerwane się nie liczą, ale ich pytania też są odłożone. Potem wraca do puli na równych prawach (online historia `HIST` nie ma znaczenia).
+- Kod: `WQO` przy `nextQ` w `index.html`, dane `wronq` = `[{g:gid,t,o:online,f:ukończona,q:kody}]`. Wchodząc do pokoju, gracz wpisuje swoją listę do `rooms/KOD/pl/ID` (pole `pq`), a losowanie omija listy wszystkich grających. Lista synchronizuje się między urządzeniami (dokument `c`, pole `O`).
+  Przy pierwszym uruchomieniu odkładane jest 40 ostatnio widzianych pytań z każdej kategorii. Gra na jednym urządzeniu: bez zmian, najpierw pytania niewidziane. Test: `synchro/test/odst.py`; trwałość zapisu bez skryptów testowych: `lt3.py`.
+- Testy z przeładowaniem strony rób na `tl.telefon` (adres https), bo na `tl.komputer` (`file://`) skrypt startowy testu gubi zapisy.
