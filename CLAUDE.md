@@ -133,3 +133,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Pionek w spoczynku (3.22.5, 17.12.2026)
 - Wprost życzenie Jakuba: pionek, który się nie porusza, ma stać nieruchomo. Usunięte animacje `idle` (unoszenie) i `ring` (pulsowanie obwódki); czyja jest kolej, pokazuje stała, świecąca obwódka `.pw.act::before`. Nie dodawać ruchu pionkom w spoczynku. Test: `synchro/test/stoi.py`.
+
+## Rewanż online, sezony pojedynków, odznaki (3.23.0, 17.12.2026)
+- **Rewanż online**: blok „Rewanż online” przy `startOnline()`. Zgoda gracza = pole `rw` (gid zakończonej partii) w `rooms/KOD/pl/ID`; po zgodzie wszystkich nową partię zapisuje organizator (w Claude: pierwszy obecny gracz, `rwProw()`), w tym samym pokoju, z tym samym trybem i czasem.
+  `onState()` poznaje nową partię po zmianie `G.p[0].gid` i sprząta (`rwNowa()`). Przyciski to elementy `.rwz` (okno po partii i panel tury), odświeża je `rwOdswiez()`. Przy 3+ graczach organizator ma „Zacznij bez czekania”. Wyjście z pokoju zawsze przez `wyjdz()`, nie samo `location.reload()`.
+- Okno po partii: pasek przycisków jest przyklejony do dołu (widoczny bez przewijania); na telefonie czat przenosi się wtedy na górę.
+- **Sezony** (`sezon()` w bloku „Pojedynki”, `window.DUEL`): seria do `SERIA`=10 wygranych i puchar miesiąca (remis rozstrzyga procent dobrych odpowiedzi). Liczone wyłącznie z `WD.partie()`, nic nie jest zapisywane osobno.
+- **Odznaki** (`window.ODZ`, 31 szt.): też tylko z `WD`, więc działają wstecz i synchronizują się same. Warunki muszą być rosnące (raz zdobyta nie może zniknąć) – żadnych procentów z całej kariery. Nowe ogłasza okno po partii (porównanie z `migawka()` sprzed partii), serie 5/10/20 także od razu dymkiem. Gracze „Gracz 1” itp. bez odznak.
+  Wpisy `wrduel` mają od tej wersji także `d` (czas gry) i `pl[].b` (najdłuższa seria w partii).
+- Testy: `synchro/test/rem.py dwa|wyj|siec|trzech`, `remcl.py` (gra w Claude, atrapa bazy z powiadomieniami), `sez.py` (sezony i odznaki kontra niezależne liczenie w Pythonie).

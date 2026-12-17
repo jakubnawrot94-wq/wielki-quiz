@@ -1,6 +1,6 @@
 {
-  "version": "3.22.5",
-  "note": "pionek w spoczynku stoi nieruchomo",
+  "version": "3.23.0",
+  "note": "rewanż online jednym przyciskiem, sezony pojedynków i odznaki",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "02a16cca02b08de8b52c02ca925df57a6a28bab176ca64824edfa3c77dfa63e1",
+    "index.html": "2d3c332be1ea41a970fd3e51f441ebe35dcc24d6a341e2aedd5840de33353214",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"
