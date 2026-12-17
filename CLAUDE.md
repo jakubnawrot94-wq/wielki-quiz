@@ -77,6 +77,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   `modul.html` dźwięku (`SCENY`, `MAT`), `pakuj.py` (lista `K`), a w `index.html`: `TNAMES`, `dayTbl`, lista w ustawieniach, kafelek `data-t` w `#prefs`, grupy motywów, style `data-tbl`, `SC`, `TH`.
 - Ekran gry: panele po prawej mają 285 px przy skali 1 (`PW` w `fit()`), czyli ok. 19% szerokości okna (wcześniej 27%), a plansza bierze resztę – wprost życzenie Jakuba, żeby plansza była jak największa.
 - „Czas na odpowiedź” i „Ile osób gra?”: etykieta stoi tuż przy przyciskach (`.rz`, `--lw`), też w oknie „Gra online”.
+  Od 3.22.3 przyciski wypełniają całą resztę szerokości panelu (życzenie Jakuba): liczby graczy to siatka 6 szerokich, zaokrąglonych przycisków, też na telefonie.
 
 ## Poprawki wyglądu (3.19.1 i 3.19.2, 17.12.2026)
 - Panel tury (`#act`): wszystko wyśrodkowane. Czarny pasek ikon ma w grze dokładnie szerokość paneli pod nim (`--sw` ustawiane w `fit()`, od 900 px szerokości okna).
