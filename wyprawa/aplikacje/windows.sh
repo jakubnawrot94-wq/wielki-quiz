@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instalator „Wyprawa przez Śródziemie” na Windows: ten sam program co app/ (Electron), z inną nazwą, ikoną i adresem aktualizacji.
-# Użycie: wyprawa/aplikacje/windows.sh <katalog roboczy> <katalog wynikowy>   (potrzebne: node, wine64; resztę pobiera npm)
+# Użycie: wyprawa/aplikacje/windows.sh <katalog roboczy> <katalog wynikowy>   (potrzebne: node, wine64, p7zip-full; resztę pobiera npm)
 set -euo pipefail
 WER=1.0.0
 R=$(cd "$(dirname "$0")/../.." && pwd); T=$(realpath -m "$1"); WY=$(realpath -m "$2"); mkdir -p "$T/build" "$WY"; cd "$T"; rm -rf game dist; mkdir game; cp "$R"/wyprawa/gra/* game/; cp "$R"/wyprawa/ikona/icon.{png,ico} build/
@@ -12,5 +12,5 @@ sed "s#!define APP \"Wielki Quiz\"#!define APP \"Wyprawa przez Śródziemie\"#;s
 WINEDEBUG=-all npx electron-builder --win dir --x64
 N=$(ls -d ~/.cache/electron-builder/nsis-3.0.4.1/nsis-* 2>/dev/null | head -1 || true)
 if [ -z "$N" ]; then mkdir -p nsis && curl -sSL https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis-3.0.4.1/nsis-3.0.4.1.7z -o nsis.7z && 7z x -y -onsis nsis.7z >/dev/null; N=$T/nsis; fi
-NSISDIR=$N "$N/linux/makensis" -V2 -INPUTCHARSET UTF8 installer.nsi
+chmod +x "$N/linux/makensis"; NSISDIR=$N "$N/linux/makensis" -V2 -INPUTCHARSET UTF8 installer.nsi
 cp dist/Wyprawa-Instalator-$WER.exe "$WY/"; ls -la "$WY"
