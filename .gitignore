@@ -4,3 +4,5 @@ app/game/
 app/package-lock.json
 grafika/artefakt/
 __pycache__/
+app-android/build/
+*.p12

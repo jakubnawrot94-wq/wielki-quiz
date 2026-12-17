@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nazwa">Wielki Quiz</string>
+    <color name="tlo">#2a1a0c</color>
+    <style name="Motyw" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tlo</item>
+        <item name="android:colorPrimaryDark">@color/tlo</item>
+        <item name="android:statusBarColor">@color/tlo</item>
+        <item name="android:navigationBarColor">@color/tlo</item>
+        <item name="android:colorAccent">#f3a51c</item>
+    </style>
+</resources>

@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.19.2"><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.20.0"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+window.APKA=location.protocol=="file:"||!!window.WQApp;
+if(window.WQApp){document.documentElement.classList.add("apk");
+ /* WebView nie ma syntezy mowy – lektor mówi głosem systemu */
+ const U=function(t){this.text=t;this.volume=1;this.lang="pl-PL"},S={speaking:false,getVoices:()=>{let g=1;try{g=WQApp.glos()}catch(e){}return g===0?[]:[{lang:"pl-PL",name:"Android"}]},speak:u=>{try{WQApp.czytaj(String(u.text),+u.volume||1)}catch(e){}},cancel:()=>{try{WQApp.cicho()}catch(e){}},addEventListener(){}};
+ try{Object.defineProperty(window,"speechSynthesis",{value:S,configurable:true});Object.defineProperty(window,"SpeechSynthesisUtterance",{value:U,configurable:true})}catch(e){}}
+</script><meta name="claude:search" content="Planszowa gra quizowa dla 1–6 graczy z 12000 pytań w sześciu kategoriach: pionki skaczą po okrągłej planszy 3D, a za dobre odpowiedzi na polach głównych zbiera się trójkąciki. Ma motywy stołu (drewno, sukno, nocne neony), limit czasu, statystyki i grę online. Przypomina klasyczne planszowe quizy z kolorowymi trójkącikami.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2a190c;--fg:#2b1d10;--card:#fbf6ea;--mut:#7d6b57;--line:#e3d6bd;--acc:#f3a51c;--acc2:#d9790b;--cream:#f7e9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1543,13 +1549,13 @@ function pulse(i){const e=$("pw"+i).firstChild;e.classList.remove("pu");void e.o
 function nextQ(c){const n=Q[c].length,all=[...Array(n).keys()];let H=HIST[c]=HIST[c].filter(i=>i<n),free=all.filter(i=>!H.includes(i));const k=free.length?free[rnd(free.length)]:H[0];H=HIST[c]=H.filter(i=>i!==k);H.push(k);try{localStorage.setItem("wrh"+c,JSON.stringify(H))}catch(e){}return k}
 function save(){try{localStorage.setItem("wr1",JSON.stringify({p:G.p,cur:G.cur,t:Date.now()}))}catch(e){}}
 function resume(){let s;try{s=JSON.parse(localStorage.getItem("wr1"))}catch(e){}if(!s||!s.p)return;G={p:s.p,cur:s.cur};$("pawns").innerHTML=G.p.map((p,i)=>`<div class="pw" id="pw${i}"><div class="pb"></div></div>`).join("");$("setup").style.display="none";$("game").style.display="grid";turn()}
-function wznRow(){try{const sv=JSON.parse(localStorage.getItem("wr1"));if(sv&&sv.p)$("setup").insertAdjacentHTML("beforeend",`<hr><div class="wzn"><p>Masz zapisaną grę – graczy: ${sv.p.length}.</p><button class="b" onclick="resume()">▶ Wznów zapisaną grę</button></div>`)}catch(e){}}
+function wznRow(){try{const z=["wrhost","wrgosc"].map(k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}).filter(x=>x&&x.code&&Date.now()-x.t<432e5).sort((a,b)=>b.t-a.t)[0];if(z){$("setup").insertAdjacentHTML("beforeend",`<div class="wzn onw"><p></p><button class="b" onclick="netWrocDoGry()">🌐 Wróć do gry online</button></div>`);$("setup").querySelector(".onw>p").textContent="Niedokończona gra online"+(z.kto?" z: "+z.kto:"")+" (pokój "+z.code+")."}}catch(e){}try{const sv=JSON.parse(localStorage.getItem("wr1"));if(sv&&sv.p)$("setup").insertAdjacentHTML("beforeend",`<hr><div class="wzn"><p>Masz zapisaną grę – graczy: ${sv.p.length}.</p><button class="b" onclick="resume()">▶ Wznów zapisaną grę</button></div>`)}catch(e){}}
 wznRow();
 let K=1;const PW=285; /* szerokosc paneli po prawej przy skali 1 */
 function fit(){const g=document.querySelector(".game");document.body.classList.toggle("ingame",!!(g&&g.style.display=="grid"));if(!g||!g.offsetWidth)return;if(innerWidth>=900&&innerHeight>=560&&scrollY)scrollTo(0,0);const w=innerWidth,h=innerHeight,st=$("stage"),wide=w>=900,top=Math.max(0,g.getBoundingClientRect().top+scrollY),avh=h-top-12,sp=g.children[1];let z=1;if(wide){sp.style.zoom=1;sp.style.height="";sp.classList.remove("fill");g.style.setProperty("grid-template-columns","minmax(0,1fr) "+PW+"px","important");const nh=sp.scrollHeight+60;z=Math.min(2.2,w*.19/PW,avh/nh);z=Math.max(.92,Math.min(1.5,w*.165/PW),Math.min(z,2.2));z=Math.round(z*100)/100}
 sp.style.zoom=z;g.style.setProperty("grid-template-columns",wide?"minmax(0,1fr) "+Math.round(PW*z)+"px":"1fr","important");document.documentElement.style.setProperty("--sw",Math.round(PW*z)+"px");
 const sc=document.querySelector(".scene");sc.style.paddingLeft=sc.style.paddingRight=(wide?26:4)+"px";
-const cw=g.children[0].clientWidth-24-(wide?52:8);const tv=parseFloat(getComputedStyle(st).getPropertyValue("--tx")),cs=Math.cos((isNaN(tv)?42:tv)*Math.PI/180);const sn=Math.sqrt(Math.max(0,1-cs*cs)),q=sn/3.8,ftp=1/(1+q),fbt=1/(1-q),vh=cs*(ftp+fbt)/2;let bw=wide?Math.min((cw+40)/fbt,(avh-24)/vh,2200):cw-26;bw=Math.max(260,bw);st.style.width=bw+"px";st.style.maxWidth="none";st.style.marginTop=(wide?-bw*.5*(1-cs*ftp):0)+"px";st.style.marginBottom=(wide?-bw*.5*(1-cs*fbt):0)+"px";sc.style.perspective=Math.max(1300,Math.round(bw*1.9))+"px";sp.style.maxHeight=wide?(avh/z)+"px":"none";sp.classList.toggle("fill",wide);sp.style.height=wide?((avh-12)/z)+"px":"";
+const cw=g.children[0].clientWidth-24-(wide?52:8);const tv=parseFloat(getComputedStyle(st).getPropertyValue("--tx")),cs=Math.cos((isNaN(tv)?42:tv)*Math.PI/180);const sn=Math.sqrt(Math.max(0,1-cs*cs)),q=sn/3.8,ftp=1/(1+q),fbt=1/(1-q),vh=cs*(ftp+fbt)/2;let bw=wide?Math.min((cw+40)/fbt,(avh-24)/vh,2200):Math.min((innerWidth-18)/fbt,(Math.max(h,screen.height*.8)*.62)/vh);bw=Math.max(260,bw);st.style.width=bw+"px";st.style.maxWidth="none";st.style.marginTop=(wide?-bw*.5*(1-cs*ftp):0)+"px";st.style.marginBottom=(wide?-bw*.5*(1-cs*fbt):0)+"px";sc.style.perspective=Math.max(1300,Math.round(bw*1.9))+"px";sp.style.maxHeight=wide?(avh/z)+"px":"none";sp.classList.toggle("fill",wide);sp.style.height=wide?((avh-12)/z)+"px":"";
 K=Math.max(.85,Math.min(bw/680,2.2));document.documentElement.style.setProperty("--k",K);if(G)board(G.R||null)}
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));
 let ONL=null,OC=0;
@@ -1589,8 +1595,8 @@ ONL={db,uid,q:Promise.resolve(),pl:[],me:-1};OC=0;lobbyUI()}
 function oerr(t){const e=$("oe");if(e)e.textContent=t}
 function swatches(){const taken=ONL.pl.map(x=>(+x.ci)||0);$("osw").innerHTML=CATS.map((c,i)=>`<button class="sw" ${taken.includes(i)&&i!=OC?"disabled":""} style="background:${c[1]};${OC==i?"outline:3px solid var(--fg);outline-offset:2px":""}" onclick="OC=${i};swatches()"></button>`).join("")}
 function lobbyUI(){const inp="font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)";
-$("setup").innerHTML=`<button class="bkh" onclick="backHome()">← Menu główne</button><p><b>🌐 Gra online</b></p><p class="mut" style="font-size:13px">Wpisz imię i wybierz kolor. Jedna osoba tworzy pokój i podaje kod pozostałym${ONL&&ONL.p2p?" (np. SMS-em lub na Messengerze). Organizator musi mieć grę otwartą do końca partii":""}.</p><div id="omode"></div><div class="pl"><input id="on" placeholder="Twoje imię" maxlength="14" style="width:150px;${inp}"><span id="osw"></span></div><div class="pl"><button class="b" id="oc">Utwórz pokój</button><input id="ok" placeholder="KOD" maxlength="4" style="width:80px;text-transform:uppercase;${inp}"><button class="b" id="oj">Dołącz</button></div>${ONL&&ONL.p2p?'<div class="pl"><button class="b sec" id="otst">🔌 Sprawdź połączenie</button></div>':""}<div id="ol"></div><div id="oe" class="mut"></div><div id="olc"><p class="mut olcp">💬 Czat pojawi się po utworzeniu pokoju albo dołączeniu do niego.</p></div>`;
-oModeUI();swatches();$("oc").onclick=()=>enter(1);$("oj").onclick=()=>enter(0);if($("otst"))$("otst").onclick=netTest}
+$("setup").innerHTML=`<button class="bkh" onclick="backHome()">← Menu główne</button><p><b>🌐 Gra online</b></p><p class="mut" style="font-size:13px">Wpisz imię i wybierz kolor. Jedna osoba tworzy pokój i podaje kod pozostałym${ONL&&ONL.p2p?" (np. SMS-em lub na Messengerze). Organizator musi mieć grę otwartą do końca partii":""}.</p><div id="omode"></div><div class="pl"><input id="on" placeholder="Twoje imię" maxlength="14" style="width:150px;${inp}"><span id="osw"></span></div><div class="pl"><button class="b" id="oc">Utwórz pokój</button><input id="ok" placeholder="KOD" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="width:80px;text-transform:uppercase;${inp}"><button class="b" id="oj">Dołącz</button></div>${ONL&&ONL.p2p?'<div class="pl"><button class="b sec" id="otst">🔌 Sprawdź połączenie</button></div>':""}<div id="ol"></div><div id="oe" class="mut"></div><div id="olc"><p class="mut olcp">💬 Czat pojawi się po utworzeniu pokoju albo dołączeniu do niego.</p></div>`;
+try{const z=JSON.parse(localStorage.getItem("wronl")||"null");if(z&&z.n){$("on").value=String(z.n).slice(0,14);OC=(+z.ci||0)%6}}catch(e){}oModeUI();swatches();$("oc").onclick=()=>enter(1);$("oj").onclick=()=>enter(0);if($("otst"))$("otst").onclick=netTest}
 let ENTB=0;async function enter(create){if(ENTB)return;ENTB=1;try{return await enter0(create)}finally{ENTB=0}}
 async function enter0(create){const name=($("on").value||"").replace(/[<>&"'`]/g,"").trim()||"Gracz";let code=create?"":($("ok").value||"").toUpperCase().trim();const db=ONL.db,uid=ONL.uid;
 if(create){const A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(let i=0;i<4;i++)code+=A[rnd(A.length)]}else if(!/^[A-Z]{4}$/.test(code)){oerr("Podaj 4-literowy kod pokoju.");return}
@@ -1600,7 +1606,8 @@ try{const s=await ONL.ref.get();
 if(create){if(s.exists){oerr("Kod zajęty – spróbuj ponownie.");return}await ONL.ref.set({status:"lobby",host:uid,t:Date.now(),v:GAME_VER,qm:QM,tm:TMS});ONL.host=true}
 else{if(!s.exists){oerr("Nie ma takiego pokoju.");return}{const hv=s.data().v;if(hv&&hv!==GAME_VER){oerr("Organizator ma grę w wersji "+hv+", a Ty w wersji "+GAME_VER+". Zamknijcie i uruchomcie grę ponownie – pobierze się najnowsza wersja.");if(ONL.p2p)netClose();return}}ONL.host=s.data().host===uid;if(s.data().status=="play"){const m=await db.doc("rooms/"+code+"/pl/"+uid).get();if(!m.exists){oerr("Ta gra już trwa.");return}}}
 await db.doc("rooms/"+code+"/pl/"+uid).set({n:name,ci:OC,t:Date.now()})}catch(e){oerr("Nie udało się połączyć z pokojem (sprawdź uprawnienia do zapisu).");return}
-ONL.uns=[db.collection("rooms/"+code+"/pl").onSnapshot(sn=>{ONL.pl=sn.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);renderLobby()}),
+try{localStorage.setItem("wronl",JSON.stringify({n:name,ci:OC}))}catch(e){}podlacz()}
+function podlacz(){const db=ONL.db,code=ONL.code;ONL.uns=[db.collection("rooms/"+code+"/pl").onSnapshot(sn=>{ONL.pl=sn.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);renderLobby()}),
 ONL.ref.onSnapshot(s=>{if(s.exists){ONL.st=s.data();try{oModeUI()}catch(e){}onState(s.data())}})];try{oModeUI()}catch(e){}}
 const TMOPT=[0,30,45,60],tmTxt=t=>+t?t+" s":"bez limitu";
 function oModeUI(){const w=$("omode");if(!w||!ONL)return;const st=ONL.st||{},guest=ONL.code&&!ONL.host;
@@ -1610,7 +1617,7 @@ function oModeUI(){const w=$("omode");if(!w||!ONL)return;const st=ONL.st||{},gue
  w.querySelectorAll("[data-m]").forEach(b=>{b.classList.toggle("on",+b.dataset.m==TMS);b.onclick=()=>{setTm(+b.dataset.m);if(QM)setQM(0);oModeSave();oModeUI()}})}
 function oModeSave(){if(!ONL||!ONL.code||!ONL.host||!ONL.ref)return;const st=ONL.st||{};if(st.status&&st.status!="lobby")return;if(+st.qm===QM&&+st.tm===TMS)return;ONL.ref.set(Object.assign({},st,{qm:QM,tm:TMS})).catch(()=>{})}
 function renderLobby(){const l=$("ol");if(!l||(ONL.st&&ONL.st.status=="play"))return;l.textContent="";
-const h=document.createElement("p");h.textContent="Kod pokoju: "+ONL.code;h.style.cssText="font-size:20px;font-weight:700";l.appendChild(h);if(ONL.host&&navigator.clipboard){const cb=document.createElement("button");cb.className="b sec";cb.textContent="📋 Kopiuj kod";cb.onclick=()=>{navigator.clipboard.writeText(ONL.code).then(()=>toast("Skopiowano kod "+ONL.code),()=>{})};l.appendChild(cb)}
+const h=document.createElement("p");h.textContent="Kod pokoju: "+ONL.code;h.style.cssText="font-size:20px;font-weight:700";l.appendChild(h);if(ONL.host&&navigator.clipboard){const cb=document.createElement("button");cb.className="b sec kdk";cb.textContent="📋 Kopiuj kod";cb.onclick=()=>{navigator.clipboard.writeText(ONL.code).then(()=>toast("Skopiowano kod "+ONL.code),()=>{})};l.appendChild(cb)}if(ONL.host&&window.WQApp){const sb=document.createElement("button");sb.className="b kdk";sb.textContent="📤 Wyślij kod";sb.onclick=()=>{try{WQApp.udostepnij("Zagraj ze mną w Trivial Pursuit! Otwórz grę, wybierz „Gra online” i wpisz kod: "+ONL.code)}catch(e){}};const kw=document.createElement("div");kw.style.cssText="display:flex;gap:8px;justify-content:center";kw.append(...l.querySelectorAll(".kdk"),sb);l.appendChild(kw)}
 ONL.pl.forEach(x=>{const d=document.createElement("div");d.className="pl";const dot=document.createElement("i");dot.style.cssText="width:16px;height:16px;border-radius:50%;display:inline-block;background:"+CATS[((+x.ci)||0)%6][1];d.appendChild(dot);d.appendChild(document.createTextNode(" "+x.n+(x.id==ONL.uid?" (Ty)":"")));l.appendChild(d)});
 if(ONL.host){const b=document.createElement("button");b.className="b";b.textContent="▶ Start gry ("+ONL.pl.length+")";b.onclick=startOnline;l.appendChild(b)}else{const p=document.createElement("p");p.className="mut";p.textContent="Czekam, aż organizator rozpocznie grę…";l.appendChild(p)}
 swatches()}
@@ -1664,7 +1671,7 @@ function setTilt(v,nosave){const r=$("rt");if(!r)return;r.value=v;r.oninput({tar
 b.innerHTML=`<span>Kategorie</span><span class="mi">${CATS.map(c=>`<i style="--cc:${c[1]}"></i>`).join("")}</span><span class="ar">▾</span>`;
 lg.prepend(b);lg.classList.add("col");b.onclick=()=>{const c=lg.classList.toggle("col");b.setAttribute("aria-expanded",String(!c));try{localStorage.setItem("wrleg",c?"0":"1")}catch(e){}if(typeof fit=="function")fit()};
 try{if(localStorage.getItem("wrleg")=="1"){lg.classList.remove("col");b.setAttribute("aria-expanded","true")}}catch(e){}}
-let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""&&!isNaN(+tv))setTilt(+tv,1)})();
+let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""&&!isNaN(+tv))setTilt(+tv,1);else if(innerWidth<700)setTilt(20,1)})();
 </script>
 <script>
 (function(){const st=$("setup"),pr=$("prefs");if(st&&pr&&!$("startrow")){const r=document.createElement("div");r.id="startrow";st.parentNode.insertBefore(r,st);r.appendChild(st);r.appendChild(pr)}
@@ -3139,7 +3146,7 @@ function loadDlg(){
  m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(!b.dataset.c){b.dataset.c=1;b.classList.add("warn");b.textContent="Na pewno?";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.classList.remove("warn");b.textContent="Usuń"}},3500);return}
   const id=list[i].id;putSaves(getSaves().filter(s=>s.id!==id));if(window.wqAbandon)wqAbandon(list[i].p);toast("Usunięto zapis „"+list[i].name+"”");loadDlg();startList()});
  $("svx").onclick=()=>m.remove()}
-function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().length;if(!n)return;const st=document.querySelector("#setup>.wzn")||$("setup");if(!st||!$("nb"))return;
+function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().length;if(!n)return;const st=document.querySelector("#setup>.wzn:not(.onw)")||$("setup");if(!st||!$("nb"))return;
  st.insertAdjacentHTML("beforeend",`<div id="ldst" style="margin-top:10px"><button class="b sec" onclick="loadDlg()">📂 Wczytaj zapisaną grę (${n})</button></div>`)}
 (function(){const ld=$("ld");if(ld){ld.innerHTML=SV('<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/>')+"<span>Wczytaj</span>";ld.onclick=loadDlg}
  const sv=$("sv");if(sv){sv.onclick=saveDlg}
@@ -3152,7 +3159,7 @@ function startList(){const old=$("ldst");if(old)old.remove();const n=getSaves().
 </script>
 <script>
 /* ===== Gra przez internet bez Claude: P2P (WebRTC, PeerJS). Organizator trzyma stan pokoju, pozostali łączą się kodem. ===== */
-const NET={P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false,mq:[],via:""};
+const NET={P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false,lostT:0,mq:[],via:"",n:0,pend:new Map(),ids:[],brak:new Set(),tok:null,re:0,roz:0,seen:0,hbT:0,tick:0};
 const ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302","stun:stun2.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}];
 function netCfg(){let c={};try{c=JSON.parse(localStorage.getItem("wrpeer")||"{}")||{}}catch(e){}return Object.assign({debug:0,config:{iceServers:ICE,sdpSemantics:"unified-plan"}},c)}
 /* --- Przekaźnik MQTT przez WebSocket (wss, jak zwykła strona WWW). Działa też tam, gdzie bezpośrednie połączenie WebRTC
@@ -3163,7 +3170,7 @@ function mqClient(url){const te=new TextEncoder(),td=new TextDecoder();
  const u16=n=>new Uint8Array([n>>8&255,n&255]),us=s=>{const b=te.encode(s),o=new Uint8Array(b.length+2);o.set(u16(b.length));o.set(b,2);return o};
  const pk=(h,parts)=>{let n=0;parts.forEach(p=>n+=p.length);const L=[];let x=n;do{let d=x%128;x=Math.floor(x/128);if(x>0)d|=128;L.push(d)}while(x>0);
   const o=new Uint8Array(1+L.length+n);o[0]=h;o.set(L,1);let i=1+L.length;parts.forEach(p=>{o.set(p,i);i+=p.length});return o};
- const C={url,ok:false,dead:false,subs:new Set(),q:[],onmsg:null,onstate:null,ws:null,buf:new Uint8Array(0),pid:1,tries:0,ka:null,ct:null,w:[]};
+ const C={url,ok:false,dead:false,subs:new Set(),q:[],onmsg:null,onstate:null,ws:null,buf:new Uint8Array(0),pid:1,tries:0,ka:null,ct:null,rt:null,wt:null,rx:0,w:[]};
  const raw=b=>{try{if(C.ws&&C.ws.readyState==1){C.ws.send(b);return true}}catch(e){}return false};
  const subPk=t=>{C.pid=C.pid%65000+1;return pk(0x82,[u16(C.pid),us(t),new Uint8Array([0])])};
  const setOk=v=>{if(C.ok===v)return;C.ok=v;if(v){C.tries=0;C.w.splice(0).forEach(f=>f.res())}if(C.onstate)try{C.onstate(v)}catch(e){}};
@@ -3173,17 +3180,20 @@ function mqClient(url){const te=new TextEncoder(),td=new TextDecoder();
    else if(ty==3){const qos=fl>>1&3,tl=body[0]<<8|body[1],t=td.decode(body.subarray(2,2+tl)),off=2+tl+(qos?2:0);if(qos==1)raw(new Uint8Array([0x40,2,body[2+tl],body[3+tl]]));
     if(C.onmsg)try{C.onmsg(t,td.decode(body.subarray(off)))}catch(e){}}
    b=b.subarray(end)}C.buf=b.length?b.slice():new Uint8Array(0)};
- const retry=()=>{if(C.dead)return;C.tries++;setTimeout(open,Math.min(8000,700*2**Math.min(C.tries,4)))};
- const open=()=>{if(C.dead)return;let ws;try{ws=new WebSocket(url,"mqtt")}catch(e){retry();return}C.ws=ws;ws.binaryType="arraybuffer";
+ const retry=()=>{if(C.dead)return;C.tries++;clearTimeout(C.rt);C.rt=setTimeout(open,Math.min(8000,700*2**Math.min(C.tries,4)))};
+ const open=()=>{clearTimeout(C.rt);if(C.dead||C.ws)return;let ws;try{ws=new WebSocket(url,"mqtt")}catch(e){retry();return}C.ws=ws;ws.binaryType="arraybuffer";
   C.ct=setTimeout(()=>{try{ws.close()}catch(e){}},9000);
   ws.onopen=()=>raw(pk(0x10,[us("MQTT"),new Uint8Array([4,2]),u16(30),us("wq"+Math.random().toString(36).slice(2,12))]));
-  ws.onmessage=e=>{if(C.ws!==ws)return;const d=new Uint8Array(e.data),n=new Uint8Array(C.buf.length+d.length);n.set(C.buf);n.set(d,C.buf.length);C.buf=n;parse()};
+  ws.onmessage=e=>{if(C.ws!==ws)return;C.rx=Date.now();const d=new Uint8Array(e.data),n=new Uint8Array(C.buf.length+d.length);n.set(C.buf);n.set(d,C.buf.length);C.buf=n;parse()};
   ws.onclose=()=>{if(C.ws!==ws)return;clearTimeout(C.ct);C.ws=null;C.buf=new Uint8Array(0);setOk(false);retry()};ws.onerror=()=>{}};
  C.ready=ms=>C.ok?Promise.resolve():new Promise((res,rej)=>{const f={res:()=>{clearTimeout(t);res()}},t=setTimeout(()=>{const i=C.w.indexOf(f);if(i>=0)C.w.splice(i,1);rej({type:"network"})},ms);C.w.push(f)});
- C.ka=setInterval(()=>{if(C.ok)raw(new Uint8Array([0xC0,0]))},20000);
+ /* po uśpieniu telefonu gniazdo bywa martwe, choć wygląda na otwarte: pytamy serwer i bez odpowiedzi łączymy się od nowa */
+ const odnow=()=>{const w=C.ws;C.ws=null;clearTimeout(C.ct);C.buf=new Uint8Array(0);setOk(false);try{if(w)w.close()}catch(e){}C.tries=0;open()};
+ C.wake=()=>{if(C.dead)return;if(!C.ok){if(!C.ws||Date.now()-(C.wk||0)>4000){C.wk=Date.now();odnow()}return}const t=C.rx;raw(new Uint8Array([0xC0,0]));clearTimeout(C.wt);C.wt=setTimeout(()=>{if(!C.dead&&C.ok&&C.rx===t)odnow()},3500)};
+ C.ka=setInterval(()=>{if(!C.ok)return;if(C.rx&&Date.now()-C.rx>50000){odnow();return}raw(new Uint8Array([0xC0,0]))},20000);
  C.sub=t=>{if(C.subs.has(t))return;C.subs.add(t);if(C.ok)raw(subPk(t))};
  C.pub=(t,o)=>{const p=pk(0x30,[us(t),te.encode(typeof o=="string"?o:JSON.stringify(o))]);if(C.ok&&raw(p))return true;if(!C.dead){C.q.push(p);if(C.q.length>300)C.q.shift()}return false};
- C.end=()=>{if(C.dead)return;C.dead=true;clearInterval(C.ka);clearTimeout(C.ct);raw(new Uint8Array([0xE0,0]));const ws=C.ws;C.ws=null;C.w.splice(0);C.ok=false;try{if(ws)ws.close()}catch(e){}};
+ C.end=()=>{if(C.dead)return;C.dead=true;clearInterval(C.ka);clearTimeout(C.ct);clearTimeout(C.rt);clearTimeout(C.wt);raw(new Uint8Array([0xE0,0]));const ws=C.ws;C.ws=null;C.w.splice(0);C.ok=false;try{if(ws)ws.close()}catch(e){}};
  open();return C}
 const mqT=code=>MQP+code+"/";
 async function netTest(){const b=$("otst");if(b)b.disabled=true;const e=$("oe");const say=(t,c)=>{if(e){e.textContent=t;e.style.color=c||""}};say("Sprawdzam połączenie z serwerami gry…");
@@ -3194,68 +3204,124 @@ async function netTest(){const b=$("otst");if(b)b.disabled=true;const e=$("oe");
  if(R.some(x=>x))say("✅ Połączenie działa ("+det+"). Możesz tworzyć pokój albo dołączać.","#1f9d55");
  else say("❌ Brak połączenia z serwerami gry ("+det+"). Sprawdź internet, a jeśli działa – zaporę lub antywirusa.","#d33");if(b)b.disabled=false}
 function loadPeer(){if(window.Peer)return Promise.resolve();
- const srcs=(location.protocol=="file:"?["peerjs.min.js"]:[]).concat(["https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"]);
+ const srcs=(window.APKA?["peerjs.min.js"]:[]).concat(["https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"]);
  return srcs.reduce((p,src)=>p.catch(()=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=()=>window.Peer?res():rej();s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)})),Promise.reject()).catch(()=>{throw{type:"lib"}})}
 const ncl=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
 function netKids(p){return Object.keys(NET.store).filter(k=>k.startsWith(p+"/")&&k.indexOf("/",p.length+1)<0)}
 function netEmit(p){NET.subs.slice().forEach(s=>{if(s.doc?s.p===p:(p.startsWith(s.p+"/")&&p.indexOf("/",s.p.length+1)<0))s.fire()})}
 function netApply(p,v){if(v==null)delete NET.store[p];else NET.store[p]=v;netEmit(p)}
 function netBroadcast(m){NET.conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}})}
+function netAll(c){try{if(c.open)c.send({t:"all",s:NET.store,n:NET.n})}catch(e){}}
+const netUid=()=>typeof ONL!="undefined"&&ONL&&ONL.uid||"";
+function netWyslij(m){const c=NET.conn;m.u=netUid();try{if(c&&c.open)c.send(m)}catch(e){}}
+/* Organizator jest źródłem prawdy: numeruje zmiany (n) i odsyła każdą wszystkim, także autorowi. Gość trzyma swoje zmiany w NET.pend,
+   dopóki nie wrócą potwierdzone – dzięki temu ruch zrobiony w chwili przerwy w połączeniu nie ginie. */
 function netSet(p,v){v=v==null?null:ncl(v);
- if(NET.host){netApply(p,v);netBroadcast({t:"set",p,v});return Promise.resolve()}
- if(!NET.conn||!NET.conn.open)return Promise.reject(new Error("offline"));NET.conn.send({t:"set",p,v});return Promise.resolve()}
+ if(NET.host){netApply(p,v);NET.n++;netBroadcast({t:"set",p,v,n:NET.n});netZapisz();return Promise.resolve()}
+ if(!NET.tok)return Promise.reject(new Error("offline"));
+ const o=NET.pend.get(p),k=Math.random().toString(36).slice(2,10);NET.pend.set(p,{v,k,b:o?o.b:JSON.stringify(NET.store[p]),t:Date.now()});
+ netWyslij({t:"set",p,v,k});return Promise.resolve()}
 const NETDB={
  doc:p=>({get:async()=>{const v=NET.store[p];return{exists:v!==undefined,data:()=>ncl(v)}},set:v=>netSet(p,v),
   onSnapshot:cb=>{const s={doc:1,p,fire:()=>{const v=NET.store[p];cb({exists:v!==undefined,data:()=>ncl(v)})}};NET.subs.push(s);s.fire();return()=>{const i=NET.subs.indexOf(s);if(i>=0)NET.subs.splice(i,1)}}}),
  collection:p=>({onSnapshot:cb=>{const s={p,fire:()=>cb({docs:netKids(p).map(k=>({id:k.slice(p.length+1),data:()=>ncl(NET.store[k])}))})};NET.subs.push(s);s.fire();return()=>{const i=NET.subs.indexOf(s);if(i>=0)NET.subs.splice(i,1)}}})};
-function netClose(){const P=NET.P,M=NET.mq,C=NET.conn;try{if(C&&C.bye)C.bye()}catch(e){}
- Object.assign(NET,{P:null,host:false,conn:null,conns:new Map(),store:{},subs:[],code:null,lost:false,mq:[],via:""});try{if(P)P.destroy()}catch(e){}(M||[]).forEach(c=>{try{c.end()}catch(e){}})}
-function netHostMsg(c,m){if(!m||m.t!="set"||typeof m.p!="string"||!m.p.startsWith("rooms/"+NET.code))return;
- const mm=m.p.match(/\/pl\/([^/]+)$/);if(mm)c.uid=mm[1];netApply(m.p,m.v);netBroadcast({t:"set",p:m.p,v:m.v})}
-function netGone(c){if(!NET.conns.has(c.peer))return;NET.conns.delete(c.peer);if(!c.uid)return;
- const st=NET.store["rooms/"+NET.code],pp="rooms/"+NET.code+"/pl/"+c.uid,pl=NET.store[pp];
- if(st&&st.status=="lobby")netSet(pp,null);else if(pl){const x="⚠ "+pl.n+" rozłączył(a) się. Może wrócić: „Gra online” → ten sam kod.";toast(x);netBroadcast({t:"msg",x})}}
-function netLost(){if(NET.lost||NET.host)return;NET.lost=true;toast("⚠ Utracono połączenie z organizatorem gry.");oerr("Utracono połączenie z organizatorem. Spróbuj dołączyć ponownie tym samym kodem.")}
-function netGuestMsg(m){if(m.t=="all"){NET.store=m.s||{};Object.keys(NET.store).forEach(netEmit)}else if(m.t=="set")netApply(m.p,m.v);else if(m.t=="msg")toast(String(m.x||"").slice(0,140))}
-async function netOpen(code,create){netClose();const cfg=netCfg();NET.code=code;const T=mqT(code);let lib=true;try{await loadPeer()}catch(e){lib=false}
+function netClose(keep){const P=NET.P,M=NET.mq,C=NET.conn;
+ if(!keep){try{if(NET.host)netBroadcast({t:"end"});else if(C&&C.bye)C.bye();else if(C&&C.open)C.send({t:"bye",u:netUid()})}catch(e){}netBaner("");try{if(window.WQApp)WQApp.online(false,"")}catch(e){}
+  Object.assign(NET,{store:{},subs:[],pend:new Map(),ids:[],n:0,tok:null,lost:false,re:0})}
+ Object.assign(NET,{P:null,host:false,conn:null,conns:new Map(),brak:new Set(),code:null,mq:[],via:"",roz:0});try{if(P)P.destroy()}catch(e){}(M||[]).forEach(c=>{try{c.end()}catch(e){}})}
+/* ---- organizator ---- */
+const netInny=c=>[...NET.conns.values()].some(o=>o!==c&&o.open&&!o.off&&o.uid===c.uid),netKto=u=>{const p=NET.store["rooms/"+NET.code+"/pl/"+u];return p?String(p.n||"Gracz"):"Gracz"},netGra=()=>(NET.store["rooms/"+NET.code]||{}).status=="play";
+function netOglos(x){toast(x);netBroadcast({t:"msg",x})}
+function netBrak(){if(!NET.host)return;const k=[...NET.brak].map(netKto);netBaner(k.length?"⏳ "+k.join(", ")+" – brak połączenia. Gra czeka, aż wróci.":"")}
+function netNie(u){if(!u||NET.brak.has(u)||!netGra())return;NET.brak.add(u);netBrak();netOglos("⚠ "+netKto(u)+" – przerwane połączenie. Czekamy, aż wróci.")}
+function netHostMsg(c,m){if(!m||!NET.host)return;c.seen=Date.now();c.off=0;if(m.u)c.uid=String(m.u);
+ if(m.t=="bye"){if(c.mq)c.open=false;netGone(c);return}
+ if(c.uid&&NET.brak.delete(c.uid)){netBrak();netOglos("✓ "+netKto(c.uid)+" – połączono ponownie")}
+ if(m.t=="hi"){netAll(c);return}
+ if(c.uid)NET.conns.forEach((o,k)=>{if(o!==c&&o.uid===c.uid){NET.conns.delete(k);try{o.close()}catch(e){}}});
+ if(m.t=="hb"){if(Date.now()-NET.hbT>5000){NET.hbT=Date.now();netBroadcast({t:"hb",n:NET.n})}return}
+ if(m.t!="set"||typeof m.p!="string"||!m.p.startsWith("rooms/"+NET.code))return;
+ if(m.k&&NET.ids.includes(m.k)){try{c.send({t:"ok",p:m.p,k:m.k})}catch(e){}return}
+ if(m.k){NET.ids.push(m.k);if(NET.ids.length>300)NET.ids.splice(0,100)}
+ const mm=m.p.match(/\/pl\/([^/]+)$/);if(mm)c.uid=mm[1];netApply(m.p,m.v);NET.n++;netBroadcast({t:"set",p:m.p,v:m.v,n:NET.n,k:m.k,u:c.uid});netZapisz()}
+function netGone(c){if(NET.conns.get(c.peer)!==c)return;NET.conns.delete(c.peer);if(!c.uid||netInny(c))return;
+ const pp="rooms/"+NET.code+"/pl/"+c.uid;if(!NET.store[pp])return;if(!netGra())netSet(pp,null);else{NET.brak.delete(c.uid);netBrak();netOglos("⚠ "+netKto(c.uid)+" – opuszczona gra. Powrót: „Gra online” → ten sam kod.")}}
+function netZnika(c){c.off=1;setTimeout(()=>{if(NET.conns.get(c.peer)!==c||!c.off)return;if(netGra()){NET.conns.delete(c.peer);if(c.uid&&!netInny(c))netNie(c.uid)}else netGone(c)},6000)}
+/* ---- gość ---- */
+const netHi=()=>netWyslij({t:"hi"});
+function netLost(){if(NET.lost||NET.host||!NET.tok)return;NET.lost=true;NET.lostT=Date.now();netBaner("⏳ Przerwane połączenie – łączę ponownie…")}
+function netGuestMsg(m){NET.seen=Date.now();if(NET.lost&&m.t!="end"){NET.lost=false;netBaner("");toast("✓ Połączono ponownie")}
+ if(m.t=="all"){const st=NET.store,nw=m.s||{},me=netUid();NET.n=m.n||0;NET.roz=0;
+  NET.pend.forEach((o,p)=>{const c=nw[p],cs=JSON.stringify(c);if(cs===JSON.stringify(o.v)||(o.v===null&&c===undefined))NET.pend.delete(p);
+   else if(cs===o.b||(c&&c.by&&c.by===me)||/\/(chat|pl)\//.test(p)){if(o.v===null)delete nw[p];else nw[p]=o.v;o.t=Date.now();netWyslij({t:"set",p,v:o.v,k:o.k})}else NET.pend.delete(p)});
+  NET.store=nw;const zm=new Set();Object.keys(st).concat(Object.keys(nw)).forEach(p=>{if(JSON.stringify(st[p])!==JSON.stringify(nw[p]))zm.add(p)});zm.forEach(netEmit);netZapisz()}
+ else if(m.t=="set"){if(m.n){if(NET.n&&m.n>NET.n+1)netHi();NET.n=m.n}const o=NET.pend.get(m.p);if(o){if(o.k===m.k)NET.pend.delete(m.p);else if(m.u&&m.u===netUid())o.b=JSON.stringify(m.v);else NET.pend.delete(m.p)}netApply(m.p,m.v);netZapisz()}
+ else if(m.t=="ok"){const o=NET.pend.get(m.p);if(o&&o.k===m.k)NET.pend.delete(m.p)}
+ else if(m.t=="hb"){if(m.n!==undefined&&m.n!==NET.n){if(++NET.roz>=2){NET.roz=0;netHi()}}else NET.roz=0;if(Date.now()-NET.hbT>5000){NET.hbT=Date.now();netWyslij({t:"hb"})}}
+ else if(m.t=="end"){const k=NET.code,g=netGra();netClose();netBaner(g?"Organizator wyszedł z gry. Gdy wróci, dołącz ponownie kodem "+k+".":"Organizator zamknął pokój.");oerr("Organizator zamknął pokój "+k+".")}
+ else if(m.t=="msg"&&String(m.x||"").indexOf(netKto(netUid())+" – ")<0)toast(String(m.x||"").slice(0,140))}
+/* pełne ponowne dołączenie wszystkimi drogami (gdy zwykłe odnowienie nie pomogło albo padło połączenie bezpośrednie) */
+async function netWroc(){if(NET.re||NET.host||!NET.tok||!NET.code)return;const tok=NET.tok,kod=NET.code;NET.re=1;netLost();
+ for(let i=0;NET.tok===tok;i++){try{await netOpen(kod,false,true);if(NET.tok!==tok)netClose(true);break}catch(e){NET.code=NET.tok===tok?kod:NET.code;await new Promise(r=>setTimeout(r,Math.min(6000,1500+i*700)))}}
+ if(NET.tok===tok)NET.re=0}
+/* ---- wspólne: baner, budzenie po powrocie do gry, zapamiętany pokój ---- */
+function netBaner(t){let b=document.getElementById("netst");if(!t){if(b)b.remove();return}if(!b){b=document.createElement("div");b.id="netst";b.setAttribute("role","status");document.body.appendChild(b)}b.textContent=t}
+function netBudz(){if(!NET.tok)return;const now=Date.now();(NET.mq||[]).forEach(c=>{if(c.wake)c.wake()});try{if(NET.P&&NET.P.disconnected&&!NET.P.destroyed)NET.P.reconnect()}catch(e){}
+ if(NET.host)NET.conns.forEach(c=>{if(!c.off)c.seen=now});else{NET.seen=Math.max(NET.seen,now-9000);netHi()}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)netBudz();else netZapisz(1)});addEventListener("online",netBudz);addEventListener("pagehide",()=>netZapisz(1));
+let NZT=null;
+function netZapisz(juz){if(!NET.tok||!NET.code)return;if(!juz){if(!NZT)NZT=setTimeout(()=>{NZT=null;netZapisz(1)},300);return}
+ const r=NET.store["rooms/"+NET.code];if(!r||r.status!="play")return;const k=NET.host?"wrhost":"wrgosc";
+ try{if(r.ph&&r.ph.t=="win"){localStorage.removeItem(k);return}
+  const me=NET.store["rooms/"+NET.code+"/pl/"+netUid()]||{},kto=r.G&&r.G.p?r.G.p.filter(p=>p.id!==netUid()).map(p=>p.n).join(", "):"";
+  localStorage.setItem(k,JSON.stringify(Object.assign({code:NET.code,t:Date.now(),kto,n:me.n||"",ci:+me.ci||0},NET.host?{s:NET.store,nr:NET.n}:{})))}catch(e){}}
+function netPokoj(){let z=null;["wrhost","wrgosc"].forEach(k=>{try{const x=JSON.parse(localStorage.getItem(k)||"null");if(x&&/^[A-Z]{4}$/.test(x.code)&&Date.now()-x.t<432e5&&(!z||x.t>z.t)){z=x;z.h=k=="wrhost"&&!!x.s}}catch(e){}});return z}
+async function netWrocDoGry(){const z=netPokoj();if(!z)return;await lobby();if(!ONL||!ONL.p2p)return;
+ $("on").value=z.n;OC=z.ci;swatches();
+ if(!z.h){$("ok").value=z.code;enter(0);return}
+ if(ENTB)return;ENTB=1;oerr("Otwieram pokój "+z.code+"…");
+ try{netClose();Object.assign(NET,{store:z.s,n:+z.nr||1,tok:{}});await netOpen(z.code,true,true);if(!ONL)return;ONL.code=z.code;ONL.host=true;ONL.ref=ONL.db.doc("rooms/"+z.code);oerr("");podlacz()}catch(e){netClose();oerr(netErr(e))}finally{ENTB=0}}
+async function netOpen(code,create,keep){netClose(keep);const cfg=netCfg();NET.code=code;if(!NET.tok)NET.tok={};const TK=NET.tok;const T=mqT(code);let lib=true;try{await loadPeer()}catch(e){lib=false}if(NET.tok!==TK)throw{type:"przerwane"};
  if(create)return new Promise((res,rej)=>{NET.host=true;let done=0,nf=0;const N=mqList().length+(lib?1:0);
   const to=setTimeout(()=>{if(!done){done=1;rej({type:"timeout"})}},20000);
-  const ok=()=>{if(!done){done=1;clearTimeout(to);res()}};
-  const bad=e=>{if(done)return;if(e&&e.type=="unavailable-id"){done=1;clearTimeout(to);rej(e);return}if(++nf>=N){done=1;clearTimeout(to);rej(e||{type:"network"})}};
+  const ok=()=>{if(!done){done=1;clearTimeout(to);try{if(window.WQApp)WQApp.online(true,code)}catch(e){}res()}};
+  const bad=e=>{if(done)return;if(e&&e.type=="unavailable-id"&&!keep){done=1;clearTimeout(to);rej(e);return}if(++nf>=N){done=1;clearTimeout(to);rej(e||{type:"network"})}};
   NET.mq=mqList().map((u,bi)=>{const cl=mqClient(u);cl.sub(T+"h");
    cl.onmsg=(t,txt)=>{let e;try{e=JSON.parse(txt)}catch(x){return}if(!e||typeof e.f!="string"||!e.m||NET.mq.indexOf(cl)<0)return;const gid=e.f,id="m"+bi+":"+gid;let c=NET.conns.get(id);
-    if(e.m.t=="hi"){if(!c){c={peer:id,open:true,mq:cl,send:m=>cl.pub(T+"c/"+gid,m),close(){this.open=false}};NET.conns.set(id,c)}c.open=true;c.seen=Date.now();c.send({t:"all",s:NET.store});return}
-    if(!c)return;c.seen=Date.now();if(e.m.t=="bye"){c.open=false;netGone(c);return}netHostMsg(c,e.m)};
-   cl.onstate=v=>{if(v)NET.conns.forEach(c=>{if(c.mq===cl&&c.open)c.send({t:"all",s:NET.store})})};
+    if(!c){if(e.m.t=="bye")return;c={peer:id,open:true,mq:cl,uid:"",send:m=>{if(cl.ok)cl.pub(T+"c/"+gid,m)},close(){this.open=false}};NET.conns.set(id,c);if(e.m.t!="hi")netAll(c)}
+    c.open=true;netHostMsg(c,e.m)};
+   cl.onstate=v=>{if(v)NET.conns.forEach(c=>{if(c.mq===cl&&c.open)netAll(c)})};
    cl.ready(12000).then(ok,()=>bad({type:"network"}));return cl});
   if(lib){try{const P=new Peer("trv6k-"+code,cfg);NET.P=P;let op=0;
    P.on("open",()=>{op=1;ok()});P.on("error",e=>{if(!op)bad(e)});
    P.on("disconnected",()=>{setTimeout(()=>{try{if(NET.P===P&&!P.destroyed)P.reconnect()}catch(e){}},1500)});
-   P.on("connection",c=>{c.on("open",()=>{NET.conns.set(c.peer,c);c.send({t:"all",s:NET.store})});c.seen=Date.now();c.on("data",m=>{c.seen=Date.now();netHostMsg(c,m)});c.on("close",()=>netGone(c));c.on("error",()=>netGone(c))})}catch(e){bad(e)}}});
+   P.on("connection",c=>{c.on("open",()=>{NET.conns.set(c.peer,c);netAll(c)});c.seen=Date.now();c.on("data",m=>netHostMsg(c,m));c.on("close",()=>netZnika(c));c.on("error",()=>netZnika(c))})}catch(e){bad(e)}}});
  return new Promise((res,rej)=>{let done=0;const ch=[],errs=[],gid=Math.random().toString(36).slice(2,10);
   const fin=e=>{if(done)return;done=1;clearTimeout(to);ch.forEach(c=>clearInterval(c.hi));if(e){ch.forEach(c=>c.kill());rej(e)}else res()};
   const to=setTimeout(()=>fin(errs.find(x=>x&&x.type=="peer-unavailable")||{type:"timeout"}),20000);
   const fail=(c,e)=>{if(c.failed||done)return;c.failed=1;errs.push(e);if(ch.every(o=>o.failed))fin(errs.find(x=>x&&x.type=="peer-unavailable")||errs.find(x=>x&&x.type!="network")||errs[0]||{type:"network"})};
   const onM=(c,m)=>{if(!m||c.dead)return;NET.seen=Date.now();
-   if(!done){if(m.t!="all")return;ch.forEach(o=>{if(o!==c)o.kill()});NET.conn=c.conn;NET.via=c.name;NET.mq=c.cl?[c.cl]:[];if(c.name!="rtc"&&NET.P){try{NET.P.destroy()}catch(e){}NET.P=null}}
+   if(!done){if(m.t!="all")return;ch.forEach(o=>{if(o!==c)o.kill()});NET.conn=c.conn;NET.via=c.name;NET.mq=c.cl?[c.cl]:[];try{if(window.WQApp)WQApp.online(true,code)}catch(e){}if(c.name!="rtc"&&NET.P){try{NET.P.destroy()}catch(e){}NET.P=null}}
    if(NET.conn!==c.conn)return;netGuestMsg(m);if(m.t=="all")fin()};
   mqList().forEach((u,bi)=>{const cl=mqClient(u),c={name:"mq"+bi,cl};ch.push(c);NET.mq.push(cl);
-   const hi=()=>cl.pub(T+"h",{f:gid,m:{t:"hi"}});
-   c.conn={peer:"host",open:true,send:m=>cl.pub(T+"h",{f:gid,m}),bye:()=>cl.pub(T+"h",{f:gid,m:{t:"bye"}}),close(){}};
+   const hi=()=>cl.pub(T+"h",{f:gid,m:{t:"hi",u:netUid()}});
+   c.conn={peer:"host",open:true,send:m=>{if(cl.ok)cl.pub(T+"h",{f:gid,m})},bye:()=>cl.pub(T+"h",{f:gid,m:{t:"bye",u:netUid()}}),close(){}};
    c.kill=()=>{if(c.dead)return;c.dead=1;clearInterval(c.hi);try{if(cl.ok)c.conn.bye()}catch(e){}setTimeout(()=>cl.end(),300)};
    cl.sub(T+"c/"+gid);cl.onmsg=(t,txt)=>{let m;try{m=JSON.parse(txt)}catch(x){return}onM(c,m)};
    cl.onstate=v=>{if(v&&!c.dead)hi()};
-   cl.ready(12000).then(()=>{let n=0;c.hi=setInterval(()=>{if(done||c.dead){clearInterval(c.hi);return}if(++n>=5){clearInterval(c.hi);fail(c,{type:"peer-unavailable"});return}hi()},2000)},()=>fail(c,{type:"network"}))});
+   cl.ready(12000).then(()=>{let n=0;c.hi=setInterval(()=>{if(done||c.dead){clearInterval(c.hi);return}if(++n>=8){clearInterval(c.hi);fail(c,{type:"peer-unavailable"});return}hi()},2000)},()=>fail(c,{type:"network"}))});
   if(lib){const c={name:"rtc",kill(){}};ch.push(c);let P=null;try{P=new Peer(cfg)}catch(e){fail(c,e)}
    if(P){NET.P=P;c.kill=()=>{if(c.dead)return;c.dead=1;try{P.destroy()}catch(e){}if(NET.P===P)NET.P=null};
-    P.on("error",e=>{if(c.dead)return;if(!done)fail(c,e);else if(NET.conn===c.conn&&e&&e.type=="peer-unavailable")netLost()});
+    P.on("error",e=>{if(c.dead)return;if(!done)fail(c,e);else if(NET.conn===c.conn&&e&&e.type=="peer-unavailable")netWroc()});
     P.on("open",()=>{if(c.dead)return;const k=P.connect("trv6k-"+code,{reliable:true});c.conn=k;
      k.on("data",m=>onM(c,m));
-     k.on("close",()=>{if(c.dead)return;if(done){if(NET.conn===k)netLost()}else fail(c,{type:"peer-unavailable"})});k.on("error",()=>{if(!done)fail(c,{type:"peer-unavailable"})})})}}})}
-setInterval(()=>{if(!NET.P&&!(NET.mq&&NET.mq.length))return;const now=Date.now();
- if(NET.host){NET.conns.forEach(c=>{if(c.seen&&now-c.seen>15000){try{c.close()}catch(e){}netGone(c)}});netBroadcast({t:"hb"})}
- else if(NET.conn&&NET.conn.open&&!NET.lost){try{NET.conn.send({t:"hb"})}catch(e){}if(NET.seen&&now-NET.seen>15000)netLost()}},4000);
-function netErr(e){const t=String(e&&(e.type||e.message)||e);return t=="peer-unavailable"?"Nie ma takiego pokoju – sprawdź kod (organizator musi mieć grę otwartą).":t=="unavailable-id"?"Ten kod jest zajęty – kliknij „Utwórz pokój” jeszcze raz.":t=="lib"?"Nie udało się wczytać modułu sieciowego – sprawdź połączenie z internetem.":t=="timeout"?"Nie udało się połączyć w 20 s – sprawdź internet i kod pokoju.":t=="network"||t=="server-error"||t=="socket-error"?"Brak połączenia z serwerami gry – sprawdź internet (albo zaporę/antywirusa).":(/limit/i.test(String(e&&e.message))?"Serwer pośredniczący jest przeciążony – spróbuj za kilka minut.":"Nie udało się połączyć ("+t+").")}
+     k.on("close",()=>{if(c.dead)return;if(done){if(NET.conn===k)netWroc()}else fail(c,{type:"peer-unavailable"})});k.on("error",()=>{if(!done)fail(c,{type:"peer-unavailable"})})})}}})}
+setInterval(()=>{if(!NET.tok)return;const now=Date.now();if(NET.tick&&now-NET.tick>12000)netBudz();NET.tick=now;
+ if(NET.host){const gra=netGra();NET.conns.forEach(c=>{const w=now-(c.seen||now);if(w>20000&&!c.off){c.off=1;if(c.uid&&!netInny(c))netNie(c.uid)}if(w>60000&&(!gra||!c.uid||netInny(c))){try{c.close()}catch(e){}netGone(c)}});NET.hbT=now;netBroadcast({t:"hb",n:NET.n})}
+ else if(NET.conn){if(NET.seen&&now-NET.seen>15000)netLost();
+  if(NET.lost){netHi();if(now-NET.lostT>20000)netWroc()}
+  else{NET.hbT=now;netWyslij({t:"hb"});NET.pend.forEach((o,p)=>{if(now-o.t>5000){o.t=now;netWyslij({t:"set",p,v:o.v,k:o.k})}})}}},4000);
+function netErr(e){const t=String(e&&(e.type||e.message)||e);return t=="peer-unavailable"?"Nie znajduję takiego pokoju. Sprawdź kod i poproś organizatora, żeby miał grę otwartą na ekranie.":t=="unavailable-id"?"Ten kod jest zajęty – kliknij „Utwórz pokój” jeszcze raz.":t=="lib"?"Nie udało się wczytać modułu sieciowego – sprawdź połączenie z internetem.":t=="timeout"?"Nie udało się połączyć w 20 s – sprawdź internet i kod pokoju.":t=="network"||t=="server-error"||t=="socket-error"?"Brak połączenia z serwerami gry – sprawdź internet (albo zaporę/antywirusa).":(/limit/i.test(String(e&&e.message))?"Serwer pośredniczący jest przeciążony – spróbuj za kilka minut.":"Nie udało się połączyć ("+t+").")}
 </script>
 <script>
 (function(){
@@ -3269,13 +3335,13 @@ m.innerHTML=`<div class="hc"><h3>Jak grać</h3><ul>
 <li>Na <b>polu głównym</b> (duże pole z ikoną) poprawna odpowiedź daje <b>trójkącik</b> tej kategorii. Możesz też skorzystać z teleportu na pole główne naprzeciwko.</li>
 <li>Pola z błyskawicą ⚡ przenoszą od razu na pole główne.</li>
 <li>Gdy zbierzesz <b>wszystkie 6 trójkącików</b>, wejdź na środek planszy. Kategorię pytania finałowego wybiera przeciwnik (w grze solo jest losowana). Dobra odpowiedź = wygrana!</li>
-<li>Pytania w kategorii nie powtarzają się, dopóki nie padną wszystkie (po 1000 w każdej kategorii).</li></ul>
-<h4>Skróty klawiszowe</h4><ul>
+<li>Pytania w kategorii nie powtarzają się, dopóki nie padną wszystkie (po 2200 w każdej kategorii).</li></ul>
+<h4 class="klw">Skróty klawiszowe</h4><ul class="klw">
 <li><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> lub <kbd>1</kbd>–<kbd>4</kbd> – wybór odpowiedzi</li>
 <li><kbd>Spacja</kbd> / <kbd>Enter</kbd> – rzut kostką, „Dalej”, „Zaczynamy”</li>
 <li><kbd>?</kbd> – ta pomoc, <kbd>Esc</kbd> – zamknij okno</li></ul>
 <div class="hx" style="justify-content:space-between;align-items:center"><span style="font-size:12px;opacity:.6">Wersja ${GAME_VER}</span><button class="b" id="hlx">Grajmy!</button></div></div>`;
-document.body.appendChild(m);document.getElementById("hlx").onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};document.getElementById("hlx").focus()}
+document.body.appendChild(m);document.getElementById("hlx").onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};document.getElementById("hlx").focus({preventScroll:true})}
 H.onclick=help;
 addEventListener("keydown",e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -3657,7 +3723,7 @@ window.DZW=(function(){
  };
  const KROK={drewno:"drewno",skora:"drewno",marmur:"kamien",lupek:"kamien",lod:"kamien",metal:"metal",snieg:"snieg",piasek:"snieg",sukno:"miekko",len:"miekko"};
  const MAT={wood:"skora",felt:"skora",night:"metal",kosmos:"metal",kosmos2:"metal",plaza:"piasek",biblioteka:"sukno",sylwester:"skora",wiosna:"len",lato:"len",jesien:"drewno",zima:"snieg",swieta:"sukno",wielkanoc:"len",nocne:"sukno",las:"drewno",zorza:"lod",burza:"lupek",pustynia:"piasek",mars:"lupek",stacja:"metal",czarnadziura:"lupek",walentynki:"len",synthwave:"metal",cyberpunk:"metal",kupala:"drewno",karnawal:"sukno",teleturniej:"metal",steampunk:"metal",szachy:"marmur",jarmark:"sukno",mikolajki:"sukno",gory:"snieg",marzanna:"len",zaduszki:"lupek",szaruga:"lupek",shire:"len",rivendell:"marmur",bree:"drewno",lorien:"sukno",moria:"lupek",mordor:"lupek",rohan:"len",gondor:"marmur",ithilien:"len",przystanie:"lupek",isengard:"lupek",helmowy:"lupek",puszcza:"drewno",emynmuil:"lupek",bagna:"lupek",grabow:"lupek",halloween:"drewno",niepodleglosc:"marmur"};
- const PLIK=location.protocol=="file:",BAZA=PLIK?"https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/audio/":"audio/",los=(a,b)=>a+Math.random()*(b-a),dB=x=>Math.pow(10,x/20);
+ const PLIK=window.APKA,BAZA=PLIK?"https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/audio/":"audio/",los=(a,b)=>a+Math.random()*(b-a),dB=x=>Math.pow(10,x/20);
  let ov=50;try{const v=localStorage.getItem("wrotov");if(v!==null&&!isNaN(+v))ov=Math.max(0,Math.min(100,+v))}catch(e){}
  /* ---- pliki: w aplikacji z GitHuba i potem z pamięci na dysku (działa bez internetu) ---- */
  let db=null;const baza=()=>db||(db=new Promise(ok=>{try{const r=indexedDB.open("wqdzwiek",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch(e){ok(null)}}));
@@ -3764,7 +3830,7 @@ html.gfx .pv[class*="pv-"]:not(.pv-auto){background:url(data:image/webp;base64,U
  /* ---- pliki ---- */
  const mam={};let PK=null,seq=0,teraz="";
  function paczka(){return PK||(PK=new Promise((ok,no)=>{const s=document.createElement("script");s.src="grafika.js";s.onload=()=>window.WQG?ok(window.WQG):no("pusta paczka");s.onerror=()=>no("brak grafika.js");document.head.appendChild(s)}))}
- function adres(n){if(mam[n])return Promise.resolve(mam[n]);if(location.protocol!="file:")return Promise.resolve(mam[n]="grafika/"+n+".webp");
+ function adres(n){if(mam[n])return Promise.resolve(mam[n]);if(!window.APKA)return Promise.resolve(mam[n]="grafika/"+n+".webp");
   return paczka().then(g=>{if(mam[n])return mam[n];if(!g[n])throw n;const b=atob(g[n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);delete g[n];return mam[n]=URL.createObjectURL(new Blob([u],{type:"image/webp"}))})}
  const obrazek=n=>adres(n).then(u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(n);i.src=u})),obraz=n=>obrazek(n).then(i=>i.src);
  function bez(){seq++;teraz="";wiatrStop();document.body.classList.remove("tlo");el.querySelectorAll("i").forEach(i=>i.classList.remove("on"));fxStop()}
@@ -3853,4 +3919,57 @@ void main(){vec2 px=vec2(1./1600.,1./900.);vec3 m=texture2D(M,v).rgb;
 })();
 </script>
 <!-- GRAFIKA 3D: koniec -->
+<!-- TELEFON: początek -->
+<style>
+#netst{position:fixed;left:16px;right:16px;margin:0 auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:120;width:fit-content;max-width:560px;box-sizing:border-box;padding:10px 18px;border-radius:14px;background:rgba(40,22,6,.95);color:#ffe9c2;border:1px solid rgba(255,200,110,.55);font:600 15px/1.35 Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+html.apk #fs,html.apk .sbar [data-t=fs]{display:none!important}
+html.apk{-webkit-tap-highlight-color:transparent}html.apk body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}html.apk :is(input,textarea,.m){-webkit-user-select:text;user-select:text}
+@media(hover:none) and (pointer:coarse){.klw{display:none}}
+@media(max-width:700px){
+ .top{flex-wrap:nowrap!important;gap:6px!important}.top .logo{flex-wrap:nowrap!important;min-width:0;gap:6px!important}body.ingame .top .logo{font-size:16px!important;line-height:1.05;white-space:normal}
+ #act .b.big{min-height:52px}body.ingame #netst{right:78px}
+ #toast{left:16px!important;right:16px;margin:0 auto;width:fit-content;max-width:430px;box-sizing:border-box;transform:translateY(20px)!important;border-radius:22px!important;text-align:center}#toast.on{transform:none!important}body.ingame #toast{bottom:74px}
+ body:has(#qov) #toast{bottom:auto;top:calc(70px + env(safe-area-inset-top,0px))}body:has(#qov) #chb{bottom:auto;top:calc(66px + env(safe-area-inset-top,0px))}body:has(#qov) #chp:not(.inl){bottom:auto;top:calc(120px + env(safe-area-inset-top,0px))}
+ .gfxw button{font-size:12.5px!important;padding-left:4px!important;padding-right:4px!important}
+ /* w pokoju na telefonie: bez pól, które nic już nie zmieniają, a kod i wysyłanie w jednym wierszu */
+ #startrow.card #setup:has(#olc.has)>.pl:has(#on),#startrow.card #setup:has(#olc.has)>.pl:has(#oc){display:none}
+}
+/* niski ekran: najpierw plansza i kostka, dopiero pod nimi gracze */
+@media(max-width:700px) and (max-height:720px){body.ingame .game>div:nth-child(2){display:flex!important;flex-direction:column}body.ingame #act{order:-1}}
+@media(max-width:350px){body.ingame .top .logo{font-size:13px!important}.tools>.ib{width:34px!important;min-width:34px!important}}
+</style>
+<script>
+/* ===== Gra na telefonie: dotyk, przycisk Wstecz, ekran i powiadomienia (most WQApp z app-android/) ===== */
+(function(){
+ const A=window.WQApp,q=x=>document.getElementById(x);
+ /* palec rzadko trafia idealnie w małe pole: liczy się najbliższe podświetlone */
+ q("stage").addEventListener("click",e=>{if(!G||!G.R||!G.R.size||(e.pointerType&&e.pointerType!="touch")||(e.target.closest&&e.target.closest(".hl")))return;if(ONL&&G.cur!=ONL.me)return;
+  let b=null,d=34;document.querySelectorAll("#bd .hl").forEach(h=>{const r=h.getBoundingClientRect(),x=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(x<d){d=x;b=h}});
+  if(b){e.stopPropagation();move(+b.dataset.i)}},true);
+ if(!A)return;
+ const w=(n,...a)=>{try{return A[n](...a)}catch(e){}};
+ w("online",false,"");
+ /* ekran nie gaśnie w trakcie gry i w poczekalni */
+ let ek=null;setInterval(()=>{const v=document.body.classList.contains("ingame")||document.body.classList.contains("mex")||!!(ONL&&ONL.code);if(v!==ek){ek=v;w("ekran",v)}},1000);
+ /* powiadomienia, gdy gra jest w tle */
+ let byl="",czat=0;setInterval(()=>{if(!ONL||!ONL.code){byl="";return}const st=ONL.st||{},moja=st.status=="play"&&G&&G.cur===ONL.me,pl=(ONL.pl||[]).length,k=(st.status||"")+"|"+(moja?1:0)+"|"+pl;
+  if(byl&&k!==byl&&document.hidden){const b=byl.split("|");if(moja&&b[1]=="0")w("powiadom","Twoja kolej!","Rzuć kostką – pokój "+ONL.code);else if(st.status=="play"&&b[0]!="play")w("powiadom","Gra się zaczęła","Wróć do gry – pokój "+ONL.code);else if(st.status!="play"&&pl>+b[2])w("powiadom",String(ONL.pl[pl-1].n)+" – dołączono do pokoju","Pokój "+ONL.code)}byl=k},700);
+ const _t=window.toast;if(typeof _t=="function")window.toast=function(x){if(document.hidden&&/^💬/.test(String(x)))w("powiadom","Wiadomość na czacie",String(x).replace(/^💬\s*/,""));return _t.apply(this,arguments)};
+ /* Wstecz: najpierw zamyka okna, potem cofa, a z gry wychodzi dopiero za drugim razem. Zwraca 1, gdy gra obsłużyła przycisk. */
+ let ost=0;const dwa=t=>{if(Date.now()-ost<2600){ost=0;return true}ost=Date.now();toast(t);return false};
+ const STALE=["tlo","tfx","scn","amb","introbg","amb2","chb","chp","toast","netst","qov","mex"];
+ const okna=()=>[...document.body.children].filter(x=>{if(STALE.includes(x.id)||x.tagName=="SCRIPT"||x.tagName=="STYLE")return false;if(x.id=="setp"||x.id=="gmenu")return true;const c=getComputedStyle(x);return c.position=="fixed"&&c.display!="none"&&c.visibility!="hidden"&&c.pointerEvents!="none"&&x.offsetWidth>200&&x.offsetHeight>200});
+ window.wqWstecz=function(){const ch=q("chp");if(ch&&ch.classList.contains("on")&&!ch.classList.contains("inl")){ch.classList.remove("on");return 1}
+  const o=okna();if(o.length){document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));o.forEach(x=>{if(x.isConnected&&okna().length>=o.length)x.remove()});return 1}
+  if(document.body.classList.contains("mex")){if(dwa("Naciśnij Wstecz jeszcze raz, aby zakończyć wyprawę"))try{meClose()}catch(e){}return 1}
+  if(document.body.classList.contains("ingame")){if(dwa(ONL?"Naciśnij Wstecz jeszcze raz, aby wyjść z gry online":"Naciśnij Wstecz jeszcze raz, aby wrócić do menu (gra się zapisze)")){if(ONL){try{netClose()}catch(e){}}else{try{save();sessionStorage.setItem("wrmenu","1")}catch(e){}}location.reload()}return 1}
+  const tb=[...document.querySelectorAll(".tbls .tback")].find(x=>x.offsetParent);if(tb){tb.click();return 1}
+  const b=document.querySelector("#setup>.bkh");if(b){if(ONL&&ONL.code&&!dwa("Naciśnij Wstecz jeszcze raz, aby opuścić pokój"))return 1;b.click();return 1}
+  return 0};
+ /* nowa wersja pobrana w tle: od razu w menu, a w trakcie gry dopiero po wyjściu */
+ let nw=0;window.wqNowaWersja=function(v){if(nw)return;nw=1;const wolne=()=>!document.body.classList.contains("ingame")&&!document.body.classList.contains("mex")&&!(ONL&&ONL.code)&&!document.querySelector("#setup>.bkh");
+  const t=setInterval(()=>{if(wolne()){clearInterval(t);w("uruchomNowa")}},1500)};
+})();
+</script>
+<!-- TELEFON: koniec -->
 </body></html>

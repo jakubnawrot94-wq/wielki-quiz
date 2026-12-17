@@ -1,6 +1,6 @@
 {
-  "version": "3.19.2",
-  "note": "Wyśrodkowany wiersz z zapisaną grą na ekranie startowym",
+  "version": "3.20.0",
+  "note": "Gra na telefonie, odporne połączenie online i powrót do przerwanej partii",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "b8460a3e10d98d30da0458d08a2e02b6f2bd3c1342afc4748f3bd58b2eba9828",
+    "index.html": "01b121b36c8f3fc06580b3f37f33dd48ca84fa70deb5151aefb85ae2d9c56065",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"

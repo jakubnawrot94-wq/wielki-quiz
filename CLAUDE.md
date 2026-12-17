@@ -83,3 +83,15 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Pola na szprychach mają ten sam rozmiar co na obręczy (32×34; środki w odległości `53.2+35.6*k` od środka planszy), dlatego koło w środku jest nieco mniejsze (pierścień r=32). Rozmiar pola jest w dwóch miejscach: `board()` i efekt śladu pionka.
 - Na dużym ekranie gra nie przewija strony po rzucie (`scrollIntoView` tylko poniżej 900 px), bo przy płaskiej planszy ucinało to górny pasek.
 - Ekran startowy: wiersz „Masz zapisaną grę” + przyciski to jedna wyśrodkowana grupa `.wzn` (`wznRow()`, 3.19.2); pokazuje się też po powrocie z „Gry online” (wcześniej znikał).
+
+## Aplikacja na telefon i odporne połączenie (3.20.0, 17.12.2026)
+- `app-android/` – aplikacja na Androida (pakiet `pl.wielkiquiz.gra`, Android 7+, WebView). Budowanie: `app-android/build.sh <katalog>` z paczek Ubuntu (lista w skrypcie; hosty Google są tu zablokowane).
+  Kompilujemy względem API 23, więc nowsze funkcje tylko pośrednio (refleksja, `stub/`), a Java bez lambd (dx). `targetSdk 33` celowo: od 34 usługa w tle wymaga typu, od 35 obowiązkowy jest tryb bez ramek.
+- **Klucz podpisu** `/home/claude/klucz-android/` (p12 + hasło) NIE jest w repozytorium; Jakub dostał kopię. Nowy APK podpisany innym kluczem nie zainstaluje się na starym (trzeba odinstalować, przepadają statystyki).
+  Nowy APK jest potrzebny tylko przy zmianach w `app-android/` (podbij `versionCode` i `versionName`). Zmiany gry aplikacja pobiera sama z `game/version.json`: tylko zmienione pliki, z kontrolą sum, także po powrocie z tła (co 30 min).
+- Gra rozpoznaje aplikację po `window.APKA` (`file:` albo most `window.WQApp`). Most: `online`, `ekran`, `powiadom`, `udostepnij`, `czytaj`/`cicho`/`glos`, `uruchomNowa`; z Androida do gry: `wqWstecz()`, `wqNowaWersja(v)`. Kod w bloku „TELEFON” przed `</body>`.
+- Telefon (≤700 px): pochylenie planszy domyślnie 20°, plansza na całą szerokość, dotyk trafia w najbliższe podświetlone pole (do 34 px), na niskich ekranach kostka jest tuż pod planszą. Aplikacja na telefonie działa tylko w pionie (na tablecie dowolnie).
+- Sieć: organizator numeruje zmiany (`n`) i odsyła je wszystkim; gość trzyma niepotwierdzone zmiany w `NET.pend` i ponawia je, więc ruch z chwili przerwy nie ginie. `netBudz()` po powrocie na ekran, `netWroc()` pełne ponowne dołączenie, baner `#netst`.
+  Trwająca partia jest zapamiętana 12 h (`wrhost` u organizatora z całym stanem, `wrgosc` u gościa) – przycisk „Wróć do gry online” w menu. Komunikat `end` = organizator wyszedł.
+- Testy (poza repo, `/home/claude/shots`): `tl.py` (telefon z udawanym mostem, komputer), `on2.py gosc|org|zabity|wyjscie`, `on3.py rtc|mix`, `kon.py`, `tel.py`, `tel2.py`, `klaw.py`, `rozm.py`; przed nimi uruchom `net/broker.py`, `net/proxy.py` i `peerjs` na porcie 9000.
+
