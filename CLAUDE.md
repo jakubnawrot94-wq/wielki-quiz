@@ -169,3 +169,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `sezon()` zwraca `lata` (wynik, procent dobrych, najdłuższa seria wygranych w roku, wygrane zamknięte miesiące, wyniki 12 miesięcy), kartę rysuje `rokHTML()`. Remis rozstrzyga procent dobrych odpowiedzi, jak w miesiącu. Po Nowym Roku, dopóki nikt nie zagrał, widać podsumowanie minionego roku; od drugiego roku są przyciski lat.
   Po zakończonym roku mistrz trafia do „Historii mistrzów”, a w pucharach pojawia się 👑. Nic nie jest zapisywane osobno.
 - `wrduel` trzyma do 4000 pojedynków (było 1500), żeby rok nie został ucięty. Test: `synchro/test/rok.py` (zegar strony ustawiany, wynik porównany z liczeniem w Pythonie).
+
+## Pytania, które same zdradzały odpowiedź (3.25.1, 17.12.2026)
+- Wprost życzenie Jakuba: treść pytania nie może podpowiadać odpowiedzi (jak „Przydomek Laskonogi nosił książę” → Władysław Laskonogi, „Stolicą Panamy jest” → Panama). Wymieniono 316 pytań, każde w swoim miejscu, więc nadal jest 13 200.
+- Po dodaniu pytań puść `node scripts/zdradza.mjs` (ma wypisać „do poprawy 0”). Uważaj też na gramatykę: odpowiedź nie może być jedyną pasującą liczbą lub rodzajem. Nowe pytanie nie może powtarzać istniejącego innymi słowami.
