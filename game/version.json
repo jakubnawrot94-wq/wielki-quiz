@@ -1,6 +1,6 @@
 {
-  "version": "3.24.1",
-  "note": "gra w pojedynkę: „Zagraj jeszcze raz” zamiast „Rewanż”",
+  "version": "3.24.2",
+  "note": "podpis na ekranie startowym: Quiz dla 1–6 graczy",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "a575042ca36d684aa6d8db5872b14b67b0bbf0ea6501c7a99729d3f206442479",
+    "index.html": "db0e918fec1bb4aebbea7430752f9d7173b833657ab79023c86cf2a0aa9afa9f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"

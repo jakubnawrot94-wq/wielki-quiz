@@ -160,3 +160,6 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## „Zagraj jeszcze raz” w grze jednoosobowej (3.24.1, 17.12.2026)
 - Wprost życzenie Jakuba: gdy gra jedna osoba, po wygranej przycisk nazywa się „Zagraj jeszcze raz” (`rmNap()` przy `rematch()`; okno po partii, panel tury i dymek nowej partii). „Rewanż” jest tylko przy 2+ graczach i online. Test: `synchro/test/jeszcze.py`.
+
+## Podpis na ekranie startowym (3.24.2, 17.12.2026)
+- Wprost życzenie Jakuba: pod „Trivial Pursuit” ma być „Quiz dla 1–6 graczy”, bez słowa „Wielki”.
