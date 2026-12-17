@@ -3,7 +3,7 @@
 **Muzyka ElevenLabs (14 motywów):** halloween, shire, burza, rivendell, lorien, rohan, gondor, mordor, moria, helmowy, pustynia, kupala, plaza, karnawal.
 Oryginały: przepływ „Wielki Quiz – dźwięki i muzyka motywów” na koncie ElevenLabs Jakuba. Zasady użycia zależą od jego planu – przed publikacją komercyjną sprawdzić regulamin.
 
-**Muzyka własna (42 motywy):** utwory napisane w `utwory1.py`, `utwory2.py` i `utwory3.py`, zagrane silnikiem `silnik.py` (fluidsynth + SoundFont „MS Basic” z MuseScore, licencja MIT, oraz własne syntezatory).
+**Muzyka własna (43 motywy):** utwory napisane w `utwory1.py`, `utwory2.py`, `utwory3.py` i `utwory4.py`, zagrane silnikiem `silnik.py` (fluidsynth + SoundFont „MS Basic” z MuseScore, licencja MIT, oraz własne syntezatory).
 Melodie z domeny publicznej: Bach – Preludium C-dur BWV 846 (biblioteka), Satie – Gymnopédie (szaruga), Auld Lang Syne (sylwester), Cicha noc (swieta), Deck the Halls (jarmark), Jingle Bells (mikolajki), polonez „Pożegnanie Ojczyzny” przypisywany M. K. Ogińskiemu (niepodleglosc).
 
 **Otoczenie:** większość z ElevenLabs (efekty dźwiękowe); nagrania: Blanket (kominek, świerszcze – domena publiczna, ptaki – CC0), Leminno (wiatr, woda, las – CC0), Kenney (kartki, karty, żetony, sci-fi – CC0).

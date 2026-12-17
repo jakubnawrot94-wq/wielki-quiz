@@ -8,7 +8,7 @@ R=pathlib.Path(__file__).resolve().parent;G=R.parent/'game';A=G/'audio';SR=48000
 PETLE='ogien zegar kasyno neon statek stacja plaza arcade fajerwerki ptaki bryza laka liscie zima swierszcze puszcza lorien deszcz_morze skaly mars cyber deszcz_miasto strumien karnawal studio maszyny jarmark las_dzien wodospad karczma jaskinia lawa choragwie port kuznia bagno'.split()
 JED='grzmot mewa sowa wilk kruk kon dzwon sanie szept wies strona1 strona2 karty zetony komputer przelot skrzyp'.split()
 GRA='kostka krok_drewno krok_kamien krok_miekko krok_snieg krok_metal dobrze zle trojkat teleport wygrana tyk'.split()
-K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc".split()
+K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy".split()
 def mp3(x,br,sr=44100,mono=False):
     with tempfile.TemporaryDirectory() as d:
         sf.write(d+'/a.wav',x,SR,subtype='PCM_16');subprocess.run(['ffmpeg','-y','-loglevel','error','-i',d+'/a.wav','-ar',str(sr)]+(['-ac','1'] if mono else [])+['-c:a','libmp3lame','-abr','1','-b:a',f'{br}k','-compression_level','0','-map_metadata','-1',d+'/a.mp3'],check=True);return open(d+'/a.mp3','rb').read()
@@ -34,7 +34,7 @@ def main():
     f=G/'index.html';s=f.read_text(encoding='utf8');a,b='<!-- DŹWIĘK: początek','<!-- DŹWIĘK: koniec -->\n'
     if a in s:i=s.index(a);s=s[:i]+s[s.index(b)+len(b):]
     j=s.index('<!-- GRAFIKA 3D: początek');s=s[:j]+m+s[j:]
-    x='function start(){if(!armed||document.hidden||level()<=0){stop();return}';y='function start(){if(window.DZW){const r=DZW.start(armed);if(r){if(bus)stop();return}}if(!armed||document.hidden||level()<=0){stop();return}'
+    x='function start(){if(!armed||document.hidden||level()<=0){stop();return}';y='function start(){if(window.DZW){const r=DZW.start(armed);if(r){if(bus)stop();return}}if(!armed||window.wqUkryta()||level()<=0){stop();return}'
     if x in s:s=s.replace(x,y)
     assert y in s;f.write_text(s,encoding='utf8');w=sum(p.stat().st_size for p in A.glob('*.mp3'));print(len(list(A.glob('*.mp3'))),'plików,',round(w/1e6,1),'MB, index',round(f.stat().st_size/1e6,2),'MB')
 if __name__=='__main__':main()

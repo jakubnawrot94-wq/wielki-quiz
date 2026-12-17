@@ -1,6 +1,6 @@
 {
-  "version": "3.25.1",
-  "note": "316 pytań, które same zdradzały odpowiedź, wymienione na nowe",
+  "version": "3.26.0",
+  "note": "nowy motyw Fantasy: zamek, smok i skarb",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "25132d1b1a51245a87b21d056c6b8de8e3fa083cf8f31400db0c1ec163186371",
+    "index.html": "912681ea49e616dabb0b5f37e1b4cc99810a6e549008e1492f35524a0842ef0b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
-    "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"
+    "grafika.js": "ee495d92383b061ffed07a69a9bcf995ec0308b461d22f0e69ed2194b3711211"
   }
 }

@@ -5,10 +5,10 @@ Wyjście: game/grafika.js (paczka dla aplikacji), artefakt/grafika/*.webp (pliki
 Użycie: python3 grafika/wstaw.py <rendery> <dodatki> [jakość]"""
 import sys,base64,io,json,pathlib,re
 from PIL import Image
-R=pathlib.Path(__file__).resolve().parent;G=R.parent/"game";REN,DOD=map(pathlib.Path,sys.argv[1:3]);QL=int(sys.argv[3]) if len(sys.argv)>3 else 74
-K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc".split()
+R=pathlib.Path(__file__).resolve().parent;G=R.parent/"game";REN,DOD=map(pathlib.Path,sys.argv[1:3]);QL=int(sys.argv[3]) if len(sys.argv)>3 else 77
+K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy".split()
 out=R/"artefakt"/"grafika";out.mkdir(parents=True,exist_ok=True);[p.unlink() for p in out.glob("*.webp")]
-b64=lambda b:base64.b64encode(b).decode();pack={};mini=Image.new("RGB",(8*112,7*63));mam=[]
+b64=lambda b:base64.b64encode(b).decode();pack={};mini=Image.new("RGB",(8*112,8*63));mam=[]
 for i,k in enumerate(K):
     p=REN/f"{k}.png"
     if not p.exists():print("BRAK",k);continue
@@ -31,6 +31,7 @@ m=(R/"modul.html").read_text(encoding="utf8")
 for a,v in dict(mini=d(b.getvalue()),pionek=d((DOD/"pionek.webp").read_bytes()),kostka=d((DOD/"kostka.webp").read_bytes()),puchar=d((DOD/"puchar.webp").read_bytes()),lista=json.dumps(K),lights=(DOD/"lights.json").read_text(),bledne=(DOD/"bledne.json").read_text(),maski=json.dumps(zm,separators=(",",":"))).items():m=m.replace(f"@@{a}@@",v)
 assert "@@" not in re.sub(r"base64,[A-Za-z0-9+/=]+","",m)
 f=G/"index.html";s=f.read_text(encoding="utf8");A,B="<!-- GRAFIKA 3D: początek","<!-- GRAFIKA 3D: koniec -->\n"
-if A in s:i=s.index(A);j=s.index(B)+len(B);s=s[:i]+s[j:]
-j=s.rindex("</body>");s=s[:j]+m+s[j:];f.write_text(s,encoding="utf8")
+if A in s:j=s.index(A);s=s[:j]+s[s.index(B)+len(B):]   # zostaje na swoim miejscu: następne bloki (synchronizacja, płynność, telefon) muszą być po nim
+else:j=s.rindex("</body>")
+s=s[:j]+m+s[j:];f.write_text(s,encoding="utf8")
 print(len(mam),"teł,",len(zm),"masek ruchu, paczka",round((G/"grafika.js").stat().st_size/1e6,2),"MB, pliki",round(sum(map(len,pack.values()))/1e6,2),"MB, index",round(f.stat().st_size/1e6,2),"MB")

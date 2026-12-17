@@ -34,7 +34,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Sprawa zamknięta – Jakub ma instalator.
 
 ## Grafika 3D (3.16.0 i 3.17.0, 16.12.2026)
-- Wszystkie motywy (56 od 3.19.0) mają tła wyrenderowane w Blenderze. Źródła: `grafika/` (`kit.py` – materiały, niebo, kamera, render i obróbka; `props.py` – rekwizyty;
+- Wszystkie motywy (57 od 3.26.0) mają tła wyrenderowane w Blenderze. Źródła: `grafika/` (`kit.py` – materiały, niebo, kamera, render i obróbka; `props.py` – rekwizyty;
   `sc_*.py` – sceny `s_<motyw>`; `sc_biblioteka.py` – osobny skrypt „Biblioteki”; `assets.py` – faktury planszy, kostka, pionek, puchar; `lights.py` – pozycje płomieni do migotania).
 - Blender działa bez instalacji programu: `uv venv v && uv pip install --python v/bin/python bpy numpy OpenEXR opencv-python-headless pillow` (działało: bpy 5.3.1, Python 3.13).
   Podgląd sceny: `v/bin/python -W ignore grafika/run.py plaza -o /tmp/prev` (ok. 10–20 s). Pełny render: `-w 1440 -s 14` (ok. 1 min na scenę na 2 rdzeniach).
@@ -42,7 +42,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji, jeden plik, bo aktualizacja ma 8 s),
   zapisuje osobne `grafika/artefakt/grafika/*.webp` (dla artefaktu w Claude) i wstawia blok z `grafika/modul.html` do `game/index.html` (między znacznikami „GRAFIKA 3D”).
   Zmiany w module rób w `grafika/modul.html`, nie w `index.html`.
-- „Shire” i „Rohan” (3.17.0) to obrazy z generatora na Hugging Face (Z-Image Turbo, 2048×1152), źródła w `grafika/zrodla/`; darmowy limit konta Jakuba to ok. 4 obrazy na dobę.
+- „Shire”, „Rohan” (3.17.0) i „Fantasy” (3.26.0) to obrazy z generatora na Hugging Face (Z-Image Turbo, 2048×1152), źródła w `grafika/zrodla/`; darmowy limit konta Jakuba to ok. 4 obrazy na dobę.
   Reszta to nadal Blender. Jakub nie chce kanciastych, „minecraftowych” brył – domki, skały i góry mają być zaokrąglone, organiczne (`clif()`, `mountains()` z erozją, `house()` z giętym dachem).
 - Ruch w tle (3.17.0): ma być **delikatny i powolny** (wprost życzenie Jakuba). WebGL w `modul.html` (`FS`) kołysze sam obraz według maski `ruch-<motyw>.webp` (480×270):
   R = wychylenie drzew/trawy/tkanin, G = woda i lawa, B = niebo (chmury płyną `CHMURY[motyw]` px). Siła wiatru: `SILAW`. Cząsteczki: `FXT`. Błędne ogniki na Martwych Bagnach: `BLEDNE` (pozycje z `lights.py`), dym z kominów w Shire: `DYM`.
@@ -72,7 +72,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 ## Nowe motywy i układ (3.19.0, 16.12.2026)
 - Motywy: `grabow` („Miasto Grabów nad Prosną” – rynek po remoncie według zdjęć: biała fontanna z granitową kulą, czarne latarnie, kamienice, hełmy wież, chorągiew z pelikanem z herbu: `grafika/herb.py`), `halloween` (25–31.10 w „Motywie dnia”),
   `niepodleglosc` („11 listopada”, 10–11.11). Sceny: `grafika/sc_e.py`, rysowane wersje w `SC` w `index.html`, muzyka: `dzwiek/utwory3.py` (Grabów – walc własny, 11 listopada – polonez „Pożegnanie Ojczyzny”), Halloween – ElevenLabs.
-- Dodanie motywu: scena `s_<nazwa>` → `run.py` (render i `--maska`) → `lights.py <nazwa>`; `wstaw.py` (lista `K`; arkusz miniatur ma 8×7 = 56 miejsc i jest **pełny** – przy 57. motywie zwiększyć), `modul.html` grafiki (`MAT`, `FXT`, `CHMURY`, `SILAW`),
+- Dodanie motywu: scena `s_<nazwa>` → `run.py` (render i `--maska`) → `lights.py <nazwa>`; `wstaw.py` (lista `K`; arkusz miniatur ma od 3.26.0 8×8 = 64 miejsca; przy 65. motywie zwiększyć w `wstaw.py` i dwa razy w `modul.html`), `modul.html` grafiki (`MAT`, `FXT`, `CHMURY`, `SILAW`),
   `modul.html` dźwięku (`SCENY`, `MAT`), `pakuj.py` (lista `K`), a w `index.html`: `TNAMES`, `dayTbl`, lista w ustawieniach, kafelek `data-t` w `#prefs`, grupy motywów, style `data-tbl`, `SC`, `TH`.
 - Ekran gry: panele po prawej mają 285 px przy skali 1 (`PW` w `fit()`), czyli ok. 19% szerokości okna (wcześniej 27%), a plansza bierze resztę – wprost życzenie Jakuba, żeby plansza była jak największa.
 - „Czas na odpowiedź” i „Ile osób gra?”: etykieta stoi tuż przy przyciskach (`.rz`, `--lw`), też w oknie „Gra online”.
@@ -173,3 +173,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 ## Pytania, które same zdradzały odpowiedź (3.25.1, 17.12.2026)
 - Wprost życzenie Jakuba: treść pytania nie może podpowiadać odpowiedzi (jak „Przydomek Laskonogi nosił książę” → Władysław Laskonogi, „Stolicą Panamy jest” → Panama). Wymieniono 316 pytań, każde w swoim miejscu, więc nadal jest 13 200.
 - Po dodaniu pytań puść `node scripts/zdradza.mjs` (ma wypisać „do poprawy 0”). Uważaj też na gramatykę: odpowiedź nie może być jedyną pasującą liczbą lub rodzajem. Nowe pytanie nie może powtarzać istniejącego innymi słowami.
+
+## Motyw „Fantasy” (3.26.0, 17.12.2026)
+- Wybrany przez Jakuba z listy pomysłów: zamek na wzgórzu po prawej, smok na skale po lewej, rzeka i skrzynia ze skarbem (projekt własny, nie z żadnej gry). Grupa „Tematyczne”, klucz `fantasy`, bez stałej daty w „Motywie dnia”.
+- Tło z generatora (`grafika/zrodla/fantasy.webp`, Z-Image Turbo, seed 2027). `popraw_fantasy()` w `grafika/maski_reczne.py` robi retusz i przesuwa pomniejszonego smoka do krawędzi, żeby w grze nie zasłaniała go plansza; `fantasy()` robi maskę ruchu.
+  Uruchomienie: `python3 grafika/maski_reczne.py fantasy` (bez nazwy: wszystkie obrazy z generatora). Podczas gry widać tylko lewy górny trójkąt i pas x 1080–1283, więc to, co najważniejsze, musi stać tam.
+- Dymek z nozdrzy smoka: `DYM` w `modul.html` (`[x,y,wielkość,kolor,krycie]`). Muzyka: `dzwiek/utwory4.py` (kompozycja własna, 56 taktów na 3/4, D-dur: lutnia, flet, rogi, obój, smyczki).
+- `grafika/wstaw.py` podmienia blok GRAFIKA 3D na jego miejscu (wcześniej przenosił go na koniec pliku, za „Telefon” i „Synchronizację”).
+- Inne propozycje motywów, których Jakub jeszcze nie wybrał: podwodny świat, Warszawa lat 20., skarbiec, andrzejki, 3 Maja, Barbórka w kopalni soli, średniowieczny zamek, Egipt, Rzym, japoński ogród, kajuta pirata, skocznia.
