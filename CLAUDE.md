@@ -118,3 +118,8 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Most przez Hugging Face odpadł: darmowe konto nie może już uruchamiać programów (Gradio/Docker wymagają PRO).
 - Testy: `synchro/test/` (`node relay.mjs 19201 19202 19203` w katalogu z `ws` i `@noble/curves`, potem `sy2.py` dwa urządzenia, `sy3.py` Claude, `sy4.py` prawdziwa gra online, `sy5.py` duże dane). Nadpisanie listy serwerów: localStorage `wrsyn`.
   Uwaga na testy z `file://`: skrypt startowy (`add_init_script`), który dotyka `localStorage`, sprawia, że Chromium gubi zapisy zrobione tuż przed przeładowaniem (także na pustej stronie; bez niego 0 na 96). `przyg()` to sprawdza i powtarza.
+
+## Pytania bez powtórek w jednej partii (3.22.1, 17.12.2026)
+- Wprost życzenie Jakuba: pytanie, które padło w danej partii (u dowolnego gracza), nie może w niej paść drugi raz. Lista zadanych jest w stanie gry: `G.p[0].uq` (po 5 znaków na pytanie: kategoria + 4 ostatnie znaki `q.k`), więc wędruje z zapisem gry i online.
+  `nextQ(c)` najpierw odrzuca pytania z `uq`, potem wybiera nieznane z historii `HIST`, a gdy historia jest pełna, najdawniej zadane. Do 3.22.0 online każde urządzenie patrzyło tylko na swoją historię, stąd powtórki.
+- Wyprawa: pytanie trafia do `S.used` w chwili pokazania, nie dopiero po odpowiedzi. Testy: `synchro/test/pyt.py [stara]`, `wypr.py`.
