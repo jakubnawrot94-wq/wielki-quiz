@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.22.3"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.22.4"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
 window.APKA=location.protocol=="file:"||!!window.WQApp;
 /* tryb lekki: telefony i małe ekrany dotykowe; localStorage wrlekko "1"/"0" wymusza */
 window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
@@ -3707,7 +3707,7 @@ body.ingame #startrow.card{display:none!important}
 #startrow.card .rz>.seg,#startrow.card #nb,#startrow.card #omode .otm .seg{flex:1 1 0;width:auto;min-width:0}
 #startrow.card .rz>.seg,#startrow.card #omode .otm .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}#startrow.card .seg button{padding:7px 4px!important;font-size:14px!important}
 #startrow.card .rczas{order:12}#startrow.card:has([data-qm="1"].on) .rczas{opacity:.45}
-#startrow.card #setup>.rz{order:14}#startrow.card #nb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px!important;padding:2px 0 6px;margin:0}
+#startrow.card #setup>.rz{order:14}#startrow.card #setup>.rz>h3{width:auto}#startrow.card #nb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px!important;padding:2px 0 6px;margin:0}
 #startrow.card #nb .b{width:100%!important;height:50px!important;font-size:24px!important;border-radius:25px}#startrow.card #nb .b:hover{transform:translateY(-2px)}
 #startrow.card .meb{order:16;grid-column:1/7;width:100%!important;height:100%;justify-content:center;padding:9px 10px!important}#startrow.card .meb b{font-size:16.5px}
 #startrow.card #setup>.b[onclick="lobby()"]{order:16;grid-column:7/-1;width:100%!important;height:100%;min-height:48px;font-size:16.5px!important}

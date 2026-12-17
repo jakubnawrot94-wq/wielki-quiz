@@ -1,6 +1,6 @@
 {
-  "version": "3.22.3",
-  "note": "szersze przyciski czasu i liczby graczy",
+  "version": "3.22.4",
+  "note": "jeszcze szersze przyciski liczby graczy",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "b4d4615c51eeb779b861d75ceba5a89b5e85825c955aa93ba357a2034c5e841f",
+    "index.html": "284abba65a792cb9c800e75a8d62caf9bc1c3decae8a78326bd9ac65fcaea9cf",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"
