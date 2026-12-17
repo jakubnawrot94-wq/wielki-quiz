@@ -50,19 +50,22 @@ import java.util.regex.Pattern;
 public class Gra extends Activity {
     static final String HOST = "appassets.androidplatform.net", ADRES = "https://" + HOST + "/gra/index.html";
     static final String GITHUB = "https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/";
-    static final String WERSJA = "1.1";
+    static final String WERSJA = "1.2";
     private static final int TLO = 0xff2a1a0c, KREM = 0xfff6e7c8;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private FrameLayout ramka; private WebView web; private LinearLayout ekranStartu; private TextView opis; private Button pomin;
     private Aktualizacja akt; private volatile File katalog; private volatile String numer = "0.0.0"; private File nowa; private String nowaNr = "";
     private boolean uruchomiona, gotowa; private volatile boolean online, sprawdzam; private long sprawdzone;
+    static Gra ja; // widok, do którego mówi Usluga (przycisk „Wycisz”, zamknięcie z listy aplikacji)
+    private volatile boolean muzyka; private boolean wTle, cisza, graloWTle; private String pokoj = ""; private AudioManager dzwiek;
     private TextToSpeech tts; private volatile int glos = -1;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (getResources().getConfiguration().smallestScreenWidthDp < 600) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        ja = this; dzwiek = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         Usluga.kanaly(this);
         ramka = new FrameLayout(this); ramka.setBackgroundColor(TLO); setContentView(ramka);
         lapAwarie();
@@ -261,15 +264,61 @@ public class Gra extends Activity {
     /* ---------- życie aplikacji ---------- */
 
     @Override protected void onStart() { super.onStart(); if (web != null) web.onResume(); }
+    /* Muzyka w tle: po wygaszeniu ekranu albo przejściu do innej aplikacji usługa pilnuje, żeby system nie uśpił gry, aż do jej zamknięcia.
+       Usługę włączamy już w onPause, bo później system może na to nie pozwolić. */
+    @Override protected void onPause() {
+        super.onPause();
+        if (isFinishing()) return; // gracz zamyka grę
+        wTle = true;
+        if (muzyka && !cisza) { graloWTle = true; dzwiek.requestAudioFocus(fokus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN); }
+        ustawUsluge();
+    }
     @Override protected void onResume() {
-        super.onResume();
+        super.onResume(); wTle = false;
+        dzwiek.abandonAudioFocus(fokus);
+        if (cisza) { cisza = false; js("window.wqCisza&&wqCisza(0)"); }
+        ustawUsluge();
+        if (graloWTle) { graloWTle = false; spytajOPowiadomienia(); }
         ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(Usluga.ID_TURA);
         sprawdzWTle();
     }
     /* w grze online strona działa dalej w tle (pilnuje jej Usluga); w zwykłej grze wstrzymujemy ją, żeby nie zużywać baterii */
-    @Override protected void onStop() { super.onStop(); if (web != null && !online) web.onPause(); }
+    @Override protected void onStop() { super.onStop(); if (web != null && !online && !(muzyka && !cisza)) web.onPause(); }
+    private boolean uslugaDziala;
+    private void ustawUsluge() {
+        boolean gra = muzyka && !cisza && wTle;
+        Intent i = new Intent(this, Usluga.class).putExtra("kod", online ? pokoj : "").putExtra("online", online ? "1" : "").putExtra("muzyka", gra ? "1" : "");
+        if (!online && !gra) { if (uslugaDziala) stopService(i); uslugaDziala = false; return; }
+        // zwykłe startService (gra jest wtedy na ekranie albo właśnie z niego schodzi); startForegroundService groziłoby awarią przy szybkim wyjściu z pokoju
+        try { startService(i); uslugaDziala = true; } catch (Exception e) { /* bez usługi gra działa, tylko w tle system może ją uśpić */ }
+    }
+
+    /** Rozmowa telefoniczna albo film w innej aplikacji: milkniemy; po rozmowie muzyka wraca sama. */
+    private final AudioManager.OnAudioFocusChangeListener fokus = new AudioManager.OnAudioFocusChangeListener() {
+        @Override public void onAudioFocusChange(int z) {
+            if (!wTle) return;
+            if (z == AudioManager.AUDIOFOCUS_GAIN) { if (cisza) { cisza = false; js("window.wqCisza&&wqCisza(0)"); ustawUsluge(); } }
+            else if (z == AudioManager.AUDIOFOCUS_LOSS) wycisz();
+            else if (z == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT && !cisza) { cisza = true; js("window.wqCisza&&wqCisza(1)"); }
+        }
+    };
+
+    /** Cisza do czasu powrotu do gry (przycisk „Wycisz” w powiadomieniu albo inny odtwarzacz). */
+    void wycisz() {
+        cisza = true; dzwiek.abandonAudioFocus(fokus); js("window.wqCisza&&wqCisza(1)"); ustawUsluge();
+        if (wTle && !online && web != null) ui.postDelayed(new Runnable() { @Override public void run() { if (wTle && cisza && !online && web != null) web.onPause(); } }, 2500);
+    }
+
+    private void spytajOPowiadomienia() {
+        if (Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0 || getPreferences(0).getBoolean("pytano", false)) return;
+        getPreferences(0).edit().putBoolean("pytano", true).apply();
+        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+    }
+
     @Override protected void onDestroy() {
-        stopService(new Intent(this, Usluga.class));
+        if (ja == this) ja = null;
+        dzwiek.abandonAudioFocus(fokus);
+        stopService(new Intent(this, Usluga.class)); uslugaDziala = false;
         if (tts != null) tts.shutdown();
         if (web != null) { ramka.removeView(web); web.destroy(); web = null; }
         super.onDestroy();
@@ -295,19 +344,20 @@ public class Gra extends Activity {
         @JavascriptInterface public void online(final boolean tak, final String kod) {
             online = tak;
             ui.post(new Runnable() { @Override public void run() {
-                Intent i = new Intent(Gra.this, Usluga.class).putExtra("kod", kod);
-                if (!tak) { stopService(i); return; }
-                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0 && !getPreferences(0).getBoolean("pytano", false)) {
-                    getPreferences(0).edit().putBoolean("pytano", true).apply();
-                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                }
-                // zwykłe startService (gra jest wtedy na ekranie); startForegroundService groziłoby awarią przy szybkim wyjściu z pokoju
-                try { startService(i); } catch (Exception e) { /* bez usługi gra działa, tylko połączenie może się przerwać w tle (i wróci samo) */ }
+                pokoj = kod == null ? "" : kod;
+                if (tak) spytajOPowiadomienia();
+                ustawUsluge();
             } });
         }
 
+        /** Gra mówi, czy ma co grać w tle (muzyka włączona i niewyłączona w ustawieniach). */
+        @JavascriptInterface public void muzyka(final boolean tak) {
+            muzyka = tak;
+            ui.post(new Runnable() { @Override public void run() { if (wTle) ustawUsluge(); } });
+        }
+
         @JavascriptInterface public void powiadom(String tytul, String tekst) {
-            try { ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(Usluga.ID_TURA, Usluga.powiadomienie(Gra.this, "tura", tytul, tekst, false)); } catch (Exception e) { /* brak zgody */ }
+            try { ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(Usluga.ID_TURA, Usluga.powiadomienie(Gra.this, "tura", tytul, tekst, false, false)); } catch (Exception e) { /* brak zgody */ }
         }
 
         @JavascriptInterface public void udostepnij(final String tekst) {

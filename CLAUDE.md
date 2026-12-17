@@ -96,3 +96,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Testy (poza repo, `/home/claude/shots`): `tl.py` (telefon z udawanym mostem, komputer), `on2.py gosc|org|zabity|wyjscie`, `on3.py rtc|mix`, `kon.py`, `tel.py`, `tel2.py`, `klaw.py`, `rozm.py`; przed nimi uruchom `net/broker.py`, `net/proxy.py` i `peerjs` na porcie 9000.
 - APK 1.1 (17.12.2026): wersja 1.0 padała przy starcie (w anonimowym `Thread` wywołanie `start()` trafiało w `Thread.start()`). Od tej pory **przed każdym nowym APK puść `app-android/test.sh`** – uruchamia prawdziwy kod z `src/` na atrapie Androida (`app-android/test/`).
   Po awarii aplikacja przy następnym włączeniu pokazuje opis błędu z przyciskiem „Wyślij opis błędu” (`awaria.txt`).
+
+## Płynność na telefonie i muzyka w tle (3.21.0, APK 1.2, 17.12.2026)
+- **Tryb lekki** `window.LEKKO` / `html.lekko` (aplikacja na telefonie i małe ekrany dotykowe; wymuszenie: localStorage `wrlekko` 1/0). Blok „PŁYNNOŚĆ” w `index.html`: plansza to gotowy obrazek `.bdi` (wierna kopia SVG + tło motywu + faktura, `bdObraz()`),
+  w `#bd` zostają tylko podświetlenia; bez `backdrop-filter`, bez niekończących się animacji, konfetti rzadsze, „Ruch w tle” domyślnie wyłączony (włączony: 20 kl./s, pół rozdzielczości, pauza przy rzucie, skoku i pytaniu – `window.PAUZA`). **W bezruchu telefon ma nie rysować żadnej klatki.**
+- Ruch pionka (`hopTo`) i kostki to animacje `transform` (WAAPI) liczone przez układ graficzny, na wszystkich urządzeniach. Nie wracać do `left/top`, bo na słabym telefonie widać wtedy tylko ostatnie pole. `board()` trzyma stałe pola (`#bds`) osobno od podświetleń (`#bdt`).
+- Na telefonie nie pobieramy na zapas muzyki wszystkich motywów (38 MB), tylko wybrany motyw.
+- **Muzyka w tle** (od APK 1.2): most `WQApp.muzyka(bool)`, z Androida `wqCisza(0/1)`; `wqUkryta()` zastępuje `document.hidden` w kodzie muzyki; przełącznik w Ustawieniach (`wrmtlo`). `Usluga` trzyma grę przy życiu i ma przycisk „Wycisz”, rozmowa telefoniczna ucisza muzykę (audio focus), wyrzucenie z listy aplikacji zamyka wszystko.
+- Testy: `perf.py [katalog gry] [spowolnienie] [motywy]`, `zacina.py` (co widać przy zapchanym telefonie), `obr.py` (wierność obrazka planszy, 56 motywów), `muztlo.py`.
+

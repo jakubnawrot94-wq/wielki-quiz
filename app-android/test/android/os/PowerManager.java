@@ -1,0 +1,2 @@
+package android.os;
+public class PowerManager{ public static final int PARTIAL_WAKE_LOCK=1; public static int trzyma=0; public class WakeLock{ boolean ma; public void setReferenceCounted(boolean b){} public void acquire(long ms){if(!ma)trzyma++;ma=true;} public void release(){if(!ma)throw new RuntimeException("WakeLock under-locked");ma=false;trzyma--;} } public WakeLock newWakeLock(int f,String n){return new WakeLock();} }
