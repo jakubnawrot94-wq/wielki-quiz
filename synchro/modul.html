@@ -1,0 +1,179 @@
+<!-- SYNCHRONIZACJA: początek (źródło: synchro/modul.html) -->
+<style>
+.sypas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;margin:-2px 0 8px;font-size:13px;color:var(--mut)}.sypas .lnk{padding:3px 4px}
+#startrow.card #prefs>.sylk{order:61;justify-self:center;margin:-4px 0 -6px!important}
+.syust{margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.syust b{font:600 15px 'Baloo 2',sans-serif}.syust small{display:block;font:500 12px Nunito,sans-serif;color:var(--mut)}.syust .b{margin:0;font-size:13px;padding:7px 12px;flex:none}
+#svm .syk{font:700 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-align:center;background:rgba(243,165,28,.16);border:2px dashed #d99a2b;border-radius:14px;padding:12px 8px;margin:8px 0 10px;user-select:all;-webkit-user-select:all;white-space:nowrap}
+#svm .syr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}#svm .syr .b{margin:0}
+#svm .syd{border:1px solid rgba(128,90,40,.3);border-radius:14px;padding:12px 14px;margin:0 0 12px}#svm .syd h4{font:600 17px 'Baloo 2',sans-serif;margin:0 0 4px}#svm .syd .svr input{text-transform:uppercase;font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+#svm .syl{list-style:none;margin:0 0 12px;padding:0}#svm .syl li{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid rgba(128,90,40,.2)}#svm .syl li span{opacity:.72;font-size:13.5px;text-align:right}
+#svm .syo{min-height:1.4em;margin:0 0 10px;font-weight:700;text-align:center}#svm .syo.zle{color:#c0341d}
+#svm textarea{width:100%;box-sizing:border-box;height:74px;font:13px ui-monospace,Consolas,monospace;padding:8px 10px;border:2px solid #d9c3a0;border-radius:10px;background:#fff;color:#2a1a0c;resize:vertical;margin:0 0 8px}
+#svm details{margin:0 0 12px}#svm summary{cursor:pointer;font-weight:700;padding:4px 0}
+@media(max-width:560px){#svm .syk{font-size:23px}}
+</style>
+<script type="text/plain" id="nobsrc">@@PODPIS@@</script>
+<script>
+/* ===== Synchronizacja urządzeń =====
+   Każde urządzenie publikuje własne dokumenty „urządzenie.część” (c – liczniki, ustawienia, pytania; g0… – partie; s – zapisane gry) i pobiera dokumenty pozostałych.
+   Aplikacje: kilka niezależnych publicznych serwerów Nostr (kind 30078), treść zaszyfrowana AES-GCM kluczem z kodu połączenia. Gra w Claude: prywatna część bazy artefaktu. */
+window.SY=(function(){
+ const{gj,sj,kn,ver,DEV,dok}=WD,CL=!window.APKA&&!!(window.claude&&claude.use),rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+ const SERW=["wss://nos.lol","wss://relay.primal.net","wss://nostr.mom","wss://relay.snort.social","wss://offchain.pub","wss://relay.nostr.net","wss://nostr.bitcoiner.social","wss://relay.damus.io"];
+ const NAZWA=window.WQApp?"Telefon":location.protocol=="file:"?"Komputer":CL?"Claude":"Przeglądarka";
+ const te=new TextEncoder(),td=new TextDecoder(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const b64=b=>{let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)},z64=s=>{const r=atob(s),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b};
+ const strum=async(b,S)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(S)).arrayBuffer());
+ const pakuj=async o=>{const b=te.encode(JSON.stringify(o)),z=window.CompressionStream?await strum(b,new CompressionStream("deflate")):b,r=new Uint8Array(z.length+1);r[0]=window.CompressionStream?1:0;r.set(z,1);return r};
+ const rozp=async r=>JSON.parse(td.decode(r[0]?await strum(r.slice(1),new DecompressionStream("deflate")):r.slice(1)));
+ const skrot=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+ const czek=ms=>new Promise(r=>setTimeout(r,ms)),graTrwa=()=>document.body.classList.contains("ingame")&&!!(window.G||typeof G!="undefined"&&G)&&!(typeof G!="undefined"&&G&&G.rec);
+ let K=gj("wrsyk",null),PIERW=1,S=gj("wrsys",{}),AES=null,TRWA=null,JESZCZE=null,ZEG=null,BLAD="",PROB=0;
+ const wl=()=>!!K||CL,zapS=()=>sj("wrsys",S);
+
+ /* ---- kod połączenia: 11 losowych znaków i znak kontrolny ---- */
+ const ZN="23456789ABCDEFGHJKMNPQRSTVWXYZ",kontr=s=>{let x=7;for(const c of s)x=(x*31+ZN.indexOf(c)+1)%ZN.length;return ZN[x]};
+ const nowyKod=()=>{let s="";while(s.length<11){const v=crypto.getRandomValues(new Uint8Array(1))[0];if(v<240)s+=ZN[v%30]}return s+kontr(s)};
+ const czysc=k=>String(k||"").toUpperCase().replace(/[^A-Z0-9]/g,""),ladny=k=>k.replace(/(.{4})(?=.)/g,"$1-");
+ const zlyKod=k=>k.length!=12?"Kod ma 12 znaków (trzy grupy po cztery).":[...k].some(c=>!ZN.includes(c))||kontr(k.slice(0,11))!=k[11]?"Coś się nie zgadza – sprawdź, czy każdy znak jest przepisany dobrze.":"";
+ async function klucze(kod){const m=await crypto.subtle.importKey("raw",te.encode(kod),"PBKDF2",false,["deriveBits"]),b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode("wielki-quiz/synchronizacja/1"),iterations:200000},m,512));
+  const pr=hex(b.slice(0,32));return{kod,pr,pu:await podpis(pr),ae:b64(b.slice(32))}}
+ const aes=async()=>AES||(AES=await crypto.subtle.importKey("raw",z64(K.ae),"AES-GCM",false,["encrypt","decrypt"]));
+
+ /* ---- podpisy (schnorr) liczy wątek w tle, żeby gra się nie zacinała ---- */
+ let W=null,wn=0;const WQ={};
+ function watek(){if(W)return W;const src=document.getElementById("nobsrc").textContent,odb=e=>{const[n,r,x]=e.data,p=WQ[n];delete WQ[n];if(p)r==null?p[1](new Error(x)):p[0](r)};
+  const tutaj=()=>{const o={postMessage:d=>odb({data:d})};new Function("self",src)(o);W={postMessage:d=>setTimeout(()=>o.onmessage({data:d}),0)};return W};
+  try{const w=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));w.onmessage=odb;w.onerror=()=>{const t=tutaj();Object.keys(WQ).forEach(n=>t.postMessage([+n,WQ[n][2],WQ[n][3]]))};W=w}catch(e){tutaj()}return W}
+ const podpis=(pr,L)=>new Promise((ok,no)=>{const n=++wn;WQ[n]=[ok,no,pr,L||null];watek().postMessage([n,pr,L||null])});
+
+ /* ---- ustawienia, zapamiętani gracze i zapisane gry: wygrywa najnowsza zmiana ---- */
+ const USTA=["wrtbl","wrtm","wrqm"],zapisy=()=>typeof getSaves=="function"?getSaves():[];
+ function skan(pocz){const M=gj("wrsym",{}),L=gj("wrsyl",{}),now=Date.now(),cur={},czas={};
+  USTA.forEach(k=>{const v=localStorage.getItem(k);if(v!=null&&v!=="")cur["u:"+k]=v});
+  gj("wrkp",[]).forEach(x=>{if(x&&x.n){const k="kp:"+kn(x.n);cur[k]=JSON.stringify([x.n,x.ci]);czas[k]=x.t}});gj("wrkphide",[]).forEach(n=>{cur["kh:"+n]="1"});
+  zapisy().forEach(s=>{cur["sv:"+s.id]=String(s.t);czas["sv:"+s.id]=s.t});let zm=0;
+  new Set(Object.keys(cur).concat(Object.keys(L))).forEach(k=>{const v=cur[k]||"";if((L[k]||"")===v)return;zm=1;M[k]=[v,pocz?(k[0]=="u"&&pocz==2?now:czas[k]||1):now];if(v)L[k]=v;else delete L[k]});
+  if(zm){Object.keys(M).forEach(k=>{if(!M[k][0]&&now-M[k][1]>15552e6)delete M[k]});sj("wrsym",M);sj("wrsyl",L)}return zm}
+ function scalM(R){if(!R)return;const M=gj("wrsym",{});let zm=0;Object.keys(R).forEach(k=>{const r=R[k],m=M[k];if(!Array.isArray(r))return;if(!m||r[1]>m[1]||(r[1]==m[1]&&r[0]>m[0])){M[k]=[String(r[0]),+r[1]||1];zm=1}});if(zm)sj("wrsym",M)}
+ function wprowadz(){const M=gj("wrsym",{}),L=gj("wrsyl",{}),ust=!graTrwa()&&!(typeof ONL!="undefined"&&ONL);let zm=0,kp=null,kh=null,sv=null;const ob={};
+  const zmiany=Object.keys(M).filter(k=>(L[k]||"")!==M[k][0]);if(!zmiany.length)return 0;
+  if(zmiany.some(k=>k.startsWith("sv:"))){const D=dok();Object.keys(D).forEach(d=>{if(/\.s$/.test(d))(D[d].p.S||[]).forEach(s=>{if(s&&s.id)ob[s.id+"|"+s.t]=s})})}
+  zmiany.forEach(k=>{const v=M[k][0],n=k.slice(3);
+   if(k[0]=="u"){if(!ust||!v)return;try{const u=k.slice(2);if(u=="wrtbl")setTbl(v);else if(u=="wrtm")setTm(+v);else if(u=="wrqm")setQM(+v);else return}catch(e){return}}
+   else if(k.startsWith("kp:")){kp=(kp||gj("wrkp",[])).filter(x=>kn(x.n)!=n);if(v)try{const[a,c]=JSON.parse(v);kp.push({n:String(a).slice(0,14),ci:c,t:M[k][1]})}catch(e){}}
+   else if(k.startsWith("kh:")){kh=(kh||gj("wrkphide",[])).filter(x=>x!=n);if(v)kh.push(n)}
+   else if(k.startsWith("sv:")){const s=v?ob[n+"|"+v]:null;if(v&&!s)return;sv=(sv||zapisy()).filter(x=>x.id!=n);if(s)sv.push(s)}
+   else return;
+   zm=1;if(v)L[k]=v;else delete L[k]});
+  if(kp)sj("wrkp",kp.sort((a,b)=>b.t-a.t).slice(0,30));if(kh)sj("wrkphide",kh);if(sv){sj("wrsaves",sv.sort((a,b)=>b.t-a.t).slice(0,60));try{if(!graTrwa()&&document.getElementById("nb"))startList()}catch(e){}}
+  if(zm)sj("wrsyl",L);return zm}
+
+ /* ---- które pytania już padły (bit na pytanie) i rekord Wyprawy ---- */
+ const bity=()=>HIST.map((H,c)=>{const n=Q[c].length,b=new Uint8Array(n+7>>3);H.forEach(i=>{if(i<n)b[i>>3]|=1<<(i&7)});return b64(b)});
+ function scalH(R){if(!Array.isArray(R))return;R.forEach((s,c)=>{if(!HIST[c]||!s)return;const b=z64(s),n=Q[c].length,ma=new Set(HIST[c]),no=[];for(let i=0;i<n&&i>>3<b.length;i++)if(b[i>>3]>>(i&7)&1&&!ma.has(i))no.push(i);if(no.length){HIST[c]=no.concat(HIST[c]);sj("wrh"+c,HIST[c])}})}
+ const lepszy=(a,b)=>!a||(b&&((b.done&&!a.done)||(!!b.done==!!a.done&&b.stars>a.stars)));
+
+ /* ---- dokumenty tego urządzenia ---- */
+ async function wlasne(){const c=gj("wrcareer",null)||{},g=WD.wlasne(),R={},M=gj("wrsym",{}),Mo={};Object.keys(M).sort().forEach(k=>{Mo[k]=M[k]});const n=Math.ceil(g.length/150);
+  R.c={v:1,nm:NAZWA,ev:c.ev||[],pl:c.pl||{},E:WD.zdarz(),M:Mo,H:bity(),mb:gj("wrmebest",null),gn:n};
+  for(let i=0;i<n;i++)R["g"+i]={v:1,g:g.slice(i*150,i*150+150)};
+  let sv=zapisy();if(sv.length||S.h&&S.h.s){while(sv.length&&(await pakuj(sv)).length>44000)sv=sv.slice(0,-1);R.s={v:1,S:sv}}
+  return R}
+ function wchlon(L){const D=dok(),no=[];L.forEach(x=>{if(!x||!x.p||x.p.v!==1||x.d.startsWith(DEV()+".")||!/^[0-9a-z]{6,12}\.(c|s|g\d+)$/.test(x.d)||(D[x.d]&&D[x.d].t>=x.t))return;D[x.d]={t:x.t,p:x.p};if(x.np)D[x.d].np=1;no.push(x)});
+  if(no.length){sj("wrsyd",D);ver();no.forEach(({d,p})=>{if(!d.endsWith(".c"))return;WD.zlacz(p.E);scalM(p.M);try{scalH(p.H)}catch(e){}if(p.mb&&lepszy(gj("wrmebest",null),p.mb))sj("wrmebest",p.mb)})}
+  if(wprowadz()||no.length)odswiez();return no.length}
+
+ /* ---- serwery ---- */
+ const serw=()=>{const t=gj("wrsyn",null);return Array.isArray(t)?t:SERW},tag=e=>{const t=(e.tags||[]).find(t=>t[0]=="d");return t?String(t[1]):""};
+ function serwer(u,filtr){const R={u,ok:0,ev:[],od:{}};let w=null;
+  R.czyt=new Promise(res=>{const T=setTimeout(()=>res(0),7000),kon=v=>{clearTimeout(T);res(v)};try{w=new WebSocket(u)}catch(e){kon(0);return}
+   w.onopen=()=>w.send(JSON.stringify(["REQ","q",filtr]));w.onerror=w.onclose=()=>{kon(0);Object.values(R.od).forEach(f=>f(0))};
+   w.onmessage=m=>{let x;try{x=JSON.parse(m.data)}catch(e){return}if(x[0]=="EVENT"&&x[2]&&x[2].pubkey==K.pu)R.ev.push(x[2]);else if(x[0]=="EOSE"){R.ok=1;try{w.send('["CLOSE","q"]')}catch(e){}kon(1)}else if(x[0]=="CLOSED"&&!R.ok)kon(0);else if(x[0]=="OK"&&R.od[x[1]])R.od[x[1]](x[2]||/^duplicate|newer/i.test(x[3]||"")?1:0)}});
+  R.slij=e=>new Promise(r=>{if(!w||w.readyState!=1){r(0);return}const T=setTimeout(()=>r(0),8000);R.od[e.id]=v=>{clearTimeout(T);delete R.od[e.id];r(v)};try{w.send(JSON.stringify(["EVENT",e]))}catch(x){r(0)}});
+  R.koniec=()=>{try{w&&w.close()}catch(e){}};return R}
+ async function zdarzenia(L){const k=await aes(),Z=[];for(const x of L){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:te.encode(x.d+"|"+x.t)},k,await pakuj(x.p))),b=new Uint8Array(12+ct.length);b.set(iv);b.set(ct,12);
+   const e={pubkey:K.pu,created_at:x.t,kind:30078,tags:[["d",x.d]],content:b64(b)};e.id=hex(new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode(JSON.stringify([0,e.pubkey,e.created_at,e.kind,e.tags,e.content])))));Z.push(e)}
+  const p=await podpis(K.pr,Z.map(e=>e.id));Z.forEach((e,i)=>e.sig=p[i]);return Z}
+ const odczytaj=async e=>{const b=z64(e.content);return rozp(new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12),additionalData:te.encode(tag(e)+"|"+e.created_at)},await aes(),b.slice(12))))};
+ async function rundaSerw(pelna){const t0=Date.now(),f={kinds:[30078],authors:[K.pu]};if(!pelna)f.since=Math.floor(S.t/1000)-10800;
+  const R=serw().map(u=>serwer(u,f));let ile=0;await Promise.race([Promise.all(R.map(r=>r.czyt)),new Promise(ok=>R.forEach(r=>r.czyt.then(v=>{if(v&&++ile==4)setTimeout(ok,700)})))]);
+  try{const ok=R.filter(r=>r.ok);if(!ok.length)throw new Error("brak");
+   const N={},D0=dok();ok.forEach(r=>r.ev.forEach(e=>{const d=tag(e);if(!N[d]||e.created_at>N[d].created_at)N[d]=e}));const L=[];
+   for(const d in N){if(d.startsWith(DEV()+".")||(D0[d]&&D0[d].t>=N[d].created_at))continue;try{L.push({d,t:N[d].created_at,p:await odczytaj(N[d])})}catch(e){}}
+   const nowych=wchlon(L);skan();
+   const prog=Math.min(2,ok.length),ma=(d,t)=>ok.filter(r=>r.ev.some(e=>tag(e)==d&&e.created_at>=t)).length,W=await wlasne(),D=dok(),Z=[];S.h=S.h||{};S.ts=S.ts||{};
+   for(const c in W){const d=DEV()+"."+c,h=skrot(JSON.stringify(W[c]));if(S.h[c]!==h||(pelna&&ma(d,S.ts[c]||0)<prog))Z.push({d,c,h,p:W[c],t:Math.max(Math.floor(Date.now()/1000),(S.ts[c]||0)+1,N[d]?N[d].created_at+1:0)})}
+   for(const d in D)if(D[d].np||(pelna&&ma(d,D[d].t)<prog))Z.push({d,t:D[d].t,p:D[d].p});
+   let zle=0;if(Z.length){const E=await zdarzenia(Z);await Promise.all(E.map(async(e,i)=>{const x=Z[i];const il=(await Promise.all(ok.map(r=>r.slij(e)))).filter(Boolean).length;if(il>=prog){if(x.c){S.h[x.c]=x.h;S.ts[x.c]=x.t}else{const D=dok();if(D[x.d]&&D[x.d].np){delete D[x.d].np;sj("wrsyd",D)}}}else zle++}))}
+   S.t=t0;if(pelna)S.pe=t0;zapS();return{nowych,zle}}finally{R.forEach(r=>r.koniec())}}
+
+ /* ---- gra w Claude: prywatna część bazy artefaktu ---- */
+ let KOL=null;
+ async function rundaBaza(){if(!KOL){const db=await claude.use("db"),us=await claude.use("user"),id=db&&us?await us.id():null;if(!id)throw new Error("brak");KOL=db.collection("data/users/"+id)}
+  const t0=Date.now(),sn=await KOL.get(),N={},L=[],D0=dok();sn.docs.forEach(x=>{const v=x.data();if(v&&v.sy===1&&v.d)N[v.d]=v});
+  for(const d in N){if(d.startsWith(DEV()+".")||(D0[d]&&D0[d].t>=N[d].t))continue;try{L.push({d,t:N[d].t,p:await rozp(z64(N[d].j))})}catch(e){}}
+  const nowych=wchlon(L);skan();const W=await wlasne(),D=dok();S.h=S.h||{};S.ts=S.ts||{};const pis=async(d,t,p)=>KOL.doc(d.replace(".","-")).set({sy:1,d,t,j:b64(await pakuj(p))});
+  for(const c in W){const d=DEV()+"."+c,h=skrot(JSON.stringify(W[c]));if(S.h[c]===h&&N[d])continue;const t=Math.max(Math.floor(Date.now()/1000),(S.ts[c]||0)+1);await pis(d,t,W[c]);S.h[c]=h;S.ts[c]=t}
+  for(const d in D)if(!N[d]||N[d].t<D[d].t)await pis(d,D[d].t,D[d].p);
+  S.t=t0;zapS();return{nowych,zle:0}}
+
+ /* ---- przebieg ---- */
+ async function teraz(o){o=o||{};if(!wl())return false;if(TRWA){JESZCZE=o;return TRWA}
+  TRWA=(async()=>{clearTimeout(ZEG);ZEG=null;try{WD.zastosuj();skan();const r=CL?await rundaBaza():await rundaSerw(!!o.pelna||!S.t||!S.pe||Date.now()-S.pe>(PIERW?216e5:1728e5));PIERW=0;BLAD="";PROB=r.zle?PROB+1:0;if(r.zle&&PROB<6)niedlugo(60000);return true}
+   catch(e){if(!/brak/.test(e.message))console.warn("synchronizacja:",e);BLAD=CL?"Baza w Claude chwilowo nie odpowiada.":navigator.onLine===false?"Brak internetu. Zsynchronizuję, gdy wróci.":"Nie mogę połączyć się z serwerami. Spróbuję ponownie.";if(++PROB<6)niedlugo(60000*PROB);return false}
+   finally{stan()}})();
+  let r;try{r=await TRWA}finally{TRWA=null;stan()}if(JESZCZE){const j=JESZCZE;JESZCZE=null;niedlugo(300,j)}return r}
+ function niedlugo(ms,o){if(!wl())return;clearTimeout(ZEG);ZEG=setTimeout(()=>teraz(o),ms==null?1500:ms)}
+ const odDawna=ms=>!S.t||Date.now()-S.t>ms;
+
+ /* ---- łączenie i odłączanie ---- */
+ async function ustaw(kod,tworca){const k=await klucze(kod);["wrsyd","wrsym","wrsyl"].forEach(rm);K=k;AES=null;S={};PROB=0;sj("wrsyk",K);zapS();sj("wrsye",WD.zdarz().filter(e=>e.ty!="r"));ver();skan(tworca?2:1);await teraz({pelna:1});return urz().length}
+ function odlacz(){["wrsyk","wrsyd","wrsym","wrsyl","wrsys"].forEach(rm);K=null;AES=null;S={};BLAD="";clearTimeout(ZEG);ver();odswiez();stan()}
+ const urz=()=>{const D=dok();return Object.keys(D).filter(d=>d.endsWith(".c")).map(d=>{const dv=d.slice(0,-2);return{dv,nm:D[d].p.nm||"Urządzenie",t:Math.max(...Object.keys(D).filter(x=>x.startsWith(dv+".")).map(x=>D[x].t))*1000}}).sort((a,b)=>b.t-a.t)};
+
+ /* ---- przenoszenie danych wklejeniem (aplikacje <-> Claude) ---- */
+ async function wydaj(){skan();const W=await wlasne(),D=dok(),L=[],t=Math.floor(Date.now()/1000);for(const c in W)L.push({d:DEV()+"."+c,t:Math.max(t,(S.ts&&S.ts[c]||0)+1),p:W[c]});for(const d in D)L.push({d,t:D[d].t,p:D[d].p});return"WQ1."+b64(await pakuj(L))}
+ async function wczytaj(x){x=String(x||"").replace(/\s+/g,"");const i=x.indexOf("WQ1.");if(i<0)throw new Error("To nie są dane z gry. Skopiuj je przyciskiem w drugiej grze.");let L;try{L=await rozp(z64(x.slice(i+4)))}catch(e){throw new Error("Dane są niepełne. Skopiuj je jeszcze raz w całości.")}
+  const n0=WD.partie().length,n=wchlon(L.map(y=>Object.assign(y,{np:1})));niedlugo(300);return{n,partii:WD.partie().length-n0}}
+
+ /* ---- wygląd ---- */
+ const godz=t=>{const d=new Date(t),g=d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}),dz=x=>new Date(x).setHours(0,0,0,0),r=Math.round((dz(Date.now())-dz(t))/864e5);return r==0?"dziś o "+g:r==1?"wczoraj o "+g:d.toLocaleDateString("pl-PL",{day:"numeric",month:"short"})+", "+g};
+ const opisStanu=()=>!wl()?"":TRWA?"Synchronizuję…":BLAD?BLAD:S.t?"Zsynchronizowano "+godz(S.t):"Jeszcze nie zsynchronizowano";
+ const opis=t=>{const U=urz();return U.length?t+" na połączonych urządzeniach ("+[...new Set([NAZWA].concat(U.map(u=>u.nm)))].map(esc).join(", ")+")":t+" na tym urządzeniu"};
+ const pasek=()=>`<div class="sypas"><span class="systan">${esc(opisStanu())}</span><button class="lnk" onclick="SY.okno()">${!wl()?"🔄 Połącz telefon z komputerem":CL&&!urz().length?"🔄 Połącz z telefonem i komputerem":"🔄 Synchronizacja"}</button></div>`;
+ function stan(){document.querySelectorAll(".systan").forEach(e=>e.textContent=opisStanu());const l=document.querySelector(".sylk");if(l)l.textContent=wl()&&(K||urz().length)?"🔄 "+(opisStanu()||"Synchronizacja"):CL?"🔄 Połącz z telefonem i komputerem":"🔄 Połącz telefon z komputerem";
+  const b=document.querySelector(".syust small");if(b)b.textContent=wl()?opisStanu():"wyłączona";const m=document.getElementById("svm");if(m&&m.dataset.sy&&m._lista)m._lista()}
+ function odswiez(){const prz=(s,f)=>{const m=document.querySelector(s);if(!m||m.querySelector("#mgname"))return;const pc=m.querySelector(".pc"),y=pc?pc.scrollTop:0;f(m);const n=document.querySelector(s+" .pc");if(n){n.style.animation="none";n.parentNode.style.animation="none";n.scrollTop=y}};
+  prz("#pod[data-cr]",()=>careerStats());prz("#pod[data-du]",m=>duelStats(m.querySelector("#dubk")?1:0))}
+ const kopiuj=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok);return true}catch(e){}const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;left:-99px;top:0;width:10px;height:10px";document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();toast(r?ok:"Nie udało się skopiować");return r};
+ function okno(){const s=document.getElementById("setp");if(s)s.remove();const U=()=>`<ul class="syl"><li><b>${NAZWA}</b><span>to urządzenie</span></li>${urz().map(u=>`<li><b>${esc(u.nm)}</b><span>ostatnia zmiana: ${godz(u.t)}</span></li>`).join("")}</ul>`;
+  const co="Wspólne są: statystyki, pojedynki, historia partii, zapisane gry, zadane już pytania, zapamiętani gracze oraz motyw i tryb gry.";let h;
+  const przen=(a,b)=>`<div class="syr"><button class="b" id="sywy">📋 Skopiuj dane ${a}</button></div><textarea id="syta" placeholder="Tu wklej dane skopiowane ${b}" aria-label="Dane do wczytania" spellcheck="false"></textarea><div class="syr"><button class="b" id="sywc">Wczytaj wklejone dane</button></div>`;
+  if(CL)h=`<h3>🔄 Synchronizacja</h3><p class="mut">Ta gra jest wspólna wszędzie, gdzie otwierasz ją w Claude. ${co}</p><p class="mut systan"></p><div class="syl0"></div><div class="syd"><h4>Telefon i komputer</h4><p class="mut">Claude blokuje swoim stronom internet, dlatego z aplikacjami dane przenosi się wklejeniem. W aplikacji wejdź w Ustawienia → Synchronizacja → „Gra w Claude”. Dane łączą się bez powtórzeń, więc możesz to robić dowolnie często.</p>${przen("z Claude","w aplikacji")}</div><p class="syo"></p><div class="hx"><button class="b sec" id="svx">Zamknij</button></div>`;
+  else if(!K)h=`<h3>🔄 Połącz telefon z komputerem</h3><p class="mut">Raz wpisujesz ten sam kod na obu urządzeniach, a potem wszystko dzieje się samo. ${co}</p><div class="syd"><h4>1. Na pierwszym urządzeniu</h4><p class="mut">Utwórz kod. Pokaże się na ekranie.</p><button class="b" id="synk">Utwórz kod</button></div><div class="syd"><h4>2. Na drugim urządzeniu</h4><p class="mut">Wpisz kod z pierwszego.</p><div class="svr"><input id="sykod" maxlength="16" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Kod połączenia"><button class="b" id="sypo">Połącz</button></div></div><p class="syo"></p><div class="hx"><button class="b sec" id="svx">Zamknij</button></div>`;
+  else h=`<h3>🔄 Synchronizacja</h3><p class="mut">Na drugim urządzeniu wejdź w Ustawienia → Synchronizacja i wpisz ten kod:</p><div class="syk">${ladny(K.kod)}</div><div class="syr"><button class="b" id="syko">📋 Kopiuj kod</button>${window.WQApp&&WQApp.udostepnij?`<button class="b" id="syud">Wyślij kod</button>`:""}</div><p class="mut">Kod jest tylko dla Ciebie: kto go zna, widzi i zmienia te statystyki. ${co}</p><div class="syl0"></div><p class="syo systan"></p><div class="syr"><button class="b" id="syte">Synchronizuj teraz</button><button class="b sec" id="syod">Odłącz to urządzenie</button></div><details><summary>Gra w Claude</summary><p class="mut" style="margin-top:6px">Skopiuj dane i wklej je w grze w Claude (Ustawienia → Synchronizacja). W drugą stronę tak samo.</p>${przen("dla Claude","w grze w Claude")}<p class="syo"></p></details><div class="hx"><button class="b sec" id="svx">Zamknij</button></div>`;
+  const m=svModal(h);m.dataset.sy=1;const $$=q=>m.querySelector(q),o=(t,z)=>{const e=[...m.querySelectorAll(".syo")].pop();e.textContent=t;e.classList.toggle("zle",!!z)};
+  m._lista=()=>{const l=$$(".syl0");if(l)l.innerHTML=U()};m._lista();stan();$$("#svx").onclick=()=>m.remove();
+  const zaj=(b,t)=>{const s=b.textContent;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.textContent=s}};
+  const lacz=async(kod,tw,b)=>{const k=zaj(b,"Łączę…");o("");let n=0;try{n=await ustaw(kod,tw)}catch(e){k();o("Nie udało się: "+(e.message||e),1);return}if(!m.isConnected)return;okno();odswiez();if(!tw)toast(n?"✓ Połączono":BLAD||"Kod zapisany");if(!tw&&!n&&!BLAD){const p=document.querySelector("#svm .systan");if(p)p.textContent="Pod tym kodem nie ma jeszcze innego urządzenia. Sprawdź, czy kod jest z pierwszego urządzenia."}};
+  const q={synk:b=>lacz(nowyKod(),1,b),sypo:b=>{const k=czysc($$("#sykod").value),z=zlyKod(k);if(z){o(z,1);return}lacz(k,0,b)},syko:()=>kopiuj(ladny(K.kod),"Skopiowano kod"),syud:()=>WQApp.udostepnij("Kod synchronizacji Wielkiego Quizu: "+ladny(K.kod)),
+   syte:async b=>{const k=zaj(b,"Synchronizuję…");await teraz({pelna:1});k()},syod:b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="Na pewno? Kliknij jeszcze raz";return}odlacz();m.remove();toast("Odłączono to urządzenie")},
+   sywy:async b=>{const k=zaj(b,"Przygotowuję…");try{await kopiuj(await wydaj(),"Skopiowano dane")}finally{k()}},sywc:async b=>{const k=zaj(b,"Wczytuję…");try{const r=await wczytaj($$("#syta").value);$$("#syta").value="";o(r.n?"✓ Wczytano"+(r.partii>0?". Nowych partii: "+r.partii:" zmiany"):"✓ Wszystko było już aktualne")}catch(e){o(e.message,1)}k()}};
+  Object.keys(q).forEach(i=>{const b=$$("#"+i);if(b)b.onclick=()=>q[i](b)});const ki=$$("#sykod");if(ki)ki.onkeydown=e=>{if(e.key=="Enter")$$("#sypo").click()}}
+
+ /* ---- zaczepy ---- */
+ if(typeof podium=="function"){const p=podium;podium=function(){const r=p.apply(this,arguments);niedlugo(2500);return r}}
+ if(typeof window.wqAbandon=="function"){const a=window.wqAbandon;window.wqAbandon=function(){const r=a.apply(this,arguments);niedlugo(2500);return r}}
+ if(typeof putSaves=="function"){const p=putSaves;putSaves=function(){const r=p.apply(this,arguments);niedlugo(2500);return r}}
+ ["careerStats","duelStats"].forEach(n=>{const f=window[n];if(f)window[n]=function(){const r=f.apply(this,arguments);if(wl()&&odDawna(20000)&&!TRWA)niedlugo(50);return r}});
+ document.addEventListener("visibilitychange",()=>{if(!wl())return;if(document.hidden){if(!TRWA&&odDawna(30000))teraz()}else if(odDawna(45000)&&!graTrwa())niedlugo(700)});
+ addEventListener("online",()=>niedlugo(1500));setInterval(()=>{if(wl()&&!document.hidden&&!graTrwa()&&odDawna(170000))teraz()},60000);
+ const panel=()=>{const p=document.getElementById("setp");if(!p||p.querySelector(".syust"))return;const t=p.querySelector(".gfxw")||p.querySelector(".tbls");if(!t)return;t.insertAdjacentHTML("afterend",`<div class="syust"><div><b>Synchronizacja</b><small></small></div><button class="b" onclick="SY.okno()">${wl()&&(K||urz().length)?"Otwórz":"Połącz"}</button></div>`);stan()};
+ new MutationObserver(()=>panel()).observe(document.body,{childList:true});
+ const pr=document.getElementById("prefs");if(pr){const b=document.createElement("button");b.className="lnk sylk";b.onclick=okno;pr.appendChild(b)}stan();
+ WD.zastosuj();if(CL&&!gj("wrsyl",null))skan(1);if(wl())niedlugo(window.LEKKO?3500:2000);
+ return{okno,teraz,niedlugo,opis,pasek,wydaj,wczytaj,ustaw,nowyKod,zlyKod,urz,polaczone:()=>wl()&&!!(K||urz().length),stan:()=>({wl:wl(),t:S.t,blad:BLAD,trwa:!!TRWA,dev:DEV(),nm:NAZWA,kod:K&&K.kod})}
+})();
+</script>
+<!-- SYNCHRONIZACJA: koniec -->

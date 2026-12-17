@@ -105,3 +105,15 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - **Muzyka w tle** (od APK 1.2): most `WQApp.muzyka(bool)`, z Androida `wqCisza(0/1)`; `wqUkryta()` zastępuje `document.hidden` w kodzie muzyki; przełącznik w Ustawieniach (`wrmtlo`). `Usluga` trzyma grę przy życiu i ma przycisk „Wycisz”, rozmowa telefoniczna ucisza muzykę (audio focus), wyrzucenie z listy aplikacji zamyka wszystko.
 - Testy: `perf.py [katalog gry] [spowolnienie] [motywy]`, `zacina.py` (co widać przy zapchanym telefonie), `obr.py` (wierność obrazka planszy, 56 motywów), `muztlo.py`.
 
+## Synchronizacja urządzeń (3.22.0, 17.12.2026)
+- Wspólne na telefonie, komputerze i w Claude: statystyki, pojedynki, historia, zapisane gry, zadane pytania, zapamiętani gracze, motyw i tryb gry. Źródło: `synchro/modul.html` (blok „SYNCHRONIZACJA”), wstawiane przez `python3 synchro/wstaw.py`
+  (zmiany rób tam, nie w `index.html`). Podpisy: `synchro/podpis.src.js` → esbuild → `podpis.min.js` (@noble/curves 2.5.0, MIT), liczone w wątku w tle.
+- **Dane lokalne się nie mieszają**: `wrcareer` i `wrduel` to zawsze dane TEGO urządzenia. Dokumenty innych są w `wrsyd`. Wszystko, co pokazuje statystyki, czyta przez `window.WD` (`WD.kariera()`, `WD.partie()`; blok „WSPÓLNE DANE” w `index.html`):
+  partie łączą się po `gid`, liczniki sumują po urządzeniach, ta sama partia online na dwóch połączonych urządzeniach liczy się raz. Nigdy nie wpisuj danych z `WD` z powrotem do `wrcareer`/`wrduel` (policzyłyby się podwójnie).
+- Łączenie graczy, jego cofnięcie i „Wyczyść statystyki” to zdarzenia `wrsye` (nic nie jest przepisywane; stare liczniki dostają klucz „imię|zdarzenie”). Po zmianie danych podbij `window.wqVer`.
+- Aplikacje: 8 publicznych serwerów Nostr (`SERW`, kind 30078, dokument `urządzenie.część`), treść AES-GCM, klucze z kodu 12-znakowego (PBKDF2). Bez konta i bez opłat. Repozytorium jest publiczne, więc żadnego kodu ani klucza nie wolno tu zapisać.
+  Każde urządzenie trzyma kopię danych wszystkich i odtwarza je, gdy serwery je zgubią. Sprawdzone na żywo 17.12: nos.lol, relay.primal.net, nostr.mom, relay.snort.social, offchain.pub, relay.nostr.net, nostr.bitcoiner.social.
+- Kiedy: 2–3,5 s po starcie, po partii, po powrocie na ekran, przy otwarciu statystyk, co ok. 3 min w menu. Nigdy w trakcie ruchu.
+- Gra w Claude: CSP blokuje internet, więc zapis idzie do prywatnej części bazy artefaktu (`data/users/<id>/…`, wspólna dla wszystkich miejsc, gdzie Jakub otwiera Claude), a z aplikacjami dane przenosi się wklejeniem tekstu `WQ1.…` (Ustawienia → Synchronizacja).
+  Most przez Hugging Face odpadł: darmowe konto nie może już uruchamiać programów (Gradio/Docker wymagają PRO).
+- Testy: `synchro/test/` (`node relay.mjs 19201 19202 19203` w katalogu z `ws` i `@noble/curves`, potem `sy2.py` dwa urządzenia, `sy3.py` Claude, `sy4.py` prawdziwa gra online, `sy5.py` duże dane). Nadpisanie listy serwerów: localStorage `wrsyn`.

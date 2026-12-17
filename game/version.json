@@ -1,6 +1,6 @@
 {
-  "version": "3.21.0",
-  "note": "Płynna gra na telefonie: widać każdy skok pionka, lżejsza plansza i tło, muzyka w tle",
+  "version": "3.22.0",
+  "note": "synchronizacja statystyk, pojedynków i zapisów między telefonem a komputerem",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "403a5272efe6e797c8583490fa2ef75ea97208fcdf851280b3e7135da5c989db",
+    "index.html": "e3baafd316a5b533f3596d24e31c843a7a67940e2eebac4fccdd82018d396824",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "50407ceec0dc916c3d873b9bbd2e71f60cc34842d3deb341e5cf7c95f913cade"
