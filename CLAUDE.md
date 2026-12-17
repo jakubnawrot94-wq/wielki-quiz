@@ -130,3 +130,6 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Kod: `WQO` przy `nextQ` w `index.html`, dane `wronq` = `[{g:gid,t,o:online,f:ukończona,q:kody}]`. Wchodząc do pokoju, gracz wpisuje swoją listę do `rooms/KOD/pl/ID` (pole `pq`), a losowanie omija listy wszystkich grających. Lista synchronizuje się między urządzeniami (dokument `c`, pole `O`).
   Przy pierwszym uruchomieniu odkładane jest 40 ostatnio widzianych pytań z każdej kategorii. Gra na jednym urządzeniu: bez zmian, najpierw pytania niewidziane. Test: `synchro/test/odst.py`; trwałość zapisu bez skryptów testowych: `lt3.py`.
 - Testy z przeładowaniem strony rób na `tl.telefon` (adres https), bo na `tl.komputer` (`file://`) skrypt startowy testu gubi zapisy.
+
+## Pionek w spoczynku (3.22.5, 17.12.2026)
+- Wprost życzenie Jakuba: pionek, który się nie porusza, ma stać nieruchomo. Usunięte animacje `idle` (unoszenie) i `ring` (pulsowanie obwódki); czyja jest kolej, pokazuje stała, świecąca obwódka `.pw.act::before`. Nie dodawać ruchu pionkom w spoczynku. Test: `synchro/test/stoi.py`.

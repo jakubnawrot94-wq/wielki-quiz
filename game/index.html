@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.22.4"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.22.5"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
 window.APKA=location.protocol=="file:"||!!window.WQApp;
 /* tryb lekki: telefony i małe ekrany dotykowe; localStorage wrlekko "1"/"0" wymusza */
 window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
@@ -297,10 +297,8 @@ body.ingame #hero{display:none}
 .stage{transform:translate(var(--cx,0px),var(--cy,0px)) scale(var(--cs,1)) rotateX(var(--tx)) rotateZ(var(--rz))!important;transition:transform .9s cubic-bezier(.3,.7,.2,1)!important}
 .wrap{overflow-x:clip}.top{position:relative;z-index:52}.game>div:nth-child(2){position:relative;z-index:4}
 .pw::before{content:"";position:absolute;left:calc(-25px*var(--k,1));top:calc(-25px*var(--k,1));width:calc(50px*var(--k,1));height:calc(50px*var(--k,1));border-radius:50%;box-sizing:border-box;border:3px solid var(--pc,#fff);box-shadow:0 0 12px var(--pc,#fff),inset 0 0 10px var(--pc,#fff);opacity:0;transform:translateZ(2px);transition:opacity .3s}
-.pw.act::before{opacity:1;animation:ring 1.3s ease-in-out infinite}
-@keyframes ring{0%,100%{transform:translateZ(2px) scale(.92);opacity:.95}50%{transform:translateZ(2px) scale(1.12);opacity:.45}}
-.pw.act .pb:not(.hop):not(.pu):not(.tpo):not(.tpi){animation:idle 1.4s ease-in-out infinite}
-@keyframes idle{0%,100%{transform:translateZ(5px) scale(var(--k,1))}50%{transform:translateZ(13px) scale(var(--k,1))}}
+.pw.act::before{opacity:.95}
+/* pionek w spoczynku stoi nieruchomo (życzenie Jakuba, 3.22.5): bez unoszenia się i bez pulsującej obwódki */
 .pw.mv::before{opacity:0}
 /* ---------- intro background ---------- */
 #introbg{position:fixed;left:50%;top:56%;width:min(90vw,1000px);aspect-ratio:1;transform:translate(-50%,-50%) perspective(1600px) rotateX(58deg) rotateZ(-18deg);filter:blur(2.5px) brightness(.75) saturate(.9);opacity:.55;pointer-events:none;z-index:0}
