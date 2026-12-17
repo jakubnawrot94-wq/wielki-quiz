@@ -3,7 +3,7 @@ from sy1 import *
 import time
 with sync_playwright() as p:
     b=tl.chrom(p);rel('czysc');[tl.tryb(x,'ok') for x in(19001,19002,19003)]
-    t=tl.telefon(b,19001,E=E,nm='tel');k=tl.komputer(b,19003,E=E,nm='kom');m=tl.komputer(b,19002,E=E,nm='miko')
+    t=tl.telefon(b,19001,E=E,nm='tel');k=tl.telefon(b,19003,w=1366,h=700,E=E,nm='kom');m=tl.telefon(b,19002,w=1366,h=700,E=E,nm='miko')
     for x in(t,k,m):przyg(x)
     kod=k.evaluate("SY.nowyKod()");k.evaluate("k=>SY.ustaw(k,1)",kod);t.evaluate("k=>SY.ustaw(k,0)",kod)
     for nr in(1,2):

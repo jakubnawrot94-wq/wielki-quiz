@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "note": "pierwsza wersja osobnej gry",
+  "files": [
+    "index.html",
+    "grafika.js",
+    "icon.png"
+  ],
+  "sha256": {
+    "index.html": "0fd4eaad79dca8b539dc0299c744a799079a52f9df818fc1762bdd43045868f8",
+    "grafika.js": "839289860455c79cdab4e21a0b4522c8bc5ddf1959fdb33e479a134e706c9df9",
+    "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
+  }
+}

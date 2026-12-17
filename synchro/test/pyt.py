@@ -12,8 +12,6 @@ with sync_playwright() as p:
     # historia wyczyszczona w trakcie (np. inne urządzenie, zapis wznowiony na telefonie): partia i tak pamięta
     r=k.evaluate("""()=>{G={p:[{n:'A',c:'#111',w:0,pos:0,gid:'g3'}],cur:0};const a=[];for(let i=0;i<8;i++)a.push(nextQ(2));save();const z=JSON.parse(localStorage.getItem('wr1'));HIST[2]=[];G={p:z.p,cur:0};for(let i=0;i<4;i++)a.push(nextQ(2));return new Set(a).size}""")
     ok('po zapisie i wznowieniu na innym urządzeniu: 12 różnych z 12',r==12,r)
-    # Wyprawa: wyjście w trakcie pytania
-    k2=tl.komputer(b,18832,E=E,nm='wyp');r=k2.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),L=[];meOpen();await W(300);return document.querySelectorAll('.mecard button,.meside button,[class*=me] button').length}""");print('przyciski Wyprawy',r)
     # online
     t=tl.telefon(b,19001,E=E,nm='tel');m=tl.komputer(b,19002,E=E,nm='miko')
     for x in(t,m):x.evaluate(MALO,14);x.evaluate("()=>{window.__z=[];const s=window.sync;window.sync=function(ph){if(ph&&ph.t=='ask')__z.push(ph.c+':'+ph.q+'|'+(ph.img||''));return s.apply(this,arguments)}}")

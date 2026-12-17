@@ -6,3 +6,4 @@ grafika/artefakt/
 __pycache__/
 app-android/build/
 *.p12
+wyprawa/pliki-claude.json

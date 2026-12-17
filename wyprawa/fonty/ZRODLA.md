@@ -1,0 +1,1 @@
+Kroje pism (licencja SIL Open Font License 1.1): Fondamento (Brian J. Bonislawsky, Astigmatic) i Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica). Pliki z pakietów npm `@fontsource/fondamento` i `@fontsource/alegreya-sans`.
