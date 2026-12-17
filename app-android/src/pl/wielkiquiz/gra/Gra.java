@@ -30,12 +30,16 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -46,6 +50,7 @@ import java.util.regex.Pattern;
 public class Gra extends Activity {
     static final String HOST = "appassets.androidplatform.net", ADRES = "https://" + HOST + "/gra/index.html";
     static final String GITHUB = "https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/";
+    static final String WERSJA = "1.1";
     private static final int TLO = 0xff2a1a0c, KREM = 0xfff6e7c8;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -60,17 +65,67 @@ public class Gra extends Activity {
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         Usluga.kanaly(this);
         ramka = new FrameLayout(this); ramka.setBackgroundColor(TLO); setContentView(ramka);
+        lapAwarie();
+        String opisAwarii = poprzedniaAwaria();
+        if (opisAwarii != null) pokazAwarie(opisAwarii); else przygotuj();
+    }
+
+    private void przygotuj() {
         akt = new Aktualizacja(getFilesDir(), new Aktualizacja.Zrodlo() {
             @Override public InputStream otworz(String n) throws IOException { return getAssets().open("gra/" + n); }
         }, GITHUB);
         if (!zrobWeb()) return;
         zrobEkranStartu();
-        new Thread("start") { @Override public void run() { start(); } }.start();
+        // uwaga: w anonimowym Thread nazwa start() oznacza Thread.start(), dlatego metoda nazywa się inaczej
+        new Thread("start") { @Override public void run() { wybierzIUruchom(); } }.start();
+    }
+
+    /* ---------- opis awarii: zapisywany, gdy aplikacja padnie, i pokazywany przy następnym włączeniu ---------- */
+
+    private File plikAwarii() { return new File(getFilesDir(), "awaria.txt"); }
+
+    private void lapAwarie() {
+        final Thread.UncaughtExceptionHandler systemowy = Thread.getDefaultUncaughtExceptionHandler();
+        final File cel = plikAwarii();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override public void uncaughtException(Thread w, Throwable e) {
+                try {
+                    StringWriter t = new StringWriter(); PrintWriter p = new PrintWriter(t);
+                    p.println("Wielki Quiz " + WERSJA + ", gra " + numer + ", Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + "), " + Build.MANUFACTURER + " " + Build.MODEL + ", wątek " + w.getName());
+                    e.printStackTrace(p); p.flush();
+                    FileOutputStream o = new FileOutputStream(cel); o.write(t.toString().getBytes("UTF-8")); o.close();
+                } catch (Throwable x) { /* trudno, bez opisu */ }
+                if (systemowy != null) systemowy.uncaughtException(w, e);
+            }
+        });
+    }
+
+    private String poprzedniaAwaria() {
+        File f = plikAwarii(); if (!f.exists()) return null;
+        try { byte[] b = new byte[(int) Math.min(f.length(), 8000)]; FileInputStream i = new FileInputStream(f); int n = i.read(b); i.close(); return n > 0 ? new String(b, 0, n, "UTF-8") : null; }
+        catch (IOException e) { return null; } finally { f.delete(); }
+    }
+
+    private void pokazAwarie(final String t) {
+        float d = getResources().getDisplayMetrics().density; int o = (int) (20 * d);
+        final LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(o, o, o, o);
+        TextView n = new TextView(this); n.setText("Gra zamknęła się ostatnio przez błąd. Wyślij ten opis do Claude, to pomoże go naprawić."); n.setTextColor(KREM); n.setTextSize(18); l.addView(n);
+        Button w = new Button(this); w.setText("Wyślij opis błędu");
+        w.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { wyslijTekst(t, "Wyślij opis błędu"); } }); l.addView(w);
+        Button g = new Button(this); g.setText("Uruchom grę");
+        g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { ramka.removeView(l); przygotuj(); } }); l.addView(g);
+        ScrollView s = new ScrollView(this); TextView x = new TextView(this); x.setText(t); x.setTextColor(KREM); x.setTextSize(11); x.setTextIsSelectable(true); s.addView(x);
+        l.addView(s, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        ramka.addView(l, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    private void wyslijTekst(String tekst, String tytul) {
+        try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, tekst), tytul)); } catch (Exception e) { /* brak aplikacji */ }
     }
 
     /* ---------- uruchamianie i aktualizacje ---------- */
 
-    private void start() {
+    private void wybierzIUruchom() {
         katalog = akt.najnowsza(); akt.sprzataj(katalog);
         Aktualizacja.Wersja w = akt.wersja(katalog); if (w != null) numer = w.numer;
         sprawdzone = System.currentTimeMillis();
@@ -229,7 +284,7 @@ public class Gra extends Activity {
     /* ---------- most: funkcje telefonu dostępne w grze jako window.WQApp ---------- */
 
     private final class Most {
-        @JavascriptInterface public String wersja() { return "1.0"; }
+        @JavascriptInterface public String wersja() { return WERSJA; }
 
         @JavascriptInterface public void ekran(final boolean swiec) {
             ui.post(new Runnable() { @Override public void run() {
@@ -257,7 +312,7 @@ public class Gra extends Activity {
 
         @JavascriptInterface public void udostepnij(final String tekst) {
             ui.post(new Runnable() { @Override public void run() {
-                try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, tekst), "Wyślij kod pokoju")); } catch (Exception e) { /* brak aplikacji */ }
+                wyslijTekst(tekst, "Wyślij kod pokoju");
             } });
         }
 

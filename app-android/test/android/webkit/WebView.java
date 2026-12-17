@@ -1,0 +1,9 @@
+package android.webkit;
+
+public class WebView extends android.view.ViewGroup{ public static WebView OST; public WebViewClient kl0; public Object most; public String adres; public byte[] strona; public java.util.List<String> js=new java.util.ArrayList<String>(); public String wstecz="0"; public boolean dead;
+ public WebView(android.content.Context c){super(c);OST=this;} public WebSettings getSettings(){return new WebSettings();} public void addJavascriptInterface(Object o,String n){most=o;} public void setWebChromeClient(WebChromeClient c){} public void setWebViewClient(WebViewClient c){kl0=c;}
+ void z(){android.os.Looper.sprawdz();if(dead)throw new IllegalStateException("WebView destroyed");}
+ public WebResourceResponse pobierz(final String u) throws Exception{final WebResourceResponse[] r={null};Thread t=new Thread(){public void run(){r[0]=kl0.shouldInterceptRequest(WebView.this,new WebResourceRequest(){public android.net.Uri getUrl(){return android.net.Uri.parse(u);}});}};t.start();t.join();return r[0];}
+ public void loadUrl(final String u){z();adres=u;android.content.Context.LOG.add("loadUrl "+u);try{WebResourceResponse r=pobierz(u);java.io.ByteArrayOutputStream o=new java.io.ByteArrayOutputStream();byte[] b=new byte[65536];int n;while((n=r.we.read(b))>0)o.write(b,0,n);strona=o.toByteArray();}catch(Exception e){throw new RuntimeException(e);}
+  new android.os.Handler(null).postDelayed(new Runnable(){public void run(){if(!dead)kl0.onPageFinished(WebView.this,u);}},100);}
+ public void evaluateJavascript(String k,final ValueCallback<String> c){z();js.add(k);if(c!=null)new android.os.Handler(null).post(new Runnable(){public void run(){c.onReceiveValue(wstecz);}});} public void onResume(){z();} public void onPause(){z();android.content.Context.LOG.add("web.onPause");} public void destroy(){z();if(rodzic!=null)throw new IllegalStateException("destroy przed removeView");dead=true;} }

@@ -94,4 +94,5 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Sieć: organizator numeruje zmiany (`n`) i odsyła je wszystkim; gość trzyma niepotwierdzone zmiany w `NET.pend` i ponawia je, więc ruch z chwili przerwy nie ginie. `netBudz()` po powrocie na ekran, `netWroc()` pełne ponowne dołączenie, baner `#netst`.
   Trwająca partia jest zapamiętana 12 h (`wrhost` u organizatora z całym stanem, `wrgosc` u gościa) – przycisk „Wróć do gry online” w menu. Komunikat `end` = organizator wyszedł.
 - Testy (poza repo, `/home/claude/shots`): `tl.py` (telefon z udawanym mostem, komputer), `on2.py gosc|org|zabity|wyjscie`, `on3.py rtc|mix`, `kon.py`, `tel.py`, `tel2.py`, `klaw.py`, `rozm.py`; przed nimi uruchom `net/broker.py`, `net/proxy.py` i `peerjs` na porcie 9000.
-
+- APK 1.1 (17.12.2026): wersja 1.0 padała przy starcie (w anonimowym `Thread` wywołanie `start()` trafiało w `Thread.start()`). Od tej pory **przed każdym nowym APK puść `app-android/test.sh`** – uruchamia prawdziwy kod z `src/` na atrapie Androida (`app-android/test/`).
+  Po awarii aplikacja przy następnym włączeniu pokazuje opis błędu z przyciskiem „Wyślij opis błędu” (`awaria.txt`).

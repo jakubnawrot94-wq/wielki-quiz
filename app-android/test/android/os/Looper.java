@@ -1,0 +1,6 @@
+package android.os;
+
+public class Looper{ static final Looper M=new Looper(); public static Thread GL; public static final java.util.concurrent.DelayQueue<Z> K=new java.util.concurrent.DelayQueue<Z>(); static long nr;
+ public static class Z implements java.util.concurrent.Delayed{ long t,n; Runnable r; Z(Runnable r,long ms){this.r=r;t=System.nanoTime()+ms*1000000;synchronized(Looper.class){n=nr++;}} public long getDelay(java.util.concurrent.TimeUnit u){return u.convert(t-System.nanoTime(),java.util.concurrent.TimeUnit.NANOSECONDS);} public int compareTo(java.util.concurrent.Delayed o){Z z=(Z)o;return t!=z.t?Long.compare(t,z.t):Long.compare(n,z.n);} }
+ static void dodaj(Runnable r,long ms){K.add(new Z(r,ms));} public static Looper getMainLooper(){return M;} public static void sprawdz(){if(Thread.currentThread()!=GL)throw new RuntimeException("Only the original thread that created a view hierarchy can touch its views: "+Thread.currentThread());}
+ public static void krec(long ms){long k=System.currentTimeMillis()+ms;try{while(System.currentTimeMillis()<k){Z z=K.poll(5,java.util.concurrent.TimeUnit.MILLISECONDS);if(z!=null)z.r.run();}}catch(InterruptedException e){throw new RuntimeException(e);}} }
