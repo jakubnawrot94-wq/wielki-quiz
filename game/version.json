@@ -1,6 +1,6 @@
 {
-  "version": "3.26.0",
-  "note": "nowy motyw Fantasy: zamek, smok i skarb",
+  "version": "3.26.1",
+  "note": "większa plansza, „szybki” pod tytułem, jeden przycisk po grze solo",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "912681ea49e616dabb0b5f37e1b4cc99810a6e549008e1492f35524a0842ef0b",
+    "index.html": "6d34a4a7fac1672124eeb2575e17dd84d25c163ef11f5efc0c7e871e38780c1e",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "ee495d92383b061ffed07a69a9bcf995ec0308b461d22f0e69ed2194b3711211"

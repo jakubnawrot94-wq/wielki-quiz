@@ -181,3 +181,8 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Dymek z nozdrzy smoka: `DYM` w `modul.html` (`[x,y,wielkość,kolor,krycie]`). Muzyka: `dzwiek/utwory4.py` (kompozycja własna, 56 taktów na 3/4, D-dur: lutnia, flet, rogi, obój, smyczki).
 - `grafika/wstaw.py` podmienia blok GRAFIKA 3D na jego miejscu (wcześniej przenosił go na koniec pliku, za „Telefon” i „Synchronizację”).
 - Inne propozycje motywów, których Jakub jeszcze nie wybrał: podwodny świat, Warszawa lat 20., skarbiec, andrzejki, 3 Maja, Barbórka w kopalni soli, średniowieczny zamek, Egipt, Rzym, japoński ogród, kajuta pirata, skocznia.
+
+## Jeden przycisk po grze solo i większa plansza (3.26.1, 20.12.2026)
+- Wprost życzenie Jakuba: dwa przyciski nie mogą robić tego samego. Po grze jednoosobowej zostaje „Zagraj jeszcze raz” (bez „Nowa gra”), a online nie ma „Nowa gra”, bo robiła to samo co „Menu główne”. „Nowa gra” (`nowaGra()`) jest tylko przy 2+ graczach na jednym urządzeniu, obok „Rewanżu”: prowadzi do wyboru imion. Test: `synchro/test/jeszcze.py`.
+- Wprost życzenie Jakuba: „szybki” stoi **pod** tytułem, a plansza jest tak wysoka jak prawa kolumna: rama od górnej krawędzi czarnego paska do dolnej krawędzi paneli. Liczy to `fit()` (od 900 px szerokości): lewa kolumna ma ujemny `margin-top`, tytuł jest `position:absolute` obok planszy i w razie potrzeby łamie się (`.logo.dwa`, `.logo.pion`) albo zmniejsza (`zoom`).
+  Gdy okno jest prawie kwadratowe i tytuł nie zmieściłby się obok, zostaje dawny układ z tytułem nad planszą. Nie wstawiać niczego nad planszę. Test: `synchro/test/uklad.py`.
