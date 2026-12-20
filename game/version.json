@@ -1,6 +1,6 @@
 {
-  "version": "3.26.2",
-  "note": "Efekty zdobycia trójkąta i teleportu widać także u przeciwnika w grze online",
+  "version": "3.27.0",
+  "note": "Gra online zaczyna się od rzutu kostką: kto wyrzuci więcej, ten zaczyna",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "ef459f2bf386ec3670b3e8943281f60cba6d49c68a16c8444fbbb49bf52a288b",
+    "index.html": "6710e390c61b693cbb80d9724e2a8960a49af14e8018ad915245b6ceafff1be5",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "ee495d92383b061ffed07a69a9bcf995ec0308b461d22f0e69ed2194b3711211"

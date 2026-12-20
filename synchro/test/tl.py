@@ -34,10 +34,20 @@ def pokoj(a,g,na='Kuba',ng='Mikołaj'):
     dolacz(g,k,ng);return k
 def dolacz(g,k,ng,ci=1):
     g.evaluate("lobby()");g.wait_for_timeout(300);g.fill('#on',ng);g.evaluate("c=>{OC=c;swatches()}",ci);g.fill('#ok',k.lower());g.click('#oj');g.wait_for_function("()=>/Kod pokoju/.test(document.getElementById('ol').textContent)",timeout=30000)
-def start(a,*p):
+def start(a,*p,los=True):
     a.wait_for_timeout(400);a.evaluate("[...document.querySelectorAll('#ol button')].find(b=>/Start gry/.test(b.textContent)).click()")
     for x in p:x.wait_for_function("()=>document.body.classList.contains('ingame')",timeout=15000)
-KROK="""()=>{const a=document.getElementById('act'),B=[...a.querySelectorAll('button')];const nx=document.getElementById('nx');if(nx){nx.click();return 'dalej'}
+    if los:losuj(*p)
+# losowanie „Kto zaczyna?” (od 3.27.0): każdy klika „Rzuć kostką”, aż okno zniknie u wszystkich
+def losuj(*p,ms=40000):
+    import time;t0=time.time()
+    for x in p:x.wait_for_function("()=>document.getElementById('rov')||!document.body.classList.contains('ingame')||(G&&ONL&&ONL.st&&ONL.st.ph&&ONL.st.ph.t!='ro')",timeout=15000)
+    while time.time()-t0<ms/1000:
+        if not any(x.evaluate("!!document.getElementById('rov')") for x in p):return
+        for x in p:x.evaluate("()=>{const b=document.querySelector('#rov button.kzb');if(b)b.click()}")
+        p[0].wait_for_timeout(300)
+    raise Exception('losowanie się nie skończyło')
+KROK="""()=>{const rz=document.querySelector('#rov button.kzb');if(rz){rz.click();return 'los'}if(document.getElementById('rov'))return '';const a=document.getElementById('act'),B=[...a.querySelectorAll('button')];const nx=document.getElementById('nx');if(nx){nx.click();return 'dalej'}
  const o=[...document.querySelectorAll('#qov button.o')].filter(x=>x.onclick);if(o.length){const z=o.find(x=>Q.some(k=>k.some(q=>q[1]===x.dataset.o&&document.querySelector('#qov .qt')&&document.querySelector('#qov .qt').textContent.includes(q[0]))));(Math.random()<%s&&z?z:o[Math.floor(Math.random()*o.length)]).click();return 'odp'}
  const r=B.find(b=>/Rzuć kostką/.test(b.textContent));if(r){r.click();return 'rzut'}
  const t=B.find(b=>/Odpowiadam tutaj|Zaczynamy/.test(b.textContent))||B.find(b=>!/Statystyki|menu|Nowa/i.test(b.textContent));if(t){t.click();return 'wyb:'+t.textContent.slice(0,20)}

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.26.2"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.27.0"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
 window.APKA=location.protocol=="file:"||!!window.WQApp;
 /* tryb lekki: telefony i małe ekrany dotykowe; localStorage wrlekko "1"/"0" wymusza */
 window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
@@ -236,6 +236,32 @@ body.ingame #hero{display:none}
 #qov .b.o{font-size:17px!important;padding:11px 14px!important;margin:8px 0!important}#qov .b.o .lt{width:32px;height:32px;font-size:16px}
 #qov .res{font-size:18px}
 @media(max-width:700px){#qov{padding:8px;align-items:flex-end}#qov .qt b{font-size:19px}#qov .qh{font-size:17px}#qov .b.o{font-size:15px!important;padding:9px 10px!important}#qov .qb{padding:12px 12px 14px}}
+/* ---------- kto zaczyna (gra online, 3.27.0) ---------- */
+.kzo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 45%,rgba(20,8,0,.25),rgba(10,4,0,.62));animation:fade .3s}
+.kzo.kzout{animation:fadeo .3s forwards}
+.kzo .kzc{background:var(--card);color:var(--fg);border-radius:22px;padding:18px 18px 14px;width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 3px #e3bd62;animation:qin .55s cubic-bezier(.2,.9,.3,1.15)}
+.kzo h2{font:700 30px/1.1 'Baloo 2',sans-serif;margin:0 0 4px}
+.kzo .kzs{margin:0 0 10px;font-size:14px;line-height:1.35}
+.kzw{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 12px;margin:8px 0;border-radius:14px;border:2px solid var(--line);background:rgba(127,127,127,.07);transition:opacity .3s,box-shadow .3s,border-color .3s,background .3s}
+.kzw.kzty{border-color:var(--acc)}.kzw.kzodp{opacity:.45}
+.kzw.kzwin{border-color:#e3bd62;background:rgba(255,206,84,.16);box-shadow:0 0 0 2px #e3bd62,0 0 24px rgba(255,196,60,.5)}
+.kzp{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 2px 5px rgba(0,0,0,.4)}
+.kzn{flex:1;min-width:0;text-align:left;line-height:1.2;overflow:hidden}
+.kzn b{font:700 19px 'Baloo 2',sans-serif}.kzn em{font-style:normal;font-size:13px;color:var(--mut)}
+.kzn small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.kzd{position:relative;width:60px;height:62px;flex:none;perspective:420px}
+.kzk{position:absolute;left:4px;top:5px;width:52px;height:52px;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(30deg);transition:transform 1.4s cubic-bezier(.15,.7,.2,1)}
+.kzk .cf{border-radius:11px!important;padding:7px!important}
+.kzd.kzcz{opacity:.45}
+.kzd.kzts{animation:kzrz 1.4s}
+@keyframes kzrz{0%,100%{transform:translateY(0)}35%{transform:translateY(-24px)}60%{transform:translateY(0) scale(1.05,.95)}78%{transform:translateY(-7px)}}
+.kzv{width:28px;flex:none;font:800 28px 'Baloo 2',sans-serif;text-align:center}.kzv.kzst{opacity:.4}
+.kzh{margin:6px 0 0;font-size:13px;color:var(--mut)}.kzh:empty{display:none}
+.kzm{min-height:52px;margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.kzm p{margin:0;font-size:16px}.kzm .kzz{font:700 24px 'Baloo 2',sans-serif}.kzm .kzr{font-weight:700}
+.kzm .kzb{font-size:20px;padding:11px 30px}
+@media(max-width:700px){.kzo{padding:8px;align-items:flex-end}.kzo h2{font-size:25px}.kzo .kzc{padding:14px 12px 12px}
+ body:has(.kzo) #chb{bottom:auto;top:calc(66px + env(safe-area-inset-top,0px))}body:has(.kzo) #chp:not(.inl){bottom:auto;top:calc(120px + env(safe-area-inset-top,0px))}body:has(.kzo) #toast{bottom:auto;top:calc(70px + env(safe-area-inset-top,0px))}}
 .tmr{position:relative;height:22px;background:rgba(0,0,0,.08)}.tmr i{position:absolute;inset:0;background:linear-gradient(90deg,#2fa86a,#a6d64a 60%,#ffd60a);transform-origin:left;transition:transform .1s linear}
 .tmr span{position:absolute;right:10px;top:0;line-height:22px;font:700 12px 'Baloo 2',sans-serif;color:#1c1007}
 .qc.hurry .tmr i{background:linear-gradient(90deg,#d64545,#ff8a3d)}.qc.hurry{animation:hurry .5s ease-in-out infinite alternate!important}
@@ -1628,6 +1654,7 @@ if(nowa){if(!d.G.p.some(p=>p.id==ONL.uid)){if(rwBez===G.p[0].gid)return;toast("R
 G=clean(JSON.parse(JSON.stringify(d.G)));WQO.notuj();ONL.me=G.p.findIndex(p=>p.id==ONL.uid);
 if(first){ONL.in=1;$("setup").style.display="none";$("game").style.display="grid";$("pawns").innerHTML=G.p.map((p,i)=>`<div class="pw" id="pw${i}"><div class="pb"></div></div>`).join("")}
 fit();const ph=d.ph||{t:"turn"};board(ph.t=="move"&&Array.isArray(ph.hl)?new Set(ph.hl.map(Number)):null);pls();
+if(ph.t=="ro"&&G.p.length>1){roPokaz();return}roZamknij();
 if(ph.t=="picked"&&G.cur==ONL.me&&d.by!==ONL.uid){ask((+ph.c||0)%6,"final");return}
 if(G.cur==ONL.me&&(first||(ph.t=="turn"&&d.by!==ONL.uid))){turn();return}
 spec(ph)}
@@ -1646,12 +1673,12 @@ async function enter0(create){const name=($("on").value||"").replace(/[<>&"'`]/g
 if(create){const A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(let i=0;i<4;i++)code+=A[rnd(A.length)]}else if(!/^[A-Z]{4}$/.test(code)){oerr("Podaj 4-literowy kod pokoju.");return}
 if(ONL.p2p){oerr(create?"Tworzę pokój…":"Łączę z pokojem…");let ok=0,err=null;for(let a=0;a<3&&!ok;a++){try{await netOpen(code,create);ok=1}catch(e){err=e;const t=e&&e.type;if(create&&t=="unavailable-id"){code="";const A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(let i=0;i<4;i++)code+=A[rnd(A.length)]}else if(t=="server-error"||t=="socket-error"||t=="network"){await new Promise(r=>setTimeout(r,1500))}else break}}if(!ok){oerr(netErr(err));return}oerr("")}
 if(!ONL)return;ONL.code=code;ONL.ref=db.doc("rooms/"+code);
-try{const s=await ONL.ref.get();
+try{const s=await ONL.ref.get();const zo={};
 if(create){if(s.exists){oerr("Kod zajęty – spróbuj ponownie.");return}await ONL.ref.set({status:"lobby",host:uid,t:Date.now(),v:GAME_VER,qm:QM,tm:TMS});ONL.host=true}
-else{if(!s.exists){oerr("Nie ma takiego pokoju.");return}{const hv=s.data().v;if(hv&&hv!==GAME_VER){oerr("Organizator ma grę w wersji "+hv+", a Ty w wersji "+GAME_VER+". Zamknijcie i uruchomcie grę ponownie – pobierze się najnowsza wersja.");if(ONL.p2p)netClose();return}}ONL.host=s.data().host===uid;if(s.data().status=="play"){const m=await db.doc("rooms/"+code+"/pl/"+uid).get();if(!m.exists){oerr("Ta gra już trwa.");return}}}
-await db.doc("rooms/"+code+"/pl/"+uid).set({n:name,ci:OC,t:Date.now(),pq:WQO.moje()})}catch(e){oerr("Nie udało się połączyć z pokojem (sprawdź uprawnienia do zapisu).");return}
+else{if(!s.exists){oerr("Nie ma takiego pokoju.");return}{const hv=s.data().v;if(hv&&hv!==GAME_VER){oerr("Organizator ma grę w wersji "+hv+", a Ty w wersji "+GAME_VER+". Zamknijcie i uruchomcie grę ponownie – pobierze się najnowsza wersja.");if(ONL.p2p)netClose();return}}ONL.host=s.data().host===uid;if(s.data().status=="play"){const m=await db.doc("rooms/"+code+"/pl/"+uid).get();if(!m.exists){oerr("Ta gra już trwa.");return}const x=m.data()||{};if(x.ro)zo.ro=x.ro}}
+await db.doc("rooms/"+code+"/pl/"+uid).set(Object.assign({n:name,ci:OC,t:Date.now(),pq:WQO.moje()},zo))}catch(e){oerr("Nie udało się połączyć z pokojem (sprawdź uprawnienia do zapisu).");return}
 try{localStorage.setItem("wronl",JSON.stringify({n:name,ci:OC}))}catch(e){}podlacz()}
-function podlacz(){const db=ONL.db,code=ONL.code;ONL.uns=[db.collection("rooms/"+code+"/pl").onSnapshot(sn=>{ONL.pl=sn.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);renderLobby();rwOdswiez()}),
+function podlacz(){const db=ONL.db,code=ONL.code;ONL.uns=[db.collection("rooms/"+code+"/pl").onSnapshot(sn=>{ONL.pl=sn.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);renderLobby();rwOdswiez();roOdswiez()}),
 ONL.ref.onSnapshot(s=>{if(s.exists){ONL.st=s.data();try{oModeUI()}catch(e){}onState(s.data())}})];try{oModeUI()}catch(e){}}
 const TMOPT=[0,30,45,60],tmTxt=t=>+t?t+" s":"bez limitu";
 function oModeUI(){const w=$("omode");if(!w||!ONL)return;const st=ONL.st||{},guest=ONL.code&&!ONL.host;
@@ -1684,13 +1711,68 @@ function rwChce(t){if(!ONL||!G)return;const r=rwStan();if(!r.moj||r.zamk)return;
  ONL.db.doc("rooms/"+ONL.code+"/pl/"+ONL.uid).set(d).catch(()=>toast("Nie udało się wysłać – sprawdź połączenie"))}
 function rwStart(juz){const r=rwStan();if(rwSt===r.g||!r.ja||!r.chetni.length||(r.brak.length&&!juz))return;rwSt=r.g;const p0=G.p[0],ids=r.chetni.map(x=>x.id).concat(ONL.uid);
  const P=G.p.filter(p=>ids.includes(p.id)).map(p=>({n:p.n,pos:0,w:0,c:p.c,id:p.id}));P[0].qm=p0.qm;P[0].tm=p0.tm;P[0].gid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);P[0].t0=Date.now();P[0].pt=0;
- ONL.ref.set({status:"play",G:{p:P,cur:rnd(P.length)},ph:{t:"turn"},by:ONL.uid,t:Date.now()}).catch(()=>{rwSt="";toast("Nie udało się zacząć rewanżu – sprawdź połączenie")})}
+ ONL.ref.set({status:"play",G:{p:P,cur:0},ph:{t:P.length>1?"ro":"turn"},by:ONL.uid,t:Date.now()}).catch(()=>{rwSt="";toast("Nie udało się zacząć rewanżu – sprawdź połączenie")})}
 /* sprzątanie po poprzedniej partii na każdym urządzeniu */
 function rwNowa(){clearInterval(TMR);document.querySelectorAll("#pod,#qov").forEach(e=>e.remove());LB=-1;G.R=null;$("dtx").textContent="";$("act").textContent="";cam(null);toast("🔁 Rewanż! Nowa partia")}
 /* wyjście z pokoju: reszta od razu widzi, że rewanżu nie będzie */
 async function wyjdz(){const o=ONL;if(o){try{if(o.p2p)netClose();else if(o.code&&rwKoniec()){const d=o.db.doc("rooms/"+o.code+"/pl/"+o.uid);if(d.delete)await Promise.race([d.delete(),new Promise(r=>setTimeout(r,1200))])}}catch(e){}await new Promise(r=>setTimeout(r,120))}location.reload()}
 function startOnline(){const used=new Set(),P=ONL.pl.slice(0,6).map(x=>{let ci=((+x.ci)||0)%6;while(used.has(ci))ci=(ci+1)%6;used.add(ci);return{n:String(x.n).replace(/[<>&"'`]/g,"").slice(0,14),pos:0,w:0,c:CATS[ci][1],id:x.id}});
-if(P[0]){P[0].qm=QM;P[0].tm=QM?10:TMS;P[0].gid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);P[0].t0=Date.now();P[0].pt=0}ONL.ref.set({status:"play",G:{p:P,cur:rnd(P.length)},ph:{t:"turn"},by:ONL.uid,t:Date.now()})}
+if(P[0]){P[0].qm=QM;P[0].tm=QM?10:TMS;P[0].gid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);P[0].t0=Date.now();P[0].pt=0}ONL.ref.set({status:"play",G:{p:P,cur:0},ph:{t:P.length>1?"ro":"turn"},by:ONL.uid,t:Date.now()})}
+/* ---- Kto zaczyna (gra online, 3.27.0; życzenie Jakuba). Partia 2+ graczy zaczyna się fazą ph.t=="ro" i oknem #rov.
+   Każdy rzuca na swoim urządzeniu, a rzut trafia do WŁASNEGO dokumentu rooms/KOD/pl/ID jako ro={g:gid,r:[pierwszy rzut, dogrywka, …]},
+   więc rzuty w tej samej chwili się nie nadpisują. Wynik każdy liczy sam (roWynik: zaczyna najwyższy, remis = dogrywka tylko dla remisujących),
+   a partię zaczyna organizator (rwProw): ustawia G.cur i woła turn(). ROA = kiedy kończy się animacja danego rzutu (wynik widać dopiero po niej). ---- */
+let ROG="",ROA={},ROS={},ROM=null,ROT=0;
+const ROF=[[1,""],[6,"rotateY(180deg) "],[2,"rotateY(90deg) "],[5,"rotateY(-90deg) "],[3,"rotateX(90deg) "],[4,"rotateX(-90deg) "]],ROP=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const roKl=(id,k,d)=>id+"|"+k+"|"+d,roImie=id=>(G.p.find(p=>p.id===id)||{}).n||"Gracz",roLista=L=>{const n=L.map(roImie);return n.length>1?n.slice(0,-1).join(", ")+" i "+n[n.length-1]:n[0]||""};
+function roDane(){const g=rwGid(),pl=ONL.pl||[],R={};
+ G.p.forEach(p=>{const d=pl.find(x=>x.id===p.id),r=d&&d.ro&&d.ro.g===g&&Array.isArray(d.ro.r)?d.ro.r:[];R[p.id]=r.slice(0,40).map(v=>{v=+v;return v>=1&&v<=6&&v%1===0?v:null})});
+ const a=R[ONL.uid];if(ROM&&ROM.g===g&&a){if(a[ROM.k]==null){for(let k=0;k<ROM.k;k++)if(a[k]==null)a[k]=ROM.r[k];a[ROM.k]=ROM.d}else ROM=null}
+ return R}
+function roWynik(R){let c=G.p.map(p=>p.id);const log=[];
+ for(let k=0;k<40;k++){const brak=c.filter(id=>(R[id]||[])[k]==null);if(brak.length)return{k,c,brak,log};
+  const m=Math.max(...c.map(id=>R[id][k])),w=c.filter(id=>R[id][k]===m);log.push({k,c,m,w});if(w.length===1)return{k,c,brak:[],log,win:w[0]};c=w}
+ return{k:40,c,brak:[],log,win:c[0]}}
+function roKostka(i,d,bez){const w=document.querySelector(`#rov .kzw[data-i="${i}"] .kzd`);if(!w||!OR[d])return;const c=w.firstElementChild;w.classList.remove("kzcz");
+ if(bez||RM){c.style.transition="none";c.style.transform=`rotateX(${OR[d][0]}deg) rotateY(${OR[d][1]}deg)`;void c.offsetWidth;c.style.transition="";return}
+ const n=(ROS["n"+i]=(ROS["n"+i]||0)+2+rnd(2));sfx("roll");w.classList.remove("kzts");void w.offsetWidth;w.classList.add("kzts");c.style.transform=`rotateX(${OR[d][0]+360*n}deg) rotateY(${OR[d][1]+360*n}deg)`}
+function roBuduj(){const s=$("rov");if(s)s.remove();const o=document.createElement("div");o.id="rov";o.className="kzo";o.setAttribute("role","dialog");o.setAttribute("aria-label","Kto zaczyna?");
+ const kostka=ROF.map(([v,t])=>`<div class="cf" style="transform:${t}translateZ(26px);--v:${v-1}">${[...Array(9).keys()].map(j=>`<i class="${ROP[v-1].includes(j)?"on":""}"></i>`).join("")}</div>`).join("");
+ o.innerHTML=`<div class="kzc"><h2>🎲 Kto zaczyna?</h2><p class="mut kzs">Każdy rzuca kostką na swoim urządzeniu.<br>Zaczyna ten, kto wyrzuci najwięcej.</p>${G.p.map((p,i)=>`<div class="kzw${p.id===ONL.uid?" kzty":""}" data-i="${i}"><i class="kzp" style="background:${p.c}"></i><span class="kzn"><b>${esc(p.n)}</b>${p.id===ONL.uid?" <em>(Ty)</em>":""}<small>czeka na rzut…</small></span><div class="kzd kzcz"><div class="kzk">${kostka}</div></div><b class="kzv"></b></div>`).join("")}<p class="kzh"></p><div class="kzm"></div></div>`;
+ document.body.appendChild(o);const R=roDane();
+ G.p.forEach((p,i)=>{let ost=0;(R[p.id]||[]).forEach((d,k)=>{if(d==null)return;const kl=roKl(p.id,k,d);if(ROA[kl]===undefined||ROA[kl]>Date.now())ROA[kl]=1;ost=d});if(ost)roKostka(i,ost,true)})}
+function roPokaz(){const g=rwGid();clearInterval(TMR);closeQ();if(ROG!==g){ROG=g;ROA={};ROS={};ROM=null;roBuduj()}else if(!$("rov"))roBuduj();
+ LB=-1;document.body.classList.add("rolos");$("act").innerHTML=`<p><b>🎲 Kto zaczyna?</b></p><p class="mut">Każdy rzuca kostką w okienku losowania.</p>`;$("dtx").textContent="Kostka czeka na rzut.";roOdswiez()}
+function roOdswiez(){const o=$("rov");if(!o||!ONL||!G||!G.p||ROG!==rwGid())return;
+ const R=roDane(),wy=roWynik(R),ja=ONL.uid,now=Date.now();
+ G.p.forEach((p,i)=>(R[p.id]||[]).forEach((d,k)=>{if(d==null)return;const kl=roKl(p.id,k,d);if(ROA[kl]===undefined){ROA[kl]=now+(RM?300:1450);roKostka(i,d)}}));
+ let nast=0;for(const t of Object.values(ROA))if(t>now&&(!nast||t<nast))nast=t;clearTimeout(ROT);if(nast)ROT=setTimeout(roOdswiez,nast-now+40);
+ const vis=(id,k)=>{const d=(R[id]||[])[k];if(d==null)return false;const t=ROA[roKl(id,k,d)];return t!==undefined&&t<=now};
+ let pok=0;while(pok<wy.log.length&&wy.log[pok].c.every(id=>vis(id,wy.log[pok].k)))pok++;
+ const gotowe=pok===wy.log.length,kon=gotowe&&!!wy.win,L=gotowe?(kon?wy.log[pok-1]:null):wy.log[pok],k=L?L.k:wy.k,uc=L?L.c:wy.c,remis=gotowe&&!kon&&pok>0?wy.log[pok-1]:null;
+ G.p.forEach((p,i)=>{const e=o.querySelector(`.kzw[data-i="${i}"]`);if(!e)return;const a=R[p.id]||[],w=uc.includes(p.id),d=a[k],an=d!=null&&!vis(p.id,k),v=d!=null&&!an,zw=kon&&wy.win===p.id;
+  let pop=null;for(let j=k-1;j>=0;j--)if(a[j]!=null){pop=a[j];break}
+  const sub=!w?"wyrzucił(a) "+(pop||"?")+" – nie rzuca w dogrywce":v?"wyrzucił(a) "+d+(zw?" – zaczyna!":""):an?"rzuca…":p.id===ja?"Twój rzut!":"czeka na rzut…";
+  const sm=e.querySelector("small");if(sm.textContent!==sub)sm.textContent=sub;const rv=e.querySelector(".kzv"),tv=v?String(d):pop&&(!w||d==null)?String(pop):"";if(rv.textContent!==tv)rv.textContent=tv;rv.classList.toggle("kzst",!v);
+  e.classList.toggle("kzodp",!w);e.classList.toggle("kzwin",zw);e.querySelector(".kzd").classList.toggle("kzcz",w&&d==null)});
+ const H=wy.log.slice(0,pok).filter(x=>x.w.length>1).map(x=>(x.k?"Dogrywka"+(x.k>1?" "+x.k:""):"Pierwszy rzut")+": "+x.c.map(id=>roImie(id)+" "+R[id][x.k]).join(", ")),hh=H.join(" · "),he=o.querySelector(".kzh");if(he.textContent!==hh)he.textContent=hh;
+ let m="";
+ if(kon)m=`<p class="kzz">🏆 Zaczyna: <b>${esc(roImie(wy.win))}</b>!</p>`;
+ else if(!gotowe)m=`<p class="mut">Kostki się toczą…</p>`;
+ else{if(remis)m+=`<p class="kzr">Remis (${remis.w.map(()=>remis.m).join(" : ")})! Dogrywka: ${esc(roLista(wy.c))}.</p>`;
+  if(wy.brak.includes(ja))m+=`<button class="b big kzb" onclick="roRzuc()">🎲 Rzuć kostką</button>`;
+  else if(wy.brak.length)m+=`<p class="mut">Czekamy na rzut: <b>${esc(roLista(wy.brak))}</b></p>`}
+ const mm=o.querySelector(".kzm");if(mm._h!==m){mm._h=m;mm.innerHTML=m}
+ document.querySelectorAll("#pls .tok.cur,.pw.act").forEach(x=>x.classList.remove("cur","act"));const ms=document.querySelector("#pls .miss");if(ms)ms.remove();
+ if(remis&&ROS.r!==remis.k){ROS.r=remis.k;sfx("step")}
+ if(kon&&!ROS.w){ROS.w=1;sfx("ok");const i=G.p.findIndex(p=>p.id===wy.win),e=o.querySelector(`.kzw[data-i="${i}"]`);if(e&&!RM){const r=e.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,window.LEKKO?24:44,6,[G.p[i].c,"#fff","#ffd60a"])}}
+ if(kon&&rwProw()&&!ROS.go){ROS.go=1;const g=ROG,w=wy.win;setTimeout(()=>roStart(g,w),2400)}}
+function roRzuc(){if(!ONL||!G||ROG!==rwGid()||!$("rov"))return;const R=roDane(),wy=roWynik(R),ja=ONL.uid;if(!wy.brak.includes(ja))return;
+ const moj=(ONL.pl||[]).find(x=>x.id===ja);if(!moj){toast("Brak połączenia z pokojem – spróbuj za chwilę");return}
+ const k=wy.k,d=1+rnd(6),r=(R[ja]||[]).slice(0,k);r[k]=d;ROM={g:ROG,k,d,r};const doc=Object.assign({},moj);delete doc.id;doc.ro={g:ROG,r};
+ ONL.db.doc("rooms/"+ONL.code+"/pl/"+ja).set(doc).catch(()=>{if(ROM&&ROM.k===k&&ROM.d===d){ROM=null;delete ROA[roKl(ja,k,d)]}toast("Nie udało się wysłać rzutu – sprawdź połączenie");roOdswiez()});roOdswiez()}
+function roStart(g,w){if(!ONL||!G||ROG!==g||rwGid()!==g||!$("rov"))return;const i=G.p.findIndex(p=>p.id===w);if(i<0)return;G.cur=i;roZamknij();LB=-1;turn()}
+function roZamknij(){clearTimeout(ROT);document.body.classList.remove("rolos");const o=$("rov");if(!o)return;o.id="";o.classList.add("kzout");setTimeout(()=>o.remove(),RM?0:320)}
 let RO={};
 function rollOff(c,log){RO={c:c,r:{},i:0,log:log};roNext()}
 function roNext(){const R=RO,i=R.c[R.i];G.cur=i;pls();$("act").innerHTML=`<p><b>Losowanie kolejności</b> – każdy rzuca kostką, zaczyna najwyższy wynik.</p>${R.log.map(l=>`<p class="mut">${l}</p>`).join("")}<p><b>${G.p[i].n}</b>, rzuć kostką:</p><button class="b" onclick="roRoll()">🎲 Rzuć</button>`}
@@ -3530,6 +3612,7 @@ H.innerHTML=SV('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3
 function help(){let m=document.getElementById("hlm");if(m){m.remove();return}
 m=document.createElement("div");m.id="hlm";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Zasady gry");
 m.innerHTML=`<div class="hc"><h3>Jak grać</h3><ul>
+<li>Kto zaczyna, rozstrzyga kostka: każdy rzuca raz, zaczyna najwyższy wynik, a przy remisie remisujący rzucają jeszcze raz. W grze online każdy rzuca na swoim urządzeniu.</li>
 <li>Rzuć kostką i kliknij jedno z podświetlonych pól – pionek przeskoczy tam pole po polu.</li>
 <li>Kolor pola wyznacza kategorię pytania. <b>Dobra odpowiedź</b> = rzucasz jeszcze raz, <b>zła</b> = kolej następnej osoby.</li>
 <li>Na <b>polu głównym</b> (duże pole z ikoną) poprawna odpowiedź daje <b>trójkącik</b> tej kategorii. Możesz też skorzystać z teleportu na pole główne naprzeciwko.</li>
@@ -3554,6 +3637,7 @@ addEventListener("keydown",e=>{
  if(document.getElementById("stm")||document.getElementById("pod")&&getComputedStyle(document.getElementById("pod")).display!="none")return;
  const sp=document.getElementById("setp");if(sp&&k=="Escape"){sp.remove();return}
  const onBtn=t&&t.tagName=="BUTTON";
+ const rv=document.getElementById("rov");if(rv){if((k=="Enter"||k==" ")&&!onBtn){const b=rv.querySelector("button.kzb");if(b){e.preventDefault();b.click()}}return}
  const qo=document.getElementById("qov");
  if(qo){const lk=k.toLowerCase();let i="abcd".indexOf(lk);if(i<0)i="1234".indexOf(lk);
   const bs=[...qo.querySelectorAll("button.o")];
@@ -4217,7 +4301,7 @@ html.apk{-webkit-tap-highlight-color:transparent}html.apk body{overscroll-behavi
    const b=q("mtlo"),syn=()=>{b.textContent=wqTloOn?"Wł.":"Wył.";b.classList.toggle("off",!wqTloOn)};b.onclick=()=>{wqTloOn=!wqTloOn;try{localStorage.setItem("wrmtlo",wqTloOn?"1":"0")}catch(e){}syn();zglos()};syn()})}
  /* Wstecz: najpierw zamyka okna, potem cofa, a z gry wychodzi dopiero za drugim razem. Zwraca 1, gdy gra obsłużyła przycisk. */
  let ost=0;const dwa=t=>{if(Date.now()-ost<2600){ost=0;return true}ost=Date.now();toast(t);return false};
- const STALE=["tlo","tfx","scn","amb","introbg","amb2","chb","chp","toast","netst","qov"];
+ const STALE=["tlo","tfx","scn","amb","introbg","amb2","chb","chp","toast","netst","qov","rov"];
  const okna=()=>[...document.body.children].filter(x=>{if(STALE.includes(x.id)||x.tagName=="SCRIPT"||x.tagName=="STYLE")return false;if(x.id=="setp"||x.id=="gmenu")return true;const c=getComputedStyle(x);return c.position=="fixed"&&c.display!="none"&&c.visibility!="hidden"&&c.pointerEvents!="none"&&x.offsetWidth>200&&x.offsetHeight>200});
  window.wqWstecz=function(){const ch=q("chp");if(ch&&ch.classList.contains("on")&&!ch.classList.contains("inl")){ch.classList.remove("on");return 1}
   const o=okna();if(o.length){document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));o.forEach(x=>{if(x.isConnected&&okna().length>=o.length)x.remove()});return 1}
