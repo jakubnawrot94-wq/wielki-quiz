@@ -71,7 +71,7 @@ def trzech(b):
     w=okno(o);ok('Ola odpada: przygaszona, bez przycisku, czeka na dogrywkę',w['w'][2]['odp'] and w['w'][2]['s']=='wyrzucił(a) 2 – nie rzuca w dogrywce' and not w['b'] and 'Czekamy na rzut: Kuba i Mikołaj' in w['m'],w)
     ok('Kuba i Mikołaj mają przycisk dogrywki',okno(a)['b'] and okno(m)['b'] and 'Dogrywka: Kuba i Mikołaj' in okno(a)['m'])
     o.screenshot(path='/tmp/kto_trzech.png')
-    los(a,3);los(m,5);rzuc(a,m);start_ok((a,m,o),'Mikołaj');graj([a,m,o],5);ok('trzech: gra zgodna',tl.zgodne(a,m,o))
+    los(a,3);los(m,5);rzuc(a,m,naraz=True);start_ok((a,m,o),'Mikołaj');graj([a,m,o],5);ok('trzech: gra zgodna',tl.zgodne(a,m,o))
     for x in(a,m,o):x.context.close()
 def claude(b):
     s2=open(os.path.join(H,'remcl.py'),encoding='utf8').read();exec(s2[s2.index('DB={}'):s2.index("src=open('/home/claude/sync/rem.py'")],globals())

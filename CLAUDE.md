@@ -26,7 +26,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Gra online poza Claude (3.14.0): host i gość łączą się równolegle przez publiczne brokery MQTT po WebSocket (`MQB`: HiveMQ wss:8884, EMQX wss:8084; tematy `wielkiquiz-jn7/KOD/h` i `/c/<gid>`, własny klient `mqClient`) oraz przez WebRTC/PeerJS; wygrywa pierwsza droga, która odeśle stan pokoju (`NET.via`). Powód: WebRTC nie przechodził przez NAT u Jakuba i Mikołaja (timeout 20 s). Test lokalny: `python3 /home/claude/work/net/mqt.py mq|both|rtc` (broker amqtt `net/broker.py` na ws://127.0.0.1:18832, PeerServer `cd desk && npx peerjs --port 9000 --path / --host 127.0.0.1`). Nadpisanie listy brokerów: localStorage `wrmqb`. Test czatu (też po ponownym dołączeniu): `python3 net/chat.py mq --rejoin`.
 - Okno „Gra online” (3.15.0): wybór trybu (normalny/szybki) i czasu odpowiedzi (`oModeUI`, `oModeSave`); organizator zapisuje `qm`/`tm` w dokumencie pokoju, goście widzą je tylko do odczytu; przy starcie `P[0].qm`, `P[0].tm`, `P[0].gid`, `P[0].t0` (online timer bierze `G.p[0].tm`, nie lokalne TMS). Czat w poczekalni jest wbudowany w okno (`#olc`, klasa `#chp.inl`), po starcie gry wraca jako pływający przycisk. Test: `python3 net/lob.py`.
 - Nowe pytania dodawane są blokiem `const ADDQ=[...]` tuż przed linią `Q.forEach(...hk(...))`.
-- Testy Playwright: /home/claude/work (qn, kb, endt, fitst, rt4, hdr3t, svdel, thc, mus, me/t2.py, rp/t.py, rp/mg.py);
+- Testy Playwright (stare, poza repo): /home/claude/work (qn, kb, endt, fitst, rt4, hdr3t, svdel, thc, mus, me/t2.py, rp/t.py, rp/mg.py);
   przed testami `cp game/index.html /home/claude/work/game.html`.
 - Narzędzie do wykrywania duplikatów pytań: /home/claude/work/add/dd.py <plik> <kategoria>.
 - Artefakt: slug bf3bae24-d7c5-4502-8ec9-3b6ad15a2d53 (wersję bazową bierz z get_artifact).
@@ -200,3 +200,21 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Każde urządzenie liczy wynik samo (`roWynik`), a wynik pokazuje dopiero po animacji kostki (`ROA`). Partię zaczyna organizator (`rwProw()`): 2,4 s po ogłoszeniu ustawia `G.cur` i woła `turn()`, które zapisuje stan `turn`; u pozostałych `onState()` zamyka okno (`roZamknij()`). `ROM` = własny rzut, zanim wróci z bazy/od organizatora.
 - Kostki w oknie mają ściany jak główna kostka (`--v` → ta sama grafika). Nie dawać `opacity` na ścianki (prześwituje przeciwna ściana) – przygasza się cały `.kzd`.
 - Testy: `synchro/test/kto.py [p2p|trzech|claude]` (remis i dogrywka, kliknięcie w tej samej chwili, trzech graczy, powrót gościa w trakcie, rewanż, gra w Claude). Pomocnik `tl.start()` (oba `tl.py`) przechodzi losowanie sam (`los=False` wyłącza), `tl.krok()` też klika „Rzuć kostką” w oknie.
+
+## Plansza 3D, nowe tła i przegląd pytań (3.28.0, 21.12.2026)
+- **Plansza 3D**: każdy motyw (oprócz `retro`, które celowo zostaje rysowane) ma własną planszę wyrenderowaną z góry w Blenderze: rama, faktura, ozdoby w rogach. Na niej leży wspólna warstwa pól (szkliwione kafelki, w ciemnych motywach neonowe) i obrotowe koło.
+  Pionki, medaliony kategorii i kostka też są z renderów. Źródła: `grafika/plansza_kit.py` (narzędzia), `plansza_pola.py` (pola: `emalia`, `neon`), `plansza_motywy.py` (56 plansz, słownik `M`), `plansza_dodatki.py` (koło, pionek, medaliony).
+  1 jednostka Blendera = 10 px układu 560×560; kadr obejmuje 59 jednostek (margines na ramę), stąd `inset:-2.679%` w `modul.html`. Położenia pól są w `plansza_pola.json` – po zmianie układu pól w `board()` trzeba je wygenerować od nowa i puścić `srodek.py`.
+- **Budowanie**: `v/bin/python grafika/plansza_motywy.py -o <plansze> -w 1280 -s 8 [motywy] [--skip]` (ok. 45 s na planszę) → `plansza_pola.py emalia|neon <plik.png> 1640 28` → `python3 grafika/plansze.py <plansze> <emalia.png> <neon.png> <dodatki>`
+  (zapisuje `game/plansze/*.webp` i spis `grafika/plansze.json`) → `python3 grafika/wstaw.py --dod <dodatki>`. `plansze.py` usuwa pliki, których nie ma w podanym katalogu, więc podawaj zawsze komplet.
+- **`wstaw.py` działa teraz przyrostowo**: bierze dotychczasowe tła z `game/grafika.js`, podmienia tylko podane (`--ren <tła .png> --maski <maski>`), resztę zostawia. Nie trzeba już mieć wszystkich renderów. Kostka, puchar, światła i ogniki leżą w `grafika/wbudowane/`.
+- **`game/plansze/*` nie są w `version.json`** (tak samo jak `audio/`): aplikacja pobiera planszę wybranego motywu z raw GitHub i trzyma w IndexedDB `wqgrafika`. Dopóki się nie pobierze (albo bez internetu), widać dawną rysowaną planszę. W artefakcie są pod `plansze/`, więc przy publikacji trzeba wysłać także ten katalog.
+  W testach z `file://` ustaw `window.PLBAZA='http://127.0.0.1:8099/plansze/'` (dowolny serwer plików z nagłówkiem CORS wystawiający `game/`).
+- Rama 3D jest grubsza niż dawna, dlatego `fit()` liczy jej grubość (`RA`), gdy `body` ma klasę `p3`. Klasy warstw planszy to `p3a`, `p3b`, `p3c` (nie skracać do `.b` – to klasa przycisków gry).
+- Okno pytania jest większe na dużych ekranach (`zoom` od 1500, 1800 i 2400 px szerokości).
+- **Przebudowane tła** (`grafika/sc_f.py`, nadpisuje sceny o tych samych nazwach): `swieta`, `sylwester`, `karnawal`, `walentynki`, `jesien`, `las`, `puszcza`, `steampunk`, `mordor`, `isengard`. Ogień (`bonfire` w `props.py`, `plomienie` w `sc_f.py`) to wiele cienkich języków, nie bryły.
+  `lights.py <motywy>` zapisuje światła wprost do `grafika/wbudowane/lights.json`; migotać mają tylko płomienie, więc lampy i lawę usuń z listy ręcznie.
+- **Pytania**: 21.12.2026 przeczytana cała pula. Poprawionych 57 pytań: błędy rzeczowe, nieaktualne fakty, literówki, pytania zdradzające odpowiedź; liczba bez zmian: 13 200.
+- Podświetlenie pól na planszy 3D nie ma wypełnienia (kolor kafelka zostaje żywy), a biała ramka ma ciemną obwódkę, żeby była widoczna na jasnych planszach, także na telefonie w trybie lekkim.
+- Wyprawa 1.0.1: tylko nowa sceneria Mordoru (moduł grafiki jest wspólny; plansza 3D i medaliony są tam wyłączone przez puste `@@plansze@@` w `zbuduj.py`).
+- Do testów online służą teraz `synchro/test/net/broker.py` (wymaga `amqtt`) i `net/proxy.py`; testy oczekują pomocników w `/home/claude/shots` (wystarczy dowiązanie do `synchro/test`).

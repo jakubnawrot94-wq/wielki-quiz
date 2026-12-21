@@ -139,8 +139,8 @@ def bonfire(x,y,z=0,s=1,e=900,logs=True,n=16):
             a=i*2*pi/12;b.add(rockvf(i,2,.3,(1,1,.7)),nm([(.3,'#4a4744'),(.7,'#77726c')],3,5,.9,.4),False,(1.45*math.cos(a),1.45*math.sin(a),.05),(0,0,i),.24)
         b.obj((x,y,z),sc=s)
     fb=MB();fm=fade([(0,(1,.75,.3)),(.35,(1,.42,.07)),(1,(.9,.1,.01))],9,2,((0,.9),(.5,.75),(1,0)),.3,2.2)
-    for i in range(n):
-        a=U(0,6.28);r=.42*R();h=U(.9,2.1)*(1-r);w=U(.16,.3);lx,ly=U(-.15,.15),U(-.15,.15);fb.add(tube([(r*math.cos(a),r*math.sin(a),.1),(r*math.cos(a)*1.1+lx*.4,r*math.sin(a)*1.1+ly*.4,h*.35),(r*math.cos(a)*.7+lx,r*math.sin(a)*.7+ly,h*.7),(r*math.cos(a)*.4+lx*1.6,r*math.sin(a)*.4+ly,h)],[w*.8,w,w*.55,.01],10,False),fm)
+    for i in range(int(n*1.8)):
+        a=i*2.4;r=.5*math.sqrt((i+.5)/(n*1.8));h=U(1.1,2.3)*(1-1.15*r);ca,sa=math.cos(a),math.sin(a);lx,ly=U(-.2,.2),U(-.2,.2);w=U(.09,.19)*(1.25-r);P=spl([(r*ca,r*sa,.02),(r*ca*1.15+lx*.5,r*sa*1.15+ly*.5,h*.28),(r*ca*.75+lx,r*sa*.75+ly,h*.62),(r*ca*.35-lx*.5,r*sa*.35-ly*.5,h)],5);m_=len(P);fb.add(tube(P,[w*(.55+.75*math.sin(pi*min(1,k/(m_-1)*1.5)))*(1-(k/(m_-1))**2)+.004 for k in range(m_)],9,False),fm)
     f=rr(fb.obj((x,y,z),sc=s),'ognisko');f.visible_shadow=False;pt((x,y,z+1.0*s),e,(1,.45,.13),.4*s,.3);return f
 def ball(loc,r,m,seg=48): return one(sph(r,seg,seg//2),m,loc)
 def moon(az,el,d=900,r=22,c='#f3ecd4',s=3,gl=True):

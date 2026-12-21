@@ -1,14 +1,14 @@
 {
-  "version": "1.0.0",
-  "note": "pierwsza wersja osobnej gry",
+  "version": "1.0.1",
+  "note": "Nowa sceneria Mordoru",
   "files": [
     "index.html",
     "grafika.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "0fd4eaad79dca8b539dc0299c744a799079a52f9df818fc1762bdd43045868f8",
-    "grafika.js": "839289860455c79cdab4e21a0b4522c8bc5ddf1959fdb33e479a134e706c9df9",
+    "index.html": "ae8994056deffbeb3ab1af9696c6e7b2815065ba349a699d2567decc0be6772e",
+    "grafika.js": "b33da048d063332f3d1d380c34a474efe1dd1e466a6da70a24ef30a72af41f72",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }

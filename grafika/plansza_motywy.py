@@ -1,0 +1,534 @@
+"""Plansza 3D: podkład, rama i ozdoby narożników dla każdego motywu (bez pól – te są we wspólnej warstwie z plansza_pola.py).
+Użycie: python plansza_motywy.py -o <katalog> [-w px] [-s próbek] [motywy…]   (3.28.0)"""
+from plansza_kit import *
+from sc_b import branch
+BOK=59.0;W_=26.95     # W_ = wewnętrzna krawędź ramy
+# ---------------------------------------------------------------- podkład
+def grunt(rodz,c1,c2,c3,moc=1.0,wzor=None):
+    """faktura + łagodne przejście barw od środka (c1) do brzegu (c3)"""
+    m=bpy.data.materials.new('g');m.use_nodes=True;t=m.node_tree;b=K._bsdf(m);N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord');O=tc.outputs['Object']
+    g=N('ShaderNodeVectorMath');g.operation='LENGTH';L(O,g.inputs[0]);q=N('ShaderNodeMapRange');q.inputs[1].default_value=2;q.inputs[2].default_value=36;L(g.outputs['Value'],q.inputs[0])
+    r=ramp(t,[(0,c1),(.55,c2),(1,c3)]);L(q.outputs[0],r.inputs[0]);kol=r.outputs[0]
+    def szum(sc,det=6,dist=0,st=(1,1,1),rough=.55):
+        mp=N('ShaderNodeMapping');mp.inputs['Scale'].default_value=st;L(O,mp.inputs[0]);n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=sc;n.inputs['Detail'].default_value=det;n.inputs['Distortion'].default_value=dist;n.inputs['Roughness'].default_value=rough;L(mp.outputs[0],n.inputs['Vector']);return n.outputs[0]
+    def razy(f,a,b_):
+        global_=N('ShaderNodeMapRange');global_.inputs[1].default_value=.3;global_.inputs[2].default_value=.7;global_.inputs[3].default_value=a;global_.inputs[4].default_value=b_;L(f,global_.inputs[0]);mx=N('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;mx.clamp_result=False;L(kol,mx.inputs[6]);L(global_.outputs[0],mx.inputs[7]);return mx.outputs[2]
+    def wyp(h,s,d,nor=None,inv=False):
+        bp=N('ShaderNodeBump');bp.inputs['Strength'].default_value=s;bp.inputs['Distance'].default_value=d;bp.invert=inv;L(h,bp.inputs['Height'])
+        if nor:L(nor,bp.inputs['Normal'])
+        return bp.outputs[0]
+    ro=.6;no=None
+    if rodz=='sukno':
+        f=szum(9,8,0,(1,1,1),.8);kol=razy(f,1-.22*moc,1+.2*moc);no=wyp(f,.5,.12);f2=szum(.12,3);kol=razy(f2,.9,1.1);ro=.95;b.inputs['Sheen Weight'].default_value=.35;b.inputs['Sheen Roughness'].default_value=.4
+    elif rodz=='skora':
+        v=N('ShaderNodeTexVoronoi');v.feature='SMOOTH_F1';v.inputs['Scale'].default_value=3.0;L(O,v.inputs['Vector']);f=szum(.3,7);kol=razy(f,.84,1.12);no=wyp(v.outputs['Distance'],.2,.1,None,True);ro=.42;b.inputs['Coat Weight'].default_value=.18;b.inputs['Coat Roughness'].default_value=.35
+    elif rodz=='drewno':
+        f=szum(.28,10,1.1,(.32,3.2,3.2));kol=razy(f,.55,1.28);f2=szum(2.2,6,.4,(.12,5,5));kol=razy(f2,.86,1.1);no=wyp(f2,.22,.08);ro=.4;b.inputs['Coat Weight'].default_value=.3;b.inputs['Coat Roughness'].default_value=.18
+    elif rodz=='marmur':
+        f=szum(.085,12,2.4,(1,1,1),.6);z=ramp(t,[(.40,(1,1,1)),(.478,(.93,.93,.94)),(.5,(.60,.60,.64)),(.522,(.93,.93,.94)),(.62,(1.04,1.04,1.04))]);L(f,z.inputs[0]);mx=N('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=moc;L(kol,mx.inputs[6]);L(z.outputs[0],mx.inputs[7]);kol=mx.outputs[2];ro=.22;b.inputs['Coat Weight'].default_value=.5;b.inputs['Coat Roughness'].default_value=.08
+    elif rodz=='lupek':
+        f=szum(.22,13,.3,(1,1,1),.62);kol=razy(f,.62,1.35);no=wyp(f,.75,.9);v=N('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=.075;L(O,v.inputs['Vector']);no=wyp(v.outputs['Distance'],.0,.1,no);ro=.72
+    elif rodz=='metal':
+        f=szum(1.2,6,0,(.03,9,1));kol=razy(f,.84,1.16);no=wyp(f,.05,.05);ro=.34;b.inputs['Metallic'].default_value=.55
+    elif rodz=='piasek':
+        f=szum(4.5,10,0,(1,1,1),.85);kol=razy(f,.84,1.13);w=N('ShaderNodeTexWave');w.inputs['Scale'].default_value=.19;w.inputs['Distortion'].default_value=5.5;w.inputs['Detail'].default_value=2;w.inputs['Detail Scale'].default_value=.5;L(O,w.inputs['Vector']);no=wyp(w.outputs[0],.38,.55,wyp(f,.45,.1));ro=.9
+    elif rodz=='len':
+        a=[]
+        for d in('X','Y'):w=N('ShaderNodeTexWave');w.bands_direction=d;w.inputs['Scale'].default_value=2.1;w.inputs['Distortion'].default_value=.9;w.inputs['Detail Scale'].default_value=2;L(O,w.inputs['Vector']);a.append(w.outputs[0])
+        mu=N('ShaderNodeMath');mu.operation='MULTIPLY';L(a[0],mu.inputs[0]);L(a[1],mu.inputs[1]);f=szum(.25,8);kol=razy(f,.9,1.08);no=wyp(mu.outputs[0],.32,.1);ro=.88
+    elif rodz=='snieg':
+        f=szum(.35,10,0,(1,1,1),.6);kol=razy(f,.95,1.05);no=wyp(f,.5,.9,wyp(szum(6,4),.3,.05));ro=.55;b.inputs['Subsurface Weight'].default_value=.15
+    elif rodz=='lod':
+        f=szum(.07,13,1.8,(1,1,1),.6);z=ramp(t,[(.42,(.92,.95,1)),(.492,(.95,.98,1)),(.5,(1.25,1.25,1.25)),(.508,(.95,.98,1)),(.6,(.82,.9,.97))]);L(f,z.inputs[0]);mx=N('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;mx.clamp_result=False;L(kol,mx.inputs[6]);L(z.outputs[0],mx.inputs[7]);kol=mx.outputs[2];no=wyp(szum(.4,8),.12,.4);ro=.12;b.inputs['Coat Weight'].default_value=.6
+    if wzor:kol=wzor(t,N,L,O,kol,b) or kol
+    L(kol,b.inputs['Base Color']);b.inputs['Roughness'].default_value=ro
+    if no:L(no,b.inputs['Normal'])
+    return m
+def gwiazdki(kol='#ffffff',gest=.5,moc=1.2):
+    def f(t,N,L,O,k,b):
+        v=N('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=gest;L(O,v.inputs['Vector']);sp=N('ShaderNodeSeparateColor');L(v.outputs['Color'],sp.inputs[0]);a=N('ShaderNodeMath');a.operation='MULTIPLY';a.inputs[1].default_value=.09;L(sp.outputs[0],a.inputs[0]);l=N('ShaderNodeMath');l.operation='LESS_THAN';L(v.outputs['Distance'],l.inputs[0]);L(a.outputs[0],l.inputs[1]);mu=N('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=moc;L(l.outputs[0],mu.inputs[0]);b.inputs['Emission Color'].default_value=(*col(kol),1);L(mu.outputs[0],b.inputs['Emission Strength'])
+    return f
+def zyly(kol='#ff5a14',moc=3.0,sc=.11,gr=.03):
+    """świecące pęknięcia (lawa, lód, neon)"""
+    def f(t,N,L,O,k,b):
+        n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=.28;n.inputs['Detail'].default_value=5;L(O,n.inputs['Vector']);mx=N('ShaderNodeMix');mx.data_type='VECTOR';mx.inputs[0].default_value=.045;L(O,mx.inputs[4]);sc_=N('ShaderNodeVectorMath');sc_.operation='SCALE';sc_.inputs['Scale'].default_value=26;L(n.outputs['Color'],sc_.inputs[0]);L(sc_.outputs[0],mx.inputs[5])
+        v=N('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=sc;L(mx.outputs[1],v.inputs['Vector']);q=N('ShaderNodeMapRange');q.inputs[1].default_value=gr;q.inputs[2].default_value=0;L(v.outputs[0],q.inputs[0]);p=N('ShaderNodeMath');p.operation='POWER';p.inputs[1].default_value=1.8;L(q.outputs[0],p.inputs[0]);mu=N('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=moc;L(p.outputs[0],mu.inputs[0]);le=N('ShaderNodeVectorMath');le.operation='LENGTH';L(O,le.inputs[0]);mr=N('ShaderNodeMapRange');mr.inputs[1].default_value=5;mr.inputs[2].default_value=25;mr.inputs[3].default_value=.22;L(le.outputs['Value'],mr.inputs[0]);m2=N('ShaderNodeMath');m2.operation='MULTIPLY';L(mu.outputs[0],m2.inputs[0]);L(mr.outputs[0],m2.inputs[1]);mu=m2;b.inputs['Emission Color'].default_value=(*col(kol),1);L(mu.outputs[0],b.inputs['Emission Strength'])
+    return f
+def szachownica(c,bok=6.4):
+    def f(t,N,L,O,k,b):
+        ch=N('ShaderNodeTexChecker');ch.inputs['Scale'].default_value=1/bok;L(O,ch.inputs['Vector']);mx=N('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';L(ch.outputs[1],mx.inputs[0]);L(k,mx.inputs[6]);mx.inputs[7].default_value=(*col(c),1);return mx.outputs[2]
+    return f
+def siatka(c,bok=3.0,gr=.02,moc=.8):
+    def f(t,N,L,O,k,b):
+        s=N('ShaderNodeSeparateXYZ');L(O,s.inputs[0]);o=[]
+        for i in(0,1):
+            a=N('ShaderNodeMath');a.operation='PINGPONG';a.inputs[1].default_value=bok/2;L(s.outputs[i],a.inputs[0]);l=N('ShaderNodeMath');l.operation='LESS_THAN';l.inputs[1].default_value=gr;L(a.outputs[0],l.inputs[0]);o.append(l.outputs[0])
+        m=N('ShaderNodeMath');m.operation='MAXIMUM';L(o[0],m.inputs[0]);L(o[1],m.inputs[1]);mu=N('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=moc;L(m.outputs[0],mu.inputs[0]);b.inputs['Emission Color'].default_value=(*col(c),1);L(mu.outputs[0],b.inputs['Emission Strength'])
+    return f
+# ---------------------------------------------------------------- rama
+def bok_ramy(prof,mt,R0=1.6,seg=60,fal=None):
+    """jeden bok ramy (z połówkami narożników); profil [(na zewnątrz, wysokość)]"""
+    pts=[];h=W_-R0
+    for i in range(9):a=math.radians(135-45*i/8);pts.append((-h+R0*math.cos(a),h+R0*math.sin(a),math.cos(a),math.sin(a)))
+    for i in range(1,seg):pts.append((-h+2*h*i/seg,W_,0,1))
+    for i in range(9):a=math.radians(90-45*i/8);pts.append((h+R0*math.cos(a),h+R0*math.sin(a),math.cos(a),math.sin(a)))
+    k=len(prof);V=[]
+    for i,(x,y,nx,ny) in enumerate(pts):
+        for j,(u,z) in enumerate(prof):
+            du,dz=fal(x,j) if fal else (0,0);V.append((x+nx*(u+du),y+ny*(u+du),z+dz))
+    F=[(i*k+j,i*k+j+1,(i+1)*k+j+1,(i+1)*k+j) for i in range(len(pts)-1) for j in range(k-1)];return np.array(V,float),F
+def rama(prof,mt,R0=1.6,fal=None,gladko=True):
+    for q in range(4):o=one(bok_ramy(prof,mt,R0,fal=fal),mt,(0,0,0),(0,0,q*pi/2),1,gladko)
+def lista(p,s=6): return [(u,z) for u,z in spl(p,s)]
+PROF=lista([(0,0),(0,.45),(.14,.62),(.34,.62),(.5,.85),(.85,1.25),(1.3,1.42),(1.75,1.25),(2.0,.8),(2.12,.3),(2.12,0)],5)
+def listwa(m,u0=.02,w=.26,z=.62,h=.2): rama([(u0,z-.3),(u0,z+h*.6),(u0+w*.25,z+h),(u0+w*.75,z+h),(u0+w,z+h*.6),(u0+w,z-.3)],m)
+def r_drewno(c1,c2,m2=None,coat=.3):
+    rama(PROF,nm([(.3,c2),(.7,c1)],.42,10,.38,.12,.08,0,(.22,3.0,3.0),1.0,3.0,Coat_Weight=coat,Coat_Roughness=.15));listwa(m2 or zloto('#ffd27a',.24))
+def r_metal(m,m2=None): rama(PROF,m);listwa(m2 or m,.02,.24,.62,.16)
+def r_kamien(stops,rough=.8,bloki=9):
+    ms=[nm([(p_,tuple(v*k_ for v in H(c_))) for p_,c_ in stops],.5,10,rough,.9,.35) for k_ in(.8,1.0,1.22)];n=bloki;m=mat('#0a0a0c',1);rama([(0,0),(0,.35),(2.0,.35),(2.0,0)],m)
+    L_=2*W_;d=L_/n;y=W_+1.03
+    for q in range(4):
+        c,s_=math.cos(q*pi/2),math.sin(q*pi/2)
+        for i in range(n):x=-W_+d*(i+.5);b=MB();b.add(rbox(d-.16,2.05,1.15+U(-.12,.15),.2),RC(ms),False);b.obj((x*c-y*s_,x*s_+y*c,0),(0,0,q*pi/2+U(-.004,.004)),bevel=.16,seg=3)
+        b=MB();b.add(rbox(2.3,2.3,1.5,.3),ms[1],False);b.obj((y*c-y*s_,y*s_+y*c,0),(0,0,0),bevel=.22,seg=4);b=MB();b.add(rbox(1.2,1.2,.3,.2,z=1.35),ms[2],False);b.obj((y*c-y*s_,y*s_+y*c,0),(0,0,pi/4),bevel=.12,seg=3)
+def r_lod():
+    r_drewno('#8a6a4a','#4a3220',zloto('#dfe8f2',.25));m=nm([(.3,'#eef4fb'),(.7,'#ffffff')],1.5,6,.55,.4,.12,Subsurface_Weight=.2)
+    f=lambda x,j:(.22*float(fbm(np.array([x*.35+7]),np.array([j*.13]),4)[0]),.18*float(fbm(np.array([x*.6]),np.array([j*.2+3]),3)[0]))
+    rama(lista([(.62,1.0),(.6,1.5),(.95,1.85),(1.4,1.95),(1.9,1.75),(2.2,1.2),(2.25,.6)],5),m,fal=f)
+def r_neon(c1,c2,baza='#0a0a14'):
+    rama(PROF,mat(baza,.18,.2,Coat_Weight=1,Coat_Roughness=.03))
+    for u,z,c in((.24,.86,c1),(1.3,1.62,c2)):rama([(u+.11*math.cos(a),z+.11*math.sin(a)) for a in np.linspace(0,2*pi,11)],em(c,2.6))
+def r_tech(c='#5a6478',led='#6fc0ff',akc=None):
+    m=nm([(.3,c),(.7,tuple(v*1.35 for v in H(c)))],.6,6,.3,.05,.03,.85,(.08,4,4));rama([(0,0),(0,.7),(.12,.82),(.62,.82),(.74,1.15),(1.75,1.15),(2.12,.7),(2.12,0)],m,R0=1.0,gladko=False);rama([(.22,.84),(.22,.93),(.5,.93),(.5,.84)],em(led,2.2),R0=1.0)
+    q=mat('#1c222c',.35,.8);a=mat(akc or '#d8a03a',.35,.4)
+    for k in range(4):
+        for i in range(-4,5):
+            x=i*6.0;z=1.15;B=MB();B.add(rbox(1.5 if i%2 else 2.6,.44,.12,.08,3),q if i%2 else a,False);B.obj((x*math.cos(k*pi/2)-(W_+1.25)*math.sin(k*pi/2),x*math.sin(k*pi/2)+(W_+1.25)*math.cos(k*pi/2),z),(0,0,k*pi/2),bevel=.03)
+def r_pnacze(c1='#6a4a2c',c2='#3a2616',lisc=('#2c5a24','#6a9a3a'),n=420,kw=None,ls=.55):
+    m=nm([(.3,c2),(.7,c1)],1.4,8,.8,.7,.12,0,(.3,2,2));rama([(0,0),(0,.4),(2.1,.4),(2.1,0)],m)
+    for q in range(4):
+        for k in range(3):
+            ph=k*2.1;P=[(x,W_+1.05+.62*math.sin(x*.42+ph)+.12*math.sin(x*1.3+k),.75+.42*math.cos(x*.42+ph)) for x in np.linspace(-W_-1.0,W_+1.0,90)];one(tube(P,[.42-.06*k+.05*math.sin(i*.9+k) for i in range(90)],9),m,(0,0,0),(0,0,q*pi/2))
+    rs=np.random.RandomState(5);C_=[]
+    for i in range(n):
+        q=i%4;x=rs.uniform(-W_-1.2,W_+1.2);y=W_+1.0+rs.normal(0,.62);a=q*pi/2;C_.append((x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),1.35+rs.uniform(0,.5)))
+    liscie(C_,ls,lisc)
+def liscie(C_,s,kol,seed=3,plask=.35):
+    rs=np.random.RandomState(seed);c0=np.array(C_,float);N=len(c0);d=np.stack([rs.normal(0,plask,N),rs.normal(0,plask,N),np.ones(N)],-1);d,u,v=basis(d);a=rs.uniform(0,2*pi,(N,1));p=u*np.cos(a)+v*np.sin(a);r=np.cross(d,p);S_=s*rs.uniform(.65,1.3,(N,1));B=MB();up=d*S_*.14
+    for sg in(-1,1):
+        B.quads(np.stack([c0-p*S_,c0-p*S_*.25+r*S_*.46*sg+up,c0+p*S_*.45+r*S_*.36*sg+up,c0+p*S_*1.05],1)[:, ::sg],leaf(*kol,tr=.2),True)
+    return B.obj()
+def galaz(x,y,rz,s=5.0,jag=True):
+    o=branch(x,y,rz,s,jag);return o
+def r_girlanda(c1='#7a4a2a',c2='#3a2010',sw='#ffc860',bom=('#c01826','#e8b040','#c01826','#f4f0e6')):
+    r_drewno(c1,c2);rs=np.random.RandomState(4);Q=[];m=leaf('#0f3a1a','#2f6e34',.1)
+    for q in range(4):
+        for i in range(5200):
+            x=rs.uniform(-W_-1.4,W_+1.4);a=rs.uniform(0,2*pi);y=W_+1.0+.22*math.sin(x*.9);d=np.array([.75*rs.choice([-1,1])*rs.uniform(.2,1),math.cos(a),abs(math.sin(a))*.75+.05]);d=d/np.linalg.norm(d)*rs.uniform(.55,1.05);c=np.array([x,y,1.15+.25*rs.rand()]);w=np.cross(d,[0,0,1.]);w=w/(np.linalg.norm(w)+1e-6)*.045;g=np.array([c-w,c+w,c+d+w*.3,c+d-w*.3]);t=q*pi/2;M=np.array([[math.cos(t),-math.sin(t),0],[math.sin(t),math.cos(t),0],[0,0,1]]);Q.append(g@M.T)
+    MB().quads(np.array(Q),m).obj();L_=MB();B={}
+    for q in range(4):
+        t=q*pi/2
+        for i in range(17):
+            x=-W_-.6+(2*W_+1.2)*(i+.5)/17;y=W_+1.05+.4*math.sin(i*2.4);z=1.75;X,Y=x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t);L_.add(sph(.2,14,10),em(sw,4.2),True,(X,Y,z+.15))
+            if i%3==1:c=bom[(i//3+q)%len(bom)];B.setdefault(c,MB()).add(sph(.62,32,20),mat(c,.12,.55 if c!='#f4f0e6' else .1,Coat_Weight=1),True,(X+.9*math.cos(t),Y+.9*math.sin(t),z))
+    L_.obj();[b.obj() for b in B.values()]
+def r_zarowki(c1,c2,sw='#ffd880'):
+    r_metal(zloto(c1,.2),zloto(c2,.24));L_=MB();G=MB();n=22
+    for q in range(4):
+        for i in range(n):
+            x=-W_-.7+(2*W_+1.4)*(i+.5)/n;t=q*pi/2;y=W_+1.28;p=(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),1.45);L_.add(sph(.36,18,12),em(sw,3.4),True,(p[0],p[1],p[2]+.2));G.add(torus(.44,.1,22,8),zloto('#ffd070',.2),True,p)
+    L_.obj();G.obj()
+def r_bambus():
+    m=nm([(.3,'#8e6a26'),(.7,'#c89a48')],.5,6,.35,.1,.05,0,(.1,3,3),Coat_Weight=.4);w=mat('#fbf6e8',.8);d=mat('#8a5a24',.7)
+    for q in range(4):
+        for y,z,r in((W_+.52,.55,.52),(W_+1.55,.62,.6)):
+            P=np.linspace(-W_-2.1,W_+2.1,120);one(tube([(x,y,z) for x in P],[r*(1.0+.12*max(0,1-abs(((x+30+y)%7.3)-3.6)*3)) for x in P],16),m,(0,0,0),(0,0,q*pi/2))
+        for x in(-18,-6,6,18):
+            for k in range(5):one(tube([(x-.5+k*.25,W_-.1,.2),(x-.5+k*.25,W_+.1,1.1),(x-.5+k*.25,W_+1.05,1.36),(x-.5+k*.25,W_+2.1,1.2),(x-.5+k*.25,W_+2.25,.2)],.12,8),w,(0,0,0),(0,0,q*pi/2))
+def r_lina(): pass
+# ---------------------------------------------------------------- ozdoby narożników: f(x,y,kąt do rogu,nr)
+def naroza(f,r=22.6):
+    for i,(a,b) in enumerate(((-1,1),(1,1),(1,-1),(-1,-1))):f(a*r,b*r,math.atan2(b,a),i)
+def filigran(m=None,k='#c01826',s=1.0,m2=None):
+    m=m or zloto('#ffd27a',.22)
+    def f(x,y,a,i):
+        # układ lokalny: róg planszy w (0,0), ramiona wzdłuż +x i +y
+        q={0:-pi/2,1:pi,2:pi/2,3:0}[i];X=26.6*(-1 if i in(0,3) else 1);Y=26.6*(1 if i<2 else -1);b=MB()
+        for od in(0,1):
+            Z=lambda P:[((u,v,z) if not od else (v,u,z)) for u,v,z in P]
+            def spir(cx,cy,r0,obr,start,kier,rt):
+                return [(cx+r0*(1-t)**.8*math.cos(start+kier*obr*2*pi*t),cy+r0*(1-t)**.8*math.sin(start+kier*obr*2*pi*t),.12) for t in np.linspace(0,.93,46)]
+            A=spl([(1.2,1.2,.12),(3.2,1.0,.12),(5.6,1.9,.12),(7.4,1.6,.12)],10);S1=spir(7.4,2.9*s,1.3,1.35,-pi/2,1,0);b.add(tube(Z(A[:-1]+S1),[.12+.13*math.sin(pi*min(1,j/(len(A)+len(S1)-2)))**.7 for j in range(len(A)-1+len(S1))],10),m)
+            A=spl([(2.2,1.3,.12),(3.6,2.3,.12),(4.6,3.9,.12)],8);S1=spir(3.75,3.95,.85,1.1,0,1,0);b.add(tube(Z(A[:-1]+S1),[.1+.1*math.sin(pi*min(1,j/(len(A)+len(S1)-2)))**.7 for j in range(len(A)-1+len(S1))],10),m)
+            for u,v,r in((8.95,1.1,.26),(9.7,.95,.19),(10.3,.85,.13),(5.35,3.1,.2)):b.add(sph(r,14,10,.7),m,True,tuple(Z([(u,v,.1)])[0]))
+        b.add(sph(.98,36,20,.5),m,True,(1.55,1.55,.05));b.obj((X,Y,0),(0,0,q));c=MB();c.add(sph(.72,36,20,.62),mat(k,.08,Coat_Weight=1,Coat_Roughness=.02),True,(1.55,1.55,.28));c.obj((X,Y,0),(0,0,q))
+    return lambda:naroza(f)
+def bombki(k=('#c01826','#e8b040','#f4f0e6','#1f6a3a')):
+    def f(x,y,a,i):
+        for d,s in((-1.15,4.6),(-.5,5.4),(.1,5.6),(.75,4.8)):galaz(x+1.6*math.cos(a),y+1.6*math.sin(a),a+pi+d+.05*i,s,d==.1)
+        for j,(r,t,R_) in enumerate(((.6,.5,1.25),(1.5,2.3,.95),(1.75,-1.5,.8))):
+            c=k[(i+j)%len(k)];X,Y=x+1.3*math.cos(a)+r*math.cos(a+t),y+1.3*math.sin(a)+r*math.sin(a+t);one(sph(R_,48,28),mat(c,.1,.45 if c!='#f4f0e6' else .05,Coat_Weight=1),(X,Y,R_+.35));one(cyl(R_*.2,R_*.17,R_*.25,16),zloto('#ffe09a',.25),(X-.5*R_,Y+.55*R_,R_*1.75),(-.6,-.5,0))
+        if i%2:
+            st=star2d(1.1,.28,nm([(.35,'#8a4a20'),(.65,'#b46c32')],1.2,5,.75,.3,.05),5,.55);st.location=(x-2.6*math.cos(a-.75),y-2.6*math.sin(a-.75),.5);[one(sph(.09,8,6),mat('#fffaf0',.6),(x-2.6*math.cos(a-.75)+.72*math.cos(j*2*pi/5+pi/2),y-2.6*math.sin(a-.75)+.72*math.sin(j*2*pi/5+pi/2),.84)) for j in range(5)]
+        else:
+            for j in(0,1):one(tube([(-1.2,0,0),(1.2,0,0)],.2,12),nm([(.3,'#6a3418'),(.7,'#9a5a2c')],2,5,.8,.4),(x-2.7*math.cos(a+.7)+.25*j,y-2.7*math.sin(a+.7)+.35*j,.5+.1*j),(0,0,a+.9+.25*j))
+    return lambda:naroza(f)
+def prezenty(k=(('#c01826','#ffe0a0'),('#1f6a3a','#d8202c'),('#2a4a9a','#f0e0c0'),('#f0ece0','#c01826'))):
+    g=bombki()
+    def f(x,y,a,i):
+        c,r=k[i];giftbox(x+.7*math.cos(a),y+.7*math.sin(a),2.9,1.6,c,r,a+.4,.1);c,r=k[(i+1)%4];giftbox(x-2.4*math.cos(a+.75),y-2.4*math.sin(a+.75),1.8,1.1,c,r,a+.9,.05)
+        for d,s in((-1.3,3.6),(1.35,3.6),(0,3.8)):galaz(x+.6*math.cos(a),y+.6*math.sin(a),a+pi+d,s,True)
+        X,Y=x-2.5*math.cos(a-.8),y-2.5*math.sin(a-.8);one(sph(.75,40,24),mat(['#e8b040','#c01826'][i%2],.1,.45,Coat_Weight=1),(X,Y,.8))
+    return lambda:naroza(f)
+def kwiat(x,y,z,r,rodz,c,c2='#f2b705',a0=0):
+    """kwiat widziany z góry"""
+    b=MB();m=mat(c,.5,Subsurface_Weight=.12,Sheen_Weight=.25) if isinstance(c,str) else c
+    def platek(a,L,w,z0,z1,wk=.5,pod=0):
+        n=7;V=[];
+        for i in range(n+1):
+            t=i/n;ww=w*math.sin(pi*(t*.82+.12))**.8;zz=z0+(z1-z0)*t+.18*L*math.sin(pi*t)*wk
+            for u in(-1,-.5,0,.5,1):V.append((t*L*math.cos(a)-u*ww*math.sin(a),t*L*math.sin(a)+u*ww*math.cos(a),zz+pod*abs(u)**2*w*.6))
+        F=[(i*5+j,(i+1)*5+j,(i+1)*5+j+1,i*5+j+1) for i in range(n) for j in range(4)];b.add((np.array(V),F),m,True)
+    if rodz=='stokrotka':
+        for i in range(15):platek(a0+i*2*pi/15,r,r*.15,.05,.12 if i%2 else .2,.4)
+        b.add(sph(r*.3,20,12,.6),mat(c2,.8),True,(0,0,.18))
+    elif rodz=='roza':
+        for k in range(6):
+            n=[7,6,5,4,3,3][k];q=1-k*.16
+            for i in range(n):platek(a0+k*.55+i*2*pi/n,r*q,r*.42*q,.05+k*.12*r,.12*r+k*.24*r,.9,.6)
+        b.add(sph(r*.16,14,10),m,True,(0,0,r*.9))
+    elif rodz=='tulipan':
+        for i in range(6):platek(a0+i*pi/3,r*(.95 if i%2 else .8),r*.42,.05,r*(.5 if i%2 else .9),1.1,.5)
+        b.add(sph(r*.14,12,8),mat(c2,.7),True,(0,0,.3*r))
+    elif rodz=='krokus':
+        for i in range(6):platek(a0+i*pi/3,r*(1 if i%2 else .85),r*.3,.05,r*(.35 if i%2 else .6),.8,.4)
+        for i in range(3):b.add(tube([(0,0,.1),(.12*r*math.cos(i*2.1),.12*r*math.sin(i*2.1),r*.7)],r*.05,6),mat('#ff9a1e',.6))
+    elif rodz=='chryzantema':
+        for k in range(5):
+            n=20-3*k
+            for i in range(n):platek(a0+k*.2+i*2*pi/n,r*(1-k*.17),r*.1,.05+k*.13*r,.1*r+k*.17*r,.9,.3)
+    elif rodz=='mak':
+        for i in range(4):platek(a0+i*pi/2,r,r*.72,.05+.05*(i%2),.35*r,.8,.5)
+        b.add(sph(r*.2,16,10,.8),mat('#1a1a12',.7),True,(0,0,.28*r));
+        for i in range(16):b.add(sph(r*.045,6,5),mat('#14140c',.8),True,(r*.34*math.cos(i*.39),r*.34*math.sin(i*.39),.34*r))
+    elif rodz=='niezapominajka':
+        for i in range(5):platek(a0+i*2*pi/5,r,r*.42,.05,.12,.3)
+        b.add(sph(r*.2,12,8,.6),mat(c2,.6),True,(0,0,.12))
+    return b.obj((x,y,z))
+def bukiet(kw,lisc=('#2c6a2a','#6aa83c'),n=11,rozrz=3.0,r0=1.2,ls=1.0):
+    """kw: lista (rodzaj,kolor[,środek])"""
+    def f(x,y,a,i):
+        rs=random.Random(i*7+3);C_=[]
+        for j in range(70):t=rs.uniform(0,6.28);d=rs.random()**.6*4.0;C_.append((x+.9*math.cos(a)+d*math.cos(t),y+.9*math.sin(a)+d*math.sin(t),.15+rs.random()*.35))
+        C_=[c for c in C_ if abs(c[0])<26.6 and abs(c[1])<26.6];liscie(C_,ls,lisc,i)
+        for j in range(n):
+            t=j*2.399+i;d=rozrz*((j+.3)/n)**.62;q=kw[(j+i)%len(kw)];r=r0*(1.12-.35*j/n);X,Y=x+.9*math.cos(a)+d*math.cos(t),y+.9*math.sin(a)+d*math.sin(t)
+            if abs(X)<26.9-r*.7 and abs(Y)<26.9-r*.7:kwiat(X,Y,.55+.35*(1-j/n),r,q[0],q[1],q[2] if len(q)>2 else '#f2b705',t)
+    return lambda:naroza(f)
+def muszle():
+    def f(x,y,a,i):
+        rs=random.Random(i);starfish(x+.6*math.cos(a),y+.6*math.sin(a),2.5,['#e0662c','#d8483a'][i%2],a+.3)
+        for j,(d,t,s,c) in enumerate(((2.9,2.3,1.5,'#f0b8a0'),(3.0,-2.2,1.35,'#e8c9a6'),(3.6,pi,1.05,'#f6d8c8'))):shell(x+d*math.cos(a+t),y+d*math.sin(a+t),s,c,rs.uniform(0,6))
+        for j in range(12):t=rs.uniform(0,6.28);d=rs.uniform(2,4.4);X,Y=x+d*math.cos(t),y+d*math.sin(t);(abs(X)<26 and abs(Y)<26) and one(sph(rs.uniform(.14,.3),16,10,.8),mat(rs.choice(['#fffaf2','#f4e8e0','#cfe8ea']),.15,Coat_Weight=1),(X,Y,.15))
+    return lambda:naroza(f)
+def dynie():
+    def f(x,y,a,i):
+        C_=[]
+        for j in range(26):t=U(0,6.28);d=U(1.5,4.4);C_.append((x+d*math.cos(t),y+d*math.sin(t),.2))
+        liscie([c for c in C_ if abs(c[0])<26.4 and abs(c[1])<26.4],1.0,('#a8401a','#e08a24'),i);pumpkin(x+.7*math.cos(a),y+.7*math.sin(a),2.15,'#d2601a',a);pumpkin(x-2.6*math.cos(a+.7),y-2.6*math.sin(a+.7),1.2,'#e08a2a',a+1);pumpkin(x-2.5*math.cos(a-.75),y-2.5*math.sin(a-.75),.95,'#f0e4c8' if i%2 else '#c8501a',a+2)
+    return lambda:naroza(f)
+def lisc_klonu(x,y,z,s,a,c):
+    P=[];n=5
+    for k,(t,r) in enumerate(((-90,.18),(-62,.62),(-40,.36),(-12,1.0),(8,.5),(38,.98),(58,.52),(90,1.15),(122,.52),(142,.98),(172,.5),(192,1.0),(220,.36),(242,.62))):q=math.radians(t);P.append((r*math.cos(q),r*math.sin(q)))
+    V=[(0,0,.12)]+[(u,v,.0 if math.hypot(u,v)>.7 else .1) for u,v in P];F=[(0,i+1,(i+1)%len(P)+1) for i in range(len(P))];b=MB();b.add((np.array(V),F),c,False);b.add(tube([(0,-.1,.05),(.03,-.75,.02)],.035,5),c);return b.obj((x,y,z),(U(-.2,.2),U(-.2,.2),a),s)
+def klony(k=('#c8381a','#e07a1e','#e8b02a','#a82a14','#8a4a1e'),n=13,zol=True):
+    def f(x,y,a,i):
+        for j in range(n):t=j*2.4+i;d=3.6*((j+.2)/n)**.6;X,Y=x+.6*math.cos(a)+d*math.cos(t),y+.6*math.sin(a)+d*math.sin(t);(abs(X)<25.8 and abs(Y)<25.8) and lisc_klonu(X,Y,.12+.09*(n-j)*.6,U(1.25,1.75),U(0,6.28),mat(k[(j+i)%len(k)],.55,Subsurface_Weight=.1))
+        if zol:
+            for j in range(3):
+                t=a+pi+(j-1)*.55;X,Y=x+2.6*math.cos(t),y+2.6*math.sin(t);one(sph(.62,28,18,1.25),mat('#a8682c',.3,Coat_Weight=.4),(X,Y,.9),(pi/2,0,t));one(sph(.66,28,18,.62),nm([(.3,'#5a3a1c'),(.7,'#8a6030')],3,4,.9,.6,.08),(X+.5*math.cos(t+pi/2),Y+.5*math.sin(t+pi/2),.95),(pi/2,0,t))
+    return lambda:naroza(f)
+def zebatki():
+    def f(x,y,a,i):
+        M=[zloto('#e8a850',.25),zloto('#c8703a',.28),zloto('#d8c090',.3)]
+        for (d,t,r,n,z,k) in((.3,0,2.5,18,.15,0),(3.3,2.4,1.45,12,.4,1),(3.2,-2.35,1.55,13,.3,2)):
+            o=gear(r,.42,n,M[(k+i)%3]);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),z);o.rotation_euler=(0,0,U(0,1))
+        one(sph(.55,24,14,.6),mat('#3ad0b0',.06,Coat_Weight=1),(x+.3*math.cos(a),y+.3*math.sin(a),.7))
+    return lambda:naroza(f)
+def krysztaly(k=('#7fd8ff','#c8f0ff'),sw=.35,s=1.0):
+    def f(x,y,a,i):
+        for j in range(9):
+            t=a+pi+(j-4)*.62;d=[.2,1.6,1.7,1.4,2.7,1.5,1.8,1.6,2.6][j];h=[3.0,2.1,1.7,1.4,1.3,1.5,1.9,2.2,1.2][j]*s;r=.34*h**.6*s;V=[(r*math.cos(q*pi/3),r*math.sin(q*pi/3),0) for q in range(6)]+[(r*.86*math.cos(q*pi/3),r*.86*math.sin(q*pi/3),h*.72) for q in range(6)]+[(0,0,h)];F=[(q,(q+1)%6,6+(q+1)%6,6+q) for q in range(6)]+[(6+q,6+(q+1)%6,12) for q in range(6)];c=k[j%2]
+            one((np.array(V),F),mat(c,.08,0,Transmission_Weight=.45,Emission_Color=c,Emission_Strength=sw,Coat_Weight=1),(x+.8*math.cos(a)+d*math.cos(t),y+.8*math.sin(a)+d*math.sin(t),0),(.55*math.sin(-t),.55*math.cos(t),0),1,False)
+    return lambda:naroza(f)
+def grzyby(k=('#58ff9a','#58ffd8'),sw=1.6):
+    """świecące grzyby, pochylone na zewnątrz – widać kapelusz, blaszki i trzon"""
+    def f(x,y,a,i):
+        C_=[]
+        for j in range(60):t=U(0,6.28);d=U(.3,4.0);C_.append((x+d*math.cos(t),y+d*math.sin(t),.12+U(0,.2)))
+        liscie([c for c in C_ if abs(c[0])<26.3 and abs(c[1])<26.3],.8,('#17431f','#3f7a3a'),i)
+        for j,(d,t,s) in enumerate(((.2,0,1.75),(2.2,2.35,1.25),(2.3,-2.3,1.1),(3.5,2.95,.8),(3.4,-2.9,.7))):
+            X,Y=x+d*math.cos(a+t),y+d*math.sin(a+t);c=k[(i+j)%2];h=H(c);b=MB();ob=mat(tuple(v*.55+.02 for v in h),.35,Emission_Color=c,Emission_Strength=.1*sw,Coat_Weight=.7);tr=mat('#e8fff0',.6,Emission_Color=c,Emission_Strength=.22*sw,Subsurface_Weight=.2)
+            b.add(tube(spl([(0,0,-.9),(.08,.05,-.2),(0,0,.55),(0,0,1.05)],5),[.36,.34,.31,.28,.26,.24,.23,.22,.21,.2,.2,.2,.2,.2,.2,.2][:16],14),tr);b.add(lathe(pro([(0,1.0),(.5,.98),(.96,.9),(1.06,.98),(.95,1.3),(.55,1.62),(0,1.74)],7),40),ob)
+            for q in range(11):
+                r=[0,.42,.42,.42,.42,.42,.8,.8,.8,.8,.8][q];th=q*1.2566+(.6 if q>5 else 0);z=1.72 if q==0 else(1.62 if q<6 else 1.38);b.add(sph([.19,.13,.15,.12,.16,.13,.12,.1,.13,.1,.12][q],12,8,.45),tr,True,(r*math.cos(th),r*math.sin(th),z))
+            ka=a+pi+[0,.9,-.9,.5,-.5][j];b.obj((X,Y,.55*s),(0,0,0),s).rotation_euler=Euler((0,.78,ka)) 
+    return lambda:naroza(f)
+def serca():
+    def f(x,y,a,i):
+        for j,(d,t,s,c) in enumerate(((.4,0,2.2,'#c8143c'),(2.9,2.3,1.3,'#f06a90'),(2.9,-2.3,1.2,'#e02a58'))):
+            o=heart(s,.7*s**.6,c,.15);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.1+.1*j);o.rotation_euler=(0,0,a-pi/2+pi*(1 if i in(2,3) else 0)*0+(.25*(j-1)))
+    g=bukiet([('roza','#c8143c'),('roza','#f07a98'),('roza','#fff0f2')],('#2a5a2c','#4a8a44'),9,3.1,1.45)
+    return g
+def pisanki():
+    K_=[('#e87fa8','#fff0f6'),('#58b0e8','#f0faff'),('#f2c23a','#fffbe8'),('#7ac86a','#f4ffe8'),('#b07ae0','#f8f0ff'),('#f08a4a','#fff4e8')];b0=bukiet([('stokrotka','#ffffff'),('niezapominajka','#7ab0f0','#ffe060')],('#4a9a3a','#8ac850'),7,3.9,.8)
+    def f(x,y,a,i):
+        for j,(d,t,s) in enumerate(((.6,.2,2.0),(2.6,2.35,1.75),(2.5,-2.2,1.7))):c,c2=K_[(i*3+j)%6];egg(x+d*math.cos(a+t),y+d*math.sin(a+t),c,c2,s,j%3,a+t+.6,True,.35)
+    def g():b0();naroza(f)
+    return g
+def pajeczyna(c='#d8e0e8'):
+    def f(x,y,a,i):
+        X,Y=26.7*(1 if i in(1,2) else -1),26.7*(1 if i<2 else -1);m=mat(c,.4,.2);n=6;b=MB();A0={0:-pi/2,1:pi,2:pi/2,3:0}[i];R_=[2.2,4,5.8,7.6,9.2]
+        for j in range(n):t=A0+j*pi/2/(n-1);b.add(tube([(0,0,.3),(10*math.cos(t),10*math.sin(t),.12)],.055,6),m)
+        for r in R_:
+            for j in range(n-1):t0,t1=A0+j*pi/2/(n-1),A0+(j+1)*pi/2/(n-1);tm=(t0+t1)/2;b.add(tube(spl([(r*math.cos(t0),r*math.sin(t0),.2),(r*.86*math.cos(tm),r*.86*math.sin(tm),.15),(r*math.cos(t1),r*math.sin(t1),.2)],5),.045,5),m)
+        b.obj((X,Y,0))
+    return f
+def halloween():
+    p=pajeczyna()
+    def f(x,y,a,i):
+        if i in(0,1):p(x,y,a,i)
+    d=dynie()
+    def g():
+        naroza(f)
+        for i,(x,y) in enumerate(((22.7,-22.7),(-22.7,-22.7),(-23.6,23.6),(23.6,23.6))):
+            a=math.atan2(y,x)
+            if i<2:pumpkin(x+.4*math.cos(a),y+.4*math.sin(a),2.6,'#e0641a',a);pumpkin(x-3.0*math.cos(a+.7),y-3.0*math.sin(a+.7),1.3,'#c84a14',a+1);pumpkin(x-2.9*math.cos(a-.7),y-2.9*math.sin(a-.7),1.1,'#8a5ac8',a+2)
+            else:
+                s=MB();q=mat('#120c18',.3,Coat_Weight=.6);s.add(sph(.9,24,16,.8),q,True,(0,0,.8));s.add(sph(.5,20,12),q,True,(.95,0,.7));[s.add(tube(spl([(0,0,.8),(1.2*math.cos(t),1.2*math.sin(t),1.5),(2.3*math.cos(t),2.3*math.sin(t),.1)],6),.09,6),q) for t in(.5,1.1,1.8,2.5,-.5,-1.1,-1.8,-2.5)];s.obj((x-2.8*math.cos(a),y-2.8*math.sin(a),0),(0,0,a+pi))
+    return g
+def gwiazdy(m=None,ks=('#ffd27a',)):
+    def f(x,y,a,i):
+        o=star2d(2.6,.5,m or zloto('#ffd27a',.2),5,.42);o.location=(x+.4*math.cos(a),y+.4*math.sin(a),.05);o.rotation_euler=(0,0,a-pi/2)
+        for j,(d,t,s) in enumerate(((3.4,2.4,.95),(3.4,-2.4,.95),(4.6,2.75,.55),(4.6,-2.75,.55),(3.3,pi,.6))):q=star2d(s,.3,m or zloto('#ffd27a',.2),5,.42);q.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05);q.rotation_euler=(0,0,U(0,1))
+    return lambda:naroza(f)
+def planety(z=(('#d8a060','#f0d0a0',1),('#4a90d8','#a8e0ff',0),('#c8502c','#f0905a',0),('#7a58c8','#d0a8f8',1))):
+    def f(x,y,a,i):
+        c,c2,p=z[i];one(sph(2.3,64,36),nm([(.3,c),(.5,c2),(.7,c)],.35,8,.5,.15,.1,0,(.25,2.6,1),.5),(x+.5*math.cos(a),y+.5*math.sin(a),2.2),(.3,.2,.5))
+        if p:
+            for r,w in((3.1,.28),(3.7,.2)):V=[];n=96;[V.extend([((r-w)*math.cos(q*2*pi/n),(r-w)*math.sin(q*2*pi/n),0),((r+w)*math.cos(q*2*pi/n),(r+w)*math.sin(q*2*pi/n),0)]) for q in range(n)];F=[(2*q,2*q+1,2*((q+1)%n)+1,2*((q+1)%n)) for q in range(n)];one((np.array(V),F),mat('#e8d0a0',.5,.2),(x+.5*math.cos(a),y+.5*math.sin(a),2.3),(.95,.25,a+.8))
+        one(sph(.62,32,20),nm([(.3,'#8a8a90'),(.7,'#c8c8cc')],1.2,6,.8,.8,.15),(x-3.1*math.cos(a+.75),y-3.1*math.sin(a+.75),.8))
+        for j in range(9):t=U(0,6.28);d=U(3,4.6);X,Y=x+d*math.cos(t),y+d*math.sin(t);(abs(X)<26.2 and abs(Y)<26.2) and one(sph(U(.07,.15),8,6),em('#fff6e0',2.5),(X,Y,.2))
+    return lambda:naroza(f)
+def pady(kol=('#ff3f9a','#3fe0ff','#ffe04a','#5aff8a'),ks=None):
+    """neonowe kształty z rurek"""
+    ks=ks or ('kolo','trojkat','kwadrat','krzyz')
+    def f(x,y,a,i):
+        c=kol[i%len(kol)];k=ks[i%len(ks)];P={'kolo':[(2.3*math.cos(t),2.3*math.sin(t)) for t in np.linspace(0,2*pi,41)[:-1]],'trojkat':[(2.6*math.cos(t),2.6*math.sin(t)-.4) for t in(pi/2,pi/2+2*pi/3,pi/2+4*pi/3)],'kwadrat':[(-1.9,-1.9),(1.9,-1.9),(1.9,1.9),(-1.9,1.9)],'krzyz':[(-.75,-2.2),(.75,-2.2),(.75,-.75),(2.2,-.75),(2.2,.75),(.75,.75),(.75,2.2),(-.75,2.2),(-.75,.75),(-2.2,.75),(-2.2,-.75),(-.75,-.75)],'serce':[(16*math.sin(t)**3/6.6,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/6.6) for t in np.linspace(0,2*pi,40)[:-1]],'piorun':[(.5,2.7),(-1.6,-.35),(-.1,-.35),(-.7,-2.7),(1.6,.35),(.15,.35)],'gwiazda':[((2.6 if q%2==0 else 1.1)*math.cos(pi/2+q*pi/5),(2.6 if q%2==0 else 1.1)*math.sin(pi/2+q*pi/5)) for q in range(10)],'romb':[(0,2.7),(1.7,0),(0,-2.7),(-1.7,0)]}[k]
+        Q=[(u,v,.55) for u,v in P];Q+=[Q[0],Q[1]];one(tube(Q,.17,10),em(c,3.2),(x+.4*math.cos(a),y+.4*math.sin(a),0));Q=[(u*.66,v*.66,.45) for u,v,_ in Q];one(tube(Q,.08,8),em(kol[(i+1)%len(kol)],2.4),(x+.4*math.cos(a),y+.4*math.sin(a),0))
+    return lambda:naroza(f)
+def runy(c='#8ab8ff',sw=2.0,m=None):
+    def f(x,y,a,i):
+        o=one(rockvf(i+3,4,.16,(1,1,.4)),m or nm([(.3,'#4a5060'),(.7,'#7a8294')],.8,9,.7,.6,.12),(x+.5*math.cos(a),y+.5*math.sin(a),.3),(0,0,U(0,6)),3.0);R_=[[(0,-1.4),(0,1.4),(1,.6)],[(-.8,-1.3),(0,1.3),(.8,-1.3)],[(-.7,1.3),(-.7,-1.3),(.8,0),(-.7,1.3)],[(.8,1.3),(-.6,0),(.8,-1.3)]][i]
+        one(tube([(u*1.1,v*1.1,1.5) for u,v in R_],.13,8),em(c,sw),(x+.5*math.cos(a),y+.5*math.sin(a),0))
+        for j in range(4):t=a+pi+(j-1.5)*.7;rock((x+3.4*math.cos(t),y+3.4*math.sin(t),.1),U(.4,.8),j+i*4,m or nm([(.3,'#4a5060'),(.7,'#7a8294')],.8,9,.7,.6,.12))
+    return lambda:naroza(f)
+def glazy(m,lawa=None,mech=None):
+    def f(x,y,a,i):
+        for j,(d,t,s) in enumerate(((.6,0,2.5),(3.0,2.3,1.35),(3.0,-2.3,1.25),(4.1,2.9,.6),(4.2,-2.9,.55))):one(rockvf(i*5+j,4,.4,(1,1,.62)),m,(x+d*math.cos(a+t),y+d*math.sin(a+t),.1),(0,0,U(0,6)),s)
+        if mech:
+            C_=[(x+U(0,3.6)*math.cos(t),y+U(0,3.6)*math.sin(t),U(.4,1.6)) for t in np.linspace(0,6.2,30)];liscie([c for c in C_ if abs(c[0])<26.2 and abs(c[1])<26.2],.6,mech,i)
+        if lawa:
+            for j in range(16):t=U(0,6.28);d=U(2.6,4.6);X,Y=x+d*math.cos(t),y+d*math.sin(t);(abs(X)<26.2 and abs(Y)<26.2) and one(rockvf(j,2,.4),em(lawa,U(1.5,4)),(X,Y,.1),(0,0,U(0,6)),U(.12,.26))
+    return lambda:naroza(f)
+def zetony():
+    def f(x,y,a,i):
+        for j,(d,t,c,n) in enumerate(((.2,0,'#b3202c',5),(2.9,2.35,'#1f4a9a',3),(2.9,-2.35,'#1a1a1e',3))):
+            for q in range(n):
+                X,Y=x+d*math.cos(a+t)+U(-.06,.06),y+d*math.sin(a+t)+U(-.06,.06);b=MB();b.add(cyl(1.45,1.45,.3,48),mat(c,.35,Coat_Weight=.4),True);[b.add(box(.34,.5,.31,0),mat('#f6f1e4',.4),False,(1.24*math.cos(w*pi/4),1.24*math.sin(w*pi/4),0),(0,0,w*pi/4)) for w in range(8)];b.add(torus(.92,.05,48,8),mat('#f6f1e4',.4),True,(0,0,.3));b.obj((X,Y,q*.32),(0,0,U(0,6)),bevel=.03,seg=2)
+    return lambda:naroza(f)
+def flagi():
+    def f(x,y,a,i):
+        for k,c in((1,'#f8f6f0'),(0,'#d0142c')):one(torus(2.0-.75*(1-k),.42,64,14),mat(c,.6,Sheen_Weight=.4),(x+.4*math.cos(a),y+.4*math.sin(a),.4+.2*(1-k)))
+        n=26;b=MB()
+        for q in range(n):t=q*2*pi/n;b.add(T(sph(.42,12,8,.5),(0,0,0)),mat('#f8f6f0' ,.6,Sheen_Weight=.4),True,(2.55*math.cos(t),2.55*math.sin(t),.3))
+        b.obj((x+.4*math.cos(a),y+.4*math.sin(a),0));one(sph(.95,40,20,.45),zloto('#ffd27a',.2),(x+.4*math.cos(a),y+.4*math.sin(a),.75));o=star2d(.6,.12,mat('#c0142c',.2,Coat_Weight=1),5,.42);o.location=(x+.4*math.cos(a),y+.4*math.sin(a),1.12)
+        for s in(-1,1):
+            t=a+pi+s*.42
+            for w,c in((-.32,'#f8f6f0'),(.32,'#d0142c')):P=np.array([(x+(1.2+1.0*q)*math.cos(t)-w*math.sin(t),y+(1.2+1.0*q)*math.sin(t)+w*math.cos(t),.35+.1*math.sin(q*1.5)) for q in np.linspace(0,3.6,14)]);n_=np.array([-math.sin(t),math.cos(t),0])*.3;one((np.concatenate([P-n_,P+n_]),[(j,j+1,j+15,j+14) for j in range(13)]),mat(c,.55,Sheen_Weight=.4))
+    return lambda:naroza(f)
+def maski():
+    def f(x,y,a,i):
+        cs=['#d81e6a','#1e9ad8','#e8b01e','#6a2ad0'];V=[];F=[];n=40;c=cs[i];x0,y0=x+.4*math.cos(a),y+.4*math.sin(a)
+        # maska: półksiężycowa bryła z otworami jako ciemne elipsy
+        o=one(prism([(2.9*math.cos(t)*(1+.08*math.cos(4*t)),(1.35+.35*math.cos(2*t))*math.sin(t)+(.35*math.cos(2*t))) for t in np.linspace(0,2*pi,49)[:-1]],.7),mat(c,.25,.2,Coat_Weight=1),(x0,y0,.2),(0,0,[.7,-.7,.7,-.7][i]),bevel=.28,seg=5,smooth=False)
+        R_=[.7,-.7,.7,-.7][i]
+        for s in(-1,1):one(sph(.62,28,14,.3),mat('#120414',.5),(x0+1.2*s*math.cos(R_)-.12*math.sin(R_),y0+1.2*s*math.sin(R_)+.12*math.cos(R_),.9),(0,0,R_+s*.2),(1,.72,1));one(torus(.72,.07,36,8),zloto('#ffd27a',.2),(x0+1.2*s*math.cos(R_)-.12*math.sin(R_),y0+1.2*s*math.sin(R_)+.12*math.cos(R_),.92),(0,0,R_+s*.2),(1,.76,1))
+        for j in range(7):t=R_+pi/2+(j-3)*.26;L_=2.6-.25*abs(j-3);C_=[(x0+(1.1+L_*q)*math.cos(t),y0+(1.1+L_*q)*math.sin(t),.25+.1*j) for q in np.linspace(0,1,2)];p=np.array([-math.sin(t),math.cos(t),0])*.42;A,B=map(np.array,C_);one((np.array([A-p*.3,A+p*.3,(A+B)/2+p,B+p*.4,B-p*.4,(A+B)/2-p]),[(0,1,2,5),(5,2,3,4)]),mat(cs[(i+j)%4],.5,Sheen_Weight=.6))
+        for j in range(22):t=U(0,6.28);d=U(2.5,4.8);X,Y=x+d*math.cos(t),y+d*math.sin(t);(abs(X)<26.2 and abs(Y)<26.2) and one(box(.34,.22,.03),mat(RC(['#ff3a6a','#ffc21e','#22c8e8','#58d050','#ff7a1e']),.4),(X,Y,.12),(U(-.4,.4),U(-.4,.4),U(0,6)))
+    return lambda:naroza(f)
+def krazki(): return pady(('#ffe04a','#4a8aff','#ffe04a','#4a8aff'),('gwiazda','romb','gwiazda','romb'))
+def ksiezyc(m=None):
+    def f(x,y,a,i):
+        u0=math.acos((2.4**2+1.0-1.85**2)/(2*2.4));u1=math.atan2(2.4*math.sin(u0),2.4*math.cos(u0)-1.0);q=[(2.4*math.cos(t),2.4*math.sin(t)) for t in np.linspace(u0,2*pi-u0,40)]+[(1.0+1.85*math.cos(t),1.85*math.sin(t)) for t in np.linspace(2*pi-u1,u1,34)[1:-1]];one(prism(q,.55),m or zloto('#fff0c0',.2),(x+.3*math.cos(a),y+.3*math.sin(a),.05),(0,0,a+pi+.3),bevel=.18,seg=4,smooth=False)
+        for j,(d,t,s) in enumerate(((1.3,pi,.8),(3.6,2.4,.7),(3.6,-2.4,.7),(4.7,2.8,.4),(4.7,-2.8,.4))):o=star2d(s,.25,m or zloto('#fff0c0',.2),5,.42);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05);o.rotation_euler=(0,0,U(0,1))
+    return lambda:naroza(f)
+def znicze():
+    b=bukiet([('chryzantema','#f4f0e6'),('chryzantema','#e8b030'),('chryzantema','#a83a6a')],('#24401f','#48702e'),4,3.4,1.75)
+    def f(x,y,a,i):
+        for j,(d,t) in enumerate(((2.7,2.6),(2.7,-2.6))):
+            c=['#c8182a','#f0b03a'][(i+j)%2];X,Y=x+d*math.cos(a+t),y+d*math.sin(a+t);one(lathe(pro([(0,0),(.95,0),(1.05,.4),(.9,1.4),(.8,1.7)],5),28),mat(c,.12,Transmission_Weight=.4,Emission_Color=c,Emission_Strength=.9),(X,Y,.1));one(torus(.82,.13,32,10),zloto('#e8b860',.25),(X,Y,1.8));one(sph(.5,16,10),em('#ffc060',5),(X,Y,1.5))
+    def g():b();naroza(f)
+    return g
+def monety():
+    def f(x,y,a,i):
+        rs=random.Random(i)
+        for j in range(26):t=rs.uniform(0,6.28);d=3.7*rs.random()**.7;X,Y=x+.4*math.cos(a)+d*math.cos(t),y+.4*math.sin(a)+d*math.sin(t);(abs(X)<25.8 and abs(Y)<25.8) and one(cyl(.78,.78,.16,30),zloto(rs.choice(['#ffd27a','#ffc850','#f0e0b8']),.22),(X,Y,.1+1.3*max(0,1-d/3.4)*rs.random()),(rs.uniform(-.3,.3),rs.uniform(-.3,.3),0),bevel=.04,seg=2)
+        for j,(d,t,c) in enumerate(((.4,.4,'#d0142c'),(2.1,2.6,'#1e8a4a'),(2.1,-2.5,'#2a5ad0'))):V=[(.85*math.cos(q*pi/4),.85*math.sin(q*pi/4),.5) for q in range(8)]+[(.5*math.cos(q*pi/4),.5*math.sin(q*pi/4),.85) for q in range(8)]+[(0,0,0)];F=[(q,(q+1)%8,8+(q+1)%8,8+q) for q in range(8)]+[tuple(range(8,16))]+[((q+1)%8,q,16) for q in range(8)];one((np.array(V),F),mat(c,.05,Coat_Weight=1,Transmission_Weight=.2),(x+d*math.cos(a+t),y+d*math.sin(a+t),1.1),(U(-.2,.2),U(-.2,.2),0),1.1,False)
+    return lambda:naroza(f)
+def tarcze(k=(('#2a6a3a','#ffd76a'),)*4):
+    def f(x,y,a,i):
+        c,z=k[i];b=MB();x0,y0=x+.4*math.cos(a),y+.4*math.sin(a)
+        for s in(-1,1):t=a+s*.0+pi/2*s+0;q=MB();q.add(prism([(-.3,-2.9),(.3,-2.9),(.3,3.2),(0,4.3),(-.3,3.2)],.2),mat('#f0f4fa',.2,1),False);q.add(box(1.9,.36,.36,0),zloto('#ffd27a',.22),False,(0,-2.7,0));q.add(box(.42,1.2,.36,0),mat('#5a2e14',.5),False,(0,-3.4,0));q.add(sph(.4,14,9),zloto('#ffd27a',.22),True,(0,-4.1,.15));q.obj((x0,y0,.15+.1*(s+1)),(0,0,a+s*.72+pi/2),bevel=.05,seg=2)
+        b.add(lathe(pro([(0,1.15),(.6,1.1),(1.6,.85),(2.2,.55),(2.35,.3)],7),64),mat(c,.4,.1,Coat_Weight=.5));b.add(torus(2.3,.2,72,12),zloto(z,.22),True,(0,0,.45));b.add(sph(.55,28,16,.8),zloto(z,.2),True,(0,0,1.15));[b.add(sph(.15,12,8,.7),zloto(z,.2),True,(1.75*math.cos(q*pi/4),1.75*math.sin(q*pi/4),.85)) for q in range(8)];b.obj((x0,y0,.35),(0,0,0),.8)
+    return lambda:naroza(f)
+def konfetti_serp():
+    def f(x,y,a,i):
+        c=['#ffd27a','#e8eef8','#ffd27a','#e8eef8'][i];o=star2d(2.0,.5,zloto(c,.18),5,.42);o.location=(x+.7*math.cos(a),y+.7*math.sin(a),.15);o.rotation_euler=(0,0,a-pi/2)
+        for j in range(5):
+            t=a+pi+(j-2)*.5;P=[];L=3.2;ph=U(0,6)
+            for q in range(40):u=q/39;P.append((x+(1.0+L*u)*math.cos(t)+.5*math.cos(ph+u*16)*-math.sin(t),y+(1.0+L*u)*math.sin(t)+.5*math.cos(ph+u*16)*math.cos(t),.45+.42*math.sin(ph+u*16)))
+            P=np.array(P);n_=np.array([math.cos(t),math.sin(t),0])*.22;one((np.concatenate([P-n_,P+n_]),[(k,k+1,k+41,k+40) for k in range(39)]),mat(['#ffd27a','#c8a0ff','#7fd8ff','#ff9ac0','#ffffff'][j],.22,.6))
+        for j in range(26):t=U(0,6.28);d=U(1.5,4.8);X,Y=x+d*math.cos(t),y+d*math.sin(t);(abs(X)<26.2 and abs(Y)<26.2) and one(cyl(.17,.17,.03,12),zloto(RC(['#ffd27a','#f4f4ff','#ffb8d0']),.2),(X,Y,.1),(U(-.4,.4),U(-.4,.4),0))
+    return lambda:naroza(f)
+def lisc_mal(k=('#e8b020','#ffe07a')):
+    m=zloto('#eef2f4',.18)
+    def f(x,y,a,i):
+        C_=[(x+.8*math.cos(a)+d*math.cos(t),y+.8*math.sin(a)+d*math.sin(t),.3+U(0,.4)) for t,d in((U(0,6.28),U(.3,3.8)) for _ in range(46))];liscie([c for c in C_ if abs(c[0])<26.2 and abs(c[1])<26.2],1.0,k,i)
+        for j in range(3):kwiat(x+(.2+1.7*(j>0))*math.cos(a+2.4*(j-1.5)*(j>0)),y+(.2+1.7*(j>0))*math.sin(a+2.4*(j-1.5)*(j>0)),.7,1.25,'niezapominajka',mat('#f4faff',.4,Emission_Color='#cfe6ff',Emission_Strength=.35),'#fff4c0',j)
+    return lambda:naroza(f)
+def splot(m):
+    """celtycki węzeł"""
+    def f(x,y,a,i):
+        P=[((1.55+.75*math.cos(3*t))*math.cos(2*t)*1.25,(1.55+.75*math.cos(3*t))*math.sin(2*t)*1.25,.45+.3*math.sin(3*t)) for t in np.linspace(0,2*pi,140)];P+=P[1:2];one(tube(P,.3,12),m,(x+.4*math.cos(a),y+.4*math.sin(a),0),(0,0,a+pi/2));one(torus(3.25,.2,72,12),m,(x+.4*math.cos(a),y+.4*math.sin(a),.2))
+    return lambda:naroza(f)
+# ---------------------------------------------------------------- linie na planszy
+def linie(m,sekt=True,r=.075):
+    for R_ in(21.95,26.05):one(torus(R_,r,256,8),m,(0,0,.02))
+    if sekt:
+        b=MB()
+        for k in range(6):
+            a0=pi/2+k*pi/3;P=[];d=2.75;r1,r2=7.6,20.6
+            for t in np.linspace(math.asin(d/r2)+.07,pi/3-math.asin(d/r2)-.07,24):P.append((r2*math.cos(a0+t),r2*math.sin(a0+t),.02))
+            e=pi/3;q=d/math.sin(pi/6);am=a0+pi/6;w=(q*math.cos(am)+.7*math.cos(am),q*math.sin(am)+.7*math.sin(am),.02);n=len(P)
+            for u in np.linspace(.04,.96,14):P.append((P[n-1][0]*(1-u)+w[0]*u,P[n-1][1]*(1-u)+w[1]*u,.02))
+            P.append(w)
+            for u in np.linspace(.04,.96,14):P.append((w[0]*(1-u)+P[0][0]*u,w[1]*(1-u)+P[0][1]*u,.02))
+            A=np.array(P)
+            for _ in range(5):A=(np.roll(A,1,0)+2*A+np.roll(A,-1,0))/4
+            P=[tuple(q) for q in A];P+=[P[0],P[1]];b.add(tube(P,r*.72,8),m)
+        b.obj()
+# ---------------------------------------------------------------- motywy
+Z=lambda c='#ffd27a',r=.24:zloto(c,r)
+M={
+'wood':lambda:(('skora','#7a3ab0','#4c1f7c','#2c0f4e'),lambda:r_drewno('#a8683a','#5a2e14'),filigran(k='#2f7fd8'),Z()),
+'felt':lambda:(('sukno','#2a8a48','#17602e','#0c3e1c'),lambda:r_drewno('#8a4426','#3e180c'),zetony(),Z()),
+'biblioteka':lambda:(('skora','#2f6446','#1d4430','#112c1e'),lambda:r_drewno('#7a4220','#36190a'),filigran(k='#8a1a24'),Z()),
+'kosmos':lambda:(('metal','#24345e','#131d3c','#080d1e',1,gwiazdki('#cfe4ff',.55)),lambda:r_tech('#5a6a88','#7fc4ff','#c8d4e8'),planety(),mat('#8ab8f0',.3,.8)),
+'kosmos2':lambda:(('metal','#2c3264','#171c44','#0a0d24',1,gwiazdki('#ffd8b0',.55)),lambda:r_tech('#4a4e68','#ff9a3c','#ff9a3c'),planety((('#e8743a','#ffc070',1),('#3ab0a8','#b0fff0',0),('#c84a8a','#ffb0d8',1),('#d8b040','#fff0b0',0))),mat('#ffb070',.3,.8)),
+'czarnadziura':lambda:(('lupek','#2c1410','#180c12','#0a0608',1,zyly('#ff8a2a',1.5,.06,.010)),lambda:r_tech('#4a3a38','#ffb050','#ffb050'),krysztaly(('#ff5a3a','#ffb070'),.8),mat('#ffb060',.3,.8)),
+'nocne':lambda:(('sukno','#24387a','#142250','#0a122e',1,gwiazdki('#fff2c8',.6,1.6)),lambda:r_drewno('#3c4a7a','#1a2244',Z('#e8eeff')),ksiezyc(),Z('#e8eeff')),
+'mars':lambda:(('piasek','#c8683a','#a04a26','#6a2a14'),lambda:r_tech('#8a8c94','#ffb070','#d0642a'),glazy(nm([(.3,'#7a3418'),(.7,'#b8623a')],.6,9,.85,.7,.2)),mat('#ffd0a8',.35,.8)),
+'stacja':lambda:(('metal','#e8eef4','#ccd5de','#9aa6b4'),lambda:r_tech('#dfe5ec','#4ab8ff','#d4a531'),pady(('#3ab0ff','#ffb030','#3ab0ff','#ffb030'),('kolo','romb','kolo','romb')),mat('#5a7090',.35,.8)),
+'wiosna':lambda:(('len','#dff2c4','#b8df98','#86bd66'),lambda:r_drewno('#fbf7ec','#dcd2bc',Z('#f4a0c0',.3),.4),bukiet([('tulipan','#f0427a'),('tulipan','#ffc82a'),('stokrotka','#ffffff'),('tulipan','#b05ae0'),('niezapominajka','#7ab8f4','#ffe060')]),Z('#f07aa4',.35)),
+'lato':lambda:(('len','#fff0b8','#ffd566','#e8a236'),lambda:r_drewno('#e09a4a','#a85c1e'),bukiet([('stokrotka','#ffc21e','#5a3010'),('mak','#e0301c'),('stokrotka','#ffffff'),('niezapominajka','#4a7ae0','#fff0a0')],n=10,r0=1.35),mat('#c8641a',.35,.6)),
+'jesien':lambda:(('drewno','#a85428','#76341a','#461a0a'),lambda:r_drewno('#8a4a22','#40200c'),klony(),Z('#ffc870')),
+'szaruga':lambda:(('lupek','#5a6270','#414855','#272c36'),lambda:r_metal(zloto('#7a828e',.35),zloto('#c8d0da',.25)),klony(('#8a5a2a','#b0762c','#6a3c1e','#c89a3a'),8,False),mat('#c0c8d4',.3,.9)),
+'zima':lambda:(('snieg','#fafdff','#dcebf8','#a8c6e2'),r_lod,krysztaly(('#8fd4ff','#e0f6ff'),.12),mat('#6a9ac8',.25,.8)),
+'gory':lambda:(('snieg','#eef5fc','#cadcef','#94b2d2'),r_lod,prezenty_gory(),mat('#7a4a26',.4,.3)),
+'swieta':lambda:(('sukno','#c0242e','#8c141e','#540a12'),r_girlanda,bombki(),Z()),
+'jarmark':lambda:(('drewno','#8a2a26','#64181a','#3a0c0e'),lambda:r_girlanda('#6a3c20','#301a0c','#ffdc90',('#e8b040','#c01826','#1f7a44','#e8b040')),pierniki(),Z()),
+'mikolajki':lambda:(('sukno','#d0202e','#a0141e','#600a12'),lambda:r_mikolaj(),prezenty(),Z('#ffffff',.3)),
+'sylwester':lambda:(('skora','#282260','#141034','#07061a',1,gwiazdki('#ffe0a0',.7,1.4)),lambda:r_metal(Z('#ffd27a',.18)),konfetti_serp(),Z()),
+'walentynki':lambda:(('len','#fff0f4','#ffcede','#f09cba'),lambda:r_drewno('#fff6f4','#ecd4d4',Z('#ff9ab0',.25),.5),serca(),Z('#e8588a',.3)),
+'karnawal':lambda:(('sukno','#6a2090','#44106a','#22063c'),lambda:r_zarowki('#e8a030','#ffd27a','#ffe0a0'),maski(),Z()),
+'marzanna':lambda:(('len','#c0e29a','#94c86c','#5e9a42'),lambda:r_drewno('#f6eed8','#c8a878',Z('#8a6ad0',.3)),bukiet([('krokus','#8a4ad8'),('krokus','#ffffff'),('krokus','#ffb42a'),('krokus','#b48af0')],n=12,r0=1.15),mat('#6a4ab8',.35,.5)),
+'wielkanoc':lambda:(('len','#fffbee','#f8eccc','#e8cf9e'),lambda:r_drewno('#fdfaf0','#dfd4ba',Z('#ffd27a',.25),.4),pisanki(),Z('#e0a040',.3)),
+'kupala':lambda:(('sukno','#263a66','#172548','#0c142c',1,gwiazdki('#d8ff8a',.45,1.6)),lambda:r_pnacze('#5a4a2a','#2a2212',('#1f4a22','#5a8a34')),bukiet([('stokrotka','#ffffff'),('niezapominajka','#5a8af0','#ffe060'),('mak','#e03a1c'),('stokrotka','#ffe08a','#c87a1e')],n=12),Z('#ffe08a')),
+'zaduszki':lambda:(('lupek','#48405a','#302a40','#1a1624'),lambda:r_kamien([(.3,'#4a4652'),(.7,'#7a7484')]),znicze(),Z('#d8a860',.3)),
+'plaza':lambda:(('piasek','#fff6de','#fae6b4','#ecca88'),r_bambus,muszle(),mat('#0a9ab8',.3,.1)),
+'las':lambda:(('drewno','#2e5a38','#1a3a24','#0c2012'),lambda:r_pnacze(),grzyby(),mat('#a8d070',.4,.3)),
+'zorza':lambda:(('lod','#e8f8ff','#b8def0','#74b0cc'),r_lod,krysztaly(('#5affc0','#c0a0ff'),.5),mat('#2aa890',.25,.7)),
+'burza':lambda:(('lupek','#3e4c60','#28323f','#141a22'),lambda:r_drewno('#6a7684','#2e3640',Z('#dfe8f4')),kotwice(),mat('#b0c4dc',.25,.9)),
+'pustynia':lambda:(('piasek','#f8dca4','#e0b06c','#b0743a'),lambda:r_metal(Z('#f0b050',.25),mat('#1a9aa0',.15,.2,Coat_Weight=1)),filigran(k='#18a0a8'),mat('#a85a24',.4,.4)),
+'night':lambda:(('metal','#1c1444','#100a2a','#070414',1,siatka('#29a8ff',2.8,.022,.35)),lambda:r_neon('#29e7ff','#ff3fb4'),pady(ks=('kolo','piorun','serce','gwiazda')),em('#8a4aff',1.6)),
+'synthwave':lambda:(('metal','#34105a','#1c0636','#0c0118',1,siatka('#ff2fd0',3.2,.03,.7)),lambda:r_neon('#ff2fd0','#ffb03a','#14002a'),pady(('#ff2fd0','#3ae0ff','#ffb03a','#ff2fd0'),('trojkat','trojkat','trojkat','trojkat')),em('#3ae0ff',1.6)),
+'arcade':lambda:(('metal','#201a50','#120e32','#080618',1,siatka('#3dd6ff',2.4,.018,.3)),lambda:r_neon('#ff2b6a','#3dff7a','#0c0a1c'),pady(ks=('krzyz','kolo','kwadrat','trojkat')),em('#3dd6ff',1.6)),
+'cyberpunk':lambda:(('metal','#1a2030','#0e1119','#060709',1,siatka('#00f0ff',4.0,.02,.35)),lambda:r_neon('#fcee0a','#ff003c','#0a0a0c'),pady(('#fcee0a','#00f0ff','#ff003c','#fcee0a'),('romb','kwadrat','romb','kwadrat')),em('#fcee0a',1.4)),
+'teleturniej':lambda:(('metal','#2444b8','#142874','#0a143e'),lambda:r_zarowki('#ffc030','#fff0b0'),gwiazdy(),Z()),
+'szachy':lambda:(('drewno','#f0d8a8','#dcbc84','#b08850',1,szachownica('#6a3c20')),lambda:r_drewno('#5a2e16','#22100a'),filigran(k='#1a1210'),Z()),
+'steampunk':lambda:(('skora','#7a4422','#522a12','#2c1408'),lambda:r_metal(Z('#d88a4a',.28),Z('#ffd890',.2)),zebatki(),Z('#f0b060')),
+'shire':lambda:(('len','#a8d878','#7cb850','#4c8a30'),lambda:r_pnacze('#8a6438','#4a3018',('#3a7a28','#8ac044'),420),bukiet([('stokrotka','#ffffff'),('mak','#e8401c'),('niezapominajka','#6a9af0','#ffe060'),('stokrotka','#ffe45a','#c87a1e')],('#3a8a2c','#7ac040')),Z('#e8c050',.3)),
+'rivendell':lambda:(('marmur','#fbf4e4','#ece0c8','#c8b898',.6),lambda:r_metal(Z('#e8eef4',.2),Z('#ffd27a',.2)),filigran(zloto('#dfe8f0',.18),'#3a78c8'),Z('#c8a050',.28)),
+'bree':lambda:(('drewno','#8a5e34','#623e20','#3a2010'),lambda:r_drewno('#5a3a20','#2a180c',Z('#d8a040')),splot(Z('#e0a848',.28)),Z('#e8b050')),
+'lorien':lambda:(('sukno','#2e6a66','#1c4a48','#0e2c2c',1,gwiazdki('#fff0b8',.4,1.4)),lambda:r_metal(Z('#dfe6ea',.22),Z('#ffd27a',.2)),lisc_mal(),Z('#eaf0f4')),
+'moria':lambda:(('lupek','#465066','#2e3646','#181c26'),lambda:r_kamien([(.3,'#3a4252'),(.7,'#6a7488')]),runy('#8ac0ff',2.4),mat('#a8c0e8',.2,1)),
+'mordor':lambda:(('lupek','#3a1c16','#221010','#100606',1,zyly('#ff4a0a',2.4,.085,.016)),lambda:r_kamien([(.3,'#1a1012'),(.7,'#4a3430')]),glazy(nm([(.3,'#1c1214'),(.7,'#46302c')],.6,9,.7,.8,.25),'#ff5a14'),mat('#ff7a3a',.3,.7)),
+'rohan':lambda:(('len','#b8cc88','#8aa860','#5c7a3c'),lambda:r_drewno('#a87838','#5a3a16'),tarcze(),Z()),
+'gondor':lambda:(('marmur','#ffffff','#eceef4','#c4c8d6',.45),lambda:r_metal(mat('#23232c',.18,.3,Coat_Weight=1),zloto('#e8ecf4',.16)),filigran(zloto('#e8ecf4',.16),'#14141c'),mat('#3a3c48',.3,.8)),
+'ithilien':lambda:(('sukno','#4c9040','#33702c','#1e4c1c'),lambda:r_pnacze('#7a6a4a','#3e3420',('#2e6e2a','#74b044')),bukiet([('niezapominajka','#ffffff','#ffe060'),('stokrotka','#f8a0c8'),('krokus','#6a5ae0'),('stokrotka','#ffffff')],n=12),Z('#f0e0b0')),
+'przystanie':lambda:(('marmur','#8a94c4','#5c6898','#343e66',.7),lambda:r_metal(Z('#e4e8f4',.2),Z('#ffd8a8',.2)),muszle(),Z('#ffe0c0')),
+'isengard':lambda:(('metal','#4a4450','#2e2a34','#17141a'),lambda:r_metal(mat('#3c3840',.35,1),mat('#ff7a2a',.4,.2,Emission_Color='#ff6a1a',Emission_Strength=1.6)),zebatki(),mat('#ff9a50',.3,.8)),
+'helmowy':lambda:(('lupek','#66707e','#474f5c','#2a3038'),lambda:r_kamien([(.3,'#4c525e'),(.7,'#868e9a')]),tarcze((('#8a1e22','#e8c060'),('#2a6a3a','#e8c060'))*2),Z('#e8b050',.3)),
+'puszcza':lambda:(('drewno','#24482a','#14301a','#08180c'),lambda:r_pnacze('#3a3026','#16120c',('#163a1c','#3a6a30'),260),grzyby(('#58ffd8','#9aff6a')),mat('#8ad0a0',.4,.4)),
+'emynmuil':lambda:(('lupek','#6e6884','#4c4860','#2c2a3a'),lambda:r_kamien([(.3,'#403c50'),(.7,'#767088')]),glazy(nm([(.3,'#3e3a4c'),(.7,'#7c7690')],.6,9,.85,.7,.2)),mat('#c8c0e0',.3,.8)),
+'bagna':lambda:(('lupek','#46583c','#2e3c2a','#182016'),lambda:r_pnacze('#4a4430','#201c12',('#2c4420','#5e7a34'),240),grzyby(('#b0ffa0','#d8ffb0'),1.1),mat('#a8c890',.4,.4)),
+'grabow':lambda:(('sukno','#b8462c','#92301e','#5e1c10'),lambda:r_drewno('#fbf7ec','#ddd2ba',Z('#2c7a3c',.3)),bukiet([('roza','#d81e2c'),('stokrotka','#ffc02a','#a85a10'),('roza','#ffffff')],n=9,r0=1.45),Z('#fff0d0')),
+'halloween':lambda:(('drewno','#54307a','#361c54','#1c0c30'),lambda:r_drewno('#3a2440','#160c1c',Z('#ff9a30',.3)),halloween(),Z('#ff9a3a')),
+'niepodleglosc':lambda:(('marmur','#4c5268','#343a4c','#1e2230',.6),lambda:r_biel_czerwien(),flagi(),Z()),
+'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
+}
+def prezenty_gory():
+    def f(x,y,a,i):
+        for d,s in((-.9,4.4),(-.2,5.0),(.5,4.6),(1.1,3.8)):galaz(x+1.4*math.cos(a),y+1.4*math.sin(a),a+pi+d,s,False)
+        for j,(d,t,s) in enumerate(((.3,0,1.0),(1.9,2.2,.85),(1.9,-2.0,.8))):
+            b=MB();m=nm([(.3,'#5a3a20'),(.7,'#8e6238')],2,4,.8,.4,.05)
+            for k in range(9):
+                n=11-k;r=1.0*(1-k/10.5)
+                for q in range(n):t_=q*2*pi/n+k*.3;b.add(sph(.26,10,7,.5),m,True,(r*math.cos(t_),r*math.sin(t_),.3+k*.17),(0,-.7+.06*k,t_))
+            b.obj((x+.5*math.cos(a)+d*math.cos(a+t),y+.5*math.sin(a)+d*math.sin(a+t),.1),(U(-.4,.4),U(-.4,.4),0),s)
+        m=nm([(.3,'#eef4fb'),(.7,'#ffffff')],1.5,6,.55,.4,.12)
+        for j in range(4):t=a+(j-1.5)*.5;one(sph(U(.7,1.2),28,18,.5),m,(x+2.2*math.cos(t),y+2.2*math.sin(t),.2))
+    return lambda:naroza(f)
+def pierniki():
+    g=bombki(('#e8b040','#c01826','#1f7a44','#e8b040'))
+    def f(x,y,a,i):
+        gb=nm([(.35,'#8a4a20'),(.65,'#b46c32')],1.2,5,.75,.3,.05);l=mat('#fffaf0',.5);x0,y0=x-1.9*math.cos(a),y-1.9*math.sin(a)
+        o=heart(1.75,.4,gb);o.location=(x0,y0,.55);o.rotation_euler=(0,0,.25*(-1)**i);P=[(16*math.sin(t)**3/17*1.35,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/17*1.35,.42) for t in np.linspace(0,2*pi,50)];one(tube(P,.085,8),l,(x0,y0,.55),(0,0,.25*(-1)**i));one(sph(.22,14,9,.6),mat('#d8202c',.2,Coat_Weight=1),(x0,y0,1.0))
+    def h():g();naroza(f)
+    return h
+def r_mikolaj():
+    m=mat('#c8182a',.75,Sheen_Weight=.7);rama(PROF,m);w=nm([(.3,'#fbfaf8'),(.7,'#ffffff')],7,8,.95,1.0,.3,Sheen_Weight=1.0,Emission_Color='#ffffff',Emission_Strength=.12)
+    f=lambda x,j:(.12*float(fbm(np.array([x*1.1+7]),np.array([j*.4]),4)[0]),.16*float(fbm(np.array([x*1.3]),np.array([j*.5+3]),4)[0]))
+    rama(lista([(-.05,.2),(-.1,.9),(.2,1.25),(.65,1.25),(.9,.9),(.9,.3)],5),w,fal=f);rama(lista([(1.45,.6),(1.4,1.2),(1.7,1.5),(2.0,1.4),(2.25,.9),(2.2,0)],5),w,fal=f)
+def r_biel_czerwien():
+    rama([(0,0),(0,.5),(.1,.62),(1.0,.62),(1.05,.5)],mat('#f8f6f0',.35,Coat_Weight=.7));rama([(1.05,.5),(1.1,.95),(1.25,1.08),(1.9,1.0),(2.12,.7),(2.12,0)],mat('#c8102e',.3,Coat_Weight=.8));listwa(Z(),.94,.24,.85,.2)
+def kotwice():
+    m=mat('#c8d4e2',.22,1)
+    def f(x,y,a,i):
+        b=MB();x0,y0=x+.2*math.cos(a),y+.2*math.sin(a);b.add(tube([(0,-2.3,.4),(0,1.6,.4)],.26,12),m);b.add(tube([(-1.1,1.0,.4),(1.1,1.0,.4)],.2,10),m);b.add(torus(.55,.17,36,10),m,True,(0,2.1,.4));b.add(tube([(2.3*math.cos(t),.1+2.3*math.sin(t),.4) for t in np.linspace(pi+.35,2*pi-.35,26)],[.14+.16*math.sin(pi*q/25) for q in range(26)],10),m)
+        for s in(-1,1):b.add(cyl(.55,.02,1.0,4),m,False,(s*2.15,-.72,.4),(pi/2*0-pi/2,0,0 if s>0 else 0))
+        b.obj((x0,y0,.1),(0,0,[.6,-.6,-.6,.6][i]));P=[(x0+3.6*math.cos(t),y0+3.6*math.sin(t),.25) for t in np.linspace(a+pi-1.35,a+pi+1.35,50)];one(tube(P,[.3+.05*(q%2) for q in range(50)],10),nm([(.3,'#a88a5a'),(.7,'#d8c08a')],3,5,.9,.8,.1))
+    return lambda:naroza(f)
+def zrob(k):
+    K.reset(sum(map(ord,k)));otoczenie(1.0);swiatla(.95);kamera(BOK);(g,r,o,l)=M[k]()
+    one(rbox(2*W_+1.6,2*W_+1.6,.4,2.0,z=-.4),grunt(*g),smooth=False);r();o() if o else None;linie(l)
+if __name__=='__main__':
+    import argparse,time,traceback;a=argparse.ArgumentParser();a.add_argument('n',nargs='*');a.add_argument('-o',default='/tmp/plansze');a.add_argument('-w',type=int,default=700);a.add_argument('-s',type=int,default=12);a.add_argument('--skip',action='store_true');A=a.parse_args();os.makedirs(A.o,exist_ok=True)
+    for k in A.n or M:
+        p=f'{A.o}/{k}.png'
+        if A.skip and os.path.exists(p):continue
+        t=time.time()
+        try:zrob(k);b=time.time()-t;zdjecie(A.w,A.s,p);print(k,f'{b:.0f}+{time.time()-t-b:.0f}s',flush=True)
+        except Exception:print('BLAD',k);traceback.print_exc()
