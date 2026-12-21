@@ -1,6 +1,6 @@
 {
-  "version": "3.28.0",
-  "note": "Nowa plansza 3D w każdym motywie (szkliwione pola, ramy i ozdoby), nowe pionki i medaliony, 10 przebudowanych teł (m.in. Boże Narodzenie, Sylwester, karnawał, las), większe okno pytania, 57 poprawionych pytań",
+  "version": "3.29.0",
+  "note": "Więcej życia w tle na każdym motywie: delikatne fajerwerki, ptaki, motyle, ogniska, lampki, zębatki, płynąca woda i lawa; żyje też plansza",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "9fbcdffd88629f8092ecbe4114a4e04a8d4201f92eb26d2a1c37a78d0ec598b2",
+    "index.html": "cddc646e78d11de77d0edfd1e8c9750684ff34f146ff95de4b88ea660787629f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "b8c4e4bd987aa46a7df7dd34b6b72411b522391eb886754a816a8bb87c314550"

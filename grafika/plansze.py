@@ -13,7 +13,7 @@ for p in sorted(D.glob("*.png")):
     im=Image.open(p).convert("RGBA");a=np.asarray(im).astype(float);w=a.shape[0];t=round(w*.0225);y0=round(w*.975)-t//2;pas=a[y0:y0+t,w//5:4*w//5];pas=pas[pas[...,3]>250][:,:3];k=np.median(pas,0)*.42;kol="#%02x%02x%02x"%tuple(int(v) for v in k)
     sp["plansza-"+p.stem]=[zapisz("plansza-"+p.stem,im,80),kol,ROG.get(p.stem,6.3)]
 sp["pola-emalia"]=[zapisz("pola-emalia",Image.open(E),86)];sp["pola-neon"]=[zapisz("pola-neon",Image.open(N),86)];sp["kolo"]=[zapisz("kolo",Image.open(DOD/"kolo.png"),88)]
-uz={v[0] for v in sp.values()};[f.unlink() for f in C.glob("*.webp") if f.name not in uz]
+sp.update({k:v for k,v in json.loads((R/"plansze.json").read_text()).items() if k.startswith(("zeby-","zeb-","zyc-","noc-"))});uz={v[0] for v in sp.values()};[f.unlink() for f in C.glob("*.webp") if f.name not in uz]
 (R/"plansze.json").write_text(json.dumps(sp,separators=(",",":")))
 A=Image.new("RGBA",(6*176,176));[A.paste(Image.open(DOD/f"medal{k}.png").resize((176,176),Image.LANCZOS),(k*176,0)) for k in range(6)];A.save(DOD/"medale.webp","WEBP",quality=86,method=6)
 print(len(sp),"plików,",round(suma/1e6,2),"MB, medale",(DOD/"medale.webp").stat().st_size)

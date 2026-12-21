@@ -218,3 +218,14 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Podświetlenie pól na planszy 3D nie ma wypełnienia (kolor kafelka zostaje żywy), a biała ramka ma ciemną obwódkę, żeby była widoczna na jasnych planszach, także na telefonie w trybie lekkim.
 - Wyprawa 1.0.1: tylko nowa sceneria Mordoru (moduł grafiki jest wspólny; plansza 3D i medaliony są tam wyłączone przez puste `@@plansze@@` w `zbuduj.py`).
 - Do testów online służą teraz `synchro/test/net/broker.py` (wymaga `amqtt`) i `net/proxy.py`; testy oczekują pomocników w `/home/claude/shots` (wystarczy dowiązanie do `synchro/test`).
+
+## Więcej życia w tle (3.29.0, 21.12.2026)
+- Wprost życzenie Jakuba: na każdym motywie ma się coś lekko ruszać (np. w Sylwestrze delikatnie wybuchają fajerwerki), ale tak, żeby **nie rozpraszało** w trakcie gry. Trzy warstwy:
+  1. **Światło i przepływ** w WebGL: maska `zyc-<motyw>.webp` (640×720 bez strat; góra: R siła, G faza, B rodzaj/16; dół: kierunek ruchu, B>128 = kołysanie). Robi ją `grafika/zycie.py` (funkcja na motyw, `--podglad kat` pokazuje, co zaznaczono). Rodzaje: lampki, ogień, okna, fala, ekrany, żar, zorza, błyski, migot, neon, oczy, lawa, gwiazdy.
+     Przygaszanie nie może schodzić poniżej ok. 0,8, bo prześwietlone lampki robią się szare. Tempo przepływu: `PRZEPLYW` w `modul.html`.
+  2. **Elementy ruchome** na płótnie `#tfx`: `grafika/zycie.js` (`AKTY` = rodzaje, `AKT` = co jest w którym motywie): fajerwerki, ptaki, motyle, nietoperze, latarnia morska, reflektory, mgła, żaglówki, sanie Mikołaja, kręgi na wodzie, błyski itd. Współrzędne jak w obrazku 1600×900. `miejsce()` wybiera punkty, których nie zasłania plansza ani panele.
+  3. **Życie na planszy** (`PLE`, płótno `.p3z` między planszą a polami): lampki w ramie, biegnące żarówki, gwiazdy, żarząca się lawa i neony, obracające się zębatki, cienie liści i chmur. Pola i pionki pozostają nieruchome. Punkty: `grafika/zycie_plansze.py` → `plansze_zycie.json`. Na telefonie w trybie lekkim nie ma tej warstwy.
+- Sylwester i steampunk mają drugie tło `noc-<motyw>` bez fajerwerków / bez zębatek i wskazówek (`grafika/warstwy.py`), bo te elementy rysuje gra; zegar w steampunku pokazuje prawdziwą godzinę. Przy wyłączonym ruchu albo bez internetu widać zwykłe tło `tlo-<motyw>`.
+  Zębatki: `warstwy.py steampunk` → `zebatki.py <kat>` (arkusz + `wbudowane/maszyna.json`); zębatki na planszach: `zebatki_plansza.py <kat>`.
+- Nowe pliki (`zyc-*`, `noc-*`, `zeb-*`, `zeby-*`) leżą w `game/plansze/` i w spisie `plansze.json`: aplikacja pobiera je przy pierwszym użyciu motywu, więc paczka `grafika.js` nie rośnie. Wstawianie: `python3 grafika/wstaw.py --zyc <kat masek> --warstwy <kat warstw>`.
+- Przełącznik ten sam co dotąd: Ustawienia → „Ruch w tle” (na telefonie domyślnie wyłączony dla płynności). Wyprawa 1.0.2 dostała te same efekty dla swoich 10 miejsc.

@@ -206,7 +206,8 @@ def tarcza(x,y,z,R_,h=10,mi=9):
             for (x1,y1),(x2,y2),g in T_:
                 cx=o+(x1+x2)/2;cy=R_*.67+(y1+y2)/2-H_/2;l=math.hypot(x2-x1,y2-y1);r=math.atan2(x2-x1,y2-y1);b.add(box(g*k,l,.06),D,False,(cx*math.cos(a)+cy*math.sin(a),-cx*math.sin(a)+cy*math.cos(a),.02),(0,0,-a-r))
     def wsk(a,L,w):b.add(prism([(-w*.5,-L*.18),(w*.5,-L*.18),(w*.35,L*.55),(w*.95,L*.68),(0,L),(-w*.95,L*.68),(-w*.35,L*.55)],.05),D,False,(0,0,.1),(0,0,-a))
-    wsk((h+mi/60)*pi/6,R_*.52,.2*R_/2.6);wsk(mi*pi/30,R_*.8,.16*R_/2.6);b.add(sph(.17*R_/2.6,20,10),M,True,(0,0,.14));return b.obj((x,y,z),(pi/2,0,0))
+    if not globals().get('BEZ_WSKAZOWEK'):wsk((h+mi/60)*pi/6,R_*.52,.2*R_/2.6);wsk(mi*pi/30,R_*.8,.16*R_/2.6)
+    b.add(sph(.17*R_/2.6,20,10),M,True,(0,0,.14));return b.obj((x,y,z),(pi/2,0,0))
 def s_steampunk():
     cam_table2(1.5);K.NOGL[0]=True;table('#7a4a26','#3c2110',14,coat=.5);Y=16;M1=mat('#e0a848',.36,.62);M2=mat('#d07440',.36,.62);M3=mat('#9a8a7a',.42,.55);M4=mat('#9a6030',.45,.5)
     wall(nm([(.3,'#5a3c28'),(.7,'#8a5e3e')],.7,8,.65,.3,.05,.1),Y,34);p=MB()
