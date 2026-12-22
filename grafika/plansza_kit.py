@@ -72,3 +72,19 @@ def poduszka(w,l,h,r,wyp=.22,n=22,z=0):
     F+=[(0,pie[0]+i,pie[0]+(i+1)%m) for i in range(m)]
     for a,b in zip(pie,pie[1:]):F+=[(a+i,b+i,b+(i+1)%m,a+(i+1)%m) for i in range(m)]
     return np.array(V,float),F
+
+def klin(a0,a1,r0,r1,h,wyp,m,z=0,n=14,k=9):
+    """trójkącik: wycinek koła z wypukłym wierzchem i zaokrąglonym brzegiem"""
+    V=[];F=[];odst=.05*r1
+    def pt(u,v):   # u: 0..1 kąt, v: 0..1 promień; margines stały od krawędzi
+        r=r0+(r1-r0)*v;mg=min(.46,odst/max(r,1e-3)/(a1-a0));a=a0+(a1-a0)*(mg+(1-2*mg)*u);return r*math.cos(a),r*math.sin(a)
+    for i in range(n+1):
+        for j in range(k+1):
+            u,v=i/n,j/k;x,y=pt(u,v);e=min(u,1-u,)*2*max(.25,v);e=min(e,(1-v)*1.6,v*2.2+.0);V.append((x,y,z+h+wyp*(1-(1-min(1,e*1.9))**2.2)))
+    for i in range(n):
+        for j in range(k):F.append((i*(k+1)+j,(i)*(k+1)+j+1,(i+1)*(k+1)+j+1,(i+1)*(k+1)+j))
+    m0=len(V);R_=[(i,0) for i in range(n+1)]+[(n,j) for j in range(1,k+1)]+[(i,k) for i in range(n-1,-1,-1)]+[(0,j) for j in range(k-1,0,-1)];
+    for i,j in R_:x,y,_=V[i*(k+1)+j];V.append((x,y,z))
+    L=len(R_)
+    for q in range(L):i,j=R_[q];i2,j2=R_[(q+1)%L];F.append((i*(k+1)+j,m0+q,m0+(q+1)%L,i2*(k+1)+j2))
+    return one((np.array(V),F),m)

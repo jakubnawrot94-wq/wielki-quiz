@@ -1,6 +1,6 @@
 {
-  "version": "3.34.0",
-  "note": "Bez rysowanej grafiki: wszędzie tła i plansze 3D, nowa plansza 3D w motywie Retro",
+  "version": "3.34.1",
+  "note": "Nowe logo 3D w aplikacjach i w menu gry",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "fc62ea1bf40f36afb5262f3459b0694398b9d4bce1cf256b91d09d4a26d806c8",
+    "index.html": "e2a1123d0d6ca3f153e08c0e654fe1ca6eeb0e8c326992a8362a9b107d73caff",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
-    "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
+    "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
     "grafika.js": "23896df5b5d10539c639db9b0daa76b9b4e94deaf44ac0cfdea0d231da72cae7"
   }
 }

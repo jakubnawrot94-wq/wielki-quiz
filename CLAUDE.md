@@ -18,7 +18,7 @@ Właściciel: Jakub. Komunikacja po polsku.
 4. Ta sama gra jest też artefaktem w Claude: https://claude.ai/artifact/QcdSj1whpQth6cH2cntfce – opublikuj tam też.
 
 ## Nowy instalator (tylko przy zmianach w `app/main.js` lub Electronie)
-`scripts/build-win.sh` (Linux + wine64). Wynik `app/dist/WielkiQuiz-Instalator-*.exe`;
+`scripts/build-win.sh` (Linux + wine64 + p7zip-full). Wynik `app/dist/WielkiQuiz-Instalator-*.exe`;
 do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Stan projektu (notatka robocza, 12.12.2026)
@@ -274,3 +274,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Opis trybu normalnego: „czas wybierasz poniżej” (życzenie Jakuba).
 - Wyprawa korzysta z tego samego modułu (`ZAPAS` puste); złożona próbnie i sprawdzona, ale niewydana – wejdzie w 1.0.4 razem z nowymi tłami.
 - `kto.py p2p` mniej więcej raz na pięć uruchomień zgłasza „jego rzut (5)”, bo wypada 4 zamiast narzuconej piątki (oba urządzenia pokazują to samo; tak samo w 3.33.0). To wada testu, powtórz go. Wydanie rób dopiero po obejrzeniu wyników testów, nie w jednym poleceniu z nimi.
+
+## Nowe logo i ikony aplikacji (3.34.1, instalator 1.2.0, 22.12.2026)
+- Wprost życzenie Jakuba: ładniejsze logo aplikacji na komputerze i telefonie. Koło 3D z sześcioma szkliwionymi trójkątami, złotą obręczą i kremowym środkiem, **bez znaku zapytania w środku** (proponowany, odrzucony).
+- Źródło: `grafika/logo.py` (`v/bin/python -W ignore grafika/logo.py <kat> -w 1024 -s 96 kolo`; są też warianty `ikony`, `kolo_tlo`, `ikony_tlo`), gotowy render `grafika/zrodla/logo-kolo.png`. `python3 grafika/ikony.py grafika/zrodla/logo-kolo.png` zapisuje `game/icon.png`, ikony Windows i Androida (adaptive: koło na fioletowym tle `ic_tlo`).
+  To samo koło jest w menu i w nagłówku gry (klasa `.logo3` w `index.html`, obrazek wklejony w CSS). Po zmianie `game/icon.png` trzeba zrobić wydanie gry, bo jego suma jest w `version.json`.
+- Ikona na pulpicie i w systemie jest w programie, więc zmienia ją dopiero nowy instalator (1.2.0; można zainstalować na stary, statystyki zostają, bo są w danych użytkownika) i nowy APK (1.3, czeka na klucz podpisu). Skróty Windows wskazują teraz `logo.ico` (nowa nazwa omija pamięć podręczną ikon).
+- `scripts/build-win.sh` pobiera NSIS z GitHuba, gdy nie ma go w pamięci podręcznej (potrzebne `wine64` i `p7zip-full`), i nie kopiuje `audio/` ani `plansze/`.
+- Wyprawa ma własne `ic_tlo.png` w swoim kolorze, więc jej ikona się nie zmienia.

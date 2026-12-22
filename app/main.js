@@ -77,6 +77,7 @@ async function create() {
     updated = await Promise.race([update(), new Promise(r => setTimeout(() => r(null), CHECK_MS))]);
   } catch (e) { console.log('Aktualizacja nieudana:', e.message); }
   const b = best();
+  try { win.setIcon(path.join(b.dir, 'icon.png')); } catch (e) {} // ikona okna też z najnowszej pobranej wersji
   const opts = updated ? { query: { upd: updated } } : {};
   win.loadFile(path.join(b.dir, 'index.html'), opts);
 }
