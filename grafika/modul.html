@@ -1,6 +1,6 @@
 <!-- GRAFIKA 3D: początek (generowane z grafika/modul.html przez grafika/wstaw.py) -->
 <style>
-#tlo{position:fixed;inset:0;z-index:-2;pointer-events:none;display:none;background:#0b0908}
+#tlo{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#2b2430,#0b0908 78%)}
 #tlo i{position:absolute;inset:0;background:center 42%/cover no-repeat;opacity:0;transition:opacity .8s;visibility:visible!important}
 #tlo i.on{opacity:1}
 #tlo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transition:opacity .9s;visibility:visible!important}#tlo canvas.on{opacity:1}
@@ -9,19 +9,16 @@ body:not(.ingame) #tlo::after{background:linear-gradient(rgba(8,6,12,.66),rgba(8
 body.tlo:not([data-tbl=wiosna]):not([data-tbl=wielkanoc]):not([data-tbl=walentynki]) #hero p{opacity:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55)}
 body[data-tbl=wiosna] #tlo::after,body[data-tbl=wielkanoc] #tlo::after,body[data-tbl=walentynki] #tlo::after{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.14) 11%,transparent 19%)}
 body.tlo[data-tbl=wiosna] .logo h1 span,body.tlo[data-tbl=wielkanoc] .logo h1 span,body.tlo[data-tbl=wiosna] #hero h2 span,body.tlo[data-tbl=wielkanoc] #hero h2 span{color:#c25a08!important}
-#tfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none;visibility:visible!important}
-body.tlo #tlo,body.tlo #tfx{display:block}body.tlo .wrap{overflow-x:visible}body.tlo{overflow-x:clip}
+#tfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;visibility:visible!important}
+body.tlo .wrap{overflow-x:visible}body.tlo{overflow-x:clip}
 body.tlo.tlo.tlo{background:transparent!important}
 body.tlo.tlo.tlo .game>.card:first-child{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-body.tlo.tlo.tlo #scn,body.tlo.tlo.tlo #amb{display:none!important}
-.bdbg{isolation:isolate}.bdbg>svg{position:relative;z-index:1}.bdbg::after{z-index:2}
-.mtl{display:none;position:absolute;inset:0;z-index:0;border-radius:inherit;background:center/cover no-repeat;mix-blend-mode:overlay;pointer-events:none}
-body.tlo .mtl{display:block}
-body.tlo:not([data-tbl=retro]) .pb::after{display:none}
+.bdbg{isolation:isolate}.bdbg>svg{position:relative;z-index:1}
+.pb::after{display:none}
 body.tlo:not([data-tbl=night]):not([data-tbl=synthwave]):not([data-tbl=arcade]):not([data-tbl=cyberpunk]) .cf[style*="--v"]{background:url(@@kostka@@) calc(var(--v)*20%) 0/600% 100%!important;border-color:#cfcabd!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important}
 body.tlo:not([data-tbl=night]):not([data-tbl=synthwave]):not([data-tbl=arcade]):not([data-tbl=cyberpunk]) .cf[style*="--v"] i{visibility:hidden}
 /* plansza 3D: obrazek planszy z ramą i ozdobami motywu (#p3 .p3a), pola (.p3b), poświata finału (i) i koło na środku (.p3c) */
-#p3{display:none;position:absolute;inset:-2.679%;pointer-events:none;--bok:#1a0f08;--rog:6.3%}
+#p3{position:absolute;inset:-2.679%;pointer-events:none;--bok:#1a0f08;--rog:6.3%}
 #p3::before{content:"";position:absolute;inset:.78%;border-radius:var(--rog);background:var(--bok);box-shadow:0 calc(13px*var(--k,1)) 0 var(--bok),0 calc(12px*var(--k,1)) 0 calc(1px*var(--k,1)) rgba(0,0,0,.35),0 calc(44px*var(--k,1)) calc(60px*var(--k,1)) calc(10px*var(--k,1)) rgba(0,0,0,.55)}
 #p3 img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #p3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -29,9 +26,6 @@ body.tlo:not([data-tbl=night]):not([data-tbl=synthwave]):not([data-tbl=arcade]):
 #p3 i{position:absolute;inset:34.6%;border-radius:50%;background:radial-gradient(circle,#fff1a8 45%,rgba(255,210,60,.9) 58%,rgba(255,184,0,.4) 62%,transparent 71%);opacity:0;transition:opacity .6s}
 #stage:has(#bd.fin) #p3 i{opacity:1}
 #stage:has(.hubw.spin1) #p3 .p3c{animation:hubspin 1.8s cubic-bezier(.2,.7,.2,1)}
-body.p3 #p3{display:block}body.p3 #bds,body.p3 .bdi,body.p3 .mtl{display:none!important}
-body.p3.p3.p3 .bdbg{background:none!important;box-shadow:none!important;overflow:visible!important}
-body.p3.p3.p3 .bdbg::before,body.p3.p3.p3 .bdbg::after{display:none!important}
 body.p3.p3.p3 #bd .hl{fill:rgba(255,255,255,.01)!important;pointer-events:all;stroke-width:3.6;filter:drop-shadow(0 0 1.3px rgba(0,0,0,.8)) drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 11px var(--hc,#fff))!important;stroke:#fff!important}
 html.lekko body.p3.p3.p3 #bd .hl{filter:drop-shadow(0 0 2.5px rgba(0,0,0,.95)) drop-shadow(0 0 7px var(--hc,#fff))!important;stroke-width:6.5!important}
 /* okno pytania rośnie z ekranem */
@@ -48,21 +42,19 @@ k-m{display:inline-block;flex:none;vertical-align:middle;background:url(@@medale
 .gcup{display:none}body.tlo .gcup{display:block;width:132px;height:auto;margin:-4px auto 2px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:gcup 4s ease-in-out infinite}
 @keyframes gcup{50%{transform:translateY(-6px) rotate(1.2deg)}}
 @media(max-height:760px){body.tlo .gcup{width:92px}}
-html.gfx .pv[class*="pv-"]:not(.pv-auto){background:url(@@mini@@) var(--mx) var(--my)/800% 800%!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)!important}
+.pv[class*="pv-"]:not(.pv-auto){background:url(@@mini@@) var(--mx) var(--my)/800% 800%!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)!important}
 @media(prefers-reduced-motion:reduce){#tlo canvas{display:none}}
 .gfxs{grid-template-columns:repeat(2,1fr)!important;gap:5px!important}
-.gfxw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.gfxw b{display:block;font:600 15px 'Baloo 2',sans-serif;margin:4px 0 8px}#setp .gfxs button{padding-left:2px;padding-right:2px;font-size:11.5px;min-width:0}
+.gfxw{margin-bottom:12px}.gfxw b{display:block;font:600 15px 'Baloo 2',sans-serif;margin:4px 0 8px}#setp .gfxs button{padding-left:2px;padding-right:2px;font-size:11.5px;min-width:0}
 #setp{max-height:calc(100vh - 104px);max-width:calc(100vw - 44px);overflow:auto}
 @media(prefers-reduced-motion:reduce){#tlo i{transition:none}.gcup,.stage.finfx #p3{animation:none!important}}
 </style>
 <script>
 /* ===== GRAFIKA 3D: tła wyrenderowane w Blenderze, ruch w tle, faktury planszy, pionki, kostka, puchar =====
-   Pliki: aplikacja (file:) czyta paczkę grafika.js; w Claude są osobne pliki grafika/*.webp. Gdy czegoś brak, zostaje rysowana grafika. */
+   Pliki: aplikacja (file:) czyta paczkę grafika.js; w Claude są osobne pliki grafika/*.webp. Od 3.34.0 nie ma już rysowanych teł i plansz: dopóki plansza motywu się nie pobierze, widać planszę 3D z paczki (ZAPAS). */
 (function(){
  if(typeof window.drawScene!="function")return;
  const LISTA=@@lista@@,SW=@@lights@@,BLEDNE=@@bledne@@;
- const MAT={wood:"skora",felt:"skora",night:"metal",kosmos:"metal",kosmos2:"metal",plaza:"piasek",biblioteka:"sukno",sylwester:"skora",wiosna:"len",lato:"len",jesien:"drewno",zima:"snieg",swieta:"sukno",wielkanoc:"len",nocne:"sukno",las:"drewno",zorza:"lod",burza:"lupek",pustynia:"piasek",mars:"lupek",stacja:"metal",czarnadziura:"lupek",walentynki:"len",synthwave:"metal",arcade:"metal",cyberpunk:"metal",kupala:"drewno",karnawal:"sukno",teleturniej:"metal",steampunk:"metal",szachy:"marmur",jarmark:"sukno",mikolajki:"sukno",gory:"snieg",marzanna:"len",zaduszki:"lupek",szaruga:"lupek",shire:"len",rivendell:"marmur",bree:"drewno",lorien:"sukno",moria:"lupek",mordor:"lupek",rohan:"len",gondor:"marmur",ithilien:"len",przystanie:"lupek",isengard:"lupek",helmowy:"lupek",puszcza:"drewno",emynmuil:"lupek",bagna:"lupek",grabow:"lupek",halloween:"drewno",niepodleglosc:"marmur",fantasy:"sukno"};
- const SILA={skora:.42,sukno:.6,metal:.42,piasek:.6,len:.75,drewno:.6,snieg:.55,lod:.5,lupek:.6,marmur:.5};
  const R=["#f7b6d0","#fde3ec","#ffffff"],JL=["#d9541a","#e8a51c","#b8431a","#f0903a"];
  /* ruch w tle: [rodzaj, liczba, kolory] */
  const FXT={wood:[["pyl",18,["#fff2d0"]]],felt:[["pyl",14,["#ffe9c0"]]],kosmos:[["gwiazdy",22],["meteor"]],kosmos2:[["gwiazdy",18],["meteor"]],biblioteka:[["pyl",22,["#ffdca0"]]],sylwester:[["zloto",26,["#ffe08a","#ffffff","#f0c05a"]]],plaza:[],wiosna:[["platki",14,R]],lato:[["pyl",22,["#fff7d0"]]],jesien:[["liscie",13,JL]],zima:[["snieg",112]],swieta:[["pyl",14,["#ffd890"]]],wielkanoc:[["platki",8,R]],nocne:[["gwiazdy",24],["meteor"]],las:[["ogniki",22,["#e2ff6a"]]],zorza:[["snieg",28]],burza:[["deszcz",70],["blysk"]],pustynia:[["iskry",7]],mars:[["wiatr",18,["#ffc8a0"]]],czarnadziura:[["gwiazdy",16]],walentynki:[["platki",12,["#c2183c","#e8486a","#a80f28"]]],synthwave:[["gwiazdy",16]],cyberpunk:[["deszcz",60]],kupala:[["ogniki",20,["#e2ff6a"]],["iskry",5]],karnawal:[["konfetti",24,["#ff3a6a","#ffc21e","#22c8e8","#58d050","#ff7a1e","#b060ff"]]],steampunk:[["pyl",20,["#ffcf90"]]],szachy:[["pyl",16,["#ffe9c8"]]],jarmark:[["snieg",84]],mikolajki:[["snieg",84]],gory:[["snieg",34]],marzanna:[["platki",6,["#ffffff","#eaf6d8"]]],zaduszki:[["liscie",5,JL]],szaruga:[["deszcz",64]],shire:[["dym",6],["pyl",16,["#ffffff"]]],rivendell:[["liscie",9,JL]],bree:[["dym",2],["deszcz",34]],lorien:[["ogniki",18,["#c8ecff"]],["liscie",7,["#f2c43a","#e0a820"]]],moria:[["iskry",13]],mordor:[["iskry",34]],rohan:[["pyl",18,["#fff4c8"]]],gondor:[["platki",7,["#ffffff","#f0f0fa"]]],ithilien:[["pyl",16,["#ffffff"]]],isengard:[["iskry",26]],helmowy:[["deszcz",80]],puszcza:[["ogniki",13,["#7dffb0"]]],bagna:[["bledne"],["ogniki",6,["#a8ffe0"]]],grabow:[["pyl",16,["#ffffff"]],["platki",5,["#e83a4a","#f0566a","#ffc933"]]],halloween:[["liscie",6,JL],["ogniki",12,["#ffb45a","#c59bff"]]],niepodleglosc:[["liscie",7,JL],["iskry",7]],fantasy:[["dym",1],["pyl",16,["#ffffff","#fff2c8"]],["platki",4,["#ffffff","#fde3ec","#ffe9a8"]]]};
@@ -74,43 +66,46 @@ html.gfx .pv[class*="pv-"]:not(.pv-auto){background:url(@@mini@@) var(--mx) var(
  const PRZEPLYW={ithilien:.8,rivendell:.7,grabow:.8,mordor:.10,czarnadziura:.13,stacja:.045,kosmos:.05,kosmos2:.05,retro:.3}; /* tempo przepływu wody, lawy, dysku (obiegi na sekundę) */
  const SILAW={jesien:1.9,wiosna:1.5,zaduszki:1.5,plaza:1.4,burza:1.8,bagna:1.3,shire:1.1,halloween:1.4,niepodleglosc:1.7,fantasy:1.1};
  const DYM={shire:[[69,150],[290,154,.8],[467,142,.8],[628,138,.8],[1072,153,.8],[1306,160]],bree:[[1145,148,.9,"#c8d4e4",.26],[628,372,.8,"#c8d4e4",.22]],fantasy:[[176,199,.52,"#6b7484",.55]]}; /* [x,y,wielkość,kolor,krycie]: kominy w Shire, nozdrza smoka */
- const KEY="wrgfx";let ON=true,RUCH=true;try{ON=localStorage.getItem(KEY)!=="0";const rv=localStorage.getItem("wrruch");RUCH=window.LEKKO?rv==="1":rv!=="0"}catch(e){}document.documentElement.classList.toggle("ruchwl",RUCH);
+ let RUCH=true;try{localStorage.removeItem("wrgfx");const rv=localStorage.getItem("wrruch");RUCH=window.LEKKO?rv==="1":rv!=="0"}catch(e){}document.documentElement.classList.toggle("ruchwl",RUCH);
  const CICHO=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const el=document.createElement("div");el.id="tlo";el.setAttribute("aria-hidden","true");el.innerHTML="<i></i><i></i><canvas></canvas>";
  const cv=document.createElement("canvas");cv.id="tfx";cv.setAttribute("aria-hidden","true");document.body.prepend(el,cv);
- const bd=document.querySelector("#stage .bdbg");if(bd)bd.insertAdjacentHTML("afterbegin",'<i class="mtl"></i>');const mtl=bd&&bd.querySelector(".mtl");
+ document.body.classList.add("tlo","p3");
  /* ---- pliki ---- */
  const mam={};let PK=null,seq=0,teraz="";
  function paczka(){return PK||(PK=new Promise((ok,no)=>{const s=document.createElement("script");s.src="grafika.js";s.onload=()=>window.WQG?ok(window.WQG):no("pusta paczka");s.onerror=()=>no("brak grafika.js");document.head.appendChild(s)}))}
  function adres(n){if(mam[n])return Promise.resolve(mam[n]);if(!window.APKA)return Promise.resolve(mam[n]="grafika/"+n+".webp");
   return paczka().then(g=>{if(mam[n])return mam[n];if(!g[n])throw n;const b=atob(g[n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);delete g[n];return mam[n]=URL.createObjectURL(new Blob([u],{type:"image/webp"}))})}
  const obrazek=n=>(PL[n]?plik3(n):adres(n)).then(u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(n);i.src=u})),obraz=n=>obrazek(n).then(i=>i.src);
- function bez(){seq++;teraz="";wiatrStop();document.body.classList.remove("tlo");el.querySelectorAll("i").forEach(i=>i.classList.remove("on"));fxStop()}
- function ustaw(){const t=TBL;if(!ON||!LISTA.includes(t)){bez();return}if(teraz==t&&document.body.classList.contains("tlo"))return;const my=++seq;wiatrStop();if(RUCH&&!CICHO&&DWA.includes(t)&&!NOC[t])plik3("noc-"+t).then(()=>{NOC[t]=1;if(TBL==t&&RUCH&&ON){teraz="";ustaw()}}).catch(()=>{});
-  obraz(nazT(t)).then(u=>{if(my!=seq)return;teraz=t;const a=el.children[0],b=el.children[1],n=a.classList.contains("on")?b:a,s=n==a?b:a;n.style.backgroundImage=`url("${u}")`;n.classList.add("on");s.classList.remove("on");document.body.classList.add("tlo");fxStart(t);wiatrStart(t,my)}).catch(()=>{if(my==seq)bez()});
-  if(mtl){const m=MAT[t];if(!m)mtl.style.backgroundImage="none";else obraz("mat-"+m).then(u=>{if(TBL==t){mtl.style.backgroundImage=`url("${u}")`;mtl.style.opacity=SILA[m]}}).catch(()=>{mtl.style.backgroundImage="none"})}}
- /* ---- plansza 3D: pliki plansze/*.webp (aplikacja pobiera je z GitHuba przy pierwszym użyciu i trzyma na dysku; do tego czasu widać rysowaną) ---- */
- const PL=@@plansze@@,NEON=["night","synthwave","arcade","cyberpunk"],PLBAZA=window.APKA?(window.PLBAZA||"https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/plansze/"):"plansze/";
+ function bez(){seq++;teraz="";wiatrStop();el.querySelectorAll("i").forEach(i=>i.classList.remove("on"));fxStop()}
+ function ustaw(){const t=TBL;if(!LISTA.includes(t)){bez();return}if(teraz==t)return;const my=++seq;wiatrStop();if(RUCH&&!CICHO&&DWA.includes(t)&&!NOC[t])plik3("noc-"+t).then(()=>{NOC[t]=1;if(TBL==t&&RUCH){teraz="";ustaw()}}).catch(()=>{});
+  obraz(nazT(t)).then(u=>{if(my!=seq)return;teraz=t;const a=el.children[0],b=el.children[1],n=a.classList.contains("on")?b:a,s=n==a?b:a;n.style.backgroundImage=`url("${u}")`;n.classList.add("on");s.classList.remove("on");fxStart(t);wiatrStart(t,my)}).catch(()=>{if(my==seq)bez()});}
+ /* ---- plansza 3D: pliki plansze/*.webp (aplikacja pobiera je z GitHuba przy pierwszym użyciu i trzyma na dysku; do tego czasu widać planszę z paczki grafika.js) ---- */
+ const PL=@@plansze@@,ZAPAS=@@zapas@@,NEON=["night","synthwave","arcade","cyberpunk"],PLBAZA=window.APKA?(window.PLBAZA||"https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/plansze/"):"plansze/";
  window.MEDALE=!!PL["pola-emalia"];   // Wyprawa korzysta z tego samego modułu bez planszy 3D
  let gdb=null;const gbaza=()=>gdb||(gdb=new Promise(ok=>{try{const r=indexedDB.open("wqgrafika",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch(e){ok(null)}}));
  const gtx=(tr,f)=>gbaza().then(d=>d?new Promise(ok=>{try{const r=f(d.transaction("p",tr).objectStore("p"));r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}}):null);
  const pla={};function plik3(n){if(pla[n])return pla[n];const f=PL[n]&&PL[n][0];if(!f)return Promise.reject(n);
-  return pla[n]=(async()=>{if(!window.APKA)return PLBAZA+f;let b=await gtx("readonly",s=>s.get(f));if(!b){const c=new AbortController,t=setTimeout(()=>c.abort(),30000);try{const r=await fetch(PLBAZA+f,{signal:c.signal});if(!r.ok)throw r.status;b=await r.arrayBuffer();if(b.byteLength<500)throw"pusty";gtx("readwrite",s=>s.put(b,f))}finally{clearTimeout(t)}}return URL.createObjectURL(new Blob([b],{type:"image/webp"}))})().catch(e=>{delete pla[n];throw e})}
+  return pla[n]=(async()=>{if(!window.APKA)return PLBAZA+f;if(ZAPAS.includes(n))return adres(n);let b=await gtx("readonly",s=>s.get(f));if(!b){const c=new AbortController,t=setTimeout(()=>c.abort(),30000);try{const r=await fetch(PLBAZA+f,{signal:c.signal});if(!r.ok)throw r.status;b=await r.arrayBuffer();if(b.byteLength<500)throw"pusty";gtx("readwrite",s=>s.put(b,f))}finally{clearTimeout(t)}}return URL.createObjectURL(new Blob([b],{type:"image/webp"}))})().catch(e=>{delete pla[n];throw e})}
  const im3=n=>plik3(n).then(async u=>{const i=new Image;i.src=u;await i.decode();return i});
  const stg=document.getElementById("stage"),p3=document.createElement("div");p3.id="p3";p3.setAttribute("aria-hidden","true");p3.innerHTML=window.LEKKO?'<img class="p3a" alt="">':'<img class="p3a" alt=""><i></i><img class="p3b" alt=""><img class="p3c" alt="">';if(stg)stg.insertBefore(p3,stg.firstChild);
- let nr3=0,mam3="",proba3=0,lek3="";const wl3=v=>{if(document.body.classList.contains("p3")==v)return;document.body.classList.toggle("p3",v);if(typeof fit=="function"&&G)fit();else if(v===false&&window.bdObraz)bdObraz()};
- function plansza3(){const t=TBL,n="plansza-"+t;if(!stg||!ON||!PL[n]){nr3++;mam3="";wl3(false);return}if(mam3==t)return;const my=++nr3;mam3=t;const zw=setTimeout(()=>{if(my==nr3)wl3(false)},350);
-  Promise.all([im3(n),im3(NEON.includes(t)?"pola-neon":"pola-emalia"),im3("kolo")]).then(async([a,b,c])=>{if(my!=nr3)return;const I=p3.querySelectorAll("img");
-   if(window.LEKKO){const w=Math.min(1400,Math.round(innerWidth*Math.min(3,devicePixelRatio)*1.12)),q=document.createElement("canvas");q.width=q.height=w;const x=q.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(a,0,0,w,w);x.drawImage(b,0,0,w,w);const k=w*.10508;x.drawImage(c,(w-k)/2,(w-k)/2,k,k);const bl=await new Promise(ok=>q.toBlob(ok,"image/webp",.92));q.width=0;if(my!=nr3||!bl)return;const u=URL.createObjectURL(bl);I[0].src=u;await I[0].decode();if(lek3)URL.revokeObjectURL(lek3);lek3=u}
-   else{I[0].src=a.src;I[1].src=b.src;I[2].src=c.src;await Promise.all([...I].map(i=>i.decode()))}
-   clearTimeout(zw);if(my!=nr3)return;p3.style.setProperty("--bok",PL[n][1]);p3.style.setProperty("--rog",PL[n][2]+"%");proba3=0;wl3(true)}).catch(()=>{clearTimeout(zw);if(my!=nr3)return;mam3="";wl3(false);if(++proba3<4)setTimeout(()=>{if(TBL==t)plansza3()},proba3*8000)})}
+ let nr3=0,mam3="",proba3=0,lek3="",jest3="";
+ /* wstawia planszę n (z polami i kołem); „ważne” pyta przed samą podmianą, czy nikt w tym czasie nie zmienił motywu */
+ async function pokaz3(n,pola,wazne){const[a,b,c]=await Promise.all([im3(n),im3(pola),im3("kolo")]);if(!wazne())return;const I=p3.querySelectorAll("img");
+  if(window.LEKKO){const w=Math.min(1400,Math.round(innerWidth*Math.min(3,devicePixelRatio)*1.12)),q=document.createElement("canvas");q.width=q.height=w;const x=q.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(a,0,0,w,w);x.drawImage(b,0,0,w,w);const k=w*.10508;x.drawImage(c,(w-k)/2,(w-k)/2,k,k);const bl=await new Promise(ok=>q.toBlob(ok,"image/webp",.92));q.width=0;if(!wazne()||!bl)return;const u=URL.createObjectURL(bl);I[0].src=u;await I[0].decode();if(lek3)URL.revokeObjectURL(lek3);lek3=u}
+  else{I[0].src=a.src;I[1].src=b.src;I[2].src=c.src;await Promise.all([...I].map(i=>i.decode()))}
+  if(!wazne())return;jest3=n;p3.style.setProperty("--bok",PL[n][1]);p3.style.setProperty("--rog",PL[n][2]+"%")}
+ function plansza3(){const t=TBL,n=PL["plansza-"+t]?"plansza-"+t:"plansza-wood";if(!stg||!PL[n]||mam3==t)return;const my=++nr3,pola=NEON.includes(t)?"pola-neon":"pola-emalia";let mam=false;mam3=t;
+  const zapas=()=>{if(my==nr3&&!mam&&jest3!="plansza-wood")pokaz3("plansza-wood",pola,()=>my==nr3&&!mam).catch(()=>{})},zw=setTimeout(zapas,900);
+  im3(n).then(()=>{mam=true;clearTimeout(zw);return pokaz3(n,pola,()=>my==nr3)}).then(()=>{if(my==nr3)proba3=0}).catch(()=>{mam=false;clearTimeout(zw);if(my!=nr3)return;zapas();mam3="";if(++proba3<4)setTimeout(()=>{if(TBL==t)plansza3()},proba3*8000)})}
+ addEventListener("online",()=>{if(!mam3){proba3=0;plansza3()}});
  /* ---- pionek 3D: puste przegródki i trójkąciki, złożone raz na każdy układ ---- */
  const pio={},POB={};let pioOK=false;for(const[k,u]of[["pelny","@@pelny@@"],["pusty","@@pusty@@"]]){const i=new Image;i.onload=()=>{POB[k]=i;if(POB.pelny&&POB.pusty){pioOK=true;try{if(G){board(G.R||null);pls()}}catch(e){}}};i.src=u}
  function pionek3(w,c){if(!pioOK)return"";const key=w+c;if(pio[key])return pio[key];const S=160,mk=()=>{const q=document.createElement("canvas");q.width=q.height=S;return q},o=mk(),x=o.getContext("2d"),m=S/2;
   const war=(kol,im)=>{const q=mk(),y=q.getContext("2d");y.fillStyle=kol;y.beginPath();y.arc(m,m,m-1,0,7);y.fill();y.globalCompositeOperation="hard-light";y.drawImage(im,0,0,S,S);y.globalCompositeOperation="destination-in";y.drawImage(im,0,0,S,S);return q};
   x.drawImage(war(c,POB.pusty),0,0);for(let k=0;k<6;k++)if(w>>k&1){const a=(k*60-90)*Math.PI/180;x.save();x.beginPath();x.moveTo(m,m);x.arc(m,m,m*.815,a,a+Math.PI/3);x.closePath();x.clip();x.drawImage(war(CATS[k][1],POB.pelny),0,0);x.restore()}
   return pio[key]=o.toDataURL("image/png")}
- const pio3=()=>ON&&TBL!="retro"&&pioOK;
+ const pio3=()=>pioOK;
  if(typeof board=="function"){const _b=board;board=function(){const r=_b.apply(this,arguments);if(G&&G.p&&pio3())G.p.forEach((p,i)=>{const e=document.getElementById("pw"+i),u=e&&pionek3(p.w,p.c);if(u)e.firstChild.style.background=`url(${u}) center/100% 100% no-repeat`});return r}}
  document.querySelectorAll("#leg .lg>svg").forEach((v,i)=>{v.outerHTML=CIC(i,30)});
  /* ---- ruch w tle (płótno pod planszą) ---- */
@@ -148,7 +143,7 @@ html.gfx .pv[class*="pv-"]:not(.pv-auto){background:url(@@mini@@) var(--mx) var(
   for(const [k,n,kol] of c){if(k=="bledne"||k=="dym")continue;if(k=="blysk")nbl=performance.now()+9000;else if(k=="meteor")nmet=performance.now()+9000;else for(let i=0;i<n*teren;i++){const p=nowa(k,kol,1);p.cs=kol;P.push(p)}}
   plzStart(t);if(CICHO||!RUCH)return;akty=AKT[t]?AKT[t]():[];if(document.hidden||!(c.length||swt.length||gotowy||akty.length||plzT))return;ost=performance.now();raf=requestAnimationFrame(krok)}
  addEventListener("resize",()=>{if(raf)rozm()});
- document.addEventListener("visibilitychange",()=>{if(!document.body.classList.contains("tlo"))return;if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)fxStart(teraz)});
+ document.addEventListener("visibilitychange",()=>{if(!teraz)return;if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)fxStart(teraz)});
  /* ---- wiatr: kołysanie drzew i trawy, fale, chmury (WebGL; gdy brak lub za wolno – zostaje nieruchomy obraz) ---- */
  const GL=el.querySelector("canvas");let gl=null,U={},gotowy=false,zle=false,kl=0,sumdt=0,ogl=0;
  const VS="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
@@ -205,14 +200,12 @@ void main(){vec2 px=vec2(1./1600.,1./900.);vec3 m=texture2D(M,v).rgb;
  document.querySelectorAll("#cube .cf,#cube2 .cf").forEach(f=>{const v=f.querySelectorAll("i.on").length;if(v)f.style.setProperty("--v",v-1)});
  if(typeof podium=="function"){const _p=podium;podium=function(){const r=_p.apply(this,arguments),h=document.querySelector("#pod .pc h2");if(h&&!document.querySelector("#pod .gcup"))h.insertAdjacentHTML("beforebegin",'<img class="gcup" alt="" src="@@puchar@@">');return r}}
  {const st=document.createElement("style");st.textContent=LISTA.map((k,i)=>`.pv-${k}{--mx:${(i%8)/7*100}%;--my:${(i/8|0)/7*100}%}`).join("");document.head.appendChild(st)}
- const mini=()=>document.documentElement.classList.toggle("gfx",ON);
- function przelacz(v){ON=!!v;try{localStorage.setItem(KEY,ON?"1":"0")}catch(e){}document.querySelectorAll("[data-gfx]").forEach(b=>b.classList.toggle("on",(b.dataset.gfx=="1")==ON));mini();ustaw();plansza3();if(G){board(G.R||null);pls()}}
- function ruch(v){RUCH=!!v;document.documentElement.classList.toggle("ruchwl",RUCH);try{localStorage.setItem("wrruch",RUCH?"1":"0")}catch(e){}document.querySelectorAll("[data-ruch]").forEach(b=>b.classList.toggle("on",(b.dataset.ruch=="1")==RUCH));if(!document.body.classList.contains("tlo"))return;if(DWA.includes(teraz)){teraz="";ustaw();return}wiatrStop();fxStart(teraz);if(RUCH)wiatrStart(teraz,seq)}
- window.setGfx=przelacz;window.setRuch=ruch;
- const doPanelu=()=>{const p=document.getElementById("setp");if(!p||p.querySelector(".gfxw"))return;const t=p.querySelector(".tbls");if(t)t.insertAdjacentHTML("afterend",`<div class="gfxw"><div><b>Grafika</b><div class="seg gfxs"><button data-gfx="1" class="${ON?"on":""}" onclick="setGfx(1)">Realistyczna</button><button data-gfx="0" class="${ON?"":"on"}" onclick="setGfx(0)">Rysowana</button></div></div><div><b>Ruch w tle</b><div class="seg gfxs"><button data-ruch="1" class="${RUCH?"on":""}" onclick="setRuch(1)">Delikatny</button><button data-ruch="0" class="${RUCH?"":"on"}" onclick="setRuch(0)">Wyłączony</button></div></div></div>`)};
+ function ruch(v){RUCH=!!v;document.documentElement.classList.toggle("ruchwl",RUCH);try{localStorage.setItem("wrruch",RUCH?"1":"0")}catch(e){}document.querySelectorAll("[data-ruch]").forEach(b=>b.classList.toggle("on",(b.dataset.ruch=="1")==RUCH));if(!teraz)return;if(DWA.includes(teraz)){teraz="";ustaw();return}wiatrStop();fxStart(teraz);if(RUCH)wiatrStart(teraz,seq)}
+ window.setRuch=ruch;
+ const doPanelu=()=>{const p=document.getElementById("setp");if(!p||p.querySelector(".gfxw"))return;const t=p.querySelector(".tbls");if(t)t.insertAdjacentHTML("afterend",`<div class="gfxw"><div><b>Ruch w tle</b><div class="seg gfxs"><button data-ruch="1" class="${RUCH?"on":""}" onclick="setRuch(1)">Delikatny</button><button data-ruch="0" class="${RUCH?"":"on"}" onclick="setRuch(0)">Wyłączony</button></div></div></div>`)};
  if(typeof settings=="function"){const _s=settings;settings=function(){const r=_s.apply(this,arguments);doPanelu();return r};const z=document.getElementById("set");if(z)z.addEventListener("click",doPanelu)}
  const _d=window.drawScene;window.drawScene=function(){const r=_d.apply(this,arguments);try{ustaw();plansza3()}catch(e){}return r};
- mini();ustaw();plansza3();
+ ustaw();plansza3();
 })();
 </script>
 <!-- GRAFIKA 3D: koniec -->

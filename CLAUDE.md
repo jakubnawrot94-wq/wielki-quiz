@@ -49,7 +49,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Maski: `v/bin/python -W ignore grafika/run.py --maska -o <maski> <motywy>` (obiekty oznaczone `rr(o,'drzewo')` / `woda()`), a dla obrazów z generatora i „Biblioteki” `maski_reczne.py`. `wstaw.py` szuka ich w katalogu `maski` obok katalogu dodatków.
   Gdy WebGL nie działa, jest za wolno (średnio > 70 ms na klatkę) albo system ma ograniczony ruch, zostaje nieruchomy obraz. Przełącznik: Ustawienia → „Ruch w tle” (`localStorage wrruch`).
   Test ruchu bez karty graficznej: kopia `index.html` z `sumdt/kl>70` zmienionym na `>9e9` i Chromium z `--use-angle=swiftshader --enable-unsafe-swiftshader`.
-- Przełącznik w Ustawieniach: „Grafika: Realistyczna / Rysowana” (`localStorage wrgfx`). Gdy pliku z tłem brakuje, gra pokazuje dawną rysowaną scenę.
+- Rysowanych teł i plansz nie ma od 3.34.0 (życzenie Jakuba), przełącznika „Grafika” też nie – patrz ostatnia sekcja.
 - Publikacja w Claude: `index.html` + wszystkie pliki z `grafika/artefakt/grafika/` pod ścieżką `grafika/` (bez `grafika.js`).
 
 ## Dźwięk (3.18.0, 16.12.2026)
@@ -66,14 +66,14 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 ## Ekran startowy – jeden panel (3.18.0)
 - Na życzenie Jakuba menu, imiona graczy i „Gra online” są w **jednym** panelu: `#startrow` to karta i siatka 12 kolumn, a `#setup` i `#prefs` mają `display:contents`; kolejność ustala CSS `order` w bloku „JEDEN PANEL” w `index.html`.
   Nowy element dodany do `#setup` trafia na całą szerokość (order 40). Skalowanie: `startFit()`.
-- Przełączniki „Grafika” i „Ruch w tle” dokłada `doPanelu()` z `grafika/modul.html` także po kliknięciu zębatki (do 3.17.0 nie było ich widać).
+- Przełącznik „Ruch w tle” dokłada `doPanelu()` z `grafika/modul.html` także po kliknięciu zębatki (do 3.17.0 nie było ich widać).
 - Kostka: biała, oczka wyraźnie pomarańczowe (`grafika/kostka_biala.py` po `assets.py`).
 
 ## Nowe motywy i układ (3.19.0, 16.12.2026)
 - Motywy: `grabow` („Miasto Grabów nad Prosną” – rynek po remoncie według zdjęć: biała fontanna z granitową kulą, czarne latarnie, kamienice, hełmy wież, chorągiew z pelikanem z herbu: `grafika/herb.py`), `halloween` (25–31.10 w „Motywie dnia”),
-  `niepodleglosc` („11 listopada”, 10–11.11). Sceny: `grafika/sc_e.py`, rysowane wersje w `SC` w `index.html`, muzyka: `dzwiek/utwory3.py` (Grabów – walc własny, 11 listopada – polonez „Pożegnanie Ojczyzny”), Halloween – ElevenLabs.
+  `niepodleglosc` („11 listopada”, 10–11.11). Sceny: `grafika/sc_e.py`, muzyka: `dzwiek/utwory3.py` (Grabów – walc własny, 11 listopada – polonez „Pożegnanie Ojczyzny”), Halloween – ElevenLabs.
 - Dodanie motywu: scena `s_<nazwa>` → `run.py` (render i `--maska`) → `lights.py <nazwa>`; `wstaw.py` (lista `K`; arkusz miniatur ma od 3.26.0 8×8 = 64 miejsca; przy 65. motywie zwiększyć w `wstaw.py` i dwa razy w `modul.html`), `modul.html` grafiki (`MAT`, `FXT`, `CHMURY`, `SILAW`),
-  `modul.html` dźwięku (`SCENY`, `MAT`), `pakuj.py` (lista `K`), a w `index.html`: `TNAMES`, `dayTbl`, lista w ustawieniach, kafelek `data-t` w `#prefs`, grupy motywów, style `data-tbl`, `SC`, `TH`.
+  `modul.html` dźwięku (`SCENY`, `MAT`), `pakuj.py` (lista `K`), a w `index.html`: `TNAMES`, `dayTbl`, lista w ustawieniach, kafelek `data-t` w `#prefs`, grupy motywów, style `data-tbl`, `TH`, a do planszy wpis w `M` w `plansza_motywy.py`.
 - Ekran gry: panele po prawej mają 285 px przy skali 1 (`PW` w `fit()`), czyli ok. 19% szerokości okna (wcześniej 27%), a plansza bierze resztę – wprost życzenie Jakuba, żeby plansza była jak największa.
 - „Czas na odpowiedź” i „Ile osób gra?”: etykieta stoi tuż przy przyciskach (`.rz`, `--lw`), też w oknie „Gra online”.
   Od 3.22.3 przyciski wypełniają całą resztę szerokości panelu (życzenie Jakuba): liczby graczy to siatka 6 szerokich, zaokrąglonych przycisków, też na telefonie. Od 3.22.4 napis „Ile osób gra?” stoi przy lewej krawędzi (bez `--lw`), a przyciski zaczynają się zaraz za nim.
@@ -98,12 +98,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Po awarii aplikacja przy następnym włączeniu pokazuje opis błędu z przyciskiem „Wyślij opis błędu” (`awaria.txt`).
 
 ## Płynność na telefonie i muzyka w tle (3.21.0, APK 1.2, 17.12.2026)
-- **Tryb lekki** `window.LEKKO` / `html.lekko` (aplikacja na telefonie i małe ekrany dotykowe; wymuszenie: localStorage `wrlekko` 1/0). Blok „PŁYNNOŚĆ” w `index.html`: plansza to gotowy obrazek `.bdi` (wierna kopia SVG + tło motywu + faktura, `bdObraz()`),
-  w `#bd` zostają tylko podświetlenia; bez `backdrop-filter`, bez niekończących się animacji, konfetti rzadsze, „Ruch w tle” domyślnie wyłączony (włączony: 20 kl./s, pół rozdzielczości, pauza przy rzucie, skoku i pytaniu – `window.PAUZA`). **W bezruchu telefon ma nie rysować żadnej klatki.**
-- Ruch pionka (`hopTo`) i kostki to animacje `transform` (WAAPI) liczone przez układ graficzny, na wszystkich urządzeniach. Nie wracać do `left/top`, bo na słabym telefonie widać wtedy tylko ostatnie pole. `board()` trzyma stałe pola (`#bds`) osobno od podświetleń (`#bdt`).
+- **Tryb lekki** `window.LEKKO` / `html.lekko` (aplikacja na telefonie i małe ekrany dotykowe; wymuszenie: localStorage `wrlekko` 1/0). Blok „PŁYNNOŚĆ” w `index.html`: plansza 3D jest sklejana w jeden obrazek (`pokaz3()` w `grafika/modul.html`),
+  w `#bd` są tylko podświetlenia; bez `backdrop-filter`, bez niekończących się animacji, konfetti rzadsze, „Ruch w tle” domyślnie wyłączony (włączony: 20 kl./s, pół rozdzielczości, pauza przy rzucie, skoku i pytaniu – `window.PAUZA`). **W bezruchu telefon ma nie rysować żadnej klatki.**
+- Ruch pionka (`hopTo`) i kostki to animacje `transform` (WAAPI) liczone przez układ graficzny, na wszystkich urządzeniach. Nie wracać do `left/top`, bo na słabym telefonie widać wtedy tylko ostatnie pole. `board()` rysuje tylko podświetlenia (`#bdt`).
 - Na telefonie nie pobieramy na zapas muzyki wszystkich motywów (38 MB), tylko wybrany motyw.
 - **Muzyka w tle** (od APK 1.2): most `WQApp.muzyka(bool)`, z Androida `wqCisza(0/1)`; `wqUkryta()` zastępuje `document.hidden` w kodzie muzyki; przełącznik w Ustawieniach (`wrmtlo`). `Usluga` trzyma grę przy życiu i ma przycisk „Wycisz”, rozmowa telefoniczna ucisza muzykę (audio focus), wyrzucenie z listy aplikacji zamyka wszystko.
-- Testy: `perf.py [katalog gry] [spowolnienie] [motywy]`, `zacina.py` (co widać przy zapchanym telefonie), `obr.py` (wierność obrazka planszy, 56 motywów), `muztlo.py`.
+- Testy: `perf.py [katalog gry] [spowolnienie] [motywy]`, `zacina.py` (co widać przy zapchanym telefonie), `muztlo.py`.
 
 ## Synchronizacja urządzeń (3.22.0, 17.12.2026)
 - Wspólne na telefonie, komputerze i w Claude: statystyki, pojedynki, historia, zapisane gry, zadane pytania, zapamiętani gracze, motyw i tryb gry. Źródło: `synchro/modul.html` (blok „SYNCHRONIZACJA”), wstawiane przez `python3 synchro/wstaw.py`
@@ -202,13 +202,13 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Testy: `synchro/test/kto.py [p2p|trzech|claude]` (remis i dogrywka, kliknięcie w tej samej chwili, trzech graczy, powrót gościa w trakcie, rewanż, gra w Claude). Pomocnik `tl.start()` (oba `tl.py`) przechodzi losowanie sam (`los=False` wyłącza), `tl.krok()` też klika „Rzuć kostką” w oknie.
 
 ## Plansza 3D, nowe tła i przegląd pytań (3.28.0, 21.12.2026)
-- **Plansza 3D**: każdy motyw (oprócz `retro`, które celowo zostaje rysowane) ma własną planszę wyrenderowaną z góry w Blenderze: rama, faktura, ozdoby w rogach. Na niej leży wspólna warstwa pól (szkliwione kafelki, w ciemnych motywach neonowe) i obrotowe koło.
-  Pionki, medaliony kategorii i kostka też są z renderów. Źródła: `grafika/plansza_kit.py` (narzędzia), `plansza_pola.py` (pola: `emalia`, `neon`), `plansza_motywy.py` (56 plansz, słownik `M`), `plansza_dodatki.py` (koło, pionek, medaliony).
+- **Plansza 3D**: każdy motyw (`retro` od 3.34.0) ma własną planszę wyrenderowaną z góry w Blenderze: rama, faktura, ozdoby w rogach. Na niej leży wspólna warstwa pól (szkliwione kafelki, w ciemnych motywach neonowe) i obrotowe koło.
+  Pionki, medaliony kategorii i kostka też są z renderów. Źródła: `grafika/plansza_kit.py` (narzędzia), `plansza_pola.py` (pola: `emalia`, `neon`), `plansza_motywy.py` (57 plansz, słownik `M`), `plansza_dodatki.py` (koło, pionek, medaliony).
   1 jednostka Blendera = 10 px układu 560×560; kadr obejmuje 59 jednostek (margines na ramę), stąd `inset:-2.679%` w `modul.html`. Położenia pól są w `plansza_pola.json` – po zmianie układu pól w `board()` trzeba je wygenerować od nowa i puścić `srodek.py`.
 - **Budowanie**: `v/bin/python grafika/plansza_motywy.py -o <plansze> -w 1280 -s 8 [motywy] [--skip]` (ok. 45 s na planszę) → `plansza_pola.py emalia|neon <plik.png> 1640 28` → `python3 grafika/plansze.py <plansze> <emalia.png> <neon.png> <dodatki>`
   (zapisuje `game/plansze/*.webp` i spis `grafika/plansze.json`) → `python3 grafika/wstaw.py --dod <dodatki>`. `plansze.py` usuwa pliki, których nie ma w podanym katalogu, więc podawaj zawsze komplet.
 - **`wstaw.py` działa teraz przyrostowo**: bierze dotychczasowe tła z `game/grafika.js`, podmienia tylko podane (`--ren <tła .png> --maski <maski>`), resztę zostawia. Nie trzeba już mieć wszystkich renderów. Kostka, puchar, światła i ogniki leżą w `grafika/wbudowane/`.
-- **`game/plansze/*` nie są w `version.json`** (tak samo jak `audio/`): aplikacja pobiera planszę wybranego motywu z raw GitHub i trzyma w IndexedDB `wqgrafika`. Dopóki się nie pobierze (albo bez internetu), widać dawną rysowaną planszę. W artefakcie są pod `plansze/`, więc przy publikacji trzeba wysłać także ten katalog.
+- **`game/plansze/*` nie są w `version.json`** (tak samo jak `audio/`): aplikacja pobiera planszę wybranego motywu z raw GitHub i trzyma w IndexedDB `wqgrafika`. Dopóki się nie pobierze (albo bez internetu), widać planszę zapasową 3D z paczki `grafika.js` (od 3.34.0). W artefakcie są pod `plansze/`, więc przy publikacji trzeba wysłać także ten katalog.
   W testach z `file://` ustaw `window.PLBAZA='http://127.0.0.1:8099/plansze/'` (dowolny serwer plików z nagłówkiem CORS wystawiający `game/`).
 - Rama 3D jest grubsza niż dawna, dlatego `fit()` liczy jej grubość (`RA`), gdy `body` ma klasę `p3`. Klasy warstw planszy to `p3a`, `p3b`, `p3c` (nie skracać do `.b` – to klasa przycisków gry).
 - Okno pytania jest większe na dużych ekranach (`zoom` od 1500, 1800 i 2400 px szerokości).
@@ -264,3 +264,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Najszybsza droga do pytań bez powtórek: najpierw wypisać hasła (zwierzęta, postaci, gry…) i sprawdzić, których w puli w ogóle nie ma, a pytania pisać tylko do brakujących. Pisanie „z głowy” dawało ok. 60% powtórek. Potem podobieństwo do starych, `zdradza.mjs`, `powtorki.mjs 134` i odpowiadanie „w ciemno” bez klucza.
 - **Ikony na sześciu polach głównych** wchodziły na ramkę kafelka, bo kafelek jest obrócony, a ikona stoi prosto. `ikona_w_polu()` w `grafika/plansza_kit.py` środkuje ją w obróconym kwadracie i w razie potrzeby zmniejsza. Po zmianie: `plansza_pola.py emalia|neon <png> 1640 28`; gdy nie ma pod ręką kompletu 56 plansz, nie puszczać `plansze.py` (usunie brakujące), tylko podmienić dwa pliki `game/plansze/pola-*.webp` i ich wpisy w `grafika/plansze.json`, potem `wstaw.py`.
 - W Ustawieniach nie ma już wiersza „Wyprawa przez Śródziemie” (życzenie Jakuba); osobna gra bez zmian.
+
+## Bez rysowanej grafiki (3.34.0, 22.12.2026)
+- Wprost życzenie Jakuba: rysowane tła i plansze są „tak kiepskie, że nie ma sensu, żeby jeszcze były w grze”. Usunięte: przełącznik „Grafika”, sceny SVG (`SC`), rysowana plansza (pola w `board()`, `.bdi`, `bdObraz`), stare tła CSS (`#scn`, `#amb`, `#introbg`), rysowane miniatury i faktury `mat-*`. **Nie przywracać, także jako awaryjnych.**
+- Zamiast awaryjnej rysowanej planszy: `ZAPAS` w `grafika/wstaw.py` (plansza „wood”, pola `emalia` i `neon`, koło) leży w paczce `grafika.js`. `plansza3()` pokazuje ją, gdy plansza motywu nie przyjdzie w 0,9 s albo nie ma internetu, i podmienia, gdy się pobierze (ponawia też po powrocie sieci). Zanim wczyta się tło, widać ciemny gradient `#tlo`.
+- Klasy `tlo` i `p3` na `body` są teraz zawsze włączone (moduł grafiki dodaje je na starcie). `drawScene()` jest już tylko miejscem, pod które moduł podpina zmianę motywu. W SVG `#bd` zostały podświetlenia oraz puste znaczniki `.hubg` (środek błysku finału) i `.hubw` (obrót koła) – używa ich CSS modułu i testy.
+- Motyw `retro` dostał własną planszę 3D (`r_pixel`, `piksele` w `plansza_motywy.py`: różowa rama z klocków, serce, moneta, klejnot i gwiazda z błyszczących kostek) i pionek 3D.
+- Sprawdzone przez porównanie pikseli starej i nowej wersji na wszystkich motywach (menu, gra, telefon): poza `retro` bez różnic.
+- Opis trybu normalnego: „czas wybierasz poniżej” (życzenie Jakuba).
+- Wyprawa korzysta z tego samego modułu (`ZAPAS` puste); złożona próbnie i sprawdzona, ale niewydana – wejdzie w 1.0.4 razem z nowymi tłami.

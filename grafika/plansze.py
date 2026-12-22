@@ -5,7 +5,7 @@ import sys,io,json,hashlib,pathlib
 from PIL import Image
 import numpy as np
 R=pathlib.Path(__file__).resolve().parent;C=R.parent/"game"/"plansze";C.mkdir(exist_ok=True);D,E,N,DOD=map(pathlib.Path,sys.argv[1:5])
-ROG=dict.fromkeys("zaduszki moria mordor helmowy emynmuil".split(),1.2)|dict.fromkeys("las kupala shire ithilien puszcza bagna".split(),2.2)|{"plaza":1.5}|dict.fromkeys("kosmos kosmos2 czarnadziura mars stacja".split(),5.2)|dict.fromkeys("swieta jarmark".split(),3.5)
+ROG=dict.fromkeys("zaduszki moria mordor helmowy emynmuil".split(),1.2)|dict.fromkeys("las kupala shire ithilien puszcza bagna".split(),2.2)|{"plaza":1.5,"retro":.6}|dict.fromkeys("kosmos kosmos2 czarnadziura mars stacja".split(),5.2)|dict.fromkeys("swieta jarmark".split(),3.5)
 sp={};suma=0
 def zapisz(n,im,q,m=6,**k):
     global suma;b=io.BytesIO();im.save(b,"WEBP",quality=q,method=m,alpha_quality=90,**k);b=b.getvalue();f=f"{n}.{hashlib.sha256(b).hexdigest()[:8]}.webp";(C/f).write_bytes(b);suma+=len(b);return f

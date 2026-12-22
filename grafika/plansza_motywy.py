@@ -328,6 +328,32 @@ def pady(kol=('#ff3f9a','#3fe0ff','#ffe04a','#5aff8a'),ks=None):
         c=kol[i%len(kol)];k=ks[i%len(ks)];P={'kolo':[(2.3*math.cos(t),2.3*math.sin(t)) for t in np.linspace(0,2*pi,41)[:-1]],'trojkat':[(2.6*math.cos(t),2.6*math.sin(t)-.4) for t in(pi/2,pi/2+2*pi/3,pi/2+4*pi/3)],'kwadrat':[(-1.9,-1.9),(1.9,-1.9),(1.9,1.9),(-1.9,1.9)],'krzyz':[(-.75,-2.2),(.75,-2.2),(.75,-.75),(2.2,-.75),(2.2,.75),(.75,.75),(.75,2.2),(-.75,2.2),(-.75,.75),(-2.2,.75),(-2.2,-.75),(-.75,-.75)],'serce':[(16*math.sin(t)**3/6.6,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/6.6) for t in np.linspace(0,2*pi,40)[:-1]],'piorun':[(.5,2.7),(-1.6,-.35),(-.1,-.35),(-.7,-2.7),(1.6,.35),(.15,.35)],'gwiazda':[((2.6 if q%2==0 else 1.1)*math.cos(pi/2+q*pi/5),(2.6 if q%2==0 else 1.1)*math.sin(pi/2+q*pi/5)) for q in range(10)],'romb':[(0,2.7),(1.7,0),(0,-2.7),(-1.7,0)]}[k]
         Q=[(u,v,.55) for u,v in P];Q+=[Q[0],Q[1]];one(tube(Q,.17,10),em(c,3.2),(x+.4*math.cos(a),y+.4*math.sin(a),0));Q=[(u*.66,v*.66,.45) for u,v,_ in Q];one(tube(Q,.08,8),em(kol[(i+1)%len(kol)],2.4),(x+.4*math.cos(a),y+.4*math.sin(a),0))
     return lambda:naroza(f)
+PIKS={'serce':(".rr.rr.","rwrrrrr","rwrrrrr","rrrrrrd",".rrrrd.","..rrd..","...d..."),'moneta':("..yyy..",".ywyyy.","ywyoyyd","yyyoyyd","yyyoyyd",".yyyyd.","..ddd.."),
+ 'klejnot':(".cwccc.","cwccccb","cccbccb","cccbccb",".ccbcb.","..cbb..","...b..."),'gwiazda':("...g...","...g...","ggwgggg",".gwggg.","..ggg..",".gg.gg.","gg...gg")}
+def piksele(ks=('serce','moneta','klejnot','gwiazda')):
+    """obrazki z gier 8-bitowych ułożone z małych, zaokrąglonych, błyszczących kostek"""
+    P={'r':'#ff2f6a','d':'#b8860a','w':'#ffffff','y':'#ffc81e','o':'#d88a00','c':'#2fc8ff','b':'#1a6ad0','g':'#3cff78'}
+    def f(x,y,a,i):
+        q=.82;R_=PIKS[ks[i]];m={}
+        for j,w in enumerate(R_):
+            for k,z in enumerate(w):
+                if z=='.':continue
+                c=P[z] if not(z=='d' and ks[i]=='serce') else '#b0123f'
+                m.setdefault(c,[]).append((x+.35*math.cos(a)+(k-3)*q,y+.35*math.sin(a)+(3-j)*q))
+        for c,L in m.items():
+            b=MB();mt=mat(c,.22,0,Coat_Weight=1.0,Coat_Roughness=.05)
+            for X,Y in L:b.add(T(rbox(q*.95,q*.95,.62,.12),(X,Y,.02)),mt,False)
+            b.obj(bevel=.09,seg=3)
+    return lambda:naroza(f)
+def r_pixel(k1=('#ff3cac','#d42a8c'),led='#3cff78',n=27):
+    """rama z rzędu błyszczących klocków i świecącej zielonej listwy (motyw retro, 3.34.0)"""
+    rama([(0,0),(0,.35),(2.1,.35),(2.1,0)],mat('#07060f',.4));ms=[mat(c,.25,0,Coat_Weight=1.0,Coat_Roughness=.05) for c in k1];d=2*(W_+2.1)/(n+1)*1.0;y=W_+1.28;d=2*y/n
+    b=MB();nar=mat('#ffc81e',.22,0,Coat_Weight=1.0,Coat_Roughness=.05)
+    for q in range(4):
+        c,s_=math.cos(q*pi/2),math.sin(q*pi/2)
+        for i in range(1,n):x=-y+d*i;b.add(T(rbox(d*.94,1.62,1.35,.2),(x*c-y*s_,x*s_+y*c,0)) if q%2==0 else T(rbox(1.62,d*.94,1.35,.2),(x*c-y*s_,x*s_+y*c,0)),ms[(i+q*(n%2))%2],False)
+        b.add(T(rbox(2.0,2.0,1.6,.25),(-y*c-y*s_,-y*s_+y*c,0)),nar,False)
+    b.obj(bevel=.14,seg=3);rama([(.02,.3),(.02,.62),(.12,.72),(.3,.72),(.4,.62),(.4,.3)],em(led,1.9))
 def runy(c='#8ab8ff',sw=2.0,m=None):
     def f(x,y,a,i):
         o=one(rockvf(i+3,4,.16,(1,1,.4)),m or nm([(.3,'#4a5060'),(.7,'#7a8294')],.8,9,.7,.6,.12),(x+.5*math.cos(a),y+.5*math.sin(a),.3),(0,0,U(0,6)),3.0);R_=[[(0,-1.4),(0,1.4),(1,.6)],[(-.8,-1.3),(0,1.3),(.8,-1.3)],[(-.7,1.3),(-.7,-1.3),(.8,0),(-.7,1.3)],[(.8,1.3),(-.6,0),(.8,-1.3)]][i]
@@ -464,6 +490,7 @@ M={
 'pustynia':lambda:(('piasek','#f8dca4','#e0b06c','#b0743a'),lambda:r_metal(Z('#f0b050',.25),mat('#1a9aa0',.15,.2,Coat_Weight=1)),filigran(k='#18a0a8'),mat('#a85a24',.4,.4)),
 'night':lambda:(('metal','#1c1444','#100a2a','#070414',1,siatka('#29a8ff',2.8,.022,.35)),lambda:r_neon('#29e7ff','#ff3fb4'),pady(ks=('kolo','piorun','serce','gwiazda')),em('#8a4aff',1.6)),
 'synthwave':lambda:(('metal','#34105a','#1c0636','#0c0118',1,siatka('#ff2fd0',3.2,.03,.7)),lambda:r_neon('#ff2fd0','#ffb03a','#14002a'),pady(('#ff2fd0','#3ae0ff','#ffb03a','#ff2fd0'),('trojkat','trojkat','trojkat','trojkat')),em('#3ae0ff',1.6)),
+'retro':lambda:(('metal','#2a1a5c','#181040','#0c0822',1,siatka('#3cff78',2.2,.02,.28)),lambda:r_pixel(),piksele(),em('#3cff78',1.5)),
 'arcade':lambda:(('metal','#201a50','#120e32','#080618',1,siatka('#3dd6ff',2.4,.018,.3)),lambda:r_neon('#ff2b6a','#3dff7a','#0c0a1c'),pady(ks=('krzyz','kolo','kwadrat','trojkat')),em('#3dd6ff',1.6)),
 'cyberpunk':lambda:(('metal','#1a2030','#0e1119','#060709',1,siatka('#00f0ff',4.0,.02,.35)),lambda:r_neon('#fcee0a','#ff003c','#0a0a0c'),pady(('#fcee0a','#00f0ff','#ff003c','#fcee0a'),('romb','kwadrat','romb','kwadrat')),em('#fcee0a',1.4)),
 'teleturniej':lambda:(('metal','#2444b8','#142874','#0a143e'),lambda:r_zarowki('#ffc030','#fff0b0'),gwiazdy(),Z()),
