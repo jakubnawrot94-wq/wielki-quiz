@@ -1,14 +1,14 @@
 {
-  "version": "2.0.0",
-  "note": "Gruntowna przebudowa: nowa malowana mapa, żywe tła z ruchomą kamerą, 152 nowe zadania w pięciu odmianach, pomoce i nowy wygląd",
+  "version": "2.2.0",
+  "note": "Cały szlak jako jeden ruchomy obraz, prawdziwe położenie miejsc i 18 nowych pytań o geografię",
   "files": [
     "index.html",
     "grafika.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "2e62e12b64ec5439cec4db0cf573908a03accdcf845b8700143258a36de9ba62",
-    "grafika.js": "8adbb9a624b25cbd1512586f184ca9a637bd580cb0ee6a85f25e54ea862d6f27",
+    "index.html": "741d34f51af597303c2adf9723d3ce380406abc8d410389749597847643edbe7",
+    "grafika.js": "446c14c00c4687a62acf67b8ff2b058bd8e87f5efa05cb667091e1df4ca42a22",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }

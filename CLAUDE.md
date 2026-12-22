@@ -349,12 +349,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Wyprawa 2.0.0 – gruntowna przebudowa (22.12.2026)
 - Wprost życzenie Jakuba: gra była „prostacka”; ma się nią **zachwycać**. W każdym miejscu ma być w tle ładny, **ruszający się** obraz, mapa od nowa i więcej pytań.
-- **Mapa** to własny krajobraz 3D malowany programem, a nie odwzorowanie mapy z książki: `wyprawa/malarz/mapa.py` (z `teren.c`; ok. 1,5 min) → `wyprawa/obrazy/mapa.webp`, `mapa-ruch.webp` (R woda, G lawa, B mgła) i `szlak.json` (przebieg szlaku po terenie i miejsca etapów). Zmiana położenia etapu: `ST` i `SZ` w `mapa.py`.
-  Na wierzchu `wyprawa/mapa.js`: szlak SVG, medaliony (`malarz/medaliony.py`), warstwa WebGL (chmury, błyski na wodzie, żar, dym) i przejście światełka do następnego etapu.
+- Mapa z 2.0.0 (zmyślony krajobraz) została w 2.2.0 zastąpiona panoramą – patrz sekcja „Wyprawa 2.2.0”.
 - **Tła** `emynmuil` i `bagna` liczy `wyprawa/malarz/pejzaz.py` (z `pejzaz.c`), na razie tylko dla Wyprawy; pozycje ogników w `obrazy/bledne.json`. Pliki w `wyprawa/obrazy/` mają pierwszeństwo przed tłami Wielkiego Quizu; reszta teł jest brana z `game/grafika.js`.
 - **Kamera** (`KAMERA` w `zrodlo.html`): obraz jest większy niż ekran i przesuwa się z każdym pytaniem; na telefonie w pionie obraz zajmuje górne 66% ekranu. Moduł grafiki zna rozmiar z `window.KADR`.
 - We wspólnym module grafiki wszystko dla Wyprawy jest za `window.WYPRAWA` (ruch domyślnie włączony także na telefonie, bez pauzy w trakcie pytania, więcej mgły, ptaków i iskier). Wielki Quiz działa bez zmian; `game/index.html` nie był składany od nowa.
-- **Zadania** `wyprawa/zadania.js`: 152 przypisane do miejsc, rodzaje `w`, `pf`, `kol`, `par`, `kto`, każde z wyjaśnieniem. Numery są w postępie (`S.z`, `wrmeu2`), więc nowe tylko na koniec miejsca. Etap = ok. 60% zadań miejsca (`plan()`), reszta z puli 1000 pytań. Pytać o fakty własnymi słowami, bez cytatów z książek.
+- **Zadania** `wyprawa/zadania.js`: 170 przypisanych do miejsc, rodzaje `w`, `pf`, `kol`, `par`, `kto`, każde z wyjaśnieniem. Numery są w postępie (`S.z`, `wrmeu2`), więc nowe tylko na koniec miejsca. Etap = ok. 60% zadań miejsca (`plan()`), reszta z puli 1000 pytań. Pytać o fakty własnymi słowami, bez cytatów z książek.
 - **Pomoce** (`S.po`, najwyżej 3 każdej): dwie odpowiedzi mniej, 15 s więcej, inne pytanie; dochodzą za bezbłędny etap i za każde 5 dobrych z rzędu (`S.se`). Stary zapis gry działa, braki uzupełnia `dopelnij()`.
 - Testy: `wyprawa/test/gra.py`, `inne.py`, `ruch.py` (czy obraz żyje na telefonie w trakcie pytania). `WYP.skacz(n)` przenosi do etapu, `WYP.klucz()` podaje dobrą odpowiedź.
 
@@ -367,3 +366,13 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Plansze: `r_mozaika` + `astrolabia`, `r_brzoza` + `kompasy`. Dźwięk: `dzwiek/utwory9.py` (własne: skala hidżaz; fortepian z wiolonczelą i chórem), `dzwiek/pustka.py` (`dzwonki` karawany, `lod` – śpiew zamarzniętego jeziora).
 - Arkusz miniatur ma teraz 8×10 = 80 miejsc (`wstaw.py` i dwa razy `modul.html`), zajęte są 64.
 - Uwaga: Jakub prowadzi równolegle drugą rozmowę o Wyprawie, która też zapisuje na `main` – przed zapisem zawsze `git fetch` i `git pull --ff-only`.
+
+## Wyprawa 2.2.0 – jeden długi obraz zamiast mapy (22.12.2026)
+- Jakub prosił o mapę Śródziemia dokładnie taką jak książkowa. Kopii tej mapy (kształtu i układu, także w innym stylu) **nie robimy**, bo to chronione dzieło; wersja 2.1.0 ze zmyślonym kontynentem i wymyślonymi nazwami („Puszcza Szmaragdowa”) też odpadła – nazwał ją katastrofą (gałąź `wyprawa-2.1.0-wstrzymana`, niewydana).
+  Zgodził się na panoramę: **żadnych wymyślonych krain ani nazw**, a prawdziwe położenie jest w słowach.
+- `wyprawa/malarz/panorama.py` skleja dziewięć teł gry w obraz 13238×1080 (`obrazy/pan-0…9.webp`, maski ruchu `pan-m*`, `pan-z*`, `panorama.json`): linia szwu tam, gdzie obrazy są najbardziej podobne, mieszanie wielopasmowe, stopniowa zmiana światła, mgła na złączach. `--podglad plik.jpg` pokazuje całość ze szlakiem.
+  Ustawienia na górze pliku: `WYC` (wycinki), `ZAK` (zakładki), `NIEBO`, `MGLA`, szlak `SZL` (gwiazdka = etap). Po podmianie któregoś tła trzeba złożyć panoramę od nowa.
+- `wyprawa/panorama.js` (`MAPA`): przesuwanie palcem, myszą, kółkiem i strzałkami, pasek miniatur, WebGL z tym samym ruchem co w scenach gry, pogoda tylko nad swoim miejscem (deszcz w Bree, iskry w Morii i Mordorze), światełko wędrujące po szlaku. Muzyka zmienia się po ok. sekundzie zatrzymania przy innym miejscu.
+- Położenie miejsc: pole `g` w `MES`, pokazywane w panelu i przy przybyciu. Sprawdzone na stronach Tolkien Gateway i Encyclopedia of Arda; nowe fakty też najpierw sprawdzić.
+- Zadań jest 170 (po dwa nowe o geografii w każdym miejscu). `malarz/maska_mordoru.py` wzmacnia ruch dymu i chmur w Mordorze (było ok. 3% obrazu, jest ok. 17%).
+- Panel: w pionie na dole i zwinięty, w poziomie po prawej. Test: `wyprawa/test/panorama.py`.

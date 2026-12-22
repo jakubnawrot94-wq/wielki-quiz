@@ -1,0 +1,19 @@
+# szlak (panorama): przesuwanie palcem i myszą, bezwładność, kółko, klawiatura, pasek miniatur, opis położenia, przejście do następnego etapu, znaczniki nadal klikalne
+from wt import *
+W="document.querySelector('.kafle')";CX="(()=>{const m=new DOMMatrix(getComputedStyle(document.querySelector('.kafle')).transform);return -m.m41/document.querySelector('.kafle img').offsetHeight*1080})()"
+def palce(c,typ,pts):c.send('Input.dispatchTouchEvent',dict(type=typ,touchPoints=[dict(x=x,y=y,id=i) for i,(x,y) in enumerate(pts)]))
+OBE="(()=>{const r=document.querySelector('.men.cur').getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2]})()"
+with sync_playwright() as p:
+    b=chrom(p);t=telefon(b,390,844,cz=2500);ok('bez wyprawy: zaproszenie','Rozpocznij wyprawę' in t.inner_text('.pan') and 'Dziewięć etapów' in t.inner_text('.pan'));t.evaluate("WYP.skacz(4)");t.wait_for_timeout(1500);c=t.context.new_cdp_session(t);a=t.evaluate(CX)
+    x=t.evaluate(OBE);ok('telefon: bieżący etap na środku',150<x[0]<240 and 300<x[1]<620,x);ok('opis mówi, gdzie leży miejsce','Gór Mglistych' in t.inner_text('.gd'),t.inner_text('.gd'))
+    palce(c,'touchStart',[(300,420)]);[(palce(c,'touchMove',[(300-i*14,420-i*3)]),t.wait_for_timeout(16)) for i in range(1,14)];palce(c,'touchEnd',[]);t.wait_for_timeout(60);d=t.evaluate(CX);t.wait_for_timeout(1500);e=t.evaluate(CX);ok('przeciąganie przesuwa',d>a+150,a,d);ok('obraz płynie dalej po puszczeniu',e>d+20,d,e);ok('przeciąganie nie uruchamia etapu',t.evaluate("WYP.stan().widok")=='mapa')
+    t.tap('[data-m="0"]');t.wait_for_timeout(3600);ok('miniatura przenosi do Shire',t.evaluate(CX)<900 and 'Eriadorze' in t.inner_text('.gd') and 'Shire' in t.inner_text('.okl'),t.evaluate(CX),t.inner_text('.okl'));ok('przycisk nadal prowadzi do bieżącego etapu','Lothlórien' in t.inner_text('#go'));ok('zaliczony etap ma gwiazdki','★★★' in t.inner_text('.okl'))
+    ok('muzyka miejsca, na które patrzę',t.evaluate("TBL")=='shire',t.evaluate("TBL"));t.evaluate("document.getElementById('wiec').click()");ok('szczegóły na telefonie się rozwijają','Do zaliczenia' in t.inner_text('.pan'));t.evaluate("document.getElementById('wiec').click()")
+    t.tap('[data-m="4"]');t.wait_for_timeout(3600);t.tap('.men.cur');t.wait_for_timeout(700);ok('dotknięcie etapu otwiera miejsce',t.evaluate("WYP.stan().widok")=='wejscie' and 'Anduiny' in t.inner_text('.wej .gd'))
+    k=komputer(b,1440,810,cz=2500);k.evaluate("WYP.skacz(2)");k.wait_for_timeout(1200);x=k.evaluate(OBE);ok('komputer: etap na środku wolnego miejsca',430<x[0]<640,x);g=k.evaluate(CX);k.mouse.move(600,420);[(k.mouse.wheel(0,120),k.wait_for_timeout(40)) for _ in range(4)];k.wait_for_timeout(900);h=k.evaluate(CX);ok('kółko przesuwa',h>g+300,g,h)
+    k.keyboard.press('ArrowLeft');k.wait_for_timeout(2600);k.keyboard.press('ArrowLeft');k.wait_for_timeout(2600);ok('strzałki: poprzednie miejsce',k.evaluate(CX)<h-900,h,k.evaluate(CX));k.mouse.move(700,300);k.mouse.down();[(k.mouse.move(700-i*20,300),k.wait_for_timeout(16)) for i in range(12)];k.wait_for_timeout(120);k.mouse.up();q=k.evaluate(CX);k.wait_for_timeout(300);ok('mysz przeciąga i zostaje w miejscu',abs(k.evaluate(CX)-q)<4,q)
+    for _ in range(60):k.mouse.wheel(0,900);k.wait_for_timeout(8)
+    k.wait_for_timeout(2600);ok('koniec obrazu to Mordor',abs(k.evaluate(CX)+1440/810*1080-13238)<8 and 'Mordor' in k.inner_text('.okl'),k.evaluate(CX));ok('nic nie wystaje',k.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    # przejście po zaliczonym etapie
+    k.evaluate("WYP.skacz(1)");k.wait_for_timeout(500);etap(k);k.click('#na');k.wait_for_timeout(300);u=k.evaluate(CX);k.wait_for_timeout(3000);v=k.evaluate(CX);k.screenshot(path='/tmp/pan/idzie.png');k.wait_for_timeout(4500);w=k.evaluate(CX);x=k.evaluate(OBE);ok('po etapie kamera idzie szlakiem do następnego',u<v<w and 430<x[0]<640 and 'Rivendell' in k.inner_text('.okl'),u,v,w,x)
+    ok('bez błędów',not E,E);b.close()

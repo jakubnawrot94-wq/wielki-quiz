@@ -298,7 +298,7 @@
   emynmuil:()=>[AKTY.mgla("#ffe2bd",[400,80,.30,30],[500,90,.28,-24],[610,100,.20,18]),AKTY.ptaki({n:5,y:[70,240],r:[9,15],kol:"#2a1a24",v:32,g:1,co:[4,12]})],
   bagna:()=>[AKTY.mgla("#a8d8cc",[400,60,.18,10],[500,70,.16,-8],[660,90,.10,6])],
   ithilien:()=>[AKTY.motyle(7,[0,1600],[330,830],MOT.wiosna),AKTY.ptaki({n:6,y:[30,130],r:[6,10],kol:"#3a4a40",v:34,co:[5,14]}),AKTY.mgla("#ffffff",[440,60,.14,16]),AKTY.blask([[900,520],[940,470],[980,560],[860,590],[1010,610]],"#ffffff",[.8,2.2],16)],
-  mordor:()=>[AKTY.ptaki({n:1,y:[60,170],r:[26,36],kol:"#120404",v:44,g:1,co:[6,14],a:.92}),AKTY.mgla("#ff5a28",[470,60,.13,10],[620,80,.10,-8])]};
+  mordor:()=>[AKTY.ptaki({n:1,y:[60,170],r:[26,36],kol:"#120404",v:44,g:1,co:[6,14],a:.92}),zarTla([[633,345,150,"#ff6a24",.36],[640,250,300,"#c8281a",.24]]),AKTY.mgla("#ff5a28",[190,90,.13,16],[470,60,.17,14],[620,80,.12,-10])]};
   for(const k in D)AKT[k]=D[k];Object.assign(FXT,{shire:[["dym",6],["pyl",34,["#ffffff","#fff0b0"]]],bree:[["dym",2],["deszcz",90]],rivendell:[["liscie",22,JL]],moria:[["iskry",30],["pyl",16,["#ffcf90"]]],lorien:[["ogniki",30,["#c8ecff"]],["liscie",18,["#f2c43a","#e0a820"]]],emynmuil:[["pyl",30,["#ffe2b8"]]],bagna:[["bledne"],["ogniki",16,["#a8ffe0"]]],ithilien:[["pyl",24,["#ffffff"]],["platki",9,R]],mordor:[["iskry",70]],przystanie:[["pyl",16,["#fff2d0"]]]})}
  let akty=[];
  function aktyRys(s,dt){if(!akty.length)return;X.setTransform(skala.k,0,0,skala.k,skala.x,skala.y);for(const a of akty){X.globalAlpha=1;a(s,dt);X.globalCompositeOperation="source-over"}X.setTransform(1,0,0,1,0,0)}

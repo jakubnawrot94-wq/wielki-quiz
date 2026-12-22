@@ -18,7 +18,9 @@ shire:[
 ["par","Połącz ród z jego domem",[["Bagginsowie","Bag End"],["Brandybuckowie","Brandy Hall"],["Tukowie","Wielkie Smajale"],["Gamgee","Bagshot Row"]],"W Brandy Hall i Wielkich Smajalach mieszkały całe setki krewnych."],
 ["par","Kim zostali po wojnie?",[["Sam","burmistrz Shire"],["Merry","Pan Bucklandu"],["Pippin","Thain"],["Frodo","kronikarz wyprawy"]],"Frodo spisał dzieje wojny, a księgę zostawił Samowi."],
 ["kto","Kto to?",["Całe życie pielęgnował cudzy ogród.","Znał się na ziemniakach jak nikt w okolicy.","Jego najmłodszy syn wyruszył z Frodem."],["Hamfast Gamgee","Farmer Maggot","Tom Cotton","Ted Sandyman"],"Wszyscy nazywali go Dziaduniem."],
-["kto","Kto to?",["Latami liczyła na przeprowadzkę do cudzego domu.","Nie rozstawała się z parasolką.","Na starość postawiła się ludziom Sharkeya i trafiła do Lochów."],["Lobelia Sackville-Baggins","Primula Brandybuck","Belladonna Tuk","Rosie Cotton"],"Gdy ją uwolniono, po raz pierwszy w życiu powitano ją oklaskami."]
+["kto","Kto to?",["Latami liczyła na przeprowadzkę do cudzego domu.","Nie rozstawała się z parasolką.","Na starość postawiła się ludziom Sharkeya i trafiła do Lochów."],["Lobelia Sackville-Baggins","Primula Brandybuck","Belladonna Tuk","Rosie Cotton"],"Gdy ją uwolniono, po raz pierwszy w życiu powitano ją oklaskami."],
+["w","W jakiej krainie leży Shire?",["W Eriadorze","W Rhovanionie","W Beleriandzie","W Haradzie"],"To ziemie między Górami Błękitnymi a Górami Mglistymi."],
+["kol","Ułóż miejsca od zachodu na wschód",["Szare Przystanie","Hobbiton","Bree","Rivendell"],"Wszystkie leżą przy Wielkim Gościńcu Wschodnim albo niedaleko niego."]
 ],
 bree:[
 ["w","Dlaczego Frodo zniknął na oczach gości Pod Rozbrykanym Kucykiem?",["Pierścień wsunął mu się na palec, gdy spadł ze stołu","Chciał uciec przed Billem Fernym","Gandalf rzucił na niego czar","Zgasły wszystkie świece"],"Wcześniej śpiewał na stole, żeby przerwać opowieść Pippina."],
@@ -37,7 +39,9 @@ bree:[
 ["par","Kim byli w Bree?",[["Barliman Butterbur","gospodarz"],["Nob","pomocnik w gospodzie"],["Harry Goatleaf","odźwierny przy bramie"],["Bill Ferny","donosiciel"]],"Harry później przystał do zbirów."],
 ["par","Połącz imię Aragorna z tym, gdzie go tak nazywano",[["Obieżyświat","w Bree"],["Estel","w Rivendell, w dzieciństwie"],["Thorongil","na służbie w Gondorze"],["Elessar","na tronie"]],"Estel znaczy Nadzieja."],
 ["kto","Kto to?",["Siedział w cieniu i palił fajkę o długim cybuchu.","Wiedział o hobbitach więcej, niż powinien.","Nosił przy boku miecz, którym nie dało się walczyć."],["Aragorn","Bill Ferny","Halbarad","Gandalf"],"Złamany miecz przekuto dopiero w Rivendell."],
-["kto","Kto to?",["Wiecznie w biegu, wiecznie z głową gdzie indziej.","Jego piwo Gandalf pobłogosławił na siedem lat.","Zapomniał wysłać bardzo ważny list."],["Barliman Butterbur","Harry Goatleaf","Farmer Maggot","Tom Bombadil"],"Gandalf był tak uradowany wieściami, że zamiast gniewu dostał błogosławieństwo."]
+["kto","Kto to?",["Wiecznie w biegu, wiecznie z głową gdzie indziej.","Jego piwo Gandalf pobłogosławił na siedem lat.","Zapomniał wysłać bardzo ważny list."],["Barliman Butterbur","Harry Goatleaf","Farmer Maggot","Tom Bombadil"],"Gandalf był tak uradowany wieściami, że zamiast gniewu dostał błogosławieństwo."],
+["pf","Kto idzie z Bree do Rivendell, idzie na zachód.",0,"Rivendell leży na wschód od Bree, pod Górami Mglistymi."],
+["w","Dokąd prowadziła z Bree droga na południe?",["Do Tharbadu i dalej ku Rohanowi","Do Szarych Przystani","Do Samotnej Góry","Do Rivendell"],"Nią przyszli wędrowcy z południa, których hobbici spotkali w karczmie."]
 ],
 rivendell:[
 ["w","Kto wzniecił powódź, która zmiotła Czarnych Jeźdźców u brodu?",["Elrond","Arwena","Glorfindel","Galadriela"],"Gandalf dodał falom kształt białych koni."],
@@ -55,7 +59,9 @@ rivendell:[
 ["par","Kogo reprezentowali na Radzie?",[["Legolas","Mroczną Puszczę"],["Boromir","Gondor"],["Glóin","Samotną Górę"],["Galdor","Szare Przystanie"]],"Glóin przyjechał z synem, Gimlim."],
 ["par","Połącz Pierścień z jego powiernikiem",[["Vilya","Elrond"],["Nenya","Galadriela"],["Narya","Gandalf"],["Jedyny","Frodo"]],"Naryę oddał Gandalfowi Círdan z Szarych Przystani."],
 ["kto","Kto to?",["Jego ojciec żegluje po niebie z gwiazdą na czole.","Pamiętał pierwszą klęskę Saurona.","Prowadził Ostatni Przyjazny Dom."],["Elrond","Círdan","Celeborn","Thranduil"],"Był synem Eärendila i Elwing."],
-["kto","Kto to?",["Należał do najmożniejszych elfów, choć rzadko się go wspomina.","Wyjechał hobbitom naprzeciw na białym koniu.","Oddał Frodowi swojego wierzchowca."],["Glorfindel","Legolas","Gildor","Elrohir"],"Jego koń nazywał się Asfaloth."]
+["kto","Kto to?",["Należał do najmożniejszych elfów, choć rzadko się go wspomina.","Wyjechał hobbitom naprzeciw na białym koniu.","Oddał Frodowi swojego wierzchowca."],["Glorfindel","Legolas","Gildor","Elrohir"],"Jego koń nazywał się Asfaloth."],
+["w","U stóp jakich gór leży Rivendell?",["Gór Mglistych","Gór Błękitnych","Gór Białych","Gór Popielnych"],"Dolina kryje się po ich zachodniej stronie."],
+["pf","Kto chce dojść z Rivendell do Mrocznej Puszczy, musi pokonać Góry Mgliste.",1,"Tak szli Bilbo i krasnoludy: dolina leży na zachód od gór, a puszcza na wschód."]
 ],
 moria:[
 ["w","Co Pippin wrzucił do studni w Morii?",["Kamień","Hełm","Pochodnię","Jabłko"],"Po chwili z głębi odpowiedziało stukanie młota."],
@@ -74,7 +80,9 @@ moria:[
 ["par","Połącz nazwę z jej znaczeniem",[["Caradhras","Czerwony Róg"],["Celebdil","Srebrny Szczyt"],["Fanuidhol","Chmurna Głowa"],["Moria","Czarna Otchłań"]],"Trzy szczyty wznoszą się wprost nad podziemnym królestwem."],
 ["par","Kim byli?",[["Balin","dowódca wyprawy do Morii"],["Narvi","twórca wrót"],["Ori","kronikarz"],["Durin","założyciel królestwa"]],"Napis na wrotach wspomina i Narviego, i Durina."],
 ["kto","Co to?",["Spało głęboko pod korzeniami gór.","Zbudziło się, gdy krasnoludy kopały zbyt głęboko.","Cień, ogień i bicz."],["Balrog","Strażnik w Wodzie","Smok","Upiór Pierścienia"],"Był majarem, tak jak Gandalf."],
-["kto","Co to?",["Nikt z Drużyny nie zobaczył go w całości.","Mieszka w ciemnym jeziorze.","Ma mnóstwo wijących się macek."],["Strażnik w Wodzie","Balrog","Szeloba","Smok"],"Zatrzasnął za Drużyną wrota i zatarasował je drzewami."]
+["kto","Co to?",["Nikt z Drużyny nie zobaczył go w całości.","Mieszka w ciemnym jeziorze.","Ma mnóstwo wijących się macek."],["Strażnik w Wodzie","Balrog","Szeloba","Smok"],"Zatrzasnął za Drużyną wrota i zatarasował je drzewami."],
+["pf","Moria leży na północ od Rivendell.",0,"Drużyna szła z Rivendell na południe, wzdłuż Gór Mglistych."],
+["w","Jaka kraina leży przed zachodnimi wrotami Morii?",["Eregion","Lothlórien","Rohan","Ithilien"],"Mieszkali tam kiedyś elfowie, przyjaciele krasnoludów z Morii."]
 ],
 lorien:[
 ["w","Jak skończył się spór o zawiązanie oczu Gimlemu?",["Oczy zawiązano całej Drużynie","Gimli zawrócił do Morii","Legolas wziął go za rękę","Haldir ustąpił"],"Zaproponował to Aragorn, żeby nikogo nie wyróżniać."],
@@ -93,7 +101,9 @@ lorien:[
 ["par","Połącz obdarowanego z darem",[["Sam","szkatułka z ziemią"],["Frodo","fiolka ze światłem"],["Legolas","łuk"],["Boromir","złoty pas"]],"Gimli poprosił tylko o jeden włos, a dostał trzy."],
 ["par","Co znaczą te słowa?",[["lembas","chleb na drogę"],["mallorn","drzewo o złotych liściach"],["talan","platforma w koronie drzewa"],["hithlain","włókno na liny"]],"Z hithlainu upleciono linę Sama."],
 ["kto","Kto to?",["Przyszła na świat za Morzem, w blasku Dwóch Drzew.","Umiała zajrzeć gościom w serca.","Odmówiła, gdy ofiarowano jej Pierścień."],["Galadriela","Arwena","Melian","Złota Jagoda"],"Dopiero po tej próbie mogła odpłynąć na Zachód."],
-["kto","Kto to?",["Znał wspólną mowę, bo bywał poza swoim krajem.","Pilnował granicy razem z braćmi.","Poprowadził Drużynę do Caras Galadhon."],["Haldir","Celeborn","Lindir","Gildor"],"Jego bracia to Rúmil i Orophin."]
+["kto","Kto to?",["Znał wspólną mowę, bo bywał poza swoim krajem.","Pilnował granicy razem z braćmi.","Poprowadził Drużynę do Caras Galadhon."],["Haldir","Celeborn","Lindir","Gildor"],"Jego bracia to Rúmil i Orophin."],
+["w","Które z tych miejsc leży najbliżej Lothlórien?",["Moria","Bree","Minas Tirith","Szare Przystanie"],"Od wschodniej bramy Morii Drużyna doszła pod las jeszcze tego samego dnia."],
+["pf","Lothlórien leży po wschodniej stronie Gór Mglistych.",1,"Rośnie między górami a Anduiną."]
 ],
 emynmuil:[
 ["w","Jak Frodo i Sam zeszli z ostatniego urwiska?",["Po elfickiej linie","Po schodach wykutych w skale","Na grzbiecie orła","Wąwozem, za Gollumem"],"Sam przypomniał sobie o niej w ostatniej chwili."],
@@ -112,7 +122,9 @@ emynmuil:[
 ["par","Połącz miejsce z opisem",[["Amon Hen","Wzgórze Wzroku"],["Amon Lhaw","Wzgórze Słuchu"],["Tol Brandir","stroma wyspa"],["Argonath","brama z posągami królów"]],"Wszystkie leżą nad Anduiną, tuż powyżej wodospadu."],
 ["par","Co ich spotkało po rozpadzie Drużyny?",[["Frodo","ruszył na wschód"],["Merry i Pippin","zostali porwani"],["Aragorn","ruszył w pościg"],["Boromir","poległ w walce"]],"Od tej chwili opowieść dzieli się na kilka wątków."],
 ["kto","Kto to?",["Przybył do Rivendell z daleka, sam i pieszo, bo stracił konia.","Nosił wielki róg.","Uległ pokusie, a potem odkupił winę w walce."],["Boromir","Faramir","Éomer","Denethor"],"Róg pękł na dwoje, a jego kawałki odnaleziono w rzece."],
-["kto","Kto to?",["Kiedyś mieszkał nad rzeką, wśród swoich.","Rozmawia sam ze sobą.","Umie schodzić po urwisku głową w dół."],["Gollum","Déagol","Gríma","Grishnákh"],"Frodo pierwszy od wieków nazwał go dawnym imieniem."]
+["kto","Kto to?",["Kiedyś mieszkał nad rzeką, wśród swoich.","Rozmawia sam ze sobą.","Umie schodzić po urwisku głową w dół."],["Gollum","Déagol","Gríma","Grishnákh"],"Frodo pierwszy od wieków nazwał go dawnym imieniem."],
+["w","Jaka kraina leży na zachód od Emyn Muil?",["Rohan","Mordor","Shire","Rhûn"],"Wzgórza kończą się tam urwiskiem nad stepami Rohanu."],
+["pf","Anduina płynie z południa na północ.",0,"Płynie na południe i wpada do morza w Zatoce Belfalas."]
 ],
 bagna:[
 ["w","W jakiej bitwie polegli ci, których twarze widać w wodzie?",["W bitwie na Dagorlad","W bitwie na Pelennorze","W bitwie Pięciu Armii","W bitwie pod Fornostem"],"Stoczył ją Ostatni Sojusz ludzi i elfów."],
@@ -132,7 +144,9 @@ bagna:[
 ["par","Połącz istotę z jej kryjówką",[["Gollum","jezioro pod Górami Mglistymi"],["Szeloba","tunel Cirith Ungol"],["Balrog","Moria"],["Smaug","Samotna Góra"]],"Każde z nich spotkał na swej drodze jakiś hobbit z Shire."],
 ["par","Połącz postać z jej mieczem",[["Frodo","Żądło"],["Gandalf","Glamdring"],["Aragorn","Andúril"],["Théoden","Herugrim"]],"Żądło i Glamdring pochodzą z Gondolinu."],
 ["kto","Kto to?",["Wybrał się z przyjacielem na ryby.","Zobaczył coś złotego na dnie rzeki.","Zginął, zanim wrócił do domu."],["Déagol","Isildur","Sméagol","Bilbo"],"Trzymał Pierścień w ręku zaledwie przez chwilę."],
-["kto","Jakie to miejsce?",["Naga, kamienista równina.","Leży tuż na północ od Czarnej Bramy.","Walczył na niej Ostatni Sojusz."],["Dagorlad","Pelennor","Gorgoroth","Pola Gladden"],"Nazwa znaczy Równina Bitwy."]
+["kto","Jakie to miejsce?",["Naga, kamienista równina.","Leży tuż na północ od Czarnej Bramy.","Walczył na niej Ostatni Sojusz."],["Dagorlad","Pelennor","Gorgoroth","Pola Gladden"],"Nazwa znaczy Równina Bitwy."],
+["w","Między czym leżą Martwe Bagna?",["Między Emyn Muil a Mordorem","Między Shire a Bree","Między Morią a Lothlórien","Między Rohanem a Isengardem"],"Dlatego Gollum prowadził tędy hobbitów pod Czarną Bramę."],
+["kol","Ułóż miejsca od zachodu na wschód",["Rohan","Emyn Muil","Martwe Bagna","Mordor"],"Frodo i Sam przeszli trzy ostatnie pieszo."]
 ],
 ithilien:[
 ["w","Jak nazywano Ithilien w dawnych, dobrych czasach?",["Ogrodem Gondoru","Złotym Lasem","Krainą Koni","Spichlerzem Północy"],"Nawet opuszczone pachniało ziołami i kwiatami."],
@@ -151,7 +165,9 @@ ithilien:[
 ["par","Połącz dawną nazwę z późniejszą",[["Minas Ithil","Minas Morgul"],["Minas Anor","Minas Tirith"],["Calenardhon","Rohan"],["Zielona Puszcza","Mroczna Puszcza"]],"Dwie wieże oznaczały kiedyś Księżyc i Słońce."],
 ["par","Kim byli dla Faramira?",[["Denethor","ojcem"],["Finduilas","matką"],["Boromir","starszym bratem"],["Éowina","żoną"]],"Faramir i Éowina poznali się w Domach Uzdrowień."],
 ["kto","Kto to?",["Lubił księgi i muzykę, co drażniło ojca.","Nazywano go uczniem czarodzieja.","Nie sięgnął po Pierścień, choć miał go w zasięgu ręki."],["Faramir","Boromir","Beregond","Imrahil"],"Po wojnie został Księciem Ithilien."],
-["kto","Kto to?",["Nie służy nikomu, choć władca krainy ją toleruje.","Myśli tylko o jedzeniu.","Boi się światła gwiazdy."],["Szeloba","Ungolianta","Wódz Nazgûli","Strażnik w Wodzie"],"Jej losu po walce z Samem nikt nie poznał."]
+["kto","Kto to?",["Nie służy nikomu, choć władca krainy ją toleruje.","Myśli tylko o jedzeniu.","Boi się światła gwiazdy."],["Szeloba","Ungolianta","Wódz Nazgûli","Strażnik w Wodzie"],"Jej losu po walce z Samem nikt nie poznał."],
+["w","Między jaką rzeką a jakimi górami leży Ithilien?",["Między Anduiną a Górami Cienia","Między Bruinen a Górami Mglistymi","Między Brandywiną a Górami Błękitnymi","Między Iseną a Górami Białymi"],"Góry Cienia to zachodnia granica Mordoru."],
+["w","Które miasto leży po drugiej stronie Anduiny, na zachód od Ithilien?",["Minas Tirith","Minas Morgul","Edoras","Dale"],"Stoi niedaleko rzeki, u stóp góry Mindolluin."]
 ],
 mordor:[
 ["w","Kto szedł śladem Froda i Sama aż na zbocza Góry Przeznaczenia?",["Gollum","Shagrat","Grishnákh","Wódz Nazgûli"],"Rzucił się na nich tuż przed celem."],
@@ -171,5 +187,7 @@ mordor:[
 ["par","Połącz nazwę z opisem",[["Barad-dûr","twierdza Saurona"],["Orodruina","miejsce wykucia Pierścienia"],["Morannon","Czarna Brama"],["Núrnen","słone jezioro"]],"Orodruina to elficka nazwa Góry Przeznaczenia."],
 ["par","Kto pokonał tego przeciwnika?",[["Smaug","Bard"],["Balrog z Morii","Gandalf"],["Wódz Nazgûli","Éowina i Merry"],["Szeloba","Sam"]],"Szeloba uszła z życiem, ale ciężko ranna."],
 ["kto","Kto to?",["Dawno temu uczył się rzemiosła u boskiego kowala.","Potrafił przybrać piękną postać i rozdawał dary.","Włożył większość swojej mocy w jeden przedmiot."],["Sauron","Saruman","Morgoth","Wódz Nazgûli"],"Służył kiedyś Aulëmu, podobnie jak Saruman."],
-["kto","Kto to?",["Został Powiernikiem Pierścienia na zaledwie dzień czy dwa.","Pokonał przeciwnika, przed którym uciekali wojownicy.","Na końcu niósł na plecach przyjaciela."],["Sam","Frodo","Merry","Pippin"],"Po wojnie siedem razy został burmistrzem."]
+["kto","Kto to?",["Został Powiernikiem Pierścienia na zaledwie dzień czy dwa.","Pokonał przeciwnika, przed którym uciekali wojownicy.","Na końcu niósł na plecach przyjaciela."],["Sam","Frodo","Merry","Pippin"],"Po wojnie siedem razy został burmistrzem."],
+["w","Od której strony Frodo i Sam weszli do Mordoru?",["Od zachodu","Od północy","Od wschodu","Od południa"],"Czarna Brama była zamknięta, więc przeszli przez góry pod Cirith Ungol."],
+["w","W której części Mordoru stoi Góra Przeznaczenia?",["W północno-zachodniej","W południowo-wschodniej","Na samym południu","Na wschodnim skraju"],"Na południu leży Nurn, gdzie niewolnicy uprawiali ziemię dla armii."]
 ]};

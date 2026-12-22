@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Składa osobną grę „Wyprawa przez Śródziemie” z wyprawa/zrodlo.html, pytania.js, mapa.js oraz modułów grafiki i dźwięku Wielkiego Quizu.
+"""Składa osobną grę „Wyprawa przez Śródziemie” z wyprawa/zrodlo.html, pytania.js, zadania.js, panorama.js oraz modułów grafiki i dźwięku Wielkiego Quizu.
 Użycie: python3 wyprawa/zbuduj.py [X.Y.Z "opis zmian"]   (bez wersji: tylko składa, do podglądu)
 Wynik: wyprawa/gra/ (index.html, grafika.js, icon.png, version.json – stąd aktualizują się aplikacje) i wyprawa/pliki-claude.json (lista plików do artefaktu)."""
 import base64,hashlib,json,pathlib,re,sys
@@ -29,7 +29,7 @@ for a,v in S.items():d=d.replace(f"@@{a}@@",J(v))
 zak={"latin":"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212","latin-ext":"U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB"}
 fo="".join(f'@font-face{{font-family:"{n}";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b64((W/"fonty"/f"{p}-{z}-{w}-normal.woff2").read_bytes())}) format("woff2");unicode-range:{u}}}\n' for n,p,w in(("Fondamento","fondamento",400),("Alegreya Sans","alegreya-sans",500),("Alegreya Sans","alegreya-sans",700)) for z,u in zak.items())
 s=czyt("wyprawa/zrodlo.html")
-for a,v in dict(fonty=fo,grafika=m.strip(),dzwiek=d.strip(),pytania=czyt("wyprawa/pytania.js").strip(),mapa=czyt("wyprawa/mapa.js").strip().replace("@szlak@",(OB/"szlak.json").read_text()),zadania=czyt("wyprawa/zadania.js").strip()).items():assert s.count(f"@@{a}@@")==1,a;s=s.replace(f"@@{a}@@",v)
+for a,v in dict(fonty=fo,grafika=m.strip(),dzwiek=d.strip(),pytania=czyt("wyprawa/pytania.js").strip(),panorama=czyt("wyprawa/panorama.js").strip().replace("@panorama@",(OB/"panorama.json").read_text()),zadania=czyt("wyprawa/zadania.js").strip()).items():assert s.count(f"@@{a}@@")==1,a;s=s.replace(f"@@{a}@@",v)
 s=s.replace('<meta name="wq-version" content="0.0.0">',f'<meta name="wq-version" content="{wer}">');assert "@@" not in re.sub(r"base64,[A-Za-z0-9+/=]+","",s),re.findall(r"@@\w+@@",s)
 (G/"index.html").write_text(s,encoding="utf8")
 F=["index.html","grafika.js","icon.png"];sha={f:hashlib.sha256((G/f).read_bytes()).hexdigest() for f in F if (G/f).exists()}
