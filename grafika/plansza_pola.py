@@ -12,7 +12,7 @@ def emalia_pola():
             one(poduszka(w-.42,l-.42,.42,.34,.0,z=.75),emalia(k),(px,py,0),(0,0,a))
             one(rbox(w-1.18,l-1.18,.22,.26,z=1.0),mat('#f7f1e2',.3,Coat_Weight=.8,Coat_Roughness=.05),(px,py,0),(0,0,a),bevel=.09,seg=4,smooth=False)
             m=emalia(k,.92);q=MB()
-            for vf in ikona(c,4.0,.19):q.add(vf,m)
+            for vf in ikona_w_polu(c,4.0,.19,a,l-1.18,.2):q.add(vf,m)
             q.obj((px,py,1.25))
         elif t=='t':
             one(poduszka(w-.46,l-.46,.3,.42,.12,z=.5),mat('#1a0b33',.16,Coat_Weight=1,Coat_Roughness=.03),(px,py,0),(0,0,a))
@@ -32,7 +32,7 @@ def neon_pola():
         one(poduszka(w-.3,l-.3,.3,.4,.2,z=.5),mat(tuple(v*(.42 if t!='t' and not hq else .06)+.004 for v in hk),.1,0,Coat_Weight=1,Coat_Roughness=.03,Emission_Color=k,Emission_Strength=.22 if t!='t' and not hq else .02),(px,py,0),(0,0,a))
         r=rbox(w-.36,l-.36,1,.42,6)[0];m=len(r)//2;Q=[(u,v,.92) for u,v in r[:m,:2]];Q+=[Q[0],Q[1]];one(tube(Q,.115,8),em(k,1.15),(px,py,0),(0,0,a))
         if hq:
-            q=MB();[q.add(vf,em(k,1.1)) for vf in ikona(c,3.5,.15)];q.obj((px,py,1.15))
+            q=MB();[q.add(vf,em(k,1.1)) for vf in ikona_w_polu(c,3.5,.15,a,l-.36,.62)];q.obj((px,py,1.15))
         elif t=='t':
             pol=[(.2,1.12),(-.62,-.15),(-.06,-.15),(-.26,-1.12),(.62,.15),(.06,.15)];one(prism([(u*1.05,v) for u,v in pol],.14,.95),em(k,1.3),(px,py,0),bevel=.04,seg=2,smooth=False)
     one(torus(3.3,.3,128,20),B,(0,0,.3));one(torus(3.3,.13,128,14),em('#ffffff',1.8),(0,0,.62))

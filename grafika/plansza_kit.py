@@ -27,8 +27,13 @@ def ikona(k,s=1.0,r=.115,n=14):
                 if math.hypot(a[0]-C_[-1][0],a[1]-C_[-1][1])>.02*s/2.6:C_.append(a)
             if zam and len(C_)>2:C_=C_[:-1] if math.hypot(C_[0][0]-C_[-1][0],C_[0][1]-C_[-1][1])<.02 else C_;C_=C_+[C_[0],C_[1]]
             out.append(tube([(a,b,0) for a,b in C_],r*w,n))
-            for a in((C_[0],C_[-1]) if not zam else ()):out.append(T(sph(r*w,12,8),(a[0],a[1],0)))
+            for a in((C_[0],C_[-1]) if not zam else (C_[0],)):out.append(T(sph(r*w*(1.04 if zam else 1),16 if zam else 12,10 if zam else 8),(a[0],a[1],0)))   # w zamkniętym kształcie kulka zakrywa miejsce sklejenia (były tam czarne kropki)
     return out
+def ikona_w_polu(k,s,r,kat,bok,luz):
+    """ikona stoi prosto, a kafelek jest obrócony o kat: środkuje ją w obróconym kwadracie o boku bok i w razie potrzeby zmniejsza, żeby z odstępem luz nie weszła na ramkę (zgłoszenie Jakuba 22.12.2026)"""
+    L=ikona(k,s,r);X=np.concatenate([np.asarray(v,float)[:,:2] for v,_ in L]);c,q=math.cos(kat),math.sin(kat);R=np.array([[c,-q],[q,c]]);U=X@R
+    lo,hi=U.min(0),U.max(0);p=min(1,(bok/2-luz)/((hi-lo).max()/2));d=-R@((lo+hi)/2)*p
+    return [(np.asarray(v,float)*p+np.array([d[0],d[1],0]),f) for v,f in L]
 def zloto(c='#e8b84a',r=.2): return mat(c,r,1)
 def emalia(c,k=1.0,**kw):
     q=dict(Coat_Weight=1.0,Coat_Roughness=.04,Specular_IOR_Level=.5);q.update(kw);return mat(tuple(v*k for v in H(c)),.34,0,**q)
