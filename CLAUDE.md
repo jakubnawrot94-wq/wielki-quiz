@@ -257,7 +257,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Wątek dźwięku (AudioWorklet) ładuje się z adresu `data:`, bo z `file://` (aplikacja na Windows) `blob:` nie działa. W trakcie rozmowy muzyka i otoczenie cichną do 32% (`wqRozmowa` w `dzwiek/modul.html`).
 - Windows: nowy instalator niepotrzebny (Electron daje mikrofon sam). Android: potrzebny **APK 1.3** (zgoda na mikrofon, most `WQApp.rozmowa(bool)`); na starszym APK gracz tylko słucha. `foregroundServiceType` dopisuje `app-android/typ_uslugi.py`, bo aapt z API 23 go nie zna. Wyprawa mikrofonu nie prosi.
   W grze w Claude rozmowy nie ma (strona nie ma tam dostępu do internetu), przyciski są ukryte.
-- APK 1.3 zbudowany 22.12.2026 nowym kluczem (patrz „Aplikacja na telefon”) i wysłany Jakubowi.
+- APK 1.3 zbudowany 22.12.2026 nowym kluczem (patrz „Aplikacja na telefon”) i wysłany Jakubowi. Za jego zgodą leży też w `pobierz/WielkiQuiz-1.3.apk` (link do pobrania na telefon, także dla Mikołaja); przy nowym APK podmienić plik i link w `pobierz/README.md`. Wydań (releases) ta sesja tworzyć nie może (403).
 - Testy: `synchro/test/glos.py [dwa|rtc|bez|szesc]` (każdy „mówi” innym tonem, test mierzy, co wychodzi z głośnika, i opóźnienie), `synchro/test/szesc.py [pokoj|przerwa|partia]`; oba wymagają `net/broker.py` i `net/proxy.py`.
 
 ## Równo 20 000 pytań, ikony na polach głównych (3.33.0, 22.12.2026)
