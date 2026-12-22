@@ -1,0 +1,183 @@
+<!-- ROZMOWA: początek (blok z rozmowa/modul.html – zmieniaj tam, potem python3 rozmowa/wstaw.py) -->
+<style>
+.glk{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;color:#fff;background:#1f9d55;padding:0}
+.glk svg{width:52%;height:52%;display:block}.glk.zla{background:#d33a3a}.glk.wyl{background:#8a5a12}
+#glb{position:fixed;z-index:70;left:74px;bottom:14px;width:52px;height:52px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}#glb.on{display:inline-flex}
+#glb i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#f3a51c;color:#2a1604;font:700 12px/20px sans-serif;display:none}#glb.trwa i{display:block}
+#glw{position:fixed;z-index:70;left:74px;bottom:14px;height:52px;box-sizing:border-box;border-radius:26px;padding:0 6px;display:none;align-items:center;gap:7px;background:rgba(24,20,16,.92);box-shadow:0 6px 18px rgba(0,0,0,.4)}#glw.on{display:flex}
+#glw>.glk{width:40px;height:40px;border-radius:50%;flex:none}
+.gla{display:flex;align-items:center;gap:5px}
+.glo{position:relative;flex:none;width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.75);color:#fff;font:700 15px/28px 'Baloo 2',sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.glo.mowi{border-color:#7dff9a;box-shadow:0 0 0 3px rgba(80,230,120,.75)}.glo.czeka{opacity:.45}
+.glo u{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:#2a1a10;color:#ffb3a6;display:flex;align-items:center;justify-content:center;text-decoration:none}.glo u svg{width:11px;height:11px}
+#chp header .glk{height:30px;width:auto;border-radius:15px;padding:0 12px 0 9px;gap:6px;font:700 13px/1 Nunito,system-ui,sans-serif;margin-left:auto;margin-right:8px;font-size:13px}#chp header .glk svg{width:15px;height:15px}#chp header .glk[hidden]{display:none}#chp.inl header button.glk{display:inline-flex;margin-right:0}#chp.inl header button.glk[hidden]{display:none}
+#glp{display:none;flex-direction:column;gap:7px;padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.25);font-size:13px}#glp.on{display:flex}
+#glp .osoby{display:flex;flex-wrap:wrap;gap:6px 12px}#glp .osoby>span{display:flex;align-items:center;gap:7px;min-width:0}#glp .osoby small{opacity:.7}#glp .glo{width:26px;height:26px;font:700 13px/22px 'Baloo 2',sans-serif}#glp .glo u{width:14px;height:14px}
+#glp .ster{display:flex;align-items:center;gap:8px}#glp .ster .glk{height:30px;border-radius:15px;padding:0 12px 0 9px;gap:6px;font:700 13px/1 Nunito,system-ui,sans-serif;flex:none}#glp .ster .glk svg{width:15px;height:15px}#glp input{flex:1;min-width:50px}
+#chp.inl:has(#glp.on){height:330px}
+#gli{position:fixed;z-index:130;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;display:none;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:18px;background:rgba(28,22,16,.97);color:#fff;border:1px solid rgba(140,255,170,.5);box-shadow:0 14px 44px rgba(0,0,0,.55);font:600 16px/1.3 Nunito,system-ui,sans-serif}#gli.on{display:flex}
+#gli b{display:block;font-size:17px}#gli small{opacity:.8;font-size:13px}#gli .glk{height:42px;border-radius:21px;padding:0 16px 0 12px;gap:8px;font:700 15px/1 Nunito,system-ui,sans-serif;flex:none}#gli .glk svg{width:19px;height:19px}#gli .glk.zla{background:#5a5048}
+@media(max-width:899px){#glb{left:auto;right:64px;bottom:10px;width:46px;height:46px}#glw{left:auto;right:64px;bottom:10px;height:46px;gap:5px;padding:0 4px}#glw>.glk{width:38px;height:38px}#glw .gla{gap:4px}#glw .glo{width:28px;height:28px;font-size:13px;line-height:24px}}
+/* na telefonie słuchawka idzie za przyciskiem czatu, gdy ten ucieka przed oknem pytania, losowania i wyników */
+@media(max-width:700px){body:has(:is(#qov,.kzo)) :is(#glb,#glw){bottom:auto;top:calc(66px + env(safe-area-inset-top,0px))}body:has(#pod) :is(#glb,#glw){bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}body:has(#pod) #glw .gla{display:none}}
+@media(max-width:480px){#gli{flex-wrap:wrap;width:calc(100vw - 24px);justify-content:center;text-align:center}#gli>div{flex:1 0 100%}}
+</style>
+<script>
+/* ===== Rozmowa głosowa w grze online (3.32.0, życzenie Jakuba) =====
+   Kto z kim: rooms/KOD/glos/<uid> = {g:sesja,pk:klucz publiczny,m:0 mówi|1 wyciszony|2 bez mikrofonu,b:działające serwery (bity),ks:{uid:mój klucz głosu zaszyfrowany dla tej osoby},r:[uid słyszani bezpośrednio]}.
+   Dwie drogi dźwięku dla każdej pary: (1) bezpośrednio, WebRTC; (2) przekaźnik MQTT (jak sama gra), zawsze gotowy, bo WebRTC nie przechodzi przez część routerów (u Jakuba i Mikołaja nie przeszedł).
+   Rozmowa zaczyna się od razu przez przekaźnik, a gdy (1) zadziała, para sama się na nią przełącza. Przekaźnik: Opus 24 kb/s, ramki 60 ms, w ciszy nic nie leci (DTX), każdy pakiet AES-GCM.
+   Klucz głosu jest nowy w każdej rozmowie i idzie do rozmówców zaszyfrowany kluczem z ECDH, więc serwer przekaźnika słyszy tylko szum. */
+window.GLOS=(function(){
+ const q=id=>document.getElementById(id),IK=(d,x)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`+(x?`<span>${x}</span>`:""),
+  TEL='<path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9A18.6 18.6 0 0 1 2.9 5.1 1.9 1.9 0 0 1 4.8 3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.6 2.7a1.9 1.9 0 0 1-.4 2L8.500 10.500a15 15 0 0 0 5.100 5.100l1.200-1.200a1.900 1.900 0 0 1 2-.4c.9.3 1.800.500 2.700.6a1.900 1.900 0 0 1 1.500 1.800z"/>',
+  MIK='<rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/>',NMIK=MIK+'<path d="M3.500 3.500l17 17"/>',KON='<path d="M3 14.500c0-6 18-6 18 0v2.300l-4.800-1.300v-2.700c-2.700-.9-5.700-.9-8.400 0v2.700L3 16.800z"/>';
+ const SERW=(()=>{try{const x=JSON.parse(localStorage.getItem("wrglosb")||"null");if(Array.isArray(x)&&x.length)return x;const m=JSON.parse(localStorage.getItem("wrmqb")||"null");if(Array.isArray(m)&&m.length)return m.map(u=>[u,1])}catch(e){}
+  /* [adres, ile ramek w wiadomości]: zmierzone 22.12.2026 u Jakuba – HiveMQ i Mosquitto 16 wiadomości/s bez strat, opóźnienie ok. 70–80 ms; EMQX ucina powyżej ok. 10/s, więc dostaje ramki po dwie */
+  return[["wss://broker.hivemq.com:8884/mqtt",1],["wss://test.mosquitto.org:8081/mqtt",1],["wss://broker.emqx.io:8084/mqtt",2]]})();
+ const RAMKA=2880,US=60000,b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),zb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),los=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join(""),te=new TextEncoder(),td=new TextDecoder();
+ let S=null,D={},R=new Map(),kod=null,att=null,un=[],pierw=1,znane=new Set(),dzw=null,cz=0,glosn=100,poprz=new Set(),nieT=new Set();try{const v=localStorage.getItem("wrglosv");if(v!==null&&!isNaN(+v))glosn=Math.max(0,Math.min(100,+v))}catch(e){}
+ const ja=()=>ONL&&ONL.uid,gracz=u=>(ONL&&ONL.pl||[]).find(x=>x.id===u)||(G&&G.p||[]).find(p=>p.id===u)||{},imie=u=>String(gracz(u).n||"Gracz"),
+  kolor=u=>{const p=G&&G.p&&G.p.find(x=>x.id===u);if(p&&p.c)return p.c;const g=gracz(u);return CATS[((+g.ci)||0)%6][1]},lista=L=>{const n=L.map(imie);return n.length>1?n.slice(0,-1).join(", ")+" i "+n[n.length-1]:n[0]||""},
+  sc=(k,id)=>"rooms/"+kod+"/"+k+"/"+id,wRoz=()=>Object.keys(D).filter(u=>D[u]&&D[u].pk&&(ONL.pl||[]).some(x=>x.id===u)),inni=()=>wRoz().filter(u=>u!==ja()),powiedz=t=>{try{toast(t)}catch(e){}};
+ /* ---- dźwięki: dzwonek i krótkie sygnały (Web Audio, bez plików) ---- */
+ let ac=null;function pip(T,gl){try{if(typeof SND!="undefined"&&!SND)return;ac=ac||new AudioContext();if(ac.state=="suspended")ac.resume();const t0=ac.currentTime+.02;T.forEach(([f,t,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(gl||.12,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0008,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.05)})}catch(e){}}
+ const DZWONEK=[[659,0,.5],[784,.16,.5],[988,.32,.8],[659,.9,.5],[784,1.06,.5],[988,1.22,.9]],WEJ=[[523,0,.18],[784,.12,.3]],WYJ=[[587,0,.18],[392,.12,.3]];
+ /* ---- szyfrowanie ---- */
+ const AES=(raw,u)=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,u);
+ async function para(s,pk,g){const P=await crypto.subtle.importKey("raw",zb64(pk),{name:"ECDH",namedCurve:"P-256"},false,[]),bity=await crypto.subtle.deriveBits({name:"ECDH",public:P},s.ec.privateKey,256),h=await crypto.subtle.importKey("raw",bity,"HKDF",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:te.encode(kod),info:te.encode("wq-glos|"+[s.g,g].sort().join("|"))},h,{name:"AES-GCM",length:128},false,["encrypt","decrypt"])}
+ async function zawin(k,u8){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,u8)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)}
+ const rozwin=async(k,s)=>{const u=zb64(s);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},k,u.subarray(12)))};
+ const ivP=(typ,nr)=>{const v=new Uint8Array(12);v[0]=typ;new DataView(v.buffer).setUint32(8,nr);return v};
+ /* ---- wątek dźwięku: „kap” zbiera ramki z mikrofonu, „odt” odtwarza rozmówcę z buforem, który sam rośnie, gdy sieć szarpie ---- */
+ const WATEK=`registerProcessor("kap",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(${RAMKA});this.n=0}
+ process(we){const x=we[0][0];if(x)for(let i=0;i<x.length;i++){this.b[this.n++]=x[i];if(this.n==${RAMKA}){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(${RAMKA});this.n=0}}return true}});
+registerProcessor("odt",class extends AudioWorkletProcessor{constructor(){super();this.q=[];this.n=0;this.p=0;this.cel=4800;this.gra=0;this.cz=0;this.ost=-9;this.stop=0;this.ok=0;this.w=0;this.z=0;
+ this.port.onmessage=e=>{const m=e.data;if(!m.d){this.q=[];this.n=0;this.p=0;this.gra=0;return}
+  if(m.i<=this.ost&&this.ost-m.i<500)return;if(!this.q.length&&!this.gra&&m.i==this.ost+1&&currentTime-this.stop<.5&&this.stop){this.cel=Math.min(19200,this.cel+1920);this.ok=0;this.z++;this.port.postMessage({cel:this.cel,z:this.z})}
+  this.q.push(m);this.n+=m.d.length;this.ost=m.i;while(this.n>this.cel+16800&&this.q.length>2){this.n-=this.q[0].d.length-this.p;this.q.shift();this.p=0;this.w=0}}}
+ process(we,wy){const o=wy[0][0];if(!o)return true;
+  if(!this.gra){if(!this.n){this.cz=0;return true}this.cz+=o.length;if(this.n<this.cel&&this.cz<this.cel)return true;this.gra=1;this.cz=0;this.w=0}
+  for(let i=0;i<o.length;i++){if(!this.q.length){this.gra=0;this.stop=currentTime;break}const b=this.q[0].d;this.w=Math.min(1,this.w+.004);o[i]=b[this.p++]*this.w;this.n--;if(this.p>=b.length){this.q.shift();this.p=0}}
+  this.ok+=o.length;if(this.ok>720000&&this.cel>4800){this.ok=0;this.cel-=960}return true}});`;
+ /* ---- wejście do rozmowy ---- */
+ async function dolacz(){if(S||cz||!kod)return;cz=1;const s={g:los(10),kod,ks:{},mq:[],nr:0,idx:0,kol:Promise.resolve(),mute:0,bez:0,buf:[],poz:0,pozT:0,t:Date.now(),stan:""};dzwKoniec();rysuj();
+  try{
+   const A=window.AudioContext||window.webkitAudioContext;s.ctx=new A({sampleRate:48000,latencyHint:"interactive"});s.ctx.resume().catch(()=>{});
+   s.wyj=s.ctx.createGain();s.wyj.gain.value=glosn/100;s.wyj.connect(s.ctx.destination);
+   s.wat=0;for(const u of["data:application/javascript;base64,"+btoa(WATEK),URL.createObjectURL(new Blob([WATEK],{type:"application/javascript"}))])try{await s.ctx.audioWorklet.addModule(u);s.wat=1;break}catch(e){} /* z pliku (Windows) działa tylko data:, blob: jest dla stron z ostrzejszymi zasadami */
+   try{if(window.WQApp&&WQApp.rozmowa)WQApp.rozmowa(true)}catch(e){}
+   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:"NotAllowedError"};s.str=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});s.tor=s.str.getAudioTracks()[0]||null;if(!s.tor)throw{name:"NotFoundError"}}
+   catch(e){s.bez=1;s.tor=null;const n=e&&e.name;powiedz(n=="NotFoundError"?"🎙 Nie widzę mikrofonu. Słyszysz innych, ale oni Ciebie nie.":window.WQApp&&!WQApp.rozmowa?"🎙 Ta wersja aplikacji nie obsługuje mikrofonu. Słyszysz innych, a żeby mówić, zainstaluj aplikację 1.3.":n=="NotReadableError"?"🎙 Mikrofon jest zajęty przez inny program. Słyszysz innych, ale oni Ciebie nie.":"🎙 Brak zgody na mikrofon. Słyszysz innych, ale oni Ciebie nie."+(window.WQApp?" Zgodę włączysz w ustawieniach telefonu: Aplikacje → Wielki Quiz → Uprawnienia.":""))}
+   s.ec=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},false,["deriveBits"]);s.pk=b64(await crypto.subtle.exportKey("raw",s.ec.publicKey));s.raw=crypto.getRandomValues(new Uint8Array(16));s.kl=await AES(s.raw,["encrypt"]);
+   if(kod!==s.kod||!ONL)throw new Error("pokój");
+   S=s;cz=0;if(s.tor){mikrofon(s);s.tor.onended=()=>{if(S===s){s.bez=1;s.tor=null;R.forEach(r=>{try{r.tr&&r.tr.sender.replaceTrack(null)}catch(e){}});powiedz("🎙 Mikrofon został odłączony.");zapisz();rysuj()}}}
+   s.mq=SERW.map(([u,n],i)=>{const c=mqClient(u);c.ile=n;c.onstate=()=>{if(S===s)zapisz()};c.onbin=(t,b)=>{if(S===s)odbior(t,b)};return c});
+   s.zeg=setInterval(tyk,160);s.zeg2=setInterval(co2s,2000);window.wqRozmowa=true;try{MUSIC.start()}catch(e){}
+   zapisz(1);pip(WEJ,.08);przejrzyj();if(!inni().length)s.stan="Dzwonię…"}
+  catch(e){cz=0;posprzataj(s);if(S===s)S=null;powiedz("Nie udało się zacząć rozmowy. Spróbuj jeszcze raz.")}
+  rysuj()}
+ function mikrofon(s){if(!s.wat)return;const z=s.ctx.createMediaStreamSource(s.str),k=new AudioWorkletNode(s.ctx,"kap",{numberOfInputs:1,numberOfOutputs:1,channelCount:1,channelCountMode:"explicit"}),c=s.ctx.createGain();c.gain.value=0;z.connect(k);k.connect(c);c.connect(s.ctx.destination);s.zr=z;s.kap=k;
+  k.port.onmessage=e=>{if(S!==s)return;const x=e.data;let m=0;for(let i=0;i<x.length;i+=2)m+=x[i]*x[i];s.poz=Math.sqrt(2*m/x.length);s.pozT=Date.now();s.idx++;if(s.mute||!s.tor)return;if(!komu().length){s.cisza=9;return}koduj(s,x)}}
+ function koduj(s,x){if(typeof AudioEncoder=="undefined")return;
+  if(!s.enc||s.enc.state=="closed"){s.enc=new AudioEncoder({output:c=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);ramka(s,Math.round(c.timestamp/US),d)},error:()=>{try{s.enc.close()}catch(e){}s.enc=null}});
+   s.enc.configure({codec:"opus",sampleRate:48000,numberOfChannels:1,bitrate:24000,opus:{format:"opus",frameDuration:US,application:"voip",signal:"voice",usedtx:true,complexity:window.LEKKO?5:8}})}
+  if(s.enc.encodeQueueSize>8)return;const a=new AudioData({format:"f32",sampleRate:48000,numberOfFrames:RAMKA,numberOfChannels:1,timestamp:s.idx*US,data:x});s.enc.encode(a);a.close()}
+ /* ramka 1–2-bajtowa = cisza (DTX): nie wysyłamy */
+ function ramka(s,i,d){if(S!==s)return;const cicho=d.length<=2;if(!cicho)s.buf.push([i,d]);if(!s.buf.length)return;const K=kanaly(s);if(!K.length){s.buf=[];return}if(!cicho&&s.buf.length<Math.max(...K.map(c=>c.ile)))return;
+  const B=s.buf;s.buf=[];let n=5;B.forEach(x=>n+=6+x[1].length);const p=new Uint8Array(n-4),v=new DataView(p.buffer);p[0]=B.length;let o=1;B.forEach(([i,d])=>{v.setUint32(o,i);v.setUint16(o+4,d.length);p.set(d,o+6);o+=6+d.length});wyslij(s,1,p,K)}
+ function wyslij(s,typ,p,K){const nr=++s.nr;s.kol=s.kol.then(()=>crypto.subtle.encrypt({name:"AES-GCM",iv:ivP(typ,nr),tagLength:64},s.kl,p)).then(c=>{const o=new Uint8Array(5+c.byteLength);o[0]=typ;new DataView(o.buffer).setUint32(1,nr);o.set(new Uint8Array(c),5);K.forEach(k=>k.bin(temat(s.g),o));s.wys=(s.wys||0)+1}).catch(()=>{})}
+ const temat=g=>MQP+kod+"/g/"+g;
+ /* komu trzeba słać przez przekaźnik (nie słyszy mnie bezpośrednio) i którymi serwerami */
+ const komu=()=>[...R.values()].filter(r=>!(Array.isArray(r.d.r)&&r.d.r.includes(ja())));
+ function kanaly(s){const w=new Set();komu().forEach(r=>{for(let i=0;i<s.mq.length;i++)if(s.mq[i].ok&&(+r.d.b>>i&1)){w.add(s.mq[i]);return}});return[...w]}
+ function odbior(t,b){const g=t.slice(t.lastIndexOf("/")+1),r=[...R.values()].find(x=>x.g===g);if(!r||!r.kl||b.length<13)return;const typ=b[0],nr=new DataView(b.buffer,b.byteOffset).getUint32(1);if(r.nry.has(nr)||nr<r.max-150)return;r.nry.add(nr);if(nr>r.max)r.max=nr;if(r.nry.size>400)r.nry=new Set([...r.nry].filter(x=>x>r.max-200));
+  r.kol=r.kol.then(()=>crypto.subtle.decrypt({name:"AES-GCM",iv:ivP(typ,nr),tagLength:64},r.kl,b.subarray(5))).then(p=>{r.ost=Date.now();if(typ==1&&!r.rtc)graj(r,new Uint8Array(p))}).catch(()=>{})}
+ function graj(r,p){const s=S;if(!s||!s.wat||typeof AudioDecoder=="undefined")return;
+  if(!r.odt){r.odt=new AudioWorkletNode(s.ctx,"odt",{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});r.odt.connect(s.wyj);r.odt.port.onmessage=e=>{r.bufor=e.data}}
+  if(!r.dec||r.dec.state=="closed"){r.dec=new AudioDecoder({output:a=>{const x=new Float32Array(a.numberOfFrames);a.copyTo(x,{planeIndex:0,format:"f32-planar"});const i=Math.round(a.timestamp/US);a.close();let m=0;for(let k=0;k<x.length;k+=2)m+=x[k]*x[k];r.poz=Math.sqrt(2*m/x.length);r.pozT=Date.now();r.ram=(r.ram||0)+1;if(r.odt)r.odt.port.postMessage({i,d:x},[x.buffer])},error:()=>{r.dec=null}});r.dec.configure({codec:"opus",sampleRate:48000,numberOfChannels:1})}
+  const v=new DataView(p.buffer,p.byteOffset);let o=1;for(let k=0;k<p[0]&&o+6<=p.length;k++){const i=v.getUint32(o),l=v.getUint16(o+4);o+=6;if(o+l>p.length)break;try{r.dec.decode(new EncodedAudioChunk({type:"key",timestamp:i*US,data:p.subarray(o,o+l)}))}catch(e){r.dec=null}o+=l}}
+ /* ---- mój dokument ---- */
+ let zt=null,zj="";function zapisz(juz){if(!S)return;if(!juz){if(!zt)zt=setTimeout(()=>{zt=null;zapisz(1)},80);return}
+  const d={g:S.g,t:S.t,pk:S.pk,m:S.bez?2:S.mute?1:0,b:S.mq.reduce((a,c,i)=>a|(c.ok?1<<i:0),0),ks:S.ks,r:[...R.values()].filter(r=>r.rtc).map(r=>r.u)},j=JSON.stringify(d);if(j===zj&&juz!==2)return;zj=j;S.dt=Date.now();ONL.db.doc(sc("glos",ja())).set(d).catch(()=>{})}
+ /* ---- rozmówcy ---- */
+ function przejrzyj(){if(!ONL||!kod)return;const T=inni();
+  /* dzwonek dla tych, którzy nie rozmawiają */
+  if(pierw){Object.values(D).forEach(d=>d&&d.g&&znane.add(d.g));if(T.length&&!S)powiedz("📞 Trwa rozmowa: "+lista(T)+". Dotknij słuchawki, żeby dołączyć.")}
+  else if(!S&&!cz){const n=T.filter(u=>!znane.has(D[u].g));T.forEach(u=>znane.add(D[u].g));if(n.length&&!dzw&&T.length===n.length)dzwoni(n[0]);else if(n.length&&!dzw)powiedz("📞 "+lista(n)+" – w rozmowie")}
+  if(dzw&&!T.length){powiedz("📞 Nieodebrane połączenie: "+dzw.n);dzwKoniec()}
+  if(S){T.forEach(u=>rozmowca(u,D[u]));[...R.keys()].forEach(u=>{if(!T.includes(u))zniknal(u)});Object.keys(D).forEach(u=>{const x=D[u]&&D[u].x;if(x&&x===S.g&&!nieT.has(u+x)){nieT.add(u+x);powiedz("📞 "+imie(u)+" nie może teraz rozmawiać.")}})}
+  rysuj()}
+ async function rozmowca(u,d){let r=R.get(u);if(r&&r.g===d.g){r.d=d;if(r.pk)rozpakuj(r);return}if(r)zniknal(u,1);const s=S;r={u,g:d.g,d,kol:Promise.resolve(),nry:new Set(),max:0,ost:0,rtc:0,prob:0,od:Date.now()};R.set(u,r);znane.add(d.g);s.mq.forEach(c=>c.sub(temat(r.g)));
+  if(s.stan)s.stan="";if(Date.now()-s.t>1500){pip(WEJ,.08);powiedz("📞 "+imie(u)+" dołącza do rozmowy")}
+  try{r.pk=await para(s,d.pk,d.g);const w=await zawin(r.pk,s.raw);if(S!==s||R.get(u)!==r)return;s.ks[u]=w;zapisz(1);rozpakuj(r);if(ja()<u)rtcOferta(r);rtcPoczta()}catch(e){}}
+ async function rozpakuj(r){const w=r.d.ks&&r.d.ks[ja()];if(!w||w===r.kw)return;r.kw=w;try{r.kl=await AES(await rozwin(r.pk,w),["decrypt"])}catch(e){r.kw=""}}
+ function zniknal(u,cicho){const r=R.get(u);if(!r)return;R.delete(u);rtcStop(r);try{r.odt&&r.odt.disconnect()}catch(e){}try{r.dec&&r.dec.close()}catch(e){}if(S){S.mq.forEach(c=>c.unsub(temat(r.g)));delete S.ks[u];if(!cicho){pip(WYJ,.07);powiedz("📞 "+imie(u)+" – koniec rozmowy");zapisz();if(!R.size)S.stan="Nikogo więcej nie ma w rozmowie"}}}
+ /* ---- droga bezpośrednia (WebRTC); opisy połączeń idą zaszyfrowane przez rooms/KOD/rtc/<od>~<do> ---- */
+ function rtcStop(r){const p=r.pc;r.pc=null;r.tr=null;clearTimeout(r.rt);if(p){p.onconnectionstatechange=p.ontrack=null;try{p.close()}catch(e){}}if(r.el){r.el.srcObject=null;r.el=null}if(r.rtc){r.rtc=0;zapisz()}}
+ function rtcNowe(r){rtcStop(r);const p=new RTCPeerConnection(netCfg().config);r.pc=p;r.pak=0;
+  p.ontrack=e=>{const a=new Audio();a.autoplay=true;a.muted=true;a.volume=glosn/100;a.srcObject=new MediaStream([e.track]);r.el=a;r.odb=e.receiver;a.play().catch(()=>{})};
+  p.onconnectionstatechange=()=>{if(r.pc!==p)return;const c=p.connectionState;if(c=="failed")rtcPadlo(r);else if(c=="disconnected"&&r.rtc){r.rtc=0;if(r.el)r.el.muted=true;zapisz(1)}};
+  r.rt=setTimeout(()=>{if(r.pc===p&&p.connectionState!="connected")rtcPadlo(r)},25000);return p}
+ function rtcPadlo(r){rtcStop(r);rysuj();if(ja()<r.u&&r.prob<3)r.rt=setTimeout(()=>{if(S&&R.get(r.u)===r&&!r.pc)rtcOferta(r)},[8e3,3e4,9e4][r.prob-1]||9e4)}
+ const lod=p=>new Promise(ok=>{if(p.iceGatheringState=="complete")return ok();const t=setTimeout(ok,2500);p.addEventListener("icegatheringstatechange",()=>{if(p.iceGatheringState=="complete"){clearTimeout(t);ok()}})});
+ async function rtcSlij(r,o){const x=await zawin(r.pk,te.encode(JSON.stringify(o)));if(!S||R.get(r.u)!==r)return;ONL.db.doc(sc("rtc",ja()+"~"+r.u)).set({g:S.g,h:r.g,x}).catch(()=>{})}
+ async function rtcOferta(r){if(typeof RTCPeerConnection=="undefined")return;try{r.prob++;const p=rtcNowe(r);r.tr=p.addTransceiver("audio",{direction:"sendrecv"});if(S.tor)await r.tr.sender.replaceTrack(S.tor);await p.setLocalDescription(await p.createOffer());await lod(p);if(r.pc===p)await rtcSlij(r,{t:"o",n:r.prob,s:p.localDescription.sdp})}catch(e){}}
+ let poczta={},zrob=new Set();
+ function rtcPoczta(){if(!S)return;Object.keys(poczta).forEach(async id=>{const[a,b]=id.split("~"),d=poczta[id];if(b!==ja()||!d||d.h!==S.g||zrob.has(d.x))return;const r=R.get(a);if(!r||r.g!==d.g||!r.pk)return;zrob.add(d.x);
+   try{const m=JSON.parse(td.decode(await rozwin(r.pk,d.x)));
+    if(m.t=="o"){const p=rtcNowe(r);r.prob=m.n;await p.setRemoteDescription({type:"offer",sdp:m.s});r.tr=p.getTransceivers()[0];r.tr.direction="sendrecv";if(S.tor)await r.tr.sender.replaceTrack(S.tor);await p.setLocalDescription(await p.createAnswer());await lod(p);if(r.pc===p)await rtcSlij(r,{t:"a",n:m.n,s:p.localDescription.sdp})}
+    else if(m.t=="a"&&r.pc&&m.n===r.prob&&r.pc.signalingState=="have-local-offer"){await r.pc.setRemoteDescription({type:"answer",sdp:m.s});ONL.db.doc(sc("rtc",id)).set(null).catch(()=>{});ONL.db.doc(sc("rtc",b+"~"+a)).set(null).catch(()=>{})}}catch(e){}})}
+ /* co 2 s: czy dźwięk bezpośredni naprawdę płynie (wtedy przełączamy się na niego), znak życia przez przekaźnik, ponowne wysłanie dokumentu po powrocie organizatora */
+ function co2s(){const s=S;if(!s)return;
+  R.forEach(async r=>{const p=r.pc;let zyje=0;if(p&&p.connectionState=="connected")try{(await p.getStats()).forEach(x=>{if(x.type=="inbound-rtp"&&x.kind=="audio"){zyje=x.packetsReceived>(r.pak||0)+10;r.pak=x.packetsReceived}})}catch(e){}
+   if(S!==s||R.get(r.u)!==r)return;if(zyje){r.zle=0;r.ost=Date.now()}else r.zle=(r.zle||0)+1;const n=zyje?1:r.zle>1?0:r.rtc;if(n!==r.rtc){r.rtc=n;if(r.el)r.el.muted=!n;if(n&&r.odt)r.odt.port.postMessage({});zapisz(1);rysuj()}});
+  const K=kanaly(s);if(K.length)wyslij(s,2,new Uint8Array([0]),K);if(s.ctx.state=="suspended")s.ctx.resume().catch(()=>{});
+  const m=D[ja()];if((!m||m.g!==s.g)&&Date.now()-(s.dt||0)>4000)zapisz(2)}
+ /* ---- koniec ---- */
+ function posprzataj(s){clearInterval(s.zeg);clearInterval(s.zeg2);try{s.str&&s.str.getTracks().forEach(t=>{t.onended=null;t.stop()})}catch(e){}try{s.enc&&s.enc.close()}catch(e){}(s.mq||[]).forEach(c=>c.end());try{s.ctx&&s.ctx.close()}catch(e){}try{if(window.WQApp&&WQApp.rozmowa)WQApp.rozmowa(false)}catch(e){}window.wqRozmowa=false;try{MUSIC.start()}catch(e){}}
+ function rozlacz(cicho){const s=S;if(!s)return;[...R.keys()].forEach(u=>zniknal(u,1));S=null;zj="";clearTimeout(zt);zt=null;zrob.clear();posprzataj(s);
+  try{if(ONL&&kod===s.kod&&NET.tok){Object.keys(poczta).filter(id=>id.split("~").includes(ja())).forEach(id=>ONL.db.doc(sc("rtc",id)).set(null).catch(()=>{}));ONL.db.doc(sc("glos",ja())).set(null).catch(()=>{})}}catch(e){}
+  if(!cicho)pip(WYJ,.07);rysuj()}
+ function wycisz(){if(!S)return;if(S.bez){powiedz("🎙 Mikrofon jest niedostępny.");return}S.mute=S.mute?0:1;if(S.tor)S.tor.enabled=!S.mute;S.buf=[];zapisz(1);rysuj()}
+ /* ---- dzwonek ---- */
+ function dzwoni(u){dzw={u,n:imie(u),z:setInterval(()=>pip(DZWONEK,.14),3200),k:setTimeout(()=>{if(dzw){powiedz("📞 Nieodebrane połączenie: "+dzw.n);dzwKoniec()}},36000)};pip(DZWONEK,.14);if(document.hidden)try{window.WQApp&&WQApp.powiadom("📞 "+dzw.n+" dzwoni","Dotknij, aby wrócić do gry i odebrać")}catch(e){}rysuj()}
+ function dzwKoniec(){if(!dzw)return;clearInterval(dzw.z);clearTimeout(dzw.k);dzw=null;rysuj()}
+ function odrzuc(){const u=dzw&&dzw.u;dzwKoniec();const g=u&&D[u]&&D[u].g;if(g&&!S)ONL.db.doc(sc("glos",ja())).set({x:g,t:Date.now()}).catch(()=>{})}
+ /* ---- wygląd ---- */
+ document.body.insertAdjacentHTML("beforeend",`<button id="glb" class="glk" type="button">${IK(TEL)}<i></i></button><div id="glw" role="group" aria-label="Rozmowa"><button class="glk" type="button" data-gl="m"></button><div class="gla"></div><button class="glk zla" type="button" data-gl="k" title="Rozłącz" aria-label="Rozłącz">${IK(KON)}</button></div>
+<div id="gli" role="alertdialog" aria-label="Połączenie przychodzące"><div><b></b><small></small></div><button class="glk" type="button" data-gl="o">${IK(TEL,"Odbierz")}</button><button class="glk zla" type="button" data-gl="n">${IK(KON,"Nie teraz")}</button></div>`);
+ const chp=q("chp");chp.querySelector("header span").insertAdjacentHTML("afterend",`<button id="gld" class="glk" type="button" hidden></button>`);
+ chp.querySelector("header").insertAdjacentHTML("afterend",`<div id="glp"><div class="osoby"></div><div class="ster"><button class="glk" type="button" data-gl="m"></button><input type="range" min="0" max="100" step="5" aria-label="Głośność rozmówców" title="Głośność rozmówców"></div></div>`);
+ const pok=(e,v)=>e.classList.toggle("on",!!v),glo=u=>{const e=document.createElement("span");e.className="glo";e.dataset.u=u;e.style.background=kolor(u);e.title=imie(u);e.textContent=imie(u).trim().slice(0,1).toUpperCase();return e};
+ let ks="";
+ function rysuj(){const ok=!!(kod&&ONL),L=ok?wRoz():[],T=L.filter(u=>u!==ja()),osob=ok?(ONL.pl||[]).length:0,gra=document.body.classList.contains("ingame");
+  pok(q("glb"),ok&&!S&&gra&&osob>1);q("glb").classList.toggle("trwa",T.length>0);q("glb").querySelector("i").textContent=T.length;const tt=cz?"Łączę…":T.length?"Dołącz do rozmowy: "+lista(T):"Zadzwoń do graczy";q("glb").title=tt;q("glb").setAttribute("aria-label",tt);
+  pok(q("glw"),S&&gra);const d=q("gld");d.hidden=!ok||(!S&&osob<2);d.className="glk"+(S?" zla":"");const dn=S?"Rozłącz":cz?"Łączę…":T.length?"Dołącz ("+T.length+")":"Zadzwoń";if(d._t!==dn){d._t=dn;d.innerHTML=IK(S?KON:TEL,dn)}
+  pok(q("glp"),!!S);
+  if(S){const w=S.mute||S.bez;document.querySelectorAll('[data-gl="m"]').forEach(b=>{const t=S.bez?"Bez mikrofonu":S.mute?"Włącz mikrofon":"Wycisz mikrofon",h=IK(w?NMIK:MIK,b.closest("#glp")?t:"");if(b._h!==h){b._h=h;b.innerHTML=h}b.className="glk"+(w?" wyl":"");b.title=t;b.setAttribute("aria-label",t);b.setAttribute("aria-pressed",w?"true":"false")});
+   const k=JSON.stringify([L.map(u=>[u,imie(u),kolor(u)]),S.stan]);if(k!==ks){ks=k;const a=q("glw").querySelector(".gla"),o=q("glp").querySelector(".osoby");a.textContent="";o.textContent="";T.forEach(u=>a.appendChild(glo(u)));
+    [ja(),...T].forEach(u=>{const w=document.createElement("span"),n=document.createElement("b"),m=document.createElement("small");n.textContent=imie(u)+(u===ja()?" (Ty)":"");w.append(glo(u),n,m);o.appendChild(w)});
+    if(!T.length){const w=document.createElement("small");w.textContent=(S.stan||"Dzwonię…")+(S.stan?"":" czekam, aż ktoś odbierze");o.appendChild(w)}
+    if(!T.length){const w=document.createElement("span");w.style.cssText="color:#fff;font:600 13px Nunito,sans-serif;padding:0 4px;white-space:nowrap";w.textContent=S.stan||"Dzwonię…";a.appendChild(w)}}
+   q("glp").querySelector("input").value=glosn;tyk()}else ks="";
+  pok(q("gli"),!!dzw);if(dzw){const T2=T.length?T:[dzw.u];q("gli").querySelector("b").textContent=T2.length>1?lista(T2)+" rozmawiają":dzw.n+" dzwoni";q("gli").querySelector("small").textContent=T2.length>1?"Dołączysz do rozmowy?":"Rozmowa głosowa w trakcie gry"}}
+ const mowi=u=>{if(!S)return false;const t=Date.now();if(u===ja())return !S.mute&&!S.bez&&t-S.pozT<250&&S.poz>.012;const r=R.get(u);if(!r)return false;if(r.rtc&&r.odb){try{const x=r.odb.getSynchronizationSources()[0];return !!x&&(x.timestamp>1e12?t-x.timestamp:performance.now()-x.timestamp)<600&&x.audioLevel>.015}catch(e){return false}}return t-(r.pozT||0)<260&&r.poz>.012};
+ function tyk(){if(!S)return;const t=Date.now();document.querySelectorAll(".glo[data-u]").forEach(e=>{const u=e.dataset.u,r=R.get(u),m=u===ja()?(S.bez?2:S.mute):r?+r.d.m||0:0,cz=u!==ja()&&(!r||t-r.ost>9000);e.classList.toggle("mowi",mowi(u));e.classList.toggle("czeka",cz);
+   const w=e.querySelector("u");if(m&&!w){const x=document.createElement("u");x.innerHTML=IK(NMIK);e.appendChild(x)}else if(!m&&w)w.remove();const o=e.parentNode.querySelector(":scope>small");if(o){const s=u===ja()?(m==2?"tylko słuchasz":m?"wyciszony mikrofon":""):cz?"łączenie…":m==2?"tylko słucha":m?"wyciszony mikrofon":"";if(o.textContent!==s)o.textContent=s}})}
+ q("glb").onclick=()=>dolacz();q("gld").onclick=()=>S?rozlacz():dolacz();
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gl]");if(!b)return;const g=b.dataset.gl;if(g=="m")wycisz();else if(g=="k")rozlacz();else if(g=="o")dolacz();else if(g=="n")odrzuc()});
+ q("glp").querySelector("input").oninput=e=>{glosn=+e.target.value;try{localStorage.setItem("wrglosv",glosn)}catch(x){}if(S)S.wyj.gain.value=glosn/100;R.forEach(r=>{if(r.el)r.el.volume=glosn/100})};
+ /* ---- pokój: podłączenie do dokumentów; w Claude rozmowy nie ma (gra nie ma tam dostępu do internetu) ---- */
+ function podlacz(){odlacz();kod=ONL.code;att=ONL.uns;pierw=1;const db=ONL.db,p="rooms/"+kod+"/";
+  un=[db.collection(p+"glos").onSnapshot(s=>{D={};s.docs.forEach(x=>{const d=x.data();if(d&&typeof d=="object")D[x.id]=d});przejrzyj();pierw=0}),db.collection(p+"rtc").onSnapshot(s=>{poczta={};s.docs.forEach(x=>{poczta[x.id]=x.data()});rtcPoczta()})];
+  /* pozostałość po zamkniętej grze */
+  if(D[ja()]&&D[ja()].pk&&!S)db.doc(p+"glos/"+ja()).set(null).catch(()=>{});rysuj()}
+ function odlacz(){un.forEach(f=>{try{f()}catch(e){}});un=[];if(S){rozlacz();powiedz("📞 Koniec rozmowy – pokój jest zamknięty.")}dzwKoniec();kod=null;att=null;D={};poczta={};znane.clear();rysuj()}
+ let os="";setInterval(()=>{const ok=typeof ONL!="undefined"&&ONL&&ONL.p2p&&ONL.code&&ONL.uns&&NET.tok;if(ok&&(kod!==ONL.code||att!==ONL.uns))podlacz();else if(!ok&&kod)odlacz();if(!kod)return;const k=(ONL.pl||[]).map(x=>x.id+x.n+x.ci).join()+document.body.classList.contains("ingame");if(k!==os){os=k;przejrzyj()}},300);
+ return{dolacz,rozlacz,wycisz,wyszedl(u){if(!NET.host||!kod)return;[["glos",u],...Object.keys(poczta).filter(id=>id.split("~").includes(u)).map(id=>["rtc",id])].forEach(([k,id])=>{if(NET.store[sc(k,id)]!==undefined)netSet(sc(k,id),null)})},
+  stan:()=>S&&{g:S.g,wys:S.wys||0,bez:S.bez,mute:S.mute,poz:S.poz,ctx:S.ctx.state,mq:S.mq.map(c=>c.ok),muz:window.wqRozmowa,r:[...R.values()].map(r=>({u:r.u,n:imie(r.u),rtc:r.rtc,ram:r.ram||0,poz:r.poz||0,kl:!!r.kl,ost:Date.now()-r.ost,bufor:r.bufor,pc:r.pc&&r.pc.connectionState}))},get trwa(){return !!S},get dzwoni(){return !!dzw}}
+})();
+</script>
+<!-- ROZMOWA: koniec -->

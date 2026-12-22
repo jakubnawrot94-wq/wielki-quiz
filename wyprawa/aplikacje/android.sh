@@ -11,6 +11,8 @@ grep -rlZ 'pl.wielkiquiz.gra\|pl/wielkiquiz/gra' . | xargs -0 sed -i 's#pl\.wiel
 J=src/pl/wielkiquiz/wyprawa
 sed -i "s#main/game/#main/wyprawa/gra/#;s#WERSJA = \"[0-9.]*\"#WERSJA = \"$WER\"#;s#0xff2a1a0c#0xff1a110a#;s#\"Wielki Quiz \"#\"Wyprawa przez Śródziemie \"#" $J/Gra.java; sed -i 's#WielkiQuiz:muzyka#Wyprawa:muzyka#' $J/Usluga.java
 sed -i "s#versionCode=\"[0-9]*\"#versionCode=\"$NR\"#;s#versionName=\"[0-9.]*\"#versionName=\"$WER\"#" AndroidManifest.xml; sed -i 's#Wielki Quiz#Wyprawa przez Śródziemie#;s/#2a1a0c/#1a110a/' res/values/wartosci.xml
+# Wyprawa nie ma gry online, więc nie prosi o mikrofon
+sed -i '/rozmowa głosowa w grze online: początek/,/rozmowa: koniec/d;s/ android:maxLines="130"/ android:maxLines="2"/' AndroidManifest.xml
 sed -i 's#,peerjs.min.js##' build.sh test.sh; sed -i 's#WielkiQuiz-\$W#Wyprawa-$W#g' build.sh; sed -i 's#"version": "3.1.0"#"version": "0.0.1"#' test.sh; sed -i 's#"peerjs.min.js", ##;s#> 2000000#> 500000#' test/pl/wielkiquiz/wyprawa/Proba.java
 grep -q 'main/wyprawa/gra/' $J/Gra.java && ! grep -rn 'main/game/\|Wielki Quiz"' src res AndroidManifest.xml
 bash test.sh | tee "$T/test.txt"; ! grep -q 'ŹLE\|AWARIA' "$T/test.txt"

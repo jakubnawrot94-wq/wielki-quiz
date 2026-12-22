@@ -13,6 +13,7 @@ javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath $JAR -d $B/stub
 javac -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath $JAR -cp $B/stub -d $B/klasy $(find src $B/gen -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output=$B/classes.dex $B/klasy
 aapt package -f -M AndroidManifest.xml -S res -A $B/assets -I $JAR -0 arsc -F $B/gra.apk
+python3 typ_uslugi.py $B/gra.apk
 (cd $B && aapt add gra.apk classes.dex >/dev/null)
 zipalign -f -p 4 $B/gra.apk $B/gra-a.apk
 if [ ! -f "$KL/wielkiquiz.p12" ]; then

@@ -6,6 +6,7 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
@@ -18,6 +19,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -40,6 +42,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -50,7 +53,7 @@ import java.util.regex.Pattern;
 public class Gra extends Activity {
     static final String HOST = "appassets.androidplatform.net", ADRES = "https://" + HOST + "/gra/index.html";
     static final String GITHUB = "https://raw.githubusercontent.com/jakubnawrot94-wq/wielki-quiz/main/game/";
-    static final String WERSJA = "1.2";
+    static final String WERSJA = "1.3";
     private static final int TLO = 0xff2a1a0c, KREM = 0xfff6e7c8;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -59,6 +62,7 @@ public class Gra extends Activity {
     private boolean uruchomiona, gotowa; private volatile boolean online, sprawdzam; private long sprawdzone;
     static Gra ja; // widok, do którego mówi Usluga (przycisk „Wycisz”, zamknięcie z listy aplikacji)
     private volatile boolean muzyka; private boolean wTle, cisza, graloWTle; private String pokoj = ""; private AudioManager dzwiek;
+    private boolean rozmowa; private PermissionRequest prosba; // rozmowa głosowa w grze online
     private TextToSpeech tts; private volatile int glos = -1;
 
     @Override protected void onCreate(Bundle b) {
@@ -206,7 +210,10 @@ public class Gra extends Activity {
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100); s.setSupportZoom(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
         web.addJavascriptInterface(new Most(), "WQApp");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onPermissionRequest(final PermissionRequest r) { ui.post(new Runnable() { @Override public void run() { mikrofon(r); } }); }
+            @Override public void onPermissionRequestCanceled(final PermissionRequest r) { ui.post(new Runnable() { @Override public void run() { if (prosba == r) prosba = null; } }); }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
@@ -287,7 +294,7 @@ public class Gra extends Activity {
     private boolean uslugaDziala;
     private void ustawUsluge() {
         boolean gra = muzyka && !cisza && wTle;
-        Intent i = new Intent(this, Usluga.class).putExtra("kod", online ? pokoj : "").putExtra("online", online ? "1" : "").putExtra("muzyka", gra ? "1" : "");
+        Intent i = new Intent(this, Usluga.class).putExtra("kod", online ? pokoj : "").putExtra("online", online ? "1" : "").putExtra("muzyka", gra ? "1" : "").putExtra("rozmowa", rozmowa ? "1" : "");
         if (!online && !gra) { if (uslugaDziala) stopService(i); uslugaDziala = false; return; }
         // zwykłe startService (gra jest wtedy na ekranie albo właśnie z niego schodzi); startForegroundService groziłoby awarią przy szybkim wyjściu z pokoju
         try { startService(i); uslugaDziala = true; } catch (Exception e) { /* bez usługi gra działa, tylko w tle system może ją uśpić */ }
@@ -307,6 +314,36 @@ public class Gra extends Activity {
     void wycisz() {
         cisza = true; dzwiek.abandonAudioFocus(fokus); js("window.wqCisza&&wqCisza(1)"); ustawUsluge();
         if (wTle && !online && web != null) ui.postDelayed(new Runnable() { @Override public void run() { if (wTle && cisza && !online && web != null) web.onPause(); } }, 2500);
+    }
+
+    /* ---------- mikrofon: tylko dla strony gry i tylko wtedy, gdy gracz dzwoni albo odbiera ---------- */
+
+    private static final String MIKROFON = "android.permission.RECORD_AUDIO", SLUCHAWKI = "android.permission.BLUETOOTH_CONNECT";
+
+    private void mikrofon(PermissionRequest r) {
+        boolean dzwiek = false; for (String z : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(z)) dzwiek = true;
+        if (!dzwiek || r.getOrigin() == null || !HOST.equals(r.getOrigin().getHost())) { r.deny(); return; }
+        ArrayList<String> brak = new ArrayList<String>();
+        if (checkSelfPermission(MIKROFON) != 0) brak.add(MIKROFON);
+        // bez tej zgody Android 12+ nie przełączy rozmowy na słuchawki Bluetooth; pytamy raz i tylko wtedy, gdy są podłączone
+        if (Build.VERSION.SDK_INT >= 31 && checkSelfPermission(SLUCHAWKI) != 0 && sluchawkiBT() && !getPreferences(0).getBoolean("pytanoBT", false)) { getPreferences(0).edit().putBoolean("pytanoBT", true).apply(); brak.add(SLUCHAWKI); }
+        if (brak.isEmpty()) { zgoda(r); return; }
+        if (prosba != null) prosba.deny();
+        prosba = r; requestPermissions(brak.toArray(new String[0]), 2);
+    }
+
+    private void zgoda(PermissionRequest r) {
+        if (checkSelfPermission(MIKROFON) == 0) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else r.deny();
+    }
+
+    private boolean sluchawkiBT() {
+        try { for (AudioDeviceInfo u : dzwiek.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) { int t = u.getType(); if (t == 7 || t == 8 || t == 26) return true; } } catch (Exception e) { /* trudno, bez pytania */ }
+        return false;
+    }
+
+    @Override public void onRequestPermissionsResult(int kod, String[] zgody, int[] wyniki) {
+        if (kod != 2 || prosba == null) return;
+        PermissionRequest r = prosba; prosba = null; zgoda(r);
     }
 
     private void spytajOPowiadomienia() {
@@ -345,8 +382,16 @@ public class Gra extends Activity {
             online = tak;
             ui.post(new Runnable() { @Override public void run() {
                 pokoj = kod == null ? "" : kod;
-                if (tak) spytajOPowiadomienia();
+                if (tak) spytajOPowiadomienia(); else if (rozmowa) { rozmowa = false; setVolumeControlStream(AudioManager.STREAM_MUSIC); }
                 ustawUsluge();
+            } });
+        }
+
+        /** Rozmowa głosowa: przyciski głośności sterują rozmową, a po wygaszeniu ekranu mikrofon działa dalej. */
+        @JavascriptInterface public void rozmowa(final boolean tak) {
+            ui.post(new Runnable() { @Override public void run() {
+                if (rozmowa == tak) return;
+                rozmowa = tak; setVolumeControlStream(tak ? AudioManager.STREAM_VOICE_CALL : AudioManager.STREAM_MUSIC); ustawUsluge();
             } });
         }
 

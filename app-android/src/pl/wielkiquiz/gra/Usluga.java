@@ -20,11 +20,19 @@ public class Usluga extends Service {
     @Override public int onStartCommand(Intent i, int flagi, int id) {
         if (i != null && "cisza".equals(i.getAction())) { if (Gra.ja != null) Gra.ja.wycisz(); else stopSelf(); return START_NOT_STICKY; }
         String kod = i == null ? null : i.getStringExtra("kod");
-        boolean online = i != null && "1".equals(i.getStringExtra("online")), muzyka = i != null && "1".equals(i.getStringExtra("muzyka"));
-        String tytul = online ? "Gra online trwa" : "Muzyka z gry", tekst = online && kod != null && kod.length() > 0 ? "Pokój " + kod + " – dotknij, aby wrócić do gry" : "Dotknij, aby wrócić do gry";
-        try { startForeground(ID_ONLINE, powiadomienie(this, "online", tytul, tekst, true, muzyka)); } catch (Exception e) { stopSelf(); return START_NOT_STICKY; }
-        czuwaj(muzyka);
+        boolean online = i != null && "1".equals(i.getStringExtra("online")), muzyka = i != null && "1".equals(i.getStringExtra("muzyka")), rozmowa = i != null && "1".equals(i.getStringExtra("rozmowa"));
+        String tytul = rozmowa ? "Rozmowa w grze trwa" : online ? "Gra online trwa" : "Muzyka z gry", tekst = online && kod != null && kod.length() > 0 ? "Pokój " + kod + " – dotknij, aby wrócić do gry" : "Dotknij, aby wrócić do gry";
+        try { naWierzch(powiadomienie(this, "online", tytul, tekst, true, muzyka), rozmowa); } catch (Exception e) { stopSelf(); return START_NOT_STICKY; }
+        czuwaj(muzyka || rozmowa);
         return START_NOT_STICKY;
+    }
+
+    /** Android 10+ chce wiedzieć, do czego służy usługa: 2 = odtwarzanie dźwięku, 128 = mikrofon (typy dopisuje do manifestu build.sh). */
+    private void naWierzch(Notification n, boolean mikrofon) {
+        if (Build.VERSION.SDK_INT >= 30) try {
+            Service.class.getMethod("startForeground", int.class, Notification.class, int.class).invoke(this, ID_ONLINE, n, mikrofon ? 130 : 2); return;
+        } catch (Exception e) { /* poniżej zwykły sposób */ }
+        startForeground(ID_ONLINE, n);
     }
 
     /** Przy zgaszonym ekranie procesor zasypia po chwili i muzyka by się urwała; blokada działa tylko, gdy muzyka naprawdę gra w tle. */

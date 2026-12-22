@@ -1,6 +1,6 @@
 {
-  "version": "3.31.1",
-  "note": "73 pytania o sporcie wymienione na lżejsze (mniej dawnych zwycięzców z lat)",
+  "version": "3.32.0",
+  "note": "Gra online dla 2–6 osób: gracz bez połączenia nie zatrzymuje reszty; rozmowa głosowa w trakcie gry (słuchawka obok czatu)",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "fa5d32f934219aef0389fb3cd8276c6b4248813a9e5c35309e21eeb15356c715",
+    "index.html": "1f463c165e9216a52a56f0cdb0fd17eb35931043f0f36600b73776aa4ea76517",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "7c4f36213d9869858b7e2dee1dfb9196666ca38f6791b9ee3cd260156a2f6144"
