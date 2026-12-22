@@ -14,3 +14,5 @@ Melodie z domeny publicznej: Bach – Preludium C-dur BWV 846 (biblioteka), Sati
 
 **Efekty gry (kostka, pionek, odpowiedzi):** Kenney (CC0) i własna synteza w `gra.py`.
 **Korytarz pociągu (3.38.0), Jezioro o północy i Spadające gwiazdy (3.39.0), Stary Las:** muzyka własna (`utwory6.py`, `utwory7.py`), odgłosy z syntezy (`korytarz.py`, `noc.py`).
+
+**Stacyjka w lesie (3.40.0):** muzyka własna (`utwory8.py`), przyjazd i odjazd pociągu z syntezy (`peron.py`); wiatr, sowa, wilk i gwizd wspólne z innymi motywami.

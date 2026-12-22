@@ -7,8 +7,10 @@ def pf(x,P,o=4,s=0,k0=3):   # szum okresowy w x (okres P)
     return t/n
 # ---------------------------------------------------------------- drzewa
 def igly(b,Q,m):b.quads(np.concatenate(Q),m)
-def swierk(h=5.,seed=0,gest=1.,dol=.10,m=None,szer=.20,link=False,dr=1.):
-    """świerk: piętra opadających gałęzi, na każdej gałązki z igłami; dr – drobność igieł (większa = drobniejsze, do drzew z bliska)"""
+def poducha(b,c,side,w,hh,m):      # czapa śniegu wzdłuż gałęzi: c – punkty, w – połowa szerokości, hh – grubość
+    U_=((-1,-.55),(-.72,.35),(0,.95),(.72,.35),(1,-.55));up=np.array([0,0,1.]);V=np.stack([c+side*(u*w)[:,None]+up*(v*hh)[:,None] for u,v in U_],1);n=len(c);F=[(i*5+j,i*5+j+1,(i+1)*5+j+1,(i+1)*5+j) for i in range(n-1) for j in range(4)];b.add((V.reshape(-1,3),F),m,True)
+def swierk(h=5.,seed=0,gest=1.,dol=.10,m=None,szer=.20,link=False,dr=1.,snieg=None):
+    """świerk: piętra opadających gałęzi, na każdej gałązki z igłami; dr – drobność igieł (większa = drobniejsze, do drzew z bliska); snieg – materiał czap śniegu na gałęziach"""
     r=np.random.RandomState(seed);m=m or leaf('#20382c','#3c5a44',.12);b=MB();b.add(tube([(0,0,0),(.01*h,0,h*.5),(0,0,h*1.02)],[h*.018,h*.010,.002],8),nm([(.3,'#2a2019'),(.7,'#4a3a2e')],4,6,.95,.6,.04));Q=[];n=int(17*gest+h*.7)
     for i in range(n):   # piętra: odstęp maleje ku górze
         f=(i/n)**.86;z0=h*(dol+(1-dol)*f);L=h*szer*(1-f)**.92*r.uniform(.86,1.10)+.004*h;k=int(6+6*(1-f))
@@ -18,7 +20,9 @@ def swierk(h=5.,seed=0,gest=1.,dol=.10,m=None,szer=.20,link=False,dr=1.):
             for sg in(-1,1):
                 for w_ in range(int(1+dr)):
                     u=w_/max(1,int(dr));e=c+(side*sg*(.86-.30*u)+out*(.50+.25*u))[None]*tl[:,None]+np.stack([0*t,0*t,-tl*(.30+.42*u)],-1);hw=(out*.0095*h/dr+np.array([0,0,.0035*h/dr]))[None];Q.append(np.stack([c-hw,c+hw,e+hw*.10,e-hw*.10],1))
+            if snieg:v=np.interp(np.linspace(0,7,q),range(8),r.uniform(.55,1.25,8));poducha(b,c+np.array([0,0,.004*h]),side,np.minimum(.036*h,l*.30)*v*np.clip(np.minimum(t*3.2,(1.06-t)*3.4),.12,1),.0125*h*v*np.clip((1.04-t)*3,.15,1)*(1-.45*f),snieg)
             tip=c[-1:]+(out*.030*h+np.array([0,0,.004*h]))[None];Q.append(np.stack([c[-1:]-side*.006*h,c[-1:]+side*.006*h,tip+side*.001,tip-side*.001],1))
+    if snieg:b.add(lathe(pro([(0,-.034*h),(.0085*h,-.028*h),(.0060*h,-.008*h),(0,.014*h)],4),10),snieg,True,(0,0,h*1.0))
     igly(b,Q,m);return b.obj(link=link)
 KORA=lambda:nm([(.3,'#332a24'),(.55,'#655446'),(.75,'#8c7864')],3.5,9,.95,.9,.09,0,(2.4,2.4,.5),.6)
 def sosna(h=11.,seed=0,link=False):

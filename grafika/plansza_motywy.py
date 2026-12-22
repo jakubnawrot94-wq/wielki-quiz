@@ -517,6 +517,7 @@ M={
 'pociag':lambda:(('skora','#24468e','#16305e','#0a1834'),lambda:r_drewno('#7c4222','#34160a'),kola_parowozu(),Z()),
 'jezioro':lambda:(('lod','#2a7488','#124a66','#06203a',1,gwiazdki('#eef8ff',.42,1.5)),lambda:r_pomost(),grzybienie(),Z('#e8eef4')),
 'meteory':lambda:(('sukno','#2a3a80','#16225a','#0a1030',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_laka(),komety(),Z('#ffe6a8')),
+'peron':lambda:(('sukno','#1f6048','#123f30','#07211a',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_tory(),zegary(),Z('#ffe6a8')),
 'starylas':lambda:(('skora','#6a7040','#424a24','#1e2410'),lambda:r_korzenie(),zoledzie(),Z('#e0c890')),
 'korytarz':lambda:(('skora','#9a2838','#6c1624','#3c0a14'),lambda:r_kufer(),bagaze(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
@@ -652,6 +653,52 @@ def r_laka():
     for q in range(4):
         for i in range(25):
             u=-W_-.2+(2*W_+.4)*(i+.5+rs.uniform(-.25,.25))/25;y=W_+1.05+rs.uniform(-.45,.45);a=q*pi/2;k=K_[rs.randint(0,6)];kwiat(u*math.cos(a)-y*math.sin(a),u*math.sin(a)+y*math.cos(a),1.55,rs.uniform(.70,1.02)*(1.1 if k[0]=='mak' else 1),k[0],k[1],k[2] if len(k)>2 else '#f2b705',rs.uniform(0,6))
+TOR=dict(c=W_+1.10,r=3.1,g=.40)      # tor wokół planszy („Stacyjka w lesie”): oś toru, promień łuku, pół rozstawu szyn; te same liczby ma PLA.kolejka w zycie.js
+def tor_xy(u,o=0.):
+    """punkt osi toru (przesuniętej o o na zewnątrz) po przejechaniu u jednostek od środka górnego boku, zgodnie z ruchem wskazówek zegara; zwraca x,y,kąt kierunku jazdy"""
+    c,r=TOR['c'],TOR['r'];h=c-r;L=2*h+pi*r/2;u=u%(4*L);k=int(u//L);v=u-k*L
+    if v<h:x,y,a=v,c+o,0
+    elif v<h+pi*r/2:q=(v-h)/r;x,y,a=h+(r+o)*math.sin(q),h+(r+o)*math.cos(q),-q
+    else:x,y,a=c+o,h-(v-h-pi*r/2),-pi/2
+    C_,S_=[(1,0),(0,-1),(-1,0),(0,1)][k];return x*C_-y*S_,x*S_+y*C_,a-k*pi/2
+def r_tory():
+    """rama-tor: stalowe szyny na ośnieżonych podkładach biegną dookoła planszy (jeździ po nich mała kolejka – PLA.kolejka)"""
+    sn=nm([(.3,'#d4e2f6'),(.7,'#f4f8ff')],.9,9,.8,.5,.16,Subsurface_Weight=.12,Subsurface_Scale=.3);pod=nm([(.25,'#33241a'),(.7,'#6c4e36')],.8,9,.8,.6,.08,0,(1,5,5));st=mat('#c4ccd8',.20,.95);rd=mat('#5a3a2a',.7,.4);sr=mat('#d8dce4',.3,.9);bz=zloto('#ffd27a',.24)
+    rama(lista([(0,0),(0,.42),(.20,.60),(.55,.50),(1.1,.46),(1.65,.50),(1.98,.60),(2.16,.36),(2.18,0)],5),sn,gladko=True);listwa(bz,-.10,.20,.60,.16)
+    c,r,g=TOR['c'],TOR['r'],TOR['g'];Lc=4*(2*(c-r)+pi*r/2);n=round(Lc/.84);b=MB();q=MB();rs=np.random.RandomState(4)
+    for i in range(n):x,y,a=tor_xy(i*Lc/n);b.add(rbox(.40,1.66,.24,.07),pod,False,(x,y,.42),(0,0,a+rs.normal(0,.015)));[q.add(sph(.075,10,5,.6),rd,True,(x+o*-math.sin(a)*1.0,y+o*math.cos(a),.67)) for o in(-g-.16,-g+.16,g-.16,g+.16)]
+    b.obj(bevel=.04,seg=2);q.obj()
+    for o in(-g,g):
+        P=[tor_xy(i*Lc/480,o)[:2] for i in range(481)]
+        for w,z0,z1,m in((.15,.62,.70,rd),(.065,.70,.82,rd),(.125,.82,.90,st)):
+            V=[];F=[]
+            for i,(x,y) in enumerate(P):
+                a=tor_xy(i*Lc/480)[2];nx,ny=-math.sin(a),math.cos(a);V+=[(x+nx*k*w/2,y+ny*k*w/2,z) for k,z in((-1,z0),(-1,z1),(1,z1),(1,z0))]
+            for i in range(480):F+=[(i*4+j,i*4+(j+1)%4,(i+1)*4+(j+1)%4,(i+1)*4+j) for j in range(4)]
+            one((np.array(V),F),m,smooth=False)
+    b=MB()      # czapki śniegu na podkładach i zaspy przy brzegach
+    for i in range(260):
+        x,y,a=tor_xy(rs.uniform(0,Lc),rs.choice([-.98,.98,0],p=[.42,.42,.16])+rs.uniform(-.10,.10));k=rs.uniform(.16,.46);b.add(sph(1,14,7,.5),sn,True,(x,y,.60),(0,0,a),(k*1.7,k*.62,k*.55))
+    b.obj()
+def zegary():
+    """zegar dworcowy i skrzydlate koło, na przemian"""
+    zl=zloto('#ffd884',.18);zc=mat('#141a18',.35,Coat_Weight=.5);tar=mat('#f8f0dc',.4,Coat_Weight=.6)
+    def f(x,y,a,i):
+        x+=.5*math.cos(a);y+=.5*math.sin(a);b=MB()
+        if i%2==0:
+            b.add(lathe(pro([(0,0),(2.55,0),(2.62,.25),(2.45,.62),(2.20,.66),(2.10,.42),(0,.42)],4),72),zl,True);b.add(cyl(2.12,2.12,.05,64),tar,False,(0,0,.41))
+            for k in range(60):q=k*pi/30;L=.34 if k%5==0 else .12;w=.13 if k%15==0 else (.09 if k%5==0 else .035);b.add(box(w,L,.05,0),zc,False,((1.92-L/2)*math.sin(q),(1.92-L/2)*math.cos(q),.45),(0,0,-q))
+            for q,L,w in((2*pi*(11.75/12),1.05,.17),(2*pi*.75,1.60,.12)):b.add(prism([(-w*.5,-.3),(w*.5,-.3),(w*.9,L*.62),(0,L),(-w*.9,L*.62)],.07),zc,False,(0,0,.52),(0,0,-q))
+            b.add(sph(.17,18,10,.7),zl,True,(0,0,.58))
+            for k in range(4):q=a+(k-1.5)*.42+pi;b.add(sph(.13,14,8),zl,True,(3.05*math.cos(q),3.05*math.sin(q),.16))
+        else:
+            b.add(lathe([(1.28,.0),(1.62,.0),(1.62,.42),(1.50,.50),(1.36,.50),(1.28,.42),(1.28,0)],64),zl,True);b.add(lathe(pro([(0,0),(.42,0),(.42,.44),(.22,.56),(0,.58)],3),32),zl,True);[b.add(tube([(.3*math.cos(q),.3*math.sin(q),.24),(1.34*math.cos(q),1.34*math.sin(q),.24)],[.10,.075],10),zl,True) for q in [k*pi/5 for k in range(10)]]
+            for sg in(-1,1):
+                for k in range(6):
+                    L=2.75-.34*k;q=.62-.23*k;w=.27;Pp=[(0,-w*.5),(L*.55,-w*.72),(L*.92,-w*.40),(L,0),(L*.9,w*.5),(L*.5,w*.62),(0,w*.4)];V=[(sg*(1.18+px*math.cos(q)-py*math.sin(q)),.62-.26*k+px*math.sin(q)+py*math.cos(q)) for px,py in spl([(u,v,0) for u,v in Pp],4) for px,py in[(px,py)]] if 0 else [(sg*(1.18+t[0]*math.cos(q)-t[1]*math.sin(q)),.62-.26*k+t[0]*math.sin(q)+t[1]*math.cos(q)) for t in spl([(u,v,0) for u,v in Pp],4)];b.add(prism(V if sg>0 else V[::-1],.16),zl,False,(0,0,.12+.07*(5-k)))
+        b.obj((x,y,.02),bevel=.03,seg=2)
+        for k,(d,t) in enumerate(((3.9,2.45),(3.9,-2.45),(4.9,pi))):o=star2d(.40 if k<2 else .30,.18,zl,5,.44);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05)
+    return lambda:naroza(f)
 def r_korzenie():
     """splecione, omszałe korzenie starych drzew"""
     def ko(m1,m2,mech):

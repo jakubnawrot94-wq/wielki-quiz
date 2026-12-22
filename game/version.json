@@ -1,6 +1,6 @@
 {
-  "version": "3.39.0",
-  "note": "Dwa nowe motywy: Jezioro o północy i Spadające gwiazdy nad kwiecistą łąką",
+  "version": "3.40.0",
+  "note": "Nowy motyw „Stacyjka w lesie”: zimowa noc, obracające się gwiaździste niebo, parowóz, który przyjeżdża i odjeżdża, i tor z kolejką dookoła planszy",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "5d26103b2bc68d3092874bb94388468be0f3862fc400464bba0214957a2822a4",
+    "index.html": "a8340f72f40f1f531b3e86d024059d7430762e0b3f81f8cd691c5d2aaee72e9f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "89c282c4bd660b6700e441c28783ff7d1cf334a61a4518c3322ef2911f37908b"
+    "grafika.js": "47028e1b8185537ae3af64b6fd2a21a5d983e524a2ce9a03a4d6647e23129488"
   }
 }
