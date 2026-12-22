@@ -514,6 +514,7 @@ M={
 'grabow':lambda:(('sukno','#b8462c','#92301e','#5e1c10'),lambda:r_drewno('#fbf7ec','#ddd2ba',Z('#2c7a3c',.3)),bukiet([('roza','#d81e2c'),('stokrotka','#ffc02a','#a85a10'),('roza','#ffffff')],n=9,r0=1.45),Z('#fff0d0')),
 'halloween':lambda:(('drewno','#54307a','#361c54','#1c0c30'),lambda:r_drewno('#3a2440','#160c1c',Z('#ff9a30',.3)),halloween(),Z('#ff9a3a')),
 'niepodleglosc':lambda:(('marmur','#4c5268','#343a4c','#1e2230',.6),lambda:r_biel_czerwien(),flagi(),Z()),
+'pociag':lambda:(('skora','#24468e','#16305e','#0a1834'),lambda:r_drewno('#7c4222','#34160a'),kola_parowozu(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
 }
 def prezenty_gory():
@@ -547,6 +548,18 @@ def kotwice():
         b=MB();x0,y0=x+.2*math.cos(a),y+.2*math.sin(a);b.add(tube([(0,-2.3,.4),(0,1.6,.4)],.26,12),m);b.add(tube([(-1.1,1.0,.4),(1.1,1.0,.4)],.2,10),m);b.add(torus(.55,.17,36,10),m,True,(0,2.1,.4));b.add(tube([(2.3*math.cos(t),.1+2.3*math.sin(t),.4) for t in np.linspace(pi+.35,2*pi-.35,26)],[.14+.16*math.sin(pi*q/25) for q in range(26)],10),m)
         for s in(-1,1):b.add(cyl(.55,.02,1.0,4),m,False,(s*2.15,-.72,.4),(pi/2*0-pi/2,0,0 if s>0 else 0))
         b.obj((x0,y0,.1),(0,0,[.6,-.6,-.6,.6][i]));P=[(x0+3.6*math.cos(t),y0+3.6*math.sin(t),.25) for t in np.linspace(a+pi-1.35,a+pi+1.35,50)];one(tube(P,[.3+.05*(q%2) for q in range(50)],10),nm([(.3,'#a88a5a'),(.7,'#d8c08a')],3,5,.9,.8,.1))
+    return lambda:naroza(f)
+def kola_parowozu():
+    """koło parowozu ze szprychami i przeciwwagą, a wokół łuk toru z podkładami"""
+    cz=mat('#a01c20',.35,.1,Coat_Weight=.7);ms=zloto('#ffd27a',.22);st=mat('#b8c0cc',.24,1);dr=nm([(.3,'#3a2214'),(.7,'#6e4428')],1.2,8,.7,.4,.06)
+    def f(x,y,a,i):
+        x0,y0=x+.15*math.cos(a),y+.15*math.sin(a);b=MB();b.add(torus(2.25,.27,90,14),cz,True,(0,0,.42));b.add(lathe([(2.42,.20),(2.62,.22),(2.64,.62),(2.42,.64)],90),ms,True);b.add(lathe(pro([(0,.92),(.34,.90),(.52,.72),(.58,.30),(0,.28)],6),40),cz,True);b.add(lathe(pro([(0,1.06),(.20,1.04),(.24,.90),(0,.88)],5),30),ms,True)
+        for k in range(12):t=k*pi/6+.26;b.add(tube([(.45*math.cos(t),.45*math.sin(t),.52),(1.3*math.cos(t),1.3*math.sin(t),.46),(2.2*math.cos(t),2.2*math.sin(t),.42)],[.17,.12,.15],10),cz)
+        P=[(2.1*math.cos(t),2.1*math.sin(t)) for t in np.linspace(-.62,.62,18)]+[(1.32,.62),(1.18,0),(1.32,-.62)];b.add(prism(P,.34,.30),cz,False);b.add(cyl(.20,.20,.55,24),ms,True,(-1.0,0,.45));b.add(cyl(.34,.34,.18,28),st,True,(-1.0,0,.45));b.obj((x0,y0,0),(0,0,a+[.5,2.2,-.6,1.4][i]),1.16)
+        for R1 in(3.70,4.54):one(tube([(x0+R1*math.cos(t),y0+R1*math.sin(t),.30) for t in np.linspace(a+pi-1.28,a+pi+1.28,60)],.095,10),st)
+        q=MB()
+        for t in np.linspace(a+pi-1.2,a+pi+1.2,13):q.add(box(1.45,.32,.16,.04),dr,False,(x0+4.12*math.cos(t),y0+4.12*math.sin(t),0),(0,0,t))
+        q.obj(bevel=.03)
     return lambda:naroza(f)
 def zrob(k):
     K.reset(sum(map(ord,k)));otoczenie(1.0);swiatla(.95);kamera(BOK);(g,r,o,l)=M[k]()

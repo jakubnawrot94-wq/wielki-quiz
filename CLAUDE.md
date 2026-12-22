@@ -308,3 +308,13 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - **`dzwiek/dodaj.py`** dokłada lub podmienia pojedyncze dźwięki (`o:ulewa=plik.wav:112`) bez kompletu plików roboczych; bez argumentów tylko wstawia moduł. `pakuj.py` potrzebuje wszystkich plików, których już nie ma.
 - `wolny()` w `zycie.js` nie rozpoznawał paneli gry (`.fill>*`), więc część ruchu szła pod panele; poprawione dla wszystkich motywów.
 - `burza` nie ma już sceny w `sc_a.py`, więc `run.py` i `lights.py` jej nie znają; światła wpisane ręcznie w `wbudowane/lights.json`.
+
+## Motyw „Nocny pociąg” (3.37.0, 22.12.2026)
+- Wybrany przez Jakuba z listy pomysłów; za oknem mają być **przede wszystkim lasy** (wprost życzenie). Klucz `pociag`, grupa „Tematyczne”, bez daty w „Motywie dnia”. Projekt własny w stylu dawnych ekspresów, bez nazw i znaków prawdziwych pociągów.
+- Źródła w `grafika/pociag/`: `wagon.py` (Blender: wnętrze z przezroczystymi szybami i osobno odbicie w szybach), `las.py` (pasy lasu w rzucie równoległym, zawijane bez szwu: grzbiet, las, polana z leśniczówką, skarpa i 8 pojedynczych drzew; `swierk()`, `brzoza()`, `sosna()` nadają się też do innych scen),
+  `warstwy.json` (prędkości i wysokości pasów), `zloz.py <wagon> <las> <wynik>` → `pociag.png`, `noc-pociag.png` (bez wskazówek zegarka), `kraj-pociag.webp` (arkusz pasów), `okno-pociag.webp` (RGB = odbicie w szybie, A = kształt szyb), `uklad.json`.
+  `uklad.json` i `zegarek.json` (z `wagon.py`) kopiuje się do `grafika/wbudowane/` jako `kraj-pociag.json` i `zegarek.json`, potem `wstaw.py --ren --warstwy`, `zycie.py … pociag`, `wstaw.py --zyc`, plansza: `plansze.py --dodaj <png>`.
+- Ruch: `AKTY.pociag` w `zycie.js` składa las na osobnym płótnie i przycina do szyb; co 24–50 s mija nas latarnia (ciepłe światło przesuwa się po stole, a `DZW.raz("pociag","przejazd",…)` gra dzwonek z efektem Dopplera). `AKTY.zegarek` pokazuje prawdziwą godzinę.
+- Dźwięk: `dzwiek/pociag.py` (stukot kół, gwizd, łyżeczka, przejazd – sama synteza), muzyka własna `dzwiek/utwory5.py` (swing: klarnet, trąbka z tłumikiem, wibrafon, miotełki w rytmie kół).
+  Do muzyki trzeba: `apt install fluidsynth`, `pip install mido pyloudnorm librosa soundfile` i SoundFont `MS Basic.sf3` z repozytorium MuseScore (gałąź `main`, `share/sound/`) w `/home/claude/audio/sf/ms.sf3`.
+- Arkusz miniatur ma 64 miejsca, zajętych jest 58.

@@ -98,6 +98,12 @@ def czarnadziura(s):
 @m
 def emynmuil(s):s.zar(s.eli(1115,62,70,70,.9),.30)
 @m
+def pociag(s):   # lampy oddychają ciepłym światłem, frędzle przy zasłonach i róża lekko się kołyszą
+    for x in(70,1214):s.zar(s.eli(x,440,104,70,.8),.22,.3+x/3000,MIGOT);s.zar(s.eli(x,600,150,60,.95),.16,.3+x/3000,MIGOT)
+    for x in(337,1070):s.zar(s.eli(x,80,44,46,.9),.24,x/1500,MIGOT)
+    for i,x in enumerate((291,400,1013,1112)):s.buja(cv2.GaussianBlur(s.pud(x-13,306,x+13,364)*np.clip((s.Y-300)/50,0,1),(0,0),3).astype(np.float32),.30,.0,.2+.2*i)
+    s.buja(cv2.GaussianBlur(s.pud(1336,338,1424,412)*np.clip((430-s.Y)/70,0,1),(0,0),6).astype(np.float32),.16,.05,.55)
+@m
 def fantasy(s):
     s.swiatlo((s.woda>.4)*(s.L>.62)*.85,.5,BLYSK);s.rzeka(np.clip(s.woda*1.4,0,1),[(640,480),(560,520),(470,585),(640,620),(760,640),(1000,680),(1500,730)],.55)
 @m

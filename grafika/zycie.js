@@ -106,6 +106,25 @@
      X.save();X.clip(za,"evenodd");X.globalCompositeOperation="lighter";swiatlo("#c9d6ff",B.x,B.typ==2?150:120,B.typ==2?330:300,B.typ==2?120:190,f*(B.typ==2?.38:.42));
      if(B.D.length){const od=Math.min(1,t/.05+.25),g=Math.min(1,f*1.7/B.moc);X.lineCap=X.lineJoin="round";for(const[w,a,c]of[[9,.10,"#7f9dff"],[4.2,.24,"#a9c0ff"],[1.7,.75,"#dce6ff"],[1,1,"#ffffff"]]){X.strokeStyle=c;for(const[P,m,z,od0=0]of B.D){if(od<od0)continue;const N=P.length,K=Math.ceil(N*(od0?1:od)),C=6;for(let i=0;i<C;i++){const a0=(i*N/C)|0,a1=Math.min(K,((i+1)*N/C|0)+1);if(a1-a0<2)break;X.globalAlpha=a*g*Math.min(1,m*.8)*(od0||i?1:.6);X.lineWidth=w*(m+(z-m)*i/C)*.62;X.beginPath();for(let j=a0;j<a1;j++)j>a0?X.lineTo(P[j][0],P[j][1]):X.moveTo(P[j][0],P[j][1]);X.stroke()}}}}
      X.restore()}},
+  /* „Nocny pociąg”: las przesuwa się za oknami. Pasy z arkusza kraj-pociag (daleki grzbiet, ściana lasu, polana z leśniczówką, skarpa) i pojedyncze drzewa przy torach jadą z różną prędkością;
+     okno-pociag: RGB = odbicie wnętrza w szybie, A = kształt szyb (przycina las do okien). P – układ arkusza, U – prędkości i wysokości pasów (grafika/pociag/warstwy.json) */
+  pociag(P,U){let K=null,O=null;obrazek("kraj-pociag").then(i=>K=i).catch(()=>{});obrazek("okno-pociag").then(i=>O=i).catch(()=>{});const c=document.createElement("canvas"),g=c.getContext("2d"),HG=440,D=[],S=[],M=U.pasy.map(p=>{const[k,y,h,a]=p[3],m=g.createLinearGradient(0,y-2*h,0,y+2*h);for(let i=0;i<=12;i++){const u=i/6-1;m.addColorStop(i/12,k+Math.round(255*a*Math.exp(-u*u*4)).toString(16).padStart(2,"0"))}return[m,y-2*h,4*h]});
+   let r=0,dr=los(0,4000),nd=-150,ost=-1,lat=null,nl=los(9,18),slup=los(200,900);
+   const kaw=(n,x,y)=>{const[a,b,w,h]=P[n];g.drawImage(K,a,b,w,h,x,y,w,h)};
+   return(s,dt)=>{if(!K||!O)return;const q=Math.min(1.25,Math.max(.5,skala.k));if(Math.abs(q-r)>.01){r=q;c.width=Math.round(1600*r);c.height=Math.round(HG*r)}
+    dr+=dt;const T=dr,bu=.8*Math.sin(s*4.6)+.5*Math.sin(s*7.9+1);g.setTransform(r,0,0,r,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over";kaw("niebo",0,0);
+    U.pasy.forEach(([n,v,y],i)=>{const w=P[n][2]-1;let x=-((v*T)%w);const yy=y+bu*Math.min(1,v/44);for(;x<1600;x+=w)kaw(n,x,yy);const m=M[i];g.fillStyle=m[0];g.fillRect(0,m[1],1600,m[2])});
+    /* druty telegraficzne na słupach */
+    const vs=U.drzewa[0]*.8,od=940;slup-=vs*dt;if(slup<-od)slup+=od;g.strokeStyle="#0d1626";g.fillStyle="#0d1626";g.lineCap="round";for(let x=slup-od;x<1600+od;x+=od){g.globalAlpha=.85;g.fillRect(x-4,34+bu,8,400);g.fillRect(x-34,50+bu,68,5);g.fillRect(x-26,76+bu,52,5);g.globalAlpha=.6;g.lineWidth=1.3;g.beginPath();for(const[a,y,z]of[[-30,46,66],[30,46,72],[-22,72,64]]){g.moveTo(x+a,y+bu);g.quadraticCurveTo(x+a+od/2,y+z*2+bu,x+a+od,y+bu)}g.stroke()}
+    /* drzewa tuż przy torach */
+    g.globalAlpha=1;const vd=U.drzewa[0];while(nd<1700){let k;do{k=Math.random()*8|0}while(k==ost);ost=k;D.push([k,nd]);nd+=los(250,620)}nd-=vd*dt;for(let i=D.length;i--;){D[i][1]-=vd*dt;if(D[i][1]<-420)D.splice(i,1)}for(const[k,x]of D)kaw("drzewo"+k,x,U.drzewa[1]+bu);
+    /* co jakiś czas mija nas latarnia przy przejeździe */
+    nl-=dt;if(nl<0&&!lat){lat={x:1700,k:Math.random()<.7?"#ffc46a":"#6affa8"};try{window.DZW&&DZW.raz("pociag","przejazd",-7,0)}catch(e){}}if(lat){lat.x-=U.skarpa[0]*dt;const x=lat.x,y=150+bu;g.fillStyle="#0a111e";g.fillRect(x-3.5,y,7,300);g.fillRect(x-12,y-4,24,6);const X0=X;X=g;X.globalCompositeOperation="lighter";swiatlo(lat.k,x,y+12,150,130,.42);swiatlo(lat.k,x,y+12,34,30,.9);swiatlo("#ffffff",x,y+12,12,11,1);X=X0;if(x<-160){lat=null;nl=los(24,50)}}
+    g.globalCompositeOperation="source-over";g.globalAlpha=1;{const w=P.skarpa[2]-1;for(let x=-((U.skarpa[0]*T)%w);x<1600;x+=w)kaw("skarpa",x,U.skarpa[1]+bu)}
+    g.globalCompositeOperation="lighter";g.drawImage(O,0,0,1600,HG);g.globalCompositeOperation="destination-in";g.drawImage(O,0,0,1600,HG);X.drawImage(c,0,0,1600,HG);
+    if(lat){X.globalCompositeOperation="lighter";const a=gl3(-160,200,lat.x)*(1-gl3(1300,1660,lat.x));swiatlo(lat.k,lat.x,560,430,190,.13*a)}}},
+  /* wskazówki zegarka kieszonkowego (prawdziwa godzina): środek i dwa wektory tarczy */
+  zegarek([x,y,a,b,c,d]){return()=>{const t=new Date,se=t.getSeconds()+t.getMilliseconds()/1000,mi=t.getMinutes()+se/60,h=t.getHours()%12+mi/60;X.save();X.transform(a,b,-c,-d,x,y);X.lineCap="round";for(const[k,L,w,q]of[[h/12,.50,.085,"#1a1612"],[mi/60,.78,.055,"#1a1612"],[se/60,.84,.018,"#a01c20"]]){const u=k*TAU;X.strokeStyle=q;X.lineWidth=w;X.beginPath();X.moveTo(-Math.sin(u)*.12,Math.cos(u)*.12);X.lineTo(Math.sin(u)*L,-Math.cos(u)*L);X.stroke()}X.fillStyle="#c9983e";X.beginPath();X.arc(0,0,.055,0,7);X.fill();X.restore()}},
   /* fala rozbija się o skałę: mgiełka i krople lecą w górę i opadają; [x,y,szerokość,wysokość,co ile sekund] */
   bryzgi(...L){const S=L.map(([x,y,w,h,T])=>({x,y,w,h,T,t:-los(0,T),K:[]}));return(s,dt)=>{for(const b of S){b.t+=dt;if(b.t<0)continue;if(!b.K.length)for(let i=0;i<34;i++)b.K.push([los(-.5,.5),los(-.55,.55),los(.45,1),los(.7,1.7),los(0,.22)]);const t=b.t,Z=1.9;if(t>Z){b.t=-los(b.T*.7,b.T*1.4);b.K=[];continue}
      const u=t/Z,m=Math.sin(Math.PI*Math.min(1,u*1.15))*(1-u*.35);for(let i=0;i<5;i++){const c=b.K[i];swiatlo("#c4d2e0",b.x+c[0]*b.w*(1+u*.5),b.y-b.h*(.12+.55*Math.sin(Math.PI*.62*Math.min(1,u*1.3))*c[2])+u*u*b.h*.3,b.w*(.24+.22*u),b.h*(.24+.20*u),.34*m)}
@@ -172,6 +191,7 @@
   bree:()=>[AKTY.mgla("#c8a078",[310,36,.08,5])],
   grabow:()=>[AKTY.basen(1213,549,162,56,84,1220,474,104),AKTY.ptaki({n:6,y:[14,60],r:[4,7],kol:"#55606e",v:32,co:[8,20]}),AKTY.motyle(2,[0,1600],[420,860],MOT.wiosna)],
   niepodleglosc:()=>[AKTY.ptaki({n:7,y:[30,120],r:[4,6.5],kol:"#3a2c3c",v:28,co:[12,28]})],
+  pociag:()=>[AKTY.pociag(@@kraj@@,@@krajust@@),...(NOC.pociag?[AKTY.zegarek(@@zegarek@@)]:[]),AKTY.blask([[1214,585],[70,585],[1232,742],[1373,470],[352,125],[1056,125]],"#ffe6b0",[1.6,4])],
   fantasy:()=>[AKTY.motyle(4,[0,1600],[480,870],MOT.lato),AKTY.ptaki({n:4,y:[40,190],r:[5,8],kol:"#fdfdff",v:26,g:1,co:[10,24],a:.95}),AKTY.blask([[1130,850],[1165,845],[1010,860],[1215,790],[1190,20]],"#fff0b0",[.8,2],19)],
   lorien:()=>[AKTY.mgla("#8ac0e0",[600,60,.08,5])]
  };
@@ -215,7 +235,7 @@
   biblioteka:()=>[AKTY.blask(zlRogi,"#ffe8b8",[1.4,3.6],22)],wood:()=>[AKTY.blask(zlRogi,"#ffe8c8",[1.4,3.6],22)],pustynia:()=>[AKTY.blask(zlRogi,"#fff2c0",[1.4,3.6],22),PLA.cienie("#5a2a08",.05,26,[90,170],.7)],szachy:()=>[AKTY.blask(zlRogi,"#ffe8b8",[1.6,4],22)],felt:()=>[AKTY.blask(zlRogi,"#ffffff",[1.6,4],22)],
   bree:()=>[AKTY.blask(zlRogi,"#ffe0a0",[1.4,3.6],24)],helmowy:()=>[AKTY.blask(zlRogi,"#f0f4ff",[1.6,4],24)],rohan:()=>[AKTY.blask(zlRogi,"#fff0c0",[1.8,4.4],22),PLA.cienie("#10240a",.09,14,[150,260],.8)],burza:()=>[PLA.krople(46),PLA.cienie("#04080f",.10,14,[150,260],1),PLA.odblask("#cddaff",.24)],
   gondor:()=>[AKTY.blask(zlRogi,"#ffffff",[1.8,4.4],22),PLA.cienie("#3a3450",.07,14,[150,260],.8)],rivendell:()=>[AKTY.blask(zlRogi,"#cfe4ff",[1.8,4.4],22),PLA.cienie("#4a2a10",.06,60)],przystanie:()=>[AKTY.blask(zlRogi,"#fff0e4",[1.6,4],22),PLA.cienie("#1a1a48",.06,16,[130,230],.8)],
-  fantasy:()=>[AKTY.blask(zlRogi,"#fff2b0",[.6,1.7],28)],niepodleglosc:()=>[AKTY.blask(zlRogi,"#ffffff",[2,5],22)],walentynki:()=>[AKTY.blask([[70,70,930,930]],"#fff0f4",[.9,2.4],17)],halloween:()=>[PLA.rogi(["#ff9a3a"],84,.34,1.1,[[882,882],[118,882]]),PLA.cienie("#0a0414",.12,14,[150,260],.8)],
+  pociag:()=>[AKTY.blask(zlRogi,"#ffe2a8",[1.6,4],24)],fantasy:()=>[AKTY.blask(zlRogi,"#fff2b0",[.6,1.7],28)],niepodleglosc:()=>[AKTY.blask(zlRogi,"#ffffff",[2,5],22)],walentynki:()=>[AKTY.blask([[70,70,930,930]],"#fff0f4",[.9,2.4],17)],halloween:()=>[PLA.rogi(["#ff9a3a"],84,.34,1.1,[[882,882],[118,882]]),PLA.cienie("#0a0414",.12,14,[150,260],.8)],
   plaza:()=>[PLA.cienie("#4a3208",.075,54,[40,90],1),AKTY.blask([[70,70,930,930]],"#ffffff",[1.2,3],15)],lato:()=>[PLA.cienie("#6a3a04",.07,62)],wiosna:()=>[PLA.cienie(LIS,.075,66)],marzanna:()=>[PLA.cienie(LIS,.075,60)],wielkanoc:()=>[PLA.cienie("#4a3a10",.07,66)],shire:()=>[PLA.cienie(LIS,.085,66)],ithilien:()=>[PLA.cienie(LIS,.10,66)],grabow:()=>[PLA.cienie("#2a0804",.08,60)],jesien:()=>[PLA.cienie("#200a02",.09,66)],
   szaruga:()=>[PLA.cienie("#05080e",.11,14,[150,260],1)],emynmuil:()=>[PLA.cienie("#08061a",.12,14,[150,260],1)],mars:()=>[PLA.cienie("#2a0a02",.08,16,[130,240],1.2)]
  };

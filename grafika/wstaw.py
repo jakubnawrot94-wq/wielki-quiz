@@ -12,7 +12,7 @@ from PIL import Image
 import numpy as np
 a=argparse.ArgumentParser();a.add_argument("--ren");a.add_argument("--maski");a.add_argument("--dod");a.add_argument("--zyc");a.add_argument("--warstwy");a.add_argument("--q",type=int,default=77);a.add_argument("--w",type=int,default=1600);A=a.parse_args()
 R=pathlib.Path(__file__).resolve().parent;G=R.parent/"game";WB=R/"wbudowane";WB.mkdir(exist_ok=True)
-K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy".split()
+K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy pociag".split()
 b64=lambda b:base64.b64encode(b).decode();s=(G/"grafika.js").read_text();pack={k:base64.b64decode(v) for k,v in json.loads(s[s.index("=")+1:].strip().rstrip(";")).items()}
 nowe=[]
 for k in K:
@@ -40,7 +40,7 @@ for p in sorted(pathlib.Path(A.zyc).glob("zyc-*.webp")) if A.zyc else []:dokl(p.
 if A.warstwy:
     D=pathlib.Path(A.warstwy)
     for p in [*D.glob("noc-*.png"),*D.glob("blysk-*.png")]:b=io.BytesIO();Image.open(p).convert("RGB").save(b,"WEBP",quality=A.q,method=6);dokl(p.stem,b.getvalue())
-    for p in D.glob("zeb-*.webp"):dokl(p.stem,p.read_bytes())
+    for p in [*D.glob("zeb-*.webp"),*D.glob("kraj-*.webp"),*D.glob("okno-*.webp")]:dokl(p.stem,p.read_bytes())
 PJ.write_text(json.dumps(sp,separators=(",",":")))
 # plansza zapasowa (3.34.0): leży w paczce grafika.js, żeby w aplikacji było co pokazać, zanim pobierze się plansza motywu (rysowanej już nie ma)
 ZAPAS=["plansza-wood","pola-emalia","pola-neon","kolo"];pack={n:b for n,b in pack.items() if n[:4]!="mat-"}
@@ -55,7 +55,7 @@ if (G/"plansze").exists():shutil.copytree(G/"plansze",R/"artefakt"/"plansze")
 (G/"grafika.js").write_text("window.WQG="+json.dumps({n:b64(b) for n,b in pack.items()},separators=(",",":"))+";\n")
 b=io.BytesIO();mini.save(b,"WEBP",quality=74,method=6);d=lambda x:"data:image/webp;base64,"+b64(x);w=lambda n:d((WB/n).read_bytes())
 m=(R/"modul.html").read_text(encoding="utf8").replace("@@zycie@@",(R/"zycie.js").read_text(encoding="utf8"));cz=lambda x:x.read_text().strip()
-for n,v in dict(zapas=json.dumps(ZAPAS),dwa=json.dumps([k[4:] for k in sp if k[:4]=="noc-"]),maszyna=cz(WB/"maszyna.json"),zyc=json.dumps([k[4:] for k in sp if k[:4]=="zyc-"],separators=(",",":")),plzyc=cz(R/"plansze_zycie.json"),zebypl=cz(WB/"zeby-plansza.json"),mini=d(b.getvalue()),kostka=w("kostka.webp"),puchar=w("puchar.webp"),pelny=w("pionek-pelny.webp"),pusty=w("pionek-pusty.webp"),medale=w("medale.webp"),lista=json.dumps(K),lights=(WB/"lights.json").read_text(),bledne=(WB/"bledne.json").read_text(),maski=json.dumps(zm,separators=(",",":")),plansze=(R/"plansze.json").read_text()).items():m=m.replace(f"@@{n}@@",v)
+for n,v in dict(zapas=json.dumps(ZAPAS),dwa=json.dumps([k[4:] for k in sp if k[:4]=="noc-"]),maszyna=cz(WB/"maszyna.json"),kraj=cz(WB/"kraj-pociag.json"),krajust=cz(R/"pociag"/"warstwy.json"),zegarek=cz(WB/"zegarek.json"),zyc=json.dumps([k[4:] for k in sp if k[:4]=="zyc-"],separators=(",",":")),plzyc=cz(R/"plansze_zycie.json"),zebypl=cz(WB/"zeby-plansza.json"),mini=d(b.getvalue()),kostka=w("kostka.webp"),puchar=w("puchar.webp"),pelny=w("pionek-pelny.webp"),pusty=w("pionek-pusty.webp"),medale=w("medale.webp"),lista=json.dumps(K),lights=(WB/"lights.json").read_text(),bledne=(WB/"bledne.json").read_text(),maski=json.dumps(zm,separators=(",",":")),plansze=(R/"plansze.json").read_text()).items():m=m.replace(f"@@{n}@@",v)
 assert "@@" not in re.sub(r"base64,[A-Za-z0-9+/=]+","",m)
 f=G/"index.html";s=f.read_text(encoding="utf8");P,Q="<!-- GRAFIKA 3D: początek","<!-- GRAFIKA 3D: koniec -->\n";j=s.index(P);s=s[:j]+m+s[s.index(Q)+len(Q):];f.write_text(s,encoding="utf8")
 print("nowe tła:",*nowe or ["–"]);print(len(mam),"teł,",len(zm),"masek ruchu, paczka",round((G/"grafika.js").stat().st_size/1e6,2),"MB, index",round(f.stat().st_size/1e6,2),"MB")
