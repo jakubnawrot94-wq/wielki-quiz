@@ -229,3 +229,10 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Zębatki: `warstwy.py steampunk` → `zebatki.py <kat>` (arkusz + `wbudowane/maszyna.json`); zębatki na planszach: `zebatki_plansza.py <kat>`.
 - Nowe pliki (`zyc-*`, `noc-*`, `zeb-*`, `zeby-*`) leżą w `game/plansze/` i w spisie `plansze.json`: aplikacja pobiera je przy pierwszym użyciu motywu, więc paczka `grafika.js` nie rośnie. Wstawianie: `python3 grafika/wstaw.py --zyc <kat masek> --warstwy <kat warstw>`.
 - Przełącznik ten sam co dotąd: Ustawienia → „Ruch w tle” (na telefonie domyślnie wyłączony dla płynności). Wyprawa 1.0.2 dostała te same efekty dla swoich 10 miejsc.
+
+## Wspólny styl Śródziemia (3.30.0, 22.12.2026)
+- Wprost życzenie Jakuba: tła w jednej grupie mają mieć **wspólny styl**, przede wszystkim Władca Pierścieni; Shire „źle wyglądało” (plastikowe kopuły, a w grze widać było tylko ucięte drzwi).
+- Styl: malarski realizm z generatora Z-Image Turbo (opis zaczyna się od „Cinematic fantasy landscape in painterly realism, storybook matte painting, highly detailed, eye-level wide-angle view.”, seed 2031, 2048×1152). Gotowe: shire, rohan, rivendell, ithilien, lorien, moria, mordor, bree, przystanie.
+  Z Blendera zostały jeszcze: gondor, isengard, helmowy, puszcza, emynmuil, bagna (do podmiany, gdy odnowi się dobowy limit konta HF, ok. 8 obrazów).
+- `grafika/srodziemie.py <ren> <maski> [miejsca] --podglad`: obraz z `zrodla/` → tło i maska ruchu. Słownik `DST` rozsuwa obraz w poziomie, żeby najważniejsze rzeczy stały w pasach widocznych obok planszy (x 0–150 i 1090–1283). Potem `zycie.py` (współrzędne przez `Q_()`), `lights.json`, `DYM`, `wstaw.py --ren --maski --zyc`, Wyprawa.
+- Shire: `grafika/shire/zloz.py` składa je z `zrodla/shire-generator.webp` (filtr malarski Kuwahary w `shire/maluj.py`; da się go użyć na innych obrazach).

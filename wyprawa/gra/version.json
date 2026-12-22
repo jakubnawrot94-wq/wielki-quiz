@@ -1,14 +1,14 @@
 {
-  "version": "1.0.2",
-  "note": "więcej delikatnego ruchu w tle: ogniska, lawa, woda, ptaki, mgła",
+  "version": "1.0.3",
+  "note": "Nowe, malarskie tła w jednym stylu: Shire, Bree, Rivendell, Moria, Lórien, Ithilien, Mordor, Szare Przystanie",
   "files": [
     "index.html",
     "grafika.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "c52cec579a8559e6c3603e9cd0e4ecbe648e6a634f0020ce5810b89c24a1b4b3",
-    "grafika.js": "b33da048d063332f3d1d380c34a474efe1dd1e466a6da70a24ef30a72af41f72",
+    "index.html": "774fb32d9d5330d23dae9a2a16a9f819402049eada9ba1902babc66f2a804a36",
+    "grafika.js": "be55d46ab15a9b68752786e39aa70b2d6f2d782aaec267f06c0070468ae9c2c1",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }

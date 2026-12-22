@@ -1,6 +1,6 @@
 {
-  "version": "3.29.0",
-  "note": "Więcej życia w tle na każdym motywie: delikatne fajerwerki, ptaki, motyle, ogniska, lampki, zębatki, płynąca woda i lawa; żyje też plansza",
+  "version": "3.30.0",
+  "note": "Nowe Shire i wspólny, malarski styl teł Władcy Pierścieni (9 z 15 miejsc)",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "cddc646e78d11de77d0edfd1e8c9750684ff34f146ff95de4b88ea660787629f",
+    "index.html": "330b09d099b985c610549228d0d3eed83e53040c4bf80d88c2cba53069729004",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
-    "grafika.js": "b8c4e4bd987aa46a7df7dd34b6b72411b522391eb886754a816a8bb87c314550"
+    "grafika.js": "7c4f36213d9869858b7e2dee1dfb9196666ca38f6791b9ee3cd260156a2f6144"
   }
 }

@@ -135,14 +135,14 @@
   bagna:()=>[AKTY.mgla("#8fb89a",[300,50,.12,5],[450,60,.09,-5],[620,70,.07,4])],
   mordor:()=>[AKTY.ptaki({n:1,y:[60,150],r:[24,32],kol:"#120404",v:30,g:1,co:[12,26],a:.92})],
   isengard:()=>[AKTY.ptaki({n:9,y:[40,140],r:[5,8],kol:"#1a0806",v:30,co:[12,28]})],
-  moria:()=>[AKTY.blask([[1190,750],[1200,770],[1030,745],[1060,755]],"#ffdf90",[1,2.6],15),AKTY.mgla("#c86a40",[300,40,.08,6],[560,80,.05,-5])],
+  moria:()=>[AKTY.blask([[1205,632],[1190,642],[1222,644],[1132,703],[1160,706]],"#ffdf90",[1,2.6],15),AKTY.mgla("#c86a40",[300,40,.08,6],[560,80,.05,-5])],
   helmowy:()=>[AKTY.kregi(20,320,880),AKTY.mgla("#7a86a8",[320,44,.10,8])],
   szaruga:()=>[AKTY.kregi(20,340,880),AKTY.mgla("#8a94a8",[290,46,.10,7])],
   bree:()=>[AKTY.mgla("#c8a078",[310,36,.08,5])],
   grabow:()=>[AKTY.fontanna(1075,322,62,34),AKTY.ptaki({n:6,y:[20,90],r:[5,8],kol:"#55606e",v:32,co:[8,20]}),AKTY.motyle(2,[0,1600],[420,860],MOT.wiosna)],
   niepodleglosc:()=>[AKTY.ptaki({n:7,y:[30,120],r:[4,6.5],kol:"#3a2c3c",v:28,co:[12,28]})],
   fantasy:()=>[AKTY.motyle(4,[0,1600],[480,870],MOT.lato),AKTY.ptaki({n:4,y:[40,190],r:[5,8],kol:"#fdfdff",v:26,g:1,co:[10,24],a:.95}),AKTY.blask([[1130,850],[1165,845],[1010,860],[1215,790],[1190,20]],"#fff0b0",[.8,2],19)],
-  lorien:()=>[AKTY.mgla("#8ac0e0",[270,46,.08,5])]
+  lorien:()=>[AKTY.mgla("#8ac0e0",[600,60,.08,5])]
  };
  let akty=[];
  function aktyRys(s,dt){if(!akty.length)return;X.setTransform(skala.k,0,0,skala.k,skala.x,skala.y);for(const a of akty){X.globalAlpha=1;a(s,dt);X.globalCompositeOperation="source-over"}X.setTransform(1,0,0,1,0,0)}
