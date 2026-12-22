@@ -1,14 +1,14 @@
 {
-  "version": "2.0.0",
-  "note": "Gruntowna przebudowa: nowa malowana mapa, żywe tła z ruchomą kamerą, 152 nowe zadania w pięciu odmianach, pomoce i nowy wygląd",
+  "version": "2.1.0",
+  "note": "Wielka mapa całego kontynentu na pełny ekran: przybliżanie i przesuwanie palcem, statki, burza, dymiący wulkan, dłuższy szlak",
   "files": [
     "index.html",
     "grafika.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "2e62e12b64ec5439cec4db0cf573908a03accdcf845b8700143258a36de9ba62",
-    "grafika.js": "8adbb9a624b25cbd1512586f184ca9a637bd580cb0ee6a85f25e54ea862d6f27",
+    "index.html": "d86b847931f90ac70741540b2ae347d451fa851b824781d29c927bbbe9178cb5",
+    "grafika.js": "4508a8b5a1810e2bcc91ecaaefbb8974cbf6db572d1d4e169cd992b3436089a1",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }

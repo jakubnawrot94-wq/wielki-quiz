@@ -349,8 +349,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Wyprawa 2.0.0 – gruntowna przebudowa (22.12.2026)
 - Wprost życzenie Jakuba: gra była „prostacka”; ma się nią **zachwycać**. W każdym miejscu ma być w tle ładny, **ruszający się** obraz, mapa od nowa i więcej pytań.
-- **Mapa** to własny krajobraz 3D malowany programem, a nie odwzorowanie mapy z książki: `wyprawa/malarz/mapa.py` (z `teren.c`; ok. 1,5 min) → `wyprawa/obrazy/mapa.webp`, `mapa-ruch.webp` (R woda, G lawa, B mgła) i `szlak.json` (przebieg szlaku po terenie i miejsca etapów). Zmiana położenia etapu: `ST` i `SZ` w `mapa.py`.
-  Na wierzchu `wyprawa/mapa.js`: szlak SVG, medaliony (`malarz/medaliony.py`), warstwa WebGL (chmury, błyski na wodzie, żar, dym) i przejście światełka do następnego etapu.
+- **Mapa**: od 2.1.0 nowa, patrz sekcja niżej.
 - **Tła** `emynmuil` i `bagna` liczy `wyprawa/malarz/pejzaz.py` (z `pejzaz.c`), na razie tylko dla Wyprawy; pozycje ogników w `obrazy/bledne.json`. Pliki w `wyprawa/obrazy/` mają pierwszeństwo przed tłami Wielkiego Quizu; reszta teł jest brana z `game/grafika.js`.
 - **Kamera** (`KAMERA` w `zrodlo.html`): obraz jest większy niż ekran i przesuwa się z każdym pytaniem; na telefonie w pionie obraz zajmuje górne 66% ekranu. Moduł grafiki zna rozmiar z `window.KADR`.
 - We wspólnym module grafiki wszystko dla Wyprawy jest za `window.WYPRAWA` (ruch domyślnie włączony także na telefonie, bez pauzy w trakcie pytania, więcej mgły, ptaków i iskier). Wielki Quiz działa bez zmian; `game/index.html` nie był składany od nowa.
@@ -367,3 +366,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Plansze: `r_mozaika` + `astrolabia`, `r_brzoza` + `kompasy`. Dźwięk: `dzwiek/utwory9.py` (własne: skala hidżaz; fortepian z wiolonczelą i chórem), `dzwiek/pustka.py` (`dzwonki` karawany, `lod` – śpiew zamarzniętego jeziora).
 - Arkusz miniatur ma teraz 8×10 = 80 miejsc (`wstaw.py` i dwa razy `modul.html`), zajęte są 64.
 - Uwaga: Jakub prowadzi równolegle drugą rozmowę o Wyprawie, która też zapisuje na `main` – przed zapisem zawsze `git fetch` i `git pull --ff-only`.
+
+## Wyprawa 2.1.0 – mapa całego kontynentu (22.12.2026)
+- Jakub chciał mapę „jak prawdziwe Śródziemie” i przysłał zdjęcie znanej mapy. **Mapy z książek ani jej przeróbek nie odtwarzamy** (chronione dzieło: układ lądów, gór, wybrzeży, napisy). Kształt kontynentu i nazwy krain są własne; z gry zostały tylko nazwy dziewięciu etapów. Tak samo przy następnych zmianach.
+- `wyprawa/malarz/kontynent.py` (z `teren.c`; układ projektu 2400×1500) → `obrazy/mapa.webp`, `mapa-ruch.webp` (R woda, G lawa), `szlak.json`. Pełny render: skala **0.88** (2880×1800, ok. 1,5 min, ok. 6 GB pamięci); przy 1.0 brakuje pamięci. Podgląd: 0.4–0.5.
+  Ląd to wielokąt `lad`, potem `RZ` (rzeki), `pasmo()` (góry), `las()`, `MIASTA`, `ST`/`SZ` (etapy i szlak). Wykończenie: kreska kredki i tuszu (`kreska()` w `teren.c`), papier, ramka i róża wiatrów własnego projektu.
+- `wyprawa/mapa.js`: mapa na pełny ekran, przesuwanie, szczypanie, dwuklik, kółko, przyciski. `NAZ` = napisy (trzy wielkości pokazują się zależnie od przybliżenia), `STATKI` = trasy statków, burza w WebGL (`U.G` = miejsce; najwyżej dwa rozbłyski i co najmniej 7 s przerwy, nie zwiększać).
+  Panel etapu leży na mapie; na telefonie jest zwinięty (przycisk „Szczegóły”). `strefa()` liczy, jaka część mapy jest odsłonięta.
+- Test: `wyprawa/test/mapa.py` (gesty, granice, przyciski).

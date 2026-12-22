@@ -24,3 +24,7 @@ void rzut(const float*A,float*U,float*V,int W,int H,int w,int h,float sk,float s
  for(int i=0;i<w;i++){float x=i*sk;for(int j=0;j<h;j++){float sy=j*sk;/* promień: y=(sy+z*cp)/sp ; idziemy z góry w dół */
    float z=mxh,pz=mxh,y=0;float st=.6f;for(;;){y=(sy+z*cp)/sp;float a=bil(A,W,H,x,y);if(a>=z||z<=-60){float lo=z,hi=pz;for(int b=0;b<7;b++){float m=.5f*(lo+hi);y=(sy+m*cp)/sp;if(bil(A,W,H,x,y)>=m)lo=m;else hi=m;}break;}pz=z;float d=(z-a)*.35f;z-=d>st?d:st;}
    U[j*w+i]=x;V[j*w+i]=y;}}}
+/* kreska: szum przeciągnięty wzdłuż pola kierunków (LIC) – daje pociągnięcia kredki i kreskowanie stoków */
+void kreska(const float*N,const float*DX,const float*DY,float*O,int W,int H,int n){
+ #pragma omp parallel for schedule(dynamic,8)
+ P(j)for(int i=0;i<W;i++){float s=N[j*W+i],m=1;for(int k=-1;k<2;k+=2){float x=i,y=j;for(int t=1;t<=n;t++){int a=(int)(x+.5f),b=(int)(y+.5f);if(a<0||b<0||a>=W||b>=H)break;x+=k*DX[b*W+a];y+=k*DY[b*W+a];a=(int)(x+.5f);b=(int)(y+.5f);if(a<0||b<0||a>=W||b>=H)break;float w=1-(float)t/(n+1);s+=w*N[b*W+a];m+=w;}}O[j*W+i]=s/m;}}

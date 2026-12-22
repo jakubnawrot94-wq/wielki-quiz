@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Wyprawa przez Śródziemie</title>
-<meta name="claude:search" content="Gra quizowa dla jednej osoby o świecie Tolkiena. Na malowanej, żywej mapie przechodzi się 9 etapów, a w każdym miejscu kamera wędruje przez ruchomy obraz. Pytania wyboru, prawda i fałsz, układanie kolejności, łączenie par i poszlaki na czas; są serca, gwiazdki, pomoce i muzyka. Inne nazwy: quiz Władca Pierścieni, gra Śródziemie.">
+<meta name="claude:search" content="Gra quizowa dla jednej osoby o świecie Tolkiena. Na wielkiej malowanej mapie kontynentu, którą można przesuwać i przybliżać, przechodzi się 9 etapów, a w każdym miejscu kamera wędruje przez ruchomy obraz. Pytania wyboru, prawda i fałsz, układanie kolejności, łączenie par i poszlaki na czas; są serca, gwiazdki, pomoce i muzyka. Inne nazwy: quiz Władca Pierścieni, gra Śródziemie.">
 <meta name="wq-version" content="0.0.0">
 <!-- Plik składany przez wyprawa/zbuduj.py z wyprawa/zrodlo.html, pytania.js, zadania.js, mapa.js, obrazy/, grafika/modul.html i dzwiek/modul.html. Zmieniaj źródła, nie ten plik. -->
 <style>
@@ -23,22 +23,28 @@ header{position:relative;z-index:55;display:flex;align-items:center;gap:8px 20px
 header h1{font-size:27px;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .stan{display:flex;align-items:center;gap:16px;font-weight:700;font-size:18px;text-shadow:0 1px 6px rgba(0,0,0,.8)}.serca{display:flex;gap:3px}.serca svg{width:24px;height:24px;fill:rgba(255,255,255,.18);stroke:rgba(0,0,0,.45);stroke-width:1}.serca svg.on{fill:#e0543f}.gw{color:var(--zloto);white-space:nowrap;display:flex;align-items:center;gap:5px}.gw svg{width:20px;height:20px;fill:currentColor}
 .ik{margin-left:auto;display:flex;gap:8px}.ik button{display:flex;align-items:center;gap:7px;min-height:44px;min-width:44px;justify-content:center;padding:6px 12px;border:1px solid var(--lin2);border-radius:12px;background:rgba(13,20,24,.62);font-weight:700}.ik button:hover{border-color:var(--zloto)}.ik svg,.ru svg,.pom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-/* mapa */
-.mapa main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:14px;align-items:center;width:100%;max-width:1720px;margin:auto;padding:0 24px 16px 8px}
-.ram{position:relative;width:min(100%,calc((100dvh - 92px)*1.6));margin:auto;-webkit-user-select:none;user-select:none}
-.swiat{position:relative;aspect-ratio:1.6;width:100%}
-.mapaimg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.mapaimg.on{opacity:1}
+/* mapa: na cały ekran, panel leży na niej */
+#gra.mapa{height:100vh;height:100dvh;overflow:hidden}.mapa header{pointer-events:none;background:linear-gradient(rgba(10,15,18,.94) 45%,rgba(10,15,18,.55) 78%,rgba(10,15,18,0))}.mapa header>*{pointer-events:auto}.mapa main{position:static;flex:1}
+.ram{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(circle at 45% 45%,#1b2a31,var(--noc) 75%);-webkit-user-select:none;user-select:none}.ram.ciag{cursor:grabbing}
+.swiat{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;filter:none}
+.mapaimg{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .9s;-webkit-user-drag:none}.mapaimg.on{opacity:1}
 .zywa{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s;pointer-events:none}.zywa.on{opacity:1}
-.szlak{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}.szlak path{fill:none}
-.cien{stroke:rgba(20,12,4,.42);stroke-width:9}.dalej{stroke:#fff3cf;stroke-width:4.6;stroke-dasharray:.1 13}.byl2{stroke:rgba(255,190,70,.40);stroke-width:15}.byl{stroke:#ffd978;stroke-width:5.6}.idzie{stroke-dasharray:1;stroke-dashoffset:1}
-.men{position:absolute;width:clamp(46px,5.1vw,84px);aspect-ratio:1;margin:0;padding:0;transform:translate(-50%,-50%);border:0;background:none;cursor:default;color:var(--perg)}
-.men i{position:absolute;inset:0;border-radius:50%;background:var(--med,none) 0 0/1000% 100% #26343a;border:3px solid #8d7c5c;box-shadow:0 0 0 2px rgba(20,12,4,.75),0 8px 16px rgba(0,0,0,.6);filter:saturate(.5) brightness(.68)}
-.men.ok i,.men.cur i{filter:none;border-color:#f3cf7e}.men.cur{cursor:pointer;z-index:3}.men.cur i{border-width:4px;border-color:#ffe2a0}.men.cur{width:clamp(58px,6.6vw,108px)}
-.men.cur::before{content:"";position:absolute;inset:-11%;border-radius:50%;border:3px solid #ffdf94;animation:ob 2.4s ease-out infinite}@keyframes ob{from{transform:scale(.95);opacity:.95}to{transform:scale(1.42);opacity:0}}.men.cur:hover i{border-color:#fff}
-.men b{position:absolute;left:50%;transform:translateX(-50%);font:400 clamp(15px,1.45vw,23px)/1.05 var(--t);white-space:nowrap;text-shadow:0 0 4px #0a0f12,0 1px 5px #0a0f12,0 0 12px #0a0f12,0 2px 3px #0a0f12}.men.d b{top:calc(100% + 6px)}.men.cur b{font-size:clamp(19px,1.9vw,30px);color:#ffe7ae}
-.men.l b,.men.p b{top:50%;transform:translateY(-50%)}.men.p b{left:calc(100% + 9px)}.men.l b{left:auto;right:calc(100% + 9px)}
-.men s{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);text-decoration:none;font:700 clamp(11px,1vw,15px)/1 sans-serif;color:#ffd257;background:#141b1f;padding:3px 7px 4px;border-radius:9px;white-space:nowrap;letter-spacing:1px}.men s u{text-decoration:none;color:#5a5f5e}.men.ok.d b{top:calc(100% + 13px)}
-.wedr{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:radial-gradient(circle,#fff 25%,#ffd56e 45%,rgba(255,180,50,.35) 62%,transparent 72%);transform:scale(2);z-index:4;transition:opacity .6s}.wedr.koniec{opacity:0}
+.nazwy,.szlak{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.nazwy path{fill:none}
+.nazwy text{font-family:var(--t);text-anchor:middle;fill:#3a2010;paint-order:stroke;stroke:rgba(250,241,216,.80);stroke-width:7px;stroke-linejoin:round;letter-spacing:.06em}.nazwy .d{letter-spacing:.16em}.nazwy .w{fill:#0d3448;stroke:rgba(214,240,240,.50)}.nazwy .j{fill:#fff3d2;stroke:rgba(30,18,8,.62)}.nazwy .m{stroke-width:5px}.nazwy .s,.nazwy .m{opacity:0;transition:opacity .3s}.z1 .nazwy .s,.z2 .nazwy .m{opacity:1}
+.szlak{fill:none;stroke-linecap:round;stroke-linejoin:round}.szlak path{fill:none}
+.cien{stroke:rgba(255,246,222,.72);stroke-width:11}.dalej{stroke:#8c2618;stroke-width:5.4;stroke-dasharray:.1 14}.byl2{stroke:rgba(66,28,6,.72);stroke-width:12}.byl{stroke:#ffc84a;stroke-width:6.6}.idzie{stroke-dasharray:1;stroke-dashoffset:1}
+.statek{position:absolute;left:0;top:0;width:calc(var(--m)*.62);margin:calc(var(--m)*-.40) 0 0 calc(var(--m)*-.31);pointer-events:none;will-change:transform}.statek svg{display:block;width:100%}
+.men{position:absolute;width:var(--m);aspect-ratio:1;margin:0;padding:0;transform:translate(-50%,-50%) scale(var(--q,1));border:0;background:none;cursor:inherit;color:#2c180a}
+.men i{position:absolute;inset:0;border-radius:50%;background:var(--med,none) 0 0/1000% 100% #26343a;border:3px solid #6f5a3c;box-shadow:0 0 0 2px rgba(40,22,8,.8),0 6px 14px rgba(30,16,4,.55);filter:saturate(.55) brightness(.78)}
+.men.ok i,.men.cur i{filter:none;border-color:#e9b44c}.men.cur{cursor:pointer;z-index:3;width:calc(var(--m)*1.30)}.men.cur i{border-width:4px;border-color:#ffd77e}
+.men.cur::before{content:"";position:absolute;inset:-11%;border-radius:50%;border:3px solid #c8371f;animation:ob 2.4s ease-out infinite}@keyframes ob{from{transform:scale(.95);opacity:.95}to{transform:scale(1.42);opacity:0}}.men.cur:hover i{border-color:#fff}
+.men b{position:absolute;left:50%;transform:translateX(-50%);font:400 calc(var(--m)*.40)/1.05 var(--t);white-space:nowrap;text-shadow:0 0 3px #fbf0d4,0 0 3px #fbf0d4,0 0 5px #fbf0d4,0 0 7px #fbf0d4,0 0 11px #fbf0d4,0 0 11px #fbf0d4}.men.d b{top:calc(100% + 5px)}.men.cur b{font-size:calc(var(--m)*.50);color:#8a2113}
+.men.l b,.men.p b{top:50%;transform:translateY(-50%)}.men.p b{left:calc(100% + 8px)}.men.l b{left:auto;right:calc(100% + 8px)}
+.men s{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);text-decoration:none;font:700 calc(var(--m)*.22)/1 sans-serif;color:#ffd257;background:#1b130c;padding:3px 7px 4px;border-radius:9px;white-space:nowrap;letter-spacing:1px}.men s u{text-decoration:none;color:#6a5f50}.men.ok.d b{top:calc(100% + 12px)}
+.z0 .men:not(.cur) b,.z0 .men s,.z0 .statek{display:none}.z0 .men.cur b{font-size:17px}
+.wedr{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle,#fff 25%,#ffd56e 45%,rgba(255,150,30,.45) 62%,transparent 72%);transform:scale(2);z-index:4;transition:opacity .6s}.wedr.koniec{opacity:0}
+.lup{position:absolute;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:5}.lup button{width:46px;height:46px;border-radius:14px;border:1px solid var(--lin);background:rgba(13,20,24,.86);color:var(--zloto);font:700 25px/1 "Alegreya Sans",sans-serif;display:grid;place-items:center;padding:0}.lup button:hover{border-color:var(--zloto)}.lup svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mapa .pan{position:absolute;z-index:6;right:24px;top:calc(50% + 24px);transform:translateY(-50%);width:336px;max-height:calc(100% - 110px);overflow:auto;scrollbar-width:thin;background:rgba(13,20,24,.93)}.wiec{display:none}
 /* panele */
 .pan{background:var(--szk);border:1px solid var(--lin);border-radius:20px;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .pan h2{font-size:36px;margin:2px 0 8px;color:#ffe9b8}.pan .m,.m{color:var(--perg2)}
@@ -89,13 +95,13 @@ details{margin-top:12px;border-top:1px solid var(--lin2)}summary{min-height:44px
 #toast{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;max-width:460px;z-index:90;background:#182329;color:var(--perg);border:1px solid var(--zl2);padding:10px 20px;border-radius:22px;font-weight:700;text-align:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}#toast.on{opacity:1;transform:none}
 body:has(#qov) #toast{bottom:auto;top:calc(78px + env(safe-area-inset-top,0px))}
 @media(orientation:portrait){#zasl{background:linear-gradient(rgba(8,12,15,.66),transparent 15%),linear-gradient(transparent calc(var(--kh)*.52),var(--noc) calc(var(--kh)*.985))}}
-@media(max-width:960px){.mapa main{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:0;padding:0 0 24px;margin:0;max-width:none}
- .ram{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.ram::-webkit-scrollbar{display:none}.swiat{width:auto;height:clamp(300px,50dvh,620px)}.men{width:clamp(44px,6.4dvh,72px)}.men.cur{width:clamp(56px,8.4dvh,92px)}.men b{font-size:16px}.men.cur b{font-size:21px}
- .mapa main>.pan{margin:-14px 14px 0;position:relative;z-index:4;max-width:640px;justify-self:center;width:calc(100% - 28px)}.okl{height:128px}}
+@media(max-width:960px){.mapa .pan{right:10px;left:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;width:auto;max-width:620px;margin:auto;max-height:66%;padding:14px 16px}.mapa .okl{height:auto;margin:0 0 10px;background:none!important;border-radius:0;overflow:visible;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-right:112px}.mapa .okl::after{display:none}.mapa .okl h2,.mapa .okl p{position:static;font-size:27px;text-shadow:none}.mapa .okl p{font-size:16px;color:var(--zloto)}
+ .mapa .pan .b{margin:0}.mapa .pan:not(.otw)>:not(.okl):not(.b):not(.wiec){display:none}.mapa .pan.otw .b{margin-block:12px}.wiec{display:block;position:absolute;right:10px;top:8px;min-height:44px;padding:6px 10px;border:0;background:none;color:var(--zloto);font-weight:700}
+ .lup{left:auto;right:12px;bottom:auto;top:calc(104px + env(safe-area-inset-top,0px))}}
 @media(max-width:700px){
  body{font-size:16.5px}header{padding:8px 12px;gap:4px 14px;flex-wrap:wrap}header h1{font-size:19px;flex:1 1 0;white-space:normal;line-height:1.05}.ik{gap:6px}.ik button{padding:6px 10px}.ik .fs,.gra .ik span,.wejscie .ik span{display:none}header .stan{order:5;flex:1 1 100%;justify-content:space-between;font-size:16px}.serca svg{width:21px;height:21px}
  .gra header h1{display:none}.gra header .stan{order:0;flex:1 1 0;justify-content:flex-start}
- .b{font-size:22px}.ru{grid-template-columns:22px minmax(0,1fr) 92px 66px;gap:4px 10px}.pan{padding:18px}.okl{margin:-18px -18px 14px}.okl h2,.okl p{left:18px}.pan h2{font-size:31px}
+ .b{font-size:22px}.ru{grid-template-columns:22px minmax(0,1fr) 92px 66px;gap:4px 10px}.pan{padding:18px}.pan h2{font-size:31px}
  .hud em{display:none}.hud{z-index:auto;padding:5px 16px;gap:2px 12px;margin-top:0;font-size:15px}.hud span:first-child{font-size:19px}
  #qov{padding:calc(100px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}.qc{border-radius:20px}.qt{font-size:20.5px;margin-bottom:11px}.od{grid-template-columns:1fr;gap:8px}.t-pf .od{grid-template-columns:1fr 1fr}.kol{grid-template-columns:1fr;gap:8px}.par{gap:8px}
  .o,.k,.pl,.pr{font-size:17px;min-height:50px;padding:7px 12px}.pl,.pr{font-size:16px;gap:8px;padding:7px 9px;hyphens:auto}[data-c]{padding:6px 8px}.qb{padding:6px 14px 14px}.qh{padding:12px 14px 0;gap:8px}.kat{font-size:15px}.tmr{width:46px;height:46px}.tmr span{font-size:17px}.pom{gap:7px}.pom button{width:44px;height:44px}.posz li{font-size:17.5px}.posz{gap:6px;margin-bottom:11px}
@@ -199,7 +205,7 @@ const KAMERA=(()=>{const k=document.getElementById("kamera");let w=0,h=0,p=.5,q=
  function render(){const b=best(),g=MES[S?S.st:0],sk=skok;skok=null;ekran("mapa");
   const pan=!S?`<div class="okl"><h2>Dziewięć etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. W każdym miejscu czekają zadania o świecie Tolkiena.</p>${rekord(b)}<button class="b" id="go">Rozpocznij wyprawę</button>${zasady()}`
    :`<div class="okl"><p>Etap ${S.st+1} z 9</p><h2>${g.n}</h2></div><p>${g.d}</p><button class="b" id="go">Wyrusz ${g.do}</button><p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}${rekord(b)}${zasady()}`;
-  el.innerHTML=gora()+`<main><div class="ram">${MAPA.html(MES,S,sk)}</div><section class="pan">${pan}</section></main>`;pod();
+  el.innerHTML=gora()+`<main><div class="ram">${MAPA.html(MES,S,sk)}</div><section class="pan">${pan}<button class="wiec" id="wiec" aria-expanded="false">Szczegóły</button></section></main>`;pod();$("wiec").onclick=e=>{const p=el.querySelector(".pan"),o=p.classList.toggle("otw");e.target.textContent=o?"Zwiń":"Szczegóły";e.target.setAttribute("aria-expanded",o)};
   const ram=el.querySelector(".ram");MAPA.wstaw(ram,RUCHWL(),sk!=null?sk:S?S.st:0);if(sk!=null)MAPA.idz(ram,S.st,()=>{});OBRAZY.adres("tlo-"+g.k).then(u=>{const o=el.querySelector(".okl");if(o)o.style.backgroundImage=`url("${u}")`}).catch(()=>{});
   $("go").onclick=rusz;const cu=el.querySelector(".men.cur");if(cu)cu.onclick=rusz;theme(g.k);if(APP)most()}
  /* przybycie: najpierw samo miejsce, dopiero potem pytania */
