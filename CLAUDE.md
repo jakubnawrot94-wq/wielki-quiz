@@ -346,3 +346,14 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Dźwięk: `dzwiek/utwory8.py` (własny walc: fortepian, skrzypce, wiolonczela, harmonijka), `dzwiek/peron.py` (`przyjazd`, `odjazd`: suwy zgrane z obrotem kół, liczone z `wbudowane/kraj-peron.json`; po zmianie `ruch` w `uklad.json` policz je od nowa).
 - `swierk(..., snieg=materiał)` w `drzewa.py` kładzie czapy śniegu na gałęziach.
 - Arkusz miniatur ma 64 miejsca, zajęte są 62 (Stary Las będzie 63.).
+
+## Wyprawa 2.0.0 – gruntowna przebudowa (22.12.2026)
+- Wprost życzenie Jakuba: gra była „prostacka”; ma się nią **zachwycać**. W każdym miejscu ma być w tle ładny, **ruszający się** obraz, mapa od nowa i więcej pytań.
+- **Mapa** to własny krajobraz 3D malowany programem, a nie odwzorowanie mapy z książki: `wyprawa/malarz/mapa.py` (z `teren.c`; ok. 1,5 min) → `wyprawa/obrazy/mapa.webp`, `mapa-ruch.webp` (R woda, G lawa, B mgła) i `szlak.json` (przebieg szlaku po terenie i miejsca etapów). Zmiana położenia etapu: `ST` i `SZ` w `mapa.py`.
+  Na wierzchu `wyprawa/mapa.js`: szlak SVG, medaliony (`malarz/medaliony.py`), warstwa WebGL (chmury, błyski na wodzie, żar, dym) i przejście światełka do następnego etapu.
+- **Tła** `emynmuil` i `bagna` liczy `wyprawa/malarz/pejzaz.py` (z `pejzaz.c`), na razie tylko dla Wyprawy; pozycje ogników w `obrazy/bledne.json`. Pliki w `wyprawa/obrazy/` mają pierwszeństwo przed tłami Wielkiego Quizu; reszta teł jest brana z `game/grafika.js`.
+- **Kamera** (`KAMERA` w `zrodlo.html`): obraz jest większy niż ekran i przesuwa się z każdym pytaniem; na telefonie w pionie obraz zajmuje górne 66% ekranu. Moduł grafiki zna rozmiar z `window.KADR`.
+- We wspólnym module grafiki wszystko dla Wyprawy jest za `window.WYPRAWA` (ruch domyślnie włączony także na telefonie, bez pauzy w trakcie pytania, więcej mgły, ptaków i iskier). Wielki Quiz działa bez zmian; `game/index.html` nie był składany od nowa.
+- **Zadania** `wyprawa/zadania.js`: 152 przypisane do miejsc, rodzaje `w`, `pf`, `kol`, `par`, `kto`, każde z wyjaśnieniem. Numery są w postępie (`S.z`, `wrmeu2`), więc nowe tylko na koniec miejsca. Etap = ok. 60% zadań miejsca (`plan()`), reszta z puli 1000 pytań. Pytać o fakty własnymi słowami, bez cytatów z książek.
+- **Pomoce** (`S.po`, najwyżej 3 każdej): dwie odpowiedzi mniej, 15 s więcej, inne pytanie; dochodzą za bezbłędny etap i za każde 5 dobrych z rzędu (`S.se`). Stary zapis gry działa, braki uzupełnia `dopelnij()`.
+- Testy: `wyprawa/test/gra.py`, `inne.py`, `ruch.py` (czy obraz żyje na telefonie w trakcie pytania). `WYP.skacz(n)` przenosi do etapu, `WYP.klucz()` podaje dobrą odpowiedź.

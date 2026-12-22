@@ -9,9 +9,14 @@ czyt=lambda p:(R/p).read_text(encoding="utf8");b64=lambda b:base64.b64encode(b).
 gra=czyt("game/index.html");wer=sys.argv[1] if len(sys.argv)>1 else (json.loads((G/"version.json").read_text())["version"] if (G/"version.json").exists() else "0.0.0");assert re.fullmatch(r"\d+\.\d+\.\d+",wer)
 # grafika: ten sam moduł co w Wielkim Quizie, tylko 10 miejsc
 m=czyt("grafika/modul.html");i=gra.index(",SW=");sw=json.JSONDecoder().raw_decode(gra[i+4:])[0];i=gra.index("BLEDNE=[[");bl=json.JSONDecoder().raw_decode(gra[i+7:])[0]
-KG=R/"grafika/artefakt/grafika";pl=[f"tlo-{k}" for k in K]+[f"ruch-{k}" for k in K if (KG/f"ruch-{k}.webp").exists()]
-m=m.replace("@@zycie@@",czyt("grafika/zycie.js"));SP={n:v for n,v in json.loads(czyt("grafika/plansze.json")).items() if n[:4]=="zyc-" and n[4:] in K}
-for a,v in dict(zapas="[]",dwa="[]",maszyna="{}",kraj="{}",krajust='{"pasy":[]}',krajk="{}",krajkust="{}",peron="{}",zegarek="[0,0,0,0,0,0]",zyc=J([n[4:] for n in SP]),plzyc="{}",zebypl="{}",mini="",medale="",pelny="",pusty="",plansze=J(SP),kostka="",puchar="",lista=J(K),lights=J({k:sw[k] for k in K if k in sw}),bledne=J(bl),maski=J([x[5:] for x in pl if x[:5]=="ruch-"])).items():m=m.replace(f"@@{a}@@",v)
+KG=R/"grafika/artefakt/grafika";OB=W/"obrazy";KG.mkdir(parents=True,exist_ok=True)
+pk=czyt("game/grafika.js");pk=json.JSONDecoder().raw_decode(pk[pk.index("{"):])[0]      # tła Wielkiego Quizu z paczki, własne obrazy Wyprawy z wyprawa/obrazy/
+for n,v in pk.items():
+    if n.split("-")[0] in("tlo","ruch") and n.split("-",1)[-1] in K:(KG/f"{n}.webp").write_bytes(base64.b64decode(v))
+WL=sorted(p.stem for p in OB.glob("*.webp"));[(KG/f"{n}.webp").write_bytes((OB/f"{n}.webp").read_bytes()) for n in WL]
+pl=[f"tlo-{k}" for k in K]+[f"ruch-{k}" for k in K if (KG/f"ruch-{k}.webp").exists()]+[n for n in WL if n[:4]!="tlo-" and n[:5]!="ruch-"]
+m=m.replace("@@zycie@@",czyt("grafika/zycie.js"));SP={n:v for n,v in json.loads(czyt("grafika/plansze.json")).items() if n[:4]=="zyc-" and n[4:] in K and f"tlo-{n[4:]}" not in WL}
+for a,v in dict(zapas="[]",dwa="[]",maszyna="{}",kraj="{}",krajust='{"pasy":[]}',krajk="{}",krajkust="{}",peron="{}",zegarek="[0,0,0,0,0,0]",zyc=J([n[4:] for n in SP]),plzyc="{}",zebypl="{}",mini="",medale="",pelny="",pusty="",plansze=J(SP),kostka="",puchar="",lista=J(K),lights=J({k:sw[k] for k in K if k in sw}),bledne=(OB/"bledne.json").read_text(),maski=J([x[5:] for x in pl if x[:5]=="ruch-"])).items():m=m.replace(f"@@{a}@@",v)
 (G/"grafika.js").write_text("window.WQG="+J({n:b64((KG/f"{n}.webp").read_bytes()) for n in pl})+";\n")
 # dźwięk: muzyka i odgłosy tylko tych miejsc, z efektów gry bez kostki, kroków i teleportu
 d=czyt("dzwiek/modul.html");i=gra.index("const MUZ=")+10;S={};D=json.JSONDecoder()
@@ -24,7 +29,7 @@ for a,v in S.items():d=d.replace(f"@@{a}@@",J(v))
 zak={"latin":"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212","latin-ext":"U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB"}
 fo="".join(f'@font-face{{font-family:"{n}";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b64((W/"fonty"/f"{p}-{z}-{w}-normal.woff2").read_bytes())}) format("woff2");unicode-range:{u}}}\n' for n,p,w in(("Fondamento","fondamento",400),("Alegreya Sans","alegreya-sans",500),("Alegreya Sans","alegreya-sans",700)) for z,u in zak.items())
 s=czyt("wyprawa/zrodlo.html")
-for a,v in dict(fonty=fo,grafika=m.strip(),dzwiek=d.strip(),pytania=czyt("wyprawa/pytania.js").strip(),mapa=czyt("wyprawa/mapa.js").strip()).items():assert s.count(f"@@{a}@@")==1,a;s=s.replace(f"@@{a}@@",v)
+for a,v in dict(fonty=fo,grafika=m.strip(),dzwiek=d.strip(),pytania=czyt("wyprawa/pytania.js").strip(),mapa=czyt("wyprawa/mapa.js").strip().replace("@szlak@",(OB/"szlak.json").read_text()),zadania=czyt("wyprawa/zadania.js").strip()).items():assert s.count(f"@@{a}@@")==1,a;s=s.replace(f"@@{a}@@",v)
 s=s.replace('<meta name="wq-version" content="0.0.0">',f'<meta name="wq-version" content="{wer}">');assert "@@" not in re.sub(r"base64,[A-Za-z0-9+/=]+","",s),re.findall(r"@@\w+@@",s)
 (G/"index.html").write_text(s,encoding="utf8")
 F=["index.html","grafika.js","icon.png"];sha={f:hashlib.sha256((G/f).read_bytes()).hexdigest() for f in F if (G/f).exists()}

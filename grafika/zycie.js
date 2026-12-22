@@ -4,7 +4,7 @@
  const NOC={},nazT=t=>RUCH&&!CICHO&&NOC[t]?"noc-"+t:"tlo-"+t;
  const TAU=6.2832,zakl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))),gl3=(a,b,x)=>{x=zakl(a,b,x);return x*x*(3-2*x)};
  /* czy w tym miejscu widać tło (nie zasłania go plansza, panel ani okno) */
- function wolny(x,y){const q=innerWidth/W,e=document.elementFromPoint((x*skala.k+skala.x)*q,(y*skala.k+skala.y)*q);return!!e&&!e.closest("#p3,.bdbg,#stage svg,.fill>*,.tools,#setup,#startrow,#prefs,#hero,.ov,.modal,dialog,#qov,#chp,.logo,button")}
+ function wolny(x,y){const q=(window.KADR?KADR[0]:innerWidth)/W,o=window.KADR?cv.getBoundingClientRect():{left:0,top:0},e=document.elementFromPoint((x*skala.k+skala.x)*q+o.left,(y*skala.k+skala.y)*q+o.top);return!!e&&!e.closest("#p3,.bdbg,#stage svg,.fill>*,.tools,#setup,#startrow,#prefs,#hero,.ov,.modal,dialog,#qov,#chp,.logo,button")}
  function miejsce(x0,x1,y0,y1,r=0){let p=null,b=-1;for(let i=0;i<14;i++){const q=[los(x0,x1),los(y0,y1)];let w=wolny(q[0],q[1])?2:0;if(w&&r)for(const[a,c]of[[-r,0],[r,0],[0,r],[0,-r]])if(q[1]+c<2||wolny(q[0]+a,q[1]+c))w++;if(w>b){b=w;p=q}if(b>=(r?6:2))break}return p}
  const gwz={};function gwiazdka(c){if(gwz[c])return gwz[c];const o=document.createElement("canvas");o.width=o.height=96;const g=o.getContext("2d");g.globalCompositeOperation="lighter";const d=g.createRadialGradient(48,48,0,48,48,20);d.addColorStop(0,"#fff");d.addColorStop(.3,c+"88");d.addColorStop(1,c+"00");g.fillStyle=d;g.fillRect(0,0,96,96);
   for(const r of[0,1]){g.save();g.translate(48,48);g.rotate(r*TAU/4);const l=g.createLinearGradient(-46,0,46,0);l.addColorStop(0,c+"00");l.addColorStop(.5,"#ffffff");l.addColorStop(1,c+"00");g.fillStyle=l;g.beginPath();g.moveTo(-46,0);g.quadraticCurveTo(0,-2.6,46,0);g.quadraticCurveTo(0,2.6,-46,0);g.fill();g.restore()}return gwz[c]=o}
@@ -269,6 +269,20 @@
   fantasy:()=>[AKTY.motyle(4,[0,1600],[480,870],MOT.lato),AKTY.ptaki({n:4,y:[40,190],r:[5,8],kol:"#fdfdff",v:26,g:1,co:[10,24],a:.95}),AKTY.blask([[1130,850],[1165,845],[1010,860],[1215,790],[1190,20]],"#fff0b0",[.8,2],19)],
   lorien:()=>[AKTY.mgla("#8ac0e0",[600,60,.08,5])]
  };
+ /* Wyprawa (2.0.0): tło jest tam bohaterem, nie dodatkiem obok planszy, więc ma więcej mgły, ptaków, liści i iskier */
+ if(window.WYPRAWA){
+  /* żar: miękkie, nierówno falujące światło ognia */const zarTla=L=>s=>{L.forEach(([x,y,r,c,a],i)=>{const m=a*(.62+.25*Math.sin(s*3.1+i*1.7)+.13*Math.sin(s*7.3+i*2.9));swiatlo(c,x,y,r*(1+.08*Math.sin(s*2.3+i)),r*.8,m)})};
+  const D={
+  shire:()=>[AKTY.motyle(5,[0,1600],[380,820],MOT.lato),AKTY.ptaki({n:7,y:[30,190],r:[6,10],kol:"#4a5a6a",v:34,co:[5,14]}),AKTY.mgla("#fff6d8",[250,60,.07,9])],
+  bree:()=>[AKTY.mgla("#c8a078",[330,50,.15,9],[600,70,.10,-7])],
+  rivendell:()=>[AKTY.ptaki({n:6,y:[25,150],r:[7,11],kol:"#fdf6ea",v:32,g:1,co:[5,14],a:.95}),AKTY.mgla("#ffffff",[520,60,.13,8],[640,60,.10,-6])],
+  moria:()=>[AKTY.blask([[1205,632],[1190,642],[1222,644],[1132,703],[1160,706]],"#ffdf90",[.6,1.6],15),AKTY.mgla("#e0763c",[380,90,.26,26],[600,110,.24,-20]),zarTla([[330,570,150,"#ff8a3a",.34],[790,530,120,"#ff4a20",.34],[1215,445,150,"#ff9a40",.36],[54,555,170,"#ff8a3a",.40]])],
+  lorien:()=>[AKTY.mgla("#8ac0e0",[420,70,.12,8],[620,70,.16,-6])],
+  emynmuil:()=>[AKTY.mgla("#ffe2bd",[400,80,.30,30],[500,90,.28,-24],[610,100,.20,18]),AKTY.ptaki({n:5,y:[70,240],r:[9,15],kol:"#2a1a24",v:32,g:1,co:[4,12]})],
+  bagna:()=>[AKTY.mgla("#a8d8cc",[400,60,.18,10],[500,70,.16,-8],[660,90,.10,6])],
+  ithilien:()=>[AKTY.motyle(7,[0,1600],[330,830],MOT.wiosna),AKTY.ptaki({n:6,y:[30,130],r:[6,10],kol:"#3a4a40",v:34,co:[5,14]}),AKTY.mgla("#ffffff",[440,60,.14,16]),AKTY.blask([[900,520],[940,470],[980,560],[860,590],[1010,610]],"#ffffff",[.8,2.2],16)],
+  mordor:()=>[AKTY.ptaki({n:1,y:[60,170],r:[26,36],kol:"#120404",v:44,g:1,co:[6,14],a:.92}),AKTY.mgla("#ff5a28",[470,60,.13,10],[620,80,.10,-8])]};
+  for(const k in D)AKT[k]=D[k];Object.assign(FXT,{shire:[["dym",6],["pyl",34,["#ffffff","#fff0b0"]]],bree:[["dym",2],["deszcz",90]],rivendell:[["liscie",22,JL]],moria:[["iskry",30],["pyl",16,["#ffcf90"]]],lorien:[["ogniki",30,["#c8ecff"]],["liscie",18,["#f2c43a","#e0a820"]]],emynmuil:[["pyl",30,["#ffe2b8"]]],bagna:[["bledne"],["ogniki",16,["#a8ffe0"]]],ithilien:[["pyl",24,["#ffffff"]],["platki",9,R]],mordor:[["iskry",70]],przystanie:[["pyl",16,["#fff2d0"]]]})}
  let akty=[];
  function aktyRys(s,dt){if(!akty.length)return;X.setTransform(skala.k,0,0,skala.k,skala.x,skala.y);for(const a of akty){X.globalAlpha=1;a(s,dt);X.globalCompositeOperation="source-over"}X.setTransform(1,0,0,1,0,0)}
  /* ---- życie na planszy (płótno między planszą a polami, współrzędne w promilach planszy) ---- */

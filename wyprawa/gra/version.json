@@ -1,14 +1,14 @@
 {
-  "version": "1.0.3",
-  "note": "Nowe, malarskie tła w jednym stylu: Shire, Bree, Rivendell, Moria, Lórien, Ithilien, Mordor, Szare Przystanie",
+  "version": "2.0.0",
+  "note": "Gruntowna przebudowa: nowa malowana mapa, żywe tła z ruchomą kamerą, 152 nowe zadania w pięciu odmianach, pomoce i nowy wygląd",
   "files": [
     "index.html",
     "grafika.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "774fb32d9d5330d23dae9a2a16a9f819402049eada9ba1902babc66f2a804a36",
-    "grafika.js": "be55d46ab15a9b68752786e39aa70b2d6f2d782aaec267f06c0070468ae9c2c1",
+    "index.html": "2e62e12b64ec5439cec4db0cf573908a03accdcf845b8700143258a36de9ba62",
+    "grafika.js": "8adbb9a624b25cbd1512586f184ca9a637bd580cb0ee6a85f25e54ea862d6f27",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }

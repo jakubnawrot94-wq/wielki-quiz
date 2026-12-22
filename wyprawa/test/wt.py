@@ -18,7 +18,7 @@ def telefon(b,w=360,h=740,nm='telefon',cz=1200,init=''):
         if u.startswith(ADR):
             p=G+(u[len(ADR):].split('?')[0].split('#')[0] or 'index.html');return route.fulfill(path=p,content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream') if os.path.isfile(p) else route.fulfill(status=404,body='')
         return audio(route,u) if '/game/audio/' in u else route.abort()
-    cx.route('**/*',rt);cx.add_init_script(STUB+init);return _pg(cx,ADR+'index.html',nm,cz)
+    cx.route('**/*',rt);cx.add_init_script(STUB+';window.WOLNO=9e9;'+init);return _pg(cx,ADR+'index.html',nm,cz)
 def komputer(b,w=1366,h=700,nm='komputer',cz=1200):
     cx=b.new_context(viewport=dict(width=w,height=h));cx.route('**/*',lambda r:audio(r,r.request.url) if '/game/audio/' in r.request.url else r.continue_() if r.request.url.startswith('file:') else r.abort());return _pg(cx,'file://'+G+'index.html',nm,cz)
 def claude(b,w=720,h=800,nm='claude',cz=1500,cx=None,tel=False):
@@ -28,16 +28,22 @@ def claude(b,w=720,h=800,nm='claude',cz=1500,cx=None,tel=False):
     if not cx:
         cx=b.new_context(viewport=dict(width=w,height=h),**(dict(has_touch=True,is_mobile=True,device_scale_factor=2) if tel else {}));cx.route('**/*',rt);cx.add_init_script(BAZA)
     return _pg(cx,'https://artefakt.test/',nm,cz)
-def chrom(p):return p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-DOBRA="()=>{const q=document.querySelector('#qov .qt').textContent;for(const L of MEQ)for(const x of L)if(x[0]===q){const o=[...document.querySelectorAll('#qov .o')];if(o.some(b=>b.lastChild.textContent===x[1])&&o.every(b=>x.slice(1).includes(b.lastChild.textContent)))return x[1]}return null}"
+def chrom(p):
+    x=next((q for q in('/usr/bin/google-chrome','/usr/bin/chromium') if os.path.exists(q)),None);return p.chromium.launch(executable_path=x,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+# od 2.0.0 są cztery rodzaje zadań: przyciski .o (w, pf, kto), kolejność .k, pary .pl/.pr; WYP.klucz() podaje dobrą odpowiedź
+ODP="""t=>{const z=WYP.klucz(),q=s=>[...document.querySelectorAll('#qov '+s)],n=b=>b.lastChild.textContent;
+ if(z.t=='kol'){let p=z.ok.slice();if(!t)p=[p[1],p[0],p[2],p[3]];p.forEach(x=>q('.k').find(b=>n(b)===x).click());document.getElementById('spr').click()}
+ else if(z.t=='par'){let p=z.ok.map(x=>x[1]);if(!t)p=[p[1],p[0],p[2],p[3]];p.forEach(x=>q('.pr').find(b=>n(b)===x).click());document.getElementById('spr').click()}
+ else (t?q('.o').find(b=>n(b)===z.ok):q('.o').find(b=>n(b)!==z.ok)).click()}"""
 def odp(pg,dobrze=True):
-    pg.wait_for_selector('#qov .o',timeout=5000);d=pg.evaluate(DOBRA);assert d,pg.inner_text('#qov .qt');q=pg.inner_text('#qov .qt')
-    pg.evaluate("([d,t])=>{const o=[...document.querySelectorAll('#qov .o')];(t?o.find(b=>b.lastChild.textContent===d):o.find(b=>b.lastChild.textContent!==d)).click()}",[d,dobrze]);pg.wait_for_selector('#dalej');return q
+    pg.wait_for_selector('#qov:not(.out) .qc:not(.done)',timeout=6000);q=pg.evaluate("WYP.klucz().q+'|'+JSON.stringify(WYP.klucz().t=='w'?WYP.klucz().ok:WYP.klucz().h||WYP.klucz().o.slice().sort())");pg.evaluate(ODP,dobrze);pg.wait_for_selector('#dalej');return q
+def wejdz(pg):pg.evaluate("document.getElementById('go').click()");pg.wait_for_selector('#start');pg.evaluate("document.getElementById('start').click()")
 def etap(pg,bledy=0):
-    W=[];pg.click('#go');n=None;i=0
+    W=[];wejdz(pg);i=0
     while True:
-        pg.wait_for_selector('#qov:not(.out) .o',timeout=6000);n=pg.evaluate("WYP.MES[WYP.stan().S.st].q");W.append(odp(pg,i>=bledy));i+=1;pg.evaluate("document.getElementById('dalej').click()")
+        n=pg.evaluate("WYP.MES[WYP.stan().S.st].q");W.append((odp(pg,i>=bledy),pg.evaluate("WYP.klucz().t"),pg.evaluate("document.querySelector('.res').className.includes('ok')")==(i>=bledy)));i+=1;pg.evaluate("document.getElementById('dalej').click()")
         if i>=n:break
-        pg.wait_for_function("()=>!document.querySelector('#qov.out')&&document.querySelector('#qov .o')&&!document.querySelector('#dalej')",timeout=6000)
-    pg.wait_for_selector('.wyn',timeout=5000);return W
+        pg.wait_for_function("()=>!document.querySelector('#qov.out')&&document.querySelector('#qov .qc:not(.done)')",timeout=6000)
+    pg.wait_for_selector('.wyn',timeout=5000);assert all(w[2] for w in W),W;TYPY.extend(w[1] for w in W);return [w[0] for w in W]
+TYPY=[]
 def ok(t,w,*x):print('OK  ' if w else 'ŹLE ',t,*( [] if w else x))
