@@ -273,3 +273,4 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Sprawdzone przez porównanie pikseli starej i nowej wersji na wszystkich motywach (menu, gra, telefon): poza `retro` bez różnic.
 - Opis trybu normalnego: „czas wybierasz poniżej” (życzenie Jakuba).
 - Wyprawa korzysta z tego samego modułu (`ZAPAS` puste); złożona próbnie i sprawdzona, ale niewydana – wejdzie w 1.0.4 razem z nowymi tłami.
+- `kto.py p2p` mniej więcej raz na pięć uruchomień zgłasza „jego rzut (5)”, bo wypada 4 zamiast narzuconej piątki (oba urządzenia pokazują to samo; tak samo w 3.33.0). To wada testu, powtórz go. Wydanie rób dopiero po obejrzeniu wyników testów, nie w jednym poleceniu z nimi.
