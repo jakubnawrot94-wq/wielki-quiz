@@ -16,4 +16,4 @@ sed -i '/rozmowa głosowa w grze online: początek/,/rozmowa: koniec/d;s/ androi
 sed -i 's#,peerjs.min.js##' build.sh test.sh; sed -i 's#WielkiQuiz-\$W#Wyprawa-$W#g' build.sh; sed -i 's#"version": "3.1.0"#"version": "0.0.1"#' test.sh; sed -i 's#"peerjs.min.js", ##;s#> 2000000#> 500000#' test/pl/wielkiquiz/wyprawa/Proba.java
 grep -q 'main/wyprawa/gra/' $J/Gra.java && ! grep -rn 'main/game/\|Wielki Quiz"' src res AndroidManifest.xml
 bash test.sh | tee "$T/test.txt"; ! grep -q 'ŹLE\|AWARIA' "$T/test.txt"
-bash build.sh "$WY"; rm -rf "$T"
+WQ_PAKIET=pl.wielkiquiz.podroz bash build.sh "$WY"; rm -rf "$T"   # inny identyfikator niż w 1.0, bo jest podpisana nowym kluczem (22.12.2026)

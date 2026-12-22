@@ -87,7 +87,8 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 ## Aplikacja na telefon i odporne połączenie (3.20.0, 17.12.2026)
 - `app-android/` – aplikacja na Androida (pakiet `pl.wielkiquiz.gra`, Android 7+, WebView). Budowanie: `app-android/build.sh <katalog>` z paczek Ubuntu (lista w skrypcie; hosty Google są tu zablokowane).
   Kompilujemy względem API 23, więc nowsze funkcje tylko pośrednio (refleksja, `stub/`), a Java bez lambd (dx). `targetSdk 33` celowo: od 34 usługa w tle wymaga typu, od 35 obowiązkowy jest tryb bez ramek.
-- **Klucz podpisu** `/home/claude/klucz-android/` (p12 + hasło) NIE jest w repozytorium; Jakub dostał kopię (od 22.12.2026 jedyną). Nowy APK podpisany innym kluczem nie zainstaluje się na starym (trzeba odinstalować, przepadają statystyki).
+- **Klucz podpisu**: stary (17.12.2026) zaginął. Od 22.12.2026 obowiązuje **nowy** w `/home/claude/klucz-android/` (p12 + hasło; NIE w repozytorium), odcisk SHA-256 certyfikatu zaczyna się od `7d58f43b8347acb0`. Kopię dostał Jakub (`Klucz-Wielki-Quiz-ZACHOWAJ.zip`). Gdy nie ma go w środowisku, poprosić o ten plik; nie tworzyć kolejnego.
+  Identyfikator aplikacji w telefonie zmienił się na `pl.wielkiquiz.quiz` (`PAK` w `build.sh`; kod dalej w pakiecie `pl.wielkiquiz.gra`), dlatego nowa aplikacja instaluje się obok starej (1.0–1.2, `pl.wielkiquiz.gra`), a statystyki przenosi synchronizacja. Wyprawa przy następnym APK: `pl.wielkiquiz.podroz`.
   Nowy APK jest potrzebny tylko przy zmianach w `app-android/` (podbij `versionCode` i `versionName`). Zmiany gry aplikacja pobiera sama z `game/version.json`: tylko zmienione pliki, z kontrolą sum, także po powrocie z tła (co 30 min).
 - Gra rozpoznaje aplikację po `window.APKA` (`file:` albo most `window.WQApp`). Most: `online`, `ekran`, `powiadom`, `udostepnij`, `czytaj`/`cicho`/`glos`, `uruchomNowa`; z Androida do gry: `wqWstecz()`, `wqNowaWersja(v)`. Kod w bloku „TELEFON” przed `</body>`.
 - Telefon (≤700 px): pochylenie planszy domyślnie 20°, plansza na całą szerokość, dotyk trafia w najbliższe podświetlone pole (do 34 px), na niskich ekranach kostka jest tuż pod planszą. Aplikacja na telefonie działa tylko w pionie (na tablecie dowolnie).
@@ -256,7 +257,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Wątek dźwięku (AudioWorklet) ładuje się z adresu `data:`, bo z `file://` (aplikacja na Windows) `blob:` nie działa. W trakcie rozmowy muzyka i otoczenie cichną do 32% (`wqRozmowa` w `dzwiek/modul.html`).
 - Windows: nowy instalator niepotrzebny (Electron daje mikrofon sam). Android: potrzebny **APK 1.3** (zgoda na mikrofon, most `WQApp.rozmowa(bool)`); na starszym APK gracz tylko słucha. `foregroundServiceType` dopisuje `app-android/typ_uslugi.py`, bo aapt z API 23 go nie zna. Wyprawa mikrofonu nie prosi.
   W grze w Claude rozmowy nie ma (strona nie ma tam dostępu do internetu), przyciski są ukryte.
-- **Klucza podpisu nie ma już w środowisku** (sprawdzone 22.12): kopię ma Jakub. Bez niego nie budować APK do wysłania – `build.sh` utworzyłby nowy klucz, a taki APK nie zainstaluje się na starym.
+- APK 1.3 zbudowany 22.12.2026 nowym kluczem (patrz „Aplikacja na telefon”) i wysłany Jakubowi.
 - Testy: `synchro/test/glos.py [dwa|rtc|bez|szesc]` (każdy „mówi” innym tonem, test mierzy, co wychodzi z głośnika, i opóźnienie), `synchro/test/szesc.py [pokoj|przerwa|partia]`; oba wymagają `net/broker.py` i `net/proxy.py`.
 
 ## Równo 20 000 pytań, ikony na polach głównych (3.33.0, 22.12.2026)
@@ -279,7 +280,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Wprost życzenie Jakuba: ładniejsze logo aplikacji na komputerze i telefonie. Koło 3D z sześcioma szkliwionymi trójkątami, złotą obręczą i kremowym środkiem, **bez znaku zapytania w środku** (proponowany, odrzucony).
 - Źródło: `grafika/logo.py` (`v/bin/python -W ignore grafika/logo.py <kat> -w 1024 -s 96 kolo`; są też warianty `ikony`, `kolo_tlo`, `ikony_tlo`), gotowy render `grafika/zrodla/logo-kolo.png`. `python3 grafika/ikony.py grafika/zrodla/logo-kolo.png` zapisuje `game/icon.png`, ikony Windows i Androida (adaptive: koło na fioletowym tle `ic_tlo`).
   To samo koło jest w menu i w nagłówku gry (klasa `.logo3` w `index.html`, obrazek wklejony w CSS). Po zmianie `game/icon.png` trzeba zrobić wydanie gry, bo jego suma jest w `version.json`.
-- Ikona na pulpicie i w systemie jest w programie, więc zmienia ją dopiero nowy instalator (1.2.0; można zainstalować na stary, statystyki zostają, bo są w danych użytkownika) i nowy APK (1.3, czeka na klucz podpisu). Skróty Windows wskazują teraz `logo.ico` (nowa nazwa omija pamięć podręczną ikon).
+- Ikona na pulpicie i w systemie jest w programie, więc zmienia ją dopiero nowy instalator (1.2.0; można zainstalować na stary, statystyki zostają, bo są w danych użytkownika) i nowy APK (1.3). Skróty Windows wskazują teraz `logo.ico` (nowa nazwa omija pamięć podręczną ikon).
 - `scripts/build-win.sh` pobiera NSIS z GitHuba, gdy nie ma go w pamięci podręcznej (potrzebne `wine64` i `p7zip-full`), i nie kopiuje `audio/` ani `plansze/`.
 - Wyprawa ma własne `ic_tlo.png` w swoim kolorze, więc jej ikona się nie zmienia.
 
