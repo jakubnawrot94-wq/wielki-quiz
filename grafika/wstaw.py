@@ -12,7 +12,7 @@ from PIL import Image
 import numpy as np
 a=argparse.ArgumentParser();a.add_argument("--ren");a.add_argument("--maski");a.add_argument("--dod");a.add_argument("--zyc");a.add_argument("--warstwy");a.add_argument("--q",type=int,default=77);a.add_argument("--w",type=int,default=1600);A=a.parse_args()
 R=pathlib.Path(__file__).resolve().parent;G=R.parent/"game";WB=R/"wbudowane";WB.mkdir(exist_ok=True)
-K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy pociag korytarz jezioro meteory peron wydmy tundra".split()
+K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy pociag korytarz jezioro meteory starylas peron wydmy tundra".split()
 b64=lambda b:base64.b64encode(b).decode();s=(G/"grafika.js").read_text();pack={k:base64.b64decode(v) for k,v in json.loads(s[s.index("=")+1:].strip().rstrip(";")).items()}
 nowe=[]
 for k in K:

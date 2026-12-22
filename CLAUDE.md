@@ -48,7 +48,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   R = wychylenie drzew/trawy/tkanin, G = woda i lawa, B = niebo (chmury płyną `CHMURY[motyw]` px). Siła wiatru: `SILAW`. Cząsteczki: `FXT`. Błędne ogniki na Martwych Bagnach: `BLEDNE` (pozycje z `lights.py`), dym z kominów w Shire: `DYM`.
   Maski: `v/bin/python -W ignore grafika/run.py --maska -o <maski> <motywy>` (obiekty oznaczone `rr(o,'drzewo')` / `woda()`), a dla obrazów z generatora i „Biblioteki” `maski_reczne.py`. `wstaw.py` szuka ich w katalogu `maski` obok katalogu dodatków.
   Gdy WebGL nie działa, jest za wolno (średnio > 70 ms na klatkę) albo system ma ograniczony ruch, zostaje nieruchomy obraz. Przełącznik: Ustawienia → „Ruch w tle” (`localStorage wrruch`).
-  Test ruchu bez karty graficznej: kopia `index.html` z `sumdt/kl>70` zmienionym na `>9e9` i Chromium z `--use-angle=swiftshader --enable-unsafe-swiftshader`.
+  Test ruchu bez karty graficznej: `window.WOLNO=9e9` w skrypcie startowym testu (inaczej gra wyłącza falowanie jako za wolne i widać tylko cząsteczki) i Chromium z `--use-angle=swiftshader --enable-unsafe-swiftshader`.
 - Rysowanych teł i plansz nie ma od 3.34.0 (życzenie Jakuba), przełącznika „Grafika” też nie – patrz ostatnia sekcja.
 - Publikacja w Claude: `index.html` + wszystkie pliki z `grafika/artefakt/grafika/` pod ścieżką `grafika/` (bez `grafika.js`).
 
@@ -233,8 +233,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 
 ## Wspólny styl Śródziemia (3.30.0, 22.12.2026)
 - Wprost życzenie Jakuba: tła w jednej grupie mają mieć **wspólny styl**, przede wszystkim Władca Pierścieni; Shire „źle wyglądało” (plastikowe kopuły, a w grze widać było tylko ucięte drzwi).
-- Styl: malarski realizm z generatora Z-Image Turbo (opis zaczyna się od „Cinematic fantasy landscape in painterly realism, storybook matte painting, highly detailed, eye-level wide-angle view.”, seed 2031, 2048×1152). Gotowe: shire, rohan, rivendell, ithilien, lorien, moria, mordor, bree, przystanie.
-  Z Blendera zostały jeszcze: gondor, isengard, helmowy, puszcza, emynmuil, bagna (do podmiany, gdy odnowi się dobowy limit konta HF, ok. 8 obrazów).
+- Styl: malarski realizm z generatora Z-Image Turbo (opis zaczyna się od „Cinematic fantasy landscape in painterly realism, storybook matte painting, highly detailed, eye-level wide-angle view.”, seed 2031, 2048×1152). Od 3.42.0 mają go wszystkie 16 miejsc (darmowy dobowy limit konta HF to ok. 8 obrazów).
 - `grafika/srodziemie.py <ren> <maski> [miejsca] --podglad`: obraz z `zrodla/` → tło i maska ruchu. Słownik `DST` rozsuwa obraz w poziomie, żeby najważniejsze rzeczy stały w pasach widocznych obok planszy (x 0–150 i 1090–1283). Potem `zycie.py` (współrzędne przez `Q_()`), `lights.json`, `DYM`, `wstaw.py --ren --maski --zyc`, Wyprawa.
 - Shire: `grafika/shire/zloz.py` składa je z `zrodla/shire-generator.webp` (filtr malarski Kuwahary w `shire/maluj.py`; da się go użyć na innych obrazach).
 
@@ -376,6 +375,15 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Położenie miejsc: pole `g` w `MES`, pokazywane w panelu i przy przybyciu. Sprawdzone na stronach Tolkien Gateway i Encyclopedia of Arda; nowe fakty też najpierw sprawdzić.
 - Zadań jest 170 (po dwa nowe o geografii w każdym miejscu). `malarz/maska_mordoru.py` wzmacnia ruch dymu i chmur w Mordorze (było ok. 3% obrazu, jest ok. 17%).
 - Panel: w pionie na dole i zwinięty, w poziomie po prawej. Test: `wyprawa/test/panorama.py`.
+
+## Stary Las i całe Śródziemie w jednym stylu (3.42.0, 23.12.2026)
+- Nowy motyw `starylas` („Stary Las”, grupa „Władca Pierścieni”, stara wierzba nad rzeką i dąb z wydrążonym pniem) oraz nowe tła: Isengard, Helmowy Jar, Mroczna Puszcza, Emyn Muil, Martwe Bagna, Gondor. Wszystkie z tego samego generatora i z tym samym początkiem opisu, więc **cała grupa ma wspólny styl** (życzenie Jakuba).
+- `grafika/srodziemie.py`: `czytaj()` robi retusz przed rozsunięciem (`klon()` = wklejenie z dopasowaniem światła, `wiel()` = maska z wielokątów). `isengard_uklad()` przesuwa wieżę ze środka na pas widoczny obok planszy i usuwa dźwigi. Usunięte też: zastygłe krople deszczu (Helmowy Jar), liście w powietrzu (Stary Las), za duży ognik (Bagna).
+  Pisząc opis obrazu, od razu prosić o „asymmetrical composition with the main subject at the far right third” – inaczej generator stawia wieżę lub miasto na środku, pod planszą.
+- Nowy ruch: `AKTY.slepia` (oczy w ciemności, Mroczna Puszcza), `AKTY.struzki` (mała fontanna, Gondor), dym w Isengardzie (`DYM`), ogniki na Bagnach w nowych miejscach (`wbudowane/bledne.json`, tylko Wielki Quiz; Wyprawa ma własne).
+- Dawne sceny tych sześciu miejsc w Blenderze (`sc_*.py`) nie są już używane; nie renderować ich z powrotem.
+- Arkusz miniatur: zajęte 65 z 80 miejsc.
+- Wyprawy z tej okazji nie wydano (ma własne tła), sprawdzone tylko próbne złożenie. `wyprawa/test/wt.py` ma ścieżkę repozytorium wpisaną na stałe – przy teście na kopii trzeba ją podmienić.
 
 ## Cała muzyka z ElevenLabs (plan, 22.12.2026)
 - Wprost życzenie Jakuba: muzyka **wszystkich** motywów ma być z ElevenLabs. Darmowy limit odnawia się 25. dnia ok. 20:31; na jedno odnowienie starcza ok. 18 utworów po 40 s, a brakuje 51, więc są trzy tury (25.12, 25.01, 25.02). Kolejność, gotowe opisy i sposób pracy: `dzwiek/PLAN_ELEVENLABS.md`.

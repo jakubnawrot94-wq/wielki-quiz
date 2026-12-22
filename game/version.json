@@ -1,6 +1,6 @@
 {
-  "version": "3.41.0",
-  "note": "Dwa nowe motywy: „Pustka pod gwiazdami” (pustynia z karawaną) i „Zimna pustka” (tundra, zorza i gwiazdy odbite w lodzie)",
+  "version": "3.42.0",
+  "note": "Stary Las i nowe tła Śródziemia: Isengard, Helmowy Jar, Mroczna Puszcza, Emyn Muil, Martwe Bagna i Gondor we wspólnym stylu",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "09e17d2cfd56d59c5a2af7b4639fc1e7291424b5c9f8fa25231537a24f50ff55",
+    "index.html": "0429adb6f1647060396e2973cfd0d23c56b0978e240cae3015333c57ba65283e",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "4c3470e29841d360e188d31751ac7ecc46c7bbc27f78cbe30dfbdd59879d7909"
+    "grafika.js": "11a7a9075912a3894ba11f912d4158c7fc7ab88be50e336c1334df412a8fca07"
   }
 }

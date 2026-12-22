@@ -81,6 +81,11 @@
   /* mały wir pyłu wędrujący po Marsie */
   wir(x0,x1,y,h){return s=>{const u=.5+.5*Math.sin(s*.035),x=x0+(x1-x0)*u;for(let i=0;i<16;i++){const q=i/15,r=(5+19*q*q)*h/90,xx=x+Math.sin(s*1.5+q*4)*5*q+q*q*10;swiatlo("#e8a274",xx+Math.sin(s*3.4-q*9)*r*.5,y-h*q,r*1.5,h*.075,.30*(1-q*.75))}}},
   /* krople fontanny: [x,y środka,promień,wysokość] */
+  /* mała fontanna (Gondor): cienkie strużki spadają z krawędzi czaszy; [środek x, y krawędzi, promienie, wysokość spadania] */
+  struzki(...F){return s=>{X.strokeStyle="#f4fbff";X.lineCap="round";for(const[x,y,rx,ry,h]of F)for(let i=0;i<30;i++){const u=(s*.82+i*.6180)%1,a=TAU*((i%15)+.5)/15,q=Math.sin(a);if(q<-.35)continue;const xx=x+Math.cos(a)*rx*(1+.05*u),yy=y+q*ry+h*u*u;X.globalAlpha=.6*Math.min(1,u*7)*(1-u*.45);X.lineWidth=1.2;X.beginPath();X.moveTo(xx,yy);X.lineTo(xx,yy+2+9*u);X.stroke()}}},
+  /* oczy w ciemności (Mroczna Puszcza): otwierają się powoli, chwilę patrzą, mrugną i znikają; M = [x, y, wielkość] w ciemnych miejscach */
+  slepia(M,c="#d6f08a"){let t=-3,k=0,cz=6,mr=2,ost=-1;return(s,dt)=>{t+=dt;if(t>cz+3){t=-los(3,8);cz=los(4,7);mr=los(1.6,cz-1);const w=M.map((m,i)=>i).filter(i=>i!=ost&&wolny(M[i][0],M[i][1]));k=w.length?w[Math.random()*w.length|0]:0;ost=k}if(t<0||!M[k])return;
+    let o=gl3(0,1.4,t)*(1-gl3(cz,cz+1.2,t));const b=Math.abs(t-mr);if(b<.16)o*=b/.16;const[x,y,r]=M[k],d=r*1.5,px=Math.sin(s*.5)*r*.18;swiatlo(c,x,y,r*5,r*3.4,.16*o);for(const q of[-1,1]){X.save();X.translate(x+q*d,y);X.rotate(q*.22);X.fillStyle=c;X.globalAlpha=.85*Math.min(1,o*1.6);X.beginPath();X.ellipse(0,0,r,r*.62*o+.01,0,0,7);X.fill();X.fillStyle="#0a120a";X.globalAlpha=.9*Math.min(1,o*1.4);X.beginPath();X.ellipse(px,0,r*.22,r*.56*o+.01,0,0,7);X.fill();X.restore()}}},
   /* duża fontanna (Grabów): krople lecą po łukach z obrzeża do środka i w górę w pióropuszu; x,y = środek lustra, rx,ry = basen, h = wysokość łuku, px,py,ph = pióropusz */
   basen(x,y,rx,ry,h,px,py,ph){return s=>{X.fillStyle="#ffffff";for(let i=0;i<88;i++){const u=(s*.34+i*.6180)%1,a=Math.PI*2*((i%44)+.5)/44,d=1-.70*u,xx=x+Math.cos(a)*rx*d,yy=y+Math.sin(a)*ry*d-h*4*u*(1-u)*(1-.18*u);X.globalAlpha=.55*Math.min(1,u*6)*(1-u*.35);X.beginPath();X.arc(xx,yy,1.35,0,7);X.fill()}
    for(let i=0;i<40;i++){const u=(s*.42+i*.6180)%1,k=((i*.37)%1-.5)*2,z=.62+.38*((i*.53)%1);X.globalAlpha=.6*(1-u*.6);X.beginPath();X.arc(px+k*26*u,py-ph*z*4*u*(1-u),1.4,0,7);X.fill()}}},
@@ -244,7 +249,7 @@
   halloween:()=>[AKTY.nietoperze(6,[60,250],[9,16]),AKTY.mgla("#8a6ab8",[310,40,.13,6],[420,56,.09,-5]),AKTY.bable([446,712,640,130,16,"#c8ffb0",4])],
   plaza:()=>[AKTY.ptaki({n:4,y:[30,150],r:[7,11],kol:"#f4f7fa",v:30,g:1,co:[9,22],a:.95}),AKTY.zaglowki([260,152,11,5.5],[1250,156,8,-3.6]),AKTY.przyboj(383)],
   las:()=>[AKTY.mgla("#8ad8c0",[250,50,.10,6],[330,44,.09,-5])],
-  puszcza:()=>[AKTY.mgla("#5ac8a0",[300,48,.13,5],[400,46,.08,-4])],
+  puszcza:()=>[AKTY.mgla("#5ac8a0",[300,48,.13,5],[400,46,.08,-4]),AKTY.slepia([[38,400,4.2],[1236,622,5],[1262,330,3.6],[48,205,3.4],[1337,634,5],[1403,365,4],[291,784,5],[104,640,3.6],[1480,130,3.2]])],
   burza:()=>[...(NOC.burza?[AKTY.pioruny({obr:["blysk-lewy","blysk-prawy"],hor:329,lat:[1170,1302],przed:[[[23,299],[29,308],[34,325],[41,331],[117,331],[116,327],[98,327],[104,322],[104,309],[101,298],[77,297],[68,279],[64,280],[66,290],[49,274],[47,298]],[[1254,146],[1252,158],[1249,168],[1240,174],[1230,187],[1233,204],[1219,210],[1217,225],[1230,232],[1221,331],[1263,331],[1267,231],[1281,222],[1281,206],[1267,203],[1272,184],[1267,176],[1256,168],[1256,158]]]})]:[]),AKTY.latarnia(1250,202),AKTY.bryzgi([1068,545,66,56,5],[1300,508,90,56,6.5],[1428,490,70,42,8],[140,664,90,74,6],[1226,784,84,70,7],[1392,716,80,66,9]),AKTY.kregi(26,540,890,"#c4d4e6"),AKTY.ulewa()],
   pustynia:()=>[AKTY.blask([[60,60],[260,40],[520,70],[760,30],[1180,60],[1240,110]],"#fff2e0",[2,5],12)],
   nocne:()=>[AKTY.satelita([20,190])],kosmos:()=>[AKTY.satelita([15,190],[12,28]),AKTY.lampki([1117,72,16,"#ff5a4a",3.2])],
@@ -263,15 +268,15 @@
   shire:()=>[AKTY.motyle(3,[0,1600],[380,880],MOT.lato),AKTY.ptaki({n:5,y:[30,170],r:[4,6.5],kol:"#4a5a6a",v:26,co:[14,30]})],
   rivendell:()=>[AKTY.ptaki({n:4,y:[25,120],r:[5,8],kol:"#fdf6ea",v:24,g:1,co:[12,30],a:.9})],
   rohan:()=>[AKTY.ptaki({n:2,y:[40,170],r:[10,15],kol:"#3a342c",v:24,g:1,co:[12,30]})],
-  gondor:()=>[AKTY.ptaki({n:5,y:[40,190],r:[6,9],kol:"#fbf8fa",v:26,g:1,co:[10,24],a:.92})],
+  gondor:()=>[AKTY.struzki([134,617,37,5,34],[134,652,63,9,78]),AKTY.ptaki({n:5,y:[40,190],r:[6,9],kol:"#fbf8fa",v:26,g:1,co:[10,24],a:.92})],
   ithilien:()=>[AKTY.motyle(4,[0,1600],[330,870],MOT.wiosna),AKTY.ptaki({n:4,y:[30,90],r:[4,6],kol:"#3a4a40",v:26,co:[16,34]})],
   przystanie:()=>[AKTY.ptaki({n:6,y:[60,190],r:[7,11],kol:"#fff6ee",v:24,g:1,co:[7,18],a:.92})],
   emynmuil:()=>[AKTY.mgla("#a8a4cc",[270,56,.15,7],[440,70,.10,-6],[640,80,.07,5]),AKTY.ptaki({n:3,y:[50,170],r:[8,12],kol:"#17142a",v:22,g:1,co:[14,32]})],
   bagna:()=>[AKTY.mgla("#8fb89a",[300,50,.12,5],[450,60,.09,-5],[620,70,.07,4])],
   mordor:()=>[AKTY.ptaki({n:1,y:[60,150],r:[24,32],kol:"#120404",v:30,g:1,co:[12,26],a:.92})],
-  isengard:()=>[AKTY.ptaki({n:9,y:[40,140],r:[5,8],kol:"#1a0806",v:30,co:[12,28]})],
+  isengard:()=>[AKTY.ptaki({n:9,y:[40,190],r:[5,8],kol:"#1a0806",v:30,co:[12,28]})],
   moria:()=>[AKTY.blask([[1205,632],[1190,642],[1222,644],[1132,703],[1160,706]],"#ffdf90",[1,2.6],15),AKTY.mgla("#c86a40",[300,40,.08,6],[560,80,.05,-5])],
-  helmowy:()=>[AKTY.kregi(20,320,880),AKTY.mgla("#7a86a8",[320,44,.10,8])],
+  helmowy:()=>[AKTY.kregi(24,700,890),AKTY.mgla("#7a86a8",[320,44,.10,8])],
   szaruga:()=>[AKTY.kregi(20,340,880),AKTY.mgla("#8a94a8",[290,46,.10,7])],
   bree:()=>[AKTY.mgla("#c8a078",[310,36,.08,5])],
   grabow:()=>[AKTY.basen(1213,549,162,56,84,1220,474,104),AKTY.ptaki({n:6,y:[14,60],r:[4,7],kol:"#55606e",v:32,co:[8,20]}),AKTY.motyle(2,[0,1600],[420,860],MOT.wiosna)],
@@ -283,6 +288,7 @@
   tundra:()=>[...(NOC.tundra?[AKTY.gwiazdozbior("tundra",TUNDRA.u.biegun,TUNDRA.u.promien,TUNDRA.u.obrot,TUNDRA.j,TUNDRA.u.yh,{dod:AKTY.zorza(TUNDRA.u.zorza),lod:{y0:TUNDRA.lod.y0,h:TUNDRA.lod.h,a:.72}}),AKTY.meteory([720,240],390,[[1150,330,1360,600]],10)]:[]),AKTY.mgla("#a8d8e0",[528,14,.12,5],[545,16,.08,-4]),AKTY.blask([[380,770,880,890],[20,790,340,890],[1180,600,1290,760],[1250,640,1590,890]],"#e4f4ff",[.6,1.6],15)],
   peron:()=>[...(NOC.peron?[AKTY.gwiazdozbior("peron",PERON.u.biegun,PERON.u.promien,PERON.u.obrot,PERON.j,500),AKTY.meteory([560,150],325,[[1000,300,1600,600],[1380,170,1600,600]],9),AKTY.zegarek([...PERON.rz.zegar,14.6,0,0,-14.6]),AKTY.peron(PERON)]:[]),AKTY.blask([[380,640,880,880],[20,770,340,890],[1100,620,1290,760],[1250,700,1590,890]],"#e4f0ff",[.6,1.6],15)],
   meteory:()=>[...(NOC.meteory?[AKTY.meteory([700,150],470,[[1010,210,1430,600]])]:[]),AKTY.mgla("#8fb4cc",[596,20,.10,5],[612,26,.07,-4])],
+  starylas:()=>[AKTY.mgla("#b8c8a0",[300,50,.10,5],[420,54,.07,-4])],
   fantasy:()=>[AKTY.motyle(4,[0,1600],[480,870],MOT.lato),AKTY.ptaki({n:4,y:[40,190],r:[5,8],kol:"#fdfdff",v:26,g:1,co:[10,24],a:.95}),AKTY.blask([[1130,850],[1165,845],[1010,860],[1215,790],[1190,20]],"#fff0b0",[.8,2],19)],
   lorien:()=>[AKTY.mgla("#8ac0e0",[600,60,.08,5])]
  };
@@ -348,7 +354,7 @@
   wydmy:()=>[AKTY.blask([[30,30,970,60],[30,940,970,970],[30,60,60,940],[940,60,970,940],[70,70,190,190],[810,810,930,930]],"#ffe8b0",[1.4,3.6],26),PLA.cienie("#1a0e08",.10,14,[150,260],.7)],
   tundra:()=>[AKTY.blask(zlRogi,"#eaf6ff",[2,4.6],22),AKTY.blask([[90,90,910,910]],"#e0f4ff",[.9,2.2],12)],
   peron:()=>[PLA.kolejka(PERON.p),AKTY.blask(zlRogi,"#ffe8b0",[1.4,3.6],22)],
-  pociag:()=>[AKTY.blask(zlRogi,"#ffe2a8",[1.6,4],24)],korytarz:()=>[AKTY.blask(zlRogi,"#ffe2a8",[1.6,4],24)],jezioro:()=>[PLA.krople(7,"#dcecff"),AKTY.blask(zlRogi,"#eaf4ff",[2,4.6],22)],meteory:()=>[AKTY.blask([[95,95],[905,95],[95,905],[905,905]],"#ffe6a0",[1.2,3],30),AKTY.blask([[90,90,910,910]],"#fff6dc",[.9,2.2],13)],fantasy:()=>[AKTY.blask(zlRogi,"#fff2b0",[.6,1.7],28)],niepodleglosc:()=>[AKTY.blask(zlRogi,"#ffffff",[2,5],22)],walentynki:()=>[AKTY.blask([[70,70,930,930]],"#fff0f4",[.9,2.4],17)],halloween:()=>[PLA.rogi(["#ff9a3a"],84,.34,1.1,[[882,882],[118,882]]),PLA.cienie("#0a0414",.12,14,[150,260],.8)],
+  pociag:()=>[AKTY.blask(zlRogi,"#ffe2a8",[1.6,4],24)],korytarz:()=>[AKTY.blask(zlRogi,"#ffe2a8",[1.6,4],24)],starylas:()=>[AKTY.blask(zlRogi,"#ffe6b0",[2,5],20),PLA.cienie("#141a06",.09,60)],jezioro:()=>[PLA.krople(7,"#dcecff"),AKTY.blask(zlRogi,"#eaf4ff",[2,4.6],22)],meteory:()=>[AKTY.blask([[95,95],[905,95],[95,905],[905,905]],"#ffe6a0",[1.2,3],30),AKTY.blask([[90,90,910,910]],"#fff6dc",[.9,2.2],13)],fantasy:()=>[AKTY.blask(zlRogi,"#fff2b0",[.6,1.7],28)],niepodleglosc:()=>[AKTY.blask(zlRogi,"#ffffff",[2,5],22)],walentynki:()=>[AKTY.blask([[70,70,930,930]],"#fff0f4",[.9,2.4],17)],halloween:()=>[PLA.rogi(["#ff9a3a"],84,.34,1.1,[[882,882],[118,882]]),PLA.cienie("#0a0414",.12,14,[150,260],.8)],
   plaza:()=>[PLA.cienie("#4a3208",.075,54,[40,90],1),AKTY.blask([[70,70,930,930]],"#ffffff",[1.2,3],15)],lato:()=>[PLA.cienie("#6a3a04",.07,62)],wiosna:()=>[PLA.cienie(LIS,.075,66)],marzanna:()=>[PLA.cienie(LIS,.075,60)],wielkanoc:()=>[PLA.cienie("#4a3a10",.07,66)],shire:()=>[PLA.cienie(LIS,.085,66)],ithilien:()=>[PLA.cienie(LIS,.10,66)],grabow:()=>[PLA.cienie("#2a0804",.08,60)],jesien:()=>[PLA.cienie("#200a02",.09,66)],
   szaruga:()=>[PLA.cienie("#05080e",.11,14,[150,260],1)],emynmuil:()=>[PLA.cienie("#08061a",.12,14,[150,260],1)],mars:()=>[PLA.cienie("#2a0a02",.08,16,[130,240],1.2)]
  };
