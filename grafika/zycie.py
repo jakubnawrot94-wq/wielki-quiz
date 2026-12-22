@@ -117,6 +117,12 @@ def jezioro(s):   # smuga księżyca i odbicia okien migocą na fali, latarnie i
 def meteory(s):   # gwiazdy mrugają, latarenka i okna we wsi oddychają, strumień odbija niebo
     s.gwiazdy(s.pud(0,0,W,478)*(1-s.eli(1210,390,250,220)),.75,.09);s.zar(s.eli(1155,596,54,40,.95),.42,.3,MIGOT);s.punkty((cieple(s,.60,.22)&(s.Y>560)&(s.Y<586)&(s.X>315)&(s.X<640)).astype(np.float32),OKNO,.5,3,2);s.swiatlo(cv2.GaussianBlur(s.woda,(0,0),2)*.4,.6,FALA)
 @m
+def wydmy(s):   # ognisko, lampy w namiocie i ciepły blask na piasku
+    s.zar(s.eli(1238,648,34,44,.95),.75,.2,OGIEN);s.zar(s.eli(1240,668,150,34,.9),.34,.55,MIGOT);s.zar(s.eli(1265,628,30,26,.9),.34,.1,MIGOT);s.zar(s.eli(1353,626,30,26,.9),.34,.7,MIGOT)
+@m
+def tundra(s):   # ogień w czumie prześwieca przez skóry, latarenka, odbicie w lodzie
+    s.zar(s.eli(1250,510,66,70,.95),.40,.3,MIGOT);s.zar(s.eli(1255,556,120,26,.9),.30,.45,MIGOT);s.zar(s.eli(1300,551,24,22,.95),.42,.8,MIGOT);s.zar(s.eli(1248,690,40,34,.9),.34,.3,MIGOT)
+@m
 def peron(s):   # latarnie na peronie i latarenka przy sankach oddychają, okna stacji lekko przygasają (gwiazdami, pociągiem i zegarem rusza AKTY)
     for i,(x,y) in enumerate(((250,463),(560,446),(870,446),(1118,446),(1372,446),(1590,446))):s.zar(s.eli(x,y,30,34,.9),.30,.13+.29*i%1,MIGOT)
     s.zar(s.eli(1425,806,60,46,.95),.42,.4,MIGOT);[s.zar(s.eli(x,512,24,30,.9),.22,f,OKNO) for x,f in((1109,.1),(1160,.5),(1226,.8),(1292,.3),(1342,.65),(1476,.9))]

@@ -345,7 +345,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Plansza: `r_tory` (tor z szyn na ośnieżonych podkładach dookoła planszy) + `zegary` (zegar dworcowy, skrzydlate koło); po torze jeździ powoli kolejka `PLA.kolejka` (wymiary toru: `TOR` w `plansza_motywy.py`).
 - Dźwięk: `dzwiek/utwory8.py` (własny walc: fortepian, skrzypce, wiolonczela, harmonijka), `dzwiek/peron.py` (`przyjazd`, `odjazd`: suwy zgrane z obrotem kół, liczone z `wbudowane/kraj-peron.json`; po zmianie `ruch` w `uklad.json` policz je od nowa).
 - `swierk(..., snieg=materiał)` w `drzewa.py` kładzie czapy śniegu na gałęziach.
-- Arkusz miniatur ma 64 miejsca, zajęte są 62 (Stary Las będzie 63.).
+- Arkusz miniatur: patrz niżej.
 
 ## Wyprawa 2.0.0 – gruntowna przebudowa (22.12.2026)
 - Wprost życzenie Jakuba: gra była „prostacka”; ma się nią **zachwycać**. W każdym miejscu ma być w tle ładny, **ruszający się** obraz, mapa od nowa i więcej pytań.
@@ -357,3 +357,13 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - **Zadania** `wyprawa/zadania.js`: 152 przypisane do miejsc, rodzaje `w`, `pf`, `kol`, `par`, `kto`, każde z wyjaśnieniem. Numery są w postępie (`S.z`, `wrmeu2`), więc nowe tylko na koniec miejsca. Etap = ok. 60% zadań miejsca (`plan()`), reszta z puli 1000 pytań. Pytać o fakty własnymi słowami, bez cytatów z książek.
 - **Pomoce** (`S.po`, najwyżej 3 każdej): dwie odpowiedzi mniej, 15 s więcej, inne pytanie; dochodzą za bezbłędny etap i za każde 5 dobrych z rzędu (`S.se`). Stary zapis gry działa, braki uzupełnia `dopelnij()`.
 - Testy: `wyprawa/test/gra.py`, `inne.py`, `ruch.py` (czy obraz żyje na telefonie w trakcie pytania). `WYP.skacz(n)` przenosi do etapu, `WYP.klucz()` podaje dobrą odpowiedź.
+
+## Dwie pustki pod gwiazdami (3.41.0, 22.12.2026)
+- Wprost życzenie Jakuba („rusza mnie niebo”): pustka pod gwiazdami w wydaniu pustynnym i zimnym (tundra, tajga). Klucze `wydmy` („Pustka pod gwiazdami”; `pustynia` to osobny, dzienny motyw) i `tundra` („Zimna pustka”), grupa „Tematyczne”.
+- `grafika/noc/tarcza.py <uklad.json> <klucz> <tarcze>` – obracana tarcza nieba dla dowolnego motywu (biegun, przebieg i kolory Drogi Mlecznej w JSON); **od tego zaczynać każdy następny gwiaździsty motyw**.
+- `grafika/pustka/`: `uklad.json`, `wydmy.py` i `tundra.py` (Blender, ok. 1–2 min przy `-s 26`; zapisują też `rzut-*.json`, tundra dodatkowo maskę lodu `lod.npz`), `zwierz.py` (wielbłąd w dowolnej fazie kroku, renifer; `organ()` zlepia bryły w gładką powierzchnię), `karawana.py <arkusz>` (8 faz kroku × 3 postaci), `zloz.py wydmy|tundra <render> <tarcze> <wynik> [<arkusz>]`,
+  `dane.py <render> <tarcze> <arkusz> <złożone>` (→ `wbudowane/kraj-wydmy.json`, `niebo-tundra.json`). Potem `wstaw.py --ren --warstwy` (też `gwiazdy-`, `maska-`, `przod-`, `lod-`), `zycie.py`, `wstaw.py --zyc`.
+- Ruch: `AKTY.gwiazdozbior(…, {dod, lod})` – `lod` odbija to samo obracające się niebo w lodzie (kamera bez pochylenia: odbicie = niebo odwrócone względem horyzontu), `dod` rysuje na niebie `AKTY.zorza` (te same wzory liczy nieruchomy obraz w `zloz.py`). `AKTY.karawana` idzie grzbietem wydmy po `droga`, `AKTY.iskry` – iskry nad ogniskiem.
+- Plansze: `r_mozaika` + `astrolabia`, `r_brzoza` + `kompasy`. Dźwięk: `dzwiek/utwory9.py` (własne: skala hidżaz; fortepian z wiolonczelą i chórem), `dzwiek/pustka.py` (`dzwonki` karawany, `lod` – śpiew zamarzniętego jeziora).
+- Arkusz miniatur ma teraz 8×10 = 80 miejsc (`wstaw.py` i dwa razy `modul.html`), zajęte są 64.
+- Uwaga: Jakub prowadzi równolegle drugą rozmowę o Wyprawie, która też zapisuje na `main` – przed zapisem zawsze `git fetch` i `git pull --ff-only`.

@@ -16,7 +16,7 @@ for n,v in pk.items():
 WL=sorted(p.stem for p in OB.glob("*.webp"));[(KG/f"{n}.webp").write_bytes((OB/f"{n}.webp").read_bytes()) for n in WL]
 pl=[f"tlo-{k}" for k in K]+[f"ruch-{k}" for k in K if (KG/f"ruch-{k}.webp").exists()]+[n for n in WL if n[:4]!="tlo-" and n[:5]!="ruch-"]
 m=m.replace("@@zycie@@",czyt("grafika/zycie.js"));SP={n:v for n,v in json.loads(czyt("grafika/plansze.json")).items() if n[:4]=="zyc-" and n[4:] in K and f"tlo-{n[4:]}" not in WL}
-for a,v in dict(zapas="[]",dwa="[]",maszyna="{}",kraj="{}",krajust='{"pasy":[]}',krajk="{}",krajkust="{}",peron="{}",zegarek="[0,0,0,0,0,0]",zyc=J([n[4:] for n in SP]),plzyc="{}",zebypl="{}",mini="",medale="",pelny="",pusty="",plansze=J(SP),kostka="",puchar="",lista=J(K),lights=J({k:sw[k] for k in K if k in sw}),bledne=(OB/"bledne.json").read_text(),maski=J([x[5:] for x in pl if x[:5]=="ruch-"])).items():m=m.replace(f"@@{a}@@",v)
+for a,v in dict(zapas="[]",dwa="[]",maszyna="{}",kraj="{}",krajust='{"pasy":[]}',krajk="{}",krajkust="{}",peron="{}",wydmy="{}",tundra="{}",zegarek="[0,0,0,0,0,0]",zyc=J([n[4:] for n in SP]),plzyc="{}",zebypl="{}",mini="",medale="",pelny="",pusty="",plansze=J(SP),kostka="",puchar="",lista=J(K),lights=J({k:sw[k] for k in K if k in sw}),bledne=(OB/"bledne.json").read_text(),maski=J([x[5:] for x in pl if x[:5]=="ruch-"])).items():m=m.replace(f"@@{a}@@",v)
 (G/"grafika.js").write_text("window.WQG="+J({n:b64((KG/f"{n}.webp").read_bytes()) for n in pl})+";\n")
 # dźwięk: muzyka i odgłosy tylko tych miejsc, z efektów gry bez kostki, kroków i teleportu
 d=czyt("dzwiek/modul.html");i=gra.index("const MUZ=")+10;S={};D=json.JSONDecoder()

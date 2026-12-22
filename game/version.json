@@ -1,6 +1,6 @@
 {
-  "version": "3.40.0",
-  "note": "Nowy motyw „Stacyjka w lesie”: zimowa noc, obracające się gwiaździste niebo, parowóz, który przyjeżdża i odjeżdża, i tor z kolejką dookoła planszy",
+  "version": "3.41.0",
+  "note": "Dwa nowe motywy: „Pustka pod gwiazdami” (pustynia z karawaną) i „Zimna pustka” (tundra, zorza i gwiazdy odbite w lodzie)",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "a8340f72f40f1f531b3e86d024059d7430762e0b3f81f8cd691c5d2aaee72e9f",
+    "index.html": "09e17d2cfd56d59c5a2af7b4639fc1e7291424b5c9f8fa25231537a24f50ff55",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "47028e1b8185537ae3af64b6fd2a21a5d983e524a2ce9a03a4d6647e23129488"
+    "grafika.js": "4c3470e29841d360e188d31751ac7ecc46c7bbc27f78cbe30dfbdd59879d7909"
   }
 }

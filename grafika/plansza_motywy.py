@@ -518,6 +518,8 @@ M={
 'jezioro':lambda:(('lod','#2a7488','#124a66','#06203a',1,gwiazdki('#eef8ff',.42,1.5)),lambda:r_pomost(),grzybienie(),Z('#e8eef4')),
 'meteory':lambda:(('sukno','#2a3a80','#16225a','#0a1030',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_laka(),komety(),Z('#ffe6a8')),
 'peron':lambda:(('sukno','#1f6048','#123f30','#07211a',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_tory(),zegary(),Z('#ffe6a8')),
+'wydmy':lambda:(('piasek','#4a4a8c','#2c2c60','#141432'),lambda:r_mozaika(),astrolabia(),Z('#ffdf9a')),
+'tundra':lambda:(('lod','#2f7288','#14405c','#081c34',1,gwiazdki('#f0faff',.62,1.7)),lambda:r_brzoza(),kompasy(),Z('#e6f0f8')),
 'starylas':lambda:(('skora','#6a7040','#424a24','#1e2410'),lambda:r_korzenie(),zoledzie(),Z('#e0c890')),
 'korytarz':lambda:(('skora','#9a2838','#6c1624','#3c0a14'),lambda:r_kufer(),bagaze(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
@@ -698,6 +700,81 @@ def zegary():
                     L=2.75-.34*k;q=.62-.23*k;w=.27;Pp=[(0,-w*.5),(L*.55,-w*.72),(L*.92,-w*.40),(L,0),(L*.9,w*.5),(L*.5,w*.62),(0,w*.4)];V=[(sg*(1.18+px*math.cos(q)-py*math.sin(q)),.62-.26*k+px*math.sin(q)+py*math.cos(q)) for px,py in spl([(u,v,0) for u,v in Pp],4) for px,py in[(px,py)]] if 0 else [(sg*(1.18+t[0]*math.cos(q)-t[1]*math.sin(q)),.62-.26*k+t[0]*math.sin(q)+t[1]*math.cos(q)) for t in spl([(u,v,0) for u,v in Pp],4)];b.add(prism(V if sg>0 else V[::-1],.16),zl,False,(0,0,.12+.07*(5-k)))
         b.obj((x,y,.02),bevel=.03,seg=2)
         for k,(d,t) in enumerate(((3.9,2.45),(3.9,-2.45),(4.9,pi))):o=star2d(.40 if k<2 else .30,.18,zl,5,.44);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05)
+    return lambda:naroza(f)
+def gw8(R,h,m,b,x,y,z,a=0.,w=None):
+    """ośmioramienna gwiazda (dwa kwadraty) – motyw mozaik; w: druga, mniejsza gwiazda na wierzchu"""
+    r=R*.7654;P=[((R if i%2==0 else r)*math.cos(a+i*pi/8),(R if i%2==0 else r)*math.sin(a+i*pi/8)) for i in range(16)];b.add(prism(P,h),m,False,(x,y,z))
+    if w:gw8(R*.56,.07,w[0],b,x,y,z+h,a);b.add(sph(R*.17,16,8,.7),w[1],True,(x,y,z+h+.06))
+def r_mozaika():
+    """rama z mozaiki: szkliwione ośmioramienne gwiazdy (lazur i turkus) w piaskowcu, między złotymi listwami"""
+    pi_=nm([(.3,'#8a6846'),(.7,'#c09a6c')],1.2,9,.85,.6,.08);bz=zloto('#ffd27a',.22);la=emalia('#143f8c',1.1);tu=emalia('#0f8f98',1.1);kr=emalia('#efe0c0');oc=emalia('#c8781e');rama(lista([(0,0),(0,.52),(.12,.64),(2.0,.64),(2.14,.50),(2.16,0)],3),pi_,gladko=False);listwa(bz,-.06,.22,.62,.18);listwa(bz,1.94,.22,.62,.18)
+    n=26;d=(2*W_)/n
+    for q in range(4):
+        b=MB()
+        for i in range(n):
+            x=-W_+d*(i+.5);y=W_+1.05;gw8(.80,.10,(la,tu)[i%2],b,x,y,.62,0,(kr if i%2 else bz,(oc,tu)[i%2]))
+            if i<n-1:xm=x+d/2;b.add(prism([(-.13,0),(0,-.34),(.13,0),(0,.34)],.09),oc,False,(xm,y,.62));[b.add(prism([(-.40,0),(0,-.22),(.40,0),(0,.16)] if g<0 else [(-.40,0),(0,-.16),(.40,0),(0,.22)],.08),kr,False,(xm,y+g*.60,.62)) for g in(-1,1)]
+        b.obj((0,0,0),(0,0,q*pi/2),bevel=.035,seg=2)
+    b=MB();[gw8(1.0,.13,la,b,a*(W_+1.02),c*(W_+1.02),.62,0,(bz,tu)) for a in(-1,1) for c in(-1,1)];b.obj(bevel=.04,seg=2)
+def astrolabia():
+    """astrolabium (do odczytywania gwiazd) i mozaikowy medalion, na przemian"""
+    zl=zloto('#ffd27a',.18);z2=zloto('#d89a48',.28);la=emalia('#143f8c',1.1);tu=emalia('#12a0a8',1.15);kr=emalia('#efe0c0');cz=mat('#2a1c12',.6)
+    def f(x,y,a,i):
+        x+=.3*math.cos(a);y+=.3*math.sin(a);b=MB()
+        if i%2==0:
+            b.add(cyl(2.45,2.45,.16,72),emalia('#102a5a',1.0),False);b.add(lathe([(2.05,.1),(2.55,.1),(2.55,.46),(2.42,.54),(2.18,.54),(2.05,.46),(2.05,.1)],72),zl,True)
+            for k in range(72):q=k*pi/36;L=.26 if k%6==0 else .13;b.add(box(.045,L,.04,0),cz,False,((2.30)*math.cos(q),(2.30)*math.sin(q),.54),(0,0,q+pi/2))
+            b.add(torus(1.42,.075,56,10),zl,True,(0,.0,.30));b.add(torus(.86,.065,48,10),zl,True,(.32,.38,.32));b.add(torus(.40,.05,36,8),zl,True,(-.62,-.55,.32))      # rete: okrąg ekliptyki i wskazówki gwiazd
+            for q,r0 in((.2,1.45),(1.1,1.5),(1.9,1.4),(2.7,1.5),(3.6,1.45),(4.4,1.4),(5.3,1.5)):
+                c,s_=math.cos(q),math.sin(q);b.add(tube(spl([(r0*c,r0*s_,.32),((r0+.28)*math.cos(q+.12),(r0+.28)*math.sin(q+.12),.36),((r0+.52)*math.cos(q+.02),(r0+.52)*math.sin(q+.02),.32)],5),[.07]*4+[.05]*3+[.03]*4,8),zl,True)
+            b.add(box(4.0,.20,.08,0),z2,False,(0,0,.44),(0,0,a+.5));b.add(sph(.24,20,10,.8),zl,True,(0,0,.52));o=star2d(.36,.10,zl,8,.5);o.location=(x,y,.72);ca,sa=math.cos(a),math.sin(a);b.add(torus(.42,.10,28,10),zl,True,(2.95*ca,2.95*sa,.26));b.add(sph(.20,14,8),zl,True,(2.58*ca,2.58*sa,.3))
+        else:
+            gw8(2.35,.20,zl,b,0,0,0,a);gw8(2.12,.16,la,b,0,0,.16,a);gw8(1.62,.12,zl,b,0,0,.30,a);gw8(1.44,.10,tu,b,0,0,.40,a);gw8(.92,.10,kr,b,0,0,.48,a);gw8(.62,.10,zl,b,0,0,.56,a);b.add(sph(.34,24,12,.7),tu,True,(0,0,.66));[b.add(sph(.13,14,8,.8),kr,True,(1.86*math.cos(a+k*pi/4),1.86*math.sin(a+k*pi/4),.34)) for k in range(8)]
+        b.obj((x,y,.02),bevel=.02,seg=2)
+        for k,(d,t) in enumerate(((3.9,2.45),(3.9,-2.45),(4.9,pi))):o=star2d(.40 if k<2 else .30,.18,zl,8,.5);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05)
+    return lambda:naroza(f)
+def r_brzoza():
+    """rama z ośnieżonych brzozowych żerdzi związanych tkaną, czerwoną krajką"""
+    m=bpy.data.materials.new('brzoza');m.use_nodes=True;t=m.node_tree;b0=K._bsdf(m);N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord')
+    def sz(sc,st,det=6):mp=N('ShaderNodeMapping');mp.inputs['Scale'].default_value=st;L(tc.outputs['Object'],mp.inputs[0]);n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=sc;n.inputs['Detail'].default_value=det;L(mp.outputs[0],n.inputs['Vector']);return n.outputs[0]
+    r1=ramp(t,[(.3,'#cfc4b4'),(.6,'#f2ece0')]);L(sz(.6,(1,2,2)),r1.inputs[0]);r2=ramp(t,[(.60,(0,0,0)),(.66,(1,1,1))]);L(sz(1.1,(3.6,.75,.75),4),r2.inputs[0]);mx=N('ShaderNodeMix');mx.data_type='RGBA';L(r2.outputs[0],mx.inputs[0]);L(r1.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(*H('#2a221e'),1);L(mx.outputs[2],b0.inputs['Base Color']);b0.inputs['Roughness'].default_value=.6
+    sn=nm([(.3,'#d4e2f6'),(.7,'#f4f8ff')],.9,9,.8,.5,.16,Subsurface_Weight=.12,Subsurface_Scale=.3);cz=mat('#b32a2a',.9,Sheen_Weight=.4);bi=mat('#f0e6cc',.9);ni=mat('#1f4a86',.9);zo=mat('#e8a838',.9);rama([(0,0),(0,.3),(2.1,.3),(2.1,0)],mat('#1a1614',1));rs=np.random.RandomState(3)
+    for q in range(4):
+        for y,z,r in((W_+.52,.50,.50),(W_+1.58,.56,.55)):
+            e=.95 if (q%2==0)==(y<W_+1) else 1.35;Pp=np.linspace(-W_-e-.7,W_+e+.7,90);one(tube([(x,y+.05*math.sin(x*.32+q*2),z+(.16 if q%2 else 0)) for x in Pp],[r*(1+.05*math.sin(x*.8+y)+.03*math.sin(x*2.3)) for x in Pp],20),m,(0,0,0),(0,0,q*pi/2))
+        b=MB()
+        for x in(-21,-14,-7,0,7,14,21):
+            Q=lambda k:[(-.10+.02*k,.42),(.05,.98),(.55,1.24),(1.08,1.10),(1.60,1.34),(2.08,1.02),(2.24,.42)];sh=.16 if q%2 else 0
+            for dx,w,mm in((-.66,.30,cz),(-.42,.12,zo),(-.24,.18,cz),(0,.24,ni),(.24,.18,cz),(.42,.12,zo),(.66,.30,cz)):
+                P_=Q(0);V=np.array([(x+dx+g*w/2,W_+u,z+sh) for g in(-1,1) for u,z in P_]);k=len(P_);b.add((V,[(j,j+1,k+j+1,k+j) for j in range(k-1)]),mm,True)
+            for u,z in((.30,1.17),(.82,1.22),(1.34,1.26),(1.84,1.24)):b.add(prism([(-.12,0),(0,-.17),(.12,0),(0,.17)],.04),bi,False,(x,W_+u,z+sh))
+            for g in(-1,1):b.add(tube(spl([(x+g*.2,W_-.02,.55),(x+g*.45,W_-.45,.30),(x+g*.40,W_-.95,.10)],5),[.07]*8+[.12]*3,8),cz,True)
+        b.obj((0,0,0),(0,0,q*pi/2))
+    b=MB()
+    for i in range(150):q=rs.randint(0,4)*pi/2;x=rs.uniform(-W_-1.6,W_+1.6);y=W_+rs.choice([.52,1.58,1.05],p=[.4,.4,.2])+rs.uniform(-.12,.12);k=rs.uniform(.25,.75);b.add(sph(1,16,8,.5),sn,True,(x*math.cos(q)-y*math.sin(q),x*math.sin(q)+y*math.cos(q),(1.02 if abs(y-W_-1.05)>.3 else .62)+(.16 if round(q/(pi/2))%2 else 0)),(0,0,q),(k*1.8,k*.50,k*.36))
+    b.obj()
+def kompasy():
+    """kompas z kości i mosiądzu oraz srebrna śnieżynka, na przemian"""
+    mo=zloto('#e8b868',.2);sr=mat('#dfeaf6',.16,.95);ko=mat('#f2ead8',.4,Coat_Weight=.5);cz=mat('#b8282a',.35,Coat_Weight=.6);gr=mat('#17324e',.35,Coat_Weight=.6)
+    def f(x,y,a,i):
+        x+=.3*math.cos(a);y+=.3*math.sin(a);b=MB()
+        if i%2==0:
+            b.add(lathe(pro([(0,0),(2.45,0),(2.52,.22),(2.36,.58),(2.14,.60),(2.05,.38),(0,.38)],4),72),mo,True);b.add(cyl(2.06,2.06,.05,64),ko,False,(0,0,.37))
+            for k in range(36):q=k*pi/18;L=.30 if k%9==0 else .15;b.add(box(.05,L,.04,0),gr,False,(1.84*math.cos(q),1.84*math.sin(q),.42),(0,0,q+pi/2))
+            for k in range(8):
+                q=k*pi/4+pi/2;R=1.55 if k%2==0 else 1.0;w=.26 if k%2==0 else .20;c,s_=math.cos(q),math.sin(q)
+                for g,mm in((-1,gr),(1,ko if k%2 else mo)):b.add((np.array([(0,0,.52),(R*c,R*s_,.44),(w*math.cos(q+g*pi/4)*1.2,w*math.sin(q+g*pi/4)*1.2,.46)]),[(0,1,2) if g>0 else (0,2,1)]),mm,False)
+            q=pi/2-.42
+            for g,mm in((1,cz),(-1,sr)):c,s_=g*math.cos(q),g*math.sin(q);b.add((np.array([(-.17*math.sin(q),.17*math.cos(q),.66),(1.72*c,1.72*s_,.66),(.17*math.sin(q),-.17*math.cos(q),.66),(0,0,.76)]),[(0,3,1),(1,3,2),(0,1,2)]),mm,False)
+            b.add(sph(.20,18,10,.8),mo,True,(0,0,.74))
+        else:
+            for k in range(6):
+                q=k*pi/3+pi/6;c,s_=math.cos(q),math.sin(q);b.add(tube([(0,0,.30),(2.55*c,2.55*s_,.24)],[.15,.085],10),sr,True);b.add(sph(.15,14,8),sr,True,(2.62*c,2.62*s_,.24))
+                for r_,l in((.85,.62),(1.45,.86),(2.0,.52)):
+                    for g in(-1,1):q2=q+g*pi/3;b.add(tube([(r_*c,r_*s_,.28),(r_*c+l*math.cos(q2),r_*s_+l*math.sin(q2),.24)],[.095,.05],8),sr,True);b.add(sph(.075,10,6),sr,True,(r_*c+l*math.cos(q2),r_*s_+l*math.sin(q2),.24))
+            P=[(.62*math.cos(k*pi/3),.62*math.sin(k*pi/3)) for k in range(6)];b.add(prism(P,.46),sr,False,(0,0,.05));b.add(sph(.26,18,10,.8),mat('#6ad0ff',.08,0,Coat_Weight=1),True,(0,0,.52))
+        b.obj((x,y,.02),bevel=.02,seg=2)
+        for k,(d,t) in enumerate(((3.9,2.45),(3.9,-2.45),(4.9,pi))):o=star2d(.40 if k<2 else .30,.18,sr,4,.36);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05)
     return lambda:naroza(f)
 def r_korzenie():
     """splecione, omszałe korzenie starych drzew"""

@@ -1,0 +1,4 @@
+"""Dane do gry dla motywów z pustka/: python3 grafika/pustka/dane.py <render> <tarcze> <arkusz karawany> <złożone> → grafika/wbudowane/kraj-wydmy.json i niebo-tundra.json"""
+import sys,os,json;H_=os.path.dirname(os.path.abspath(__file__));RE,TA,AR,ZL=sys.argv[1:5];U=json.load(open(H_+'/uklad.json'));WB=H_+'/../wbudowane/';J=lambda x,n:json.dump(x,open(WB+n,'w'),separators=(',',':'))
+gw=lambda k:json.load(open(f'{TA}/gwiazdy-{k}.json'))[:64];nb=lambda k:{q:U[k][q] for q in('biegun','promien','obrot','yh','zorza') if q in U[k]}
+a=json.load(open(AR+'/uklad.json'));r=json.load(open(RE+'/rzut-wydmy.json'));J(dict(a,droga=r['droga'],ognisko=r['ognisko'],v=9,py=420,ph=220,u=nb('wydmy'),j=gw('wydmy')),'kraj-wydmy.json');J(dict(u=nb('tundra'),j=gw('tundra'),lod=json.load(open(ZL+'/lod.json'))),'niebo-tundra.json')
