@@ -1,6 +1,6 @@
 {
-  "version": "3.37.0",
-  "note": "Nowy motyw: Nocny pociąg – wagon z oknami, za którymi przesuwa się las",
+  "version": "3.38.0",
+  "note": "Nowy motyw: Korytarz pociągu (przedziały, las w perspektywie za oknami, plansza z walizkami, tango)",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "594fbdfd65b91c856882cf4cf1a60c9e6e0d4f1195a25356ba680c19d85b32f2",
+    "index.html": "131286289806768ae3f4b61b01f1306c0d8fca72487fd603acd029b3e561652e",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "a745114ed0ec4223cd4aa4df155a22ff763d7d37d879ed7c8621fd975816b6c1"
+    "grafika.js": "c313fd2817073d6111178435d0f863701939fc4d2c0a559ee1a8af8c2a11ddd7"
   }
 }

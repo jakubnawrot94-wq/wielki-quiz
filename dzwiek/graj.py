@@ -9,7 +9,7 @@ def jeden(a):
     zapisz(x,f'{OUT}/{k}.ogg');sf.write(f'{OUT}/{k}.wav',x,SR,subtype='PCM_16');return f'{k} {u.L:.1f}s render {time.time()-t:.0f}s {os.path.getsize(f"{OUT}/{k}.ogg")//1024} kB'
 if __name__=='__main__':
     J=[]
-    for m in ('utwory1','utwory2','utwory3','utwory4','utwory5'):
+    for m in ('utwory1','utwory2','utwory3','utwory4','utwory5','utwory6'):
         try:M=importlib.import_module(m).M
         except ModuleNotFoundError:continue
         J+=[(m,k) for k in M if len(sys.argv)<2 or k in sys.argv[1:]]

@@ -317,4 +317,14 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Ruch: `AKTY.pociag` w `zycie.js` składa las na osobnym płótnie i przycina do szyb; co 24–50 s mija nas latarnia (ciepłe światło przesuwa się po stole, a `DZW.raz("pociag","przejazd",…)` gra dzwonek z efektem Dopplera). `AKTY.zegarek` pokazuje prawdziwą godzinę.
 - Dźwięk: `dzwiek/pociag.py` (stukot kół, gwizd, łyżeczka, przejazd – sama synteza), muzyka własna `dzwiek/utwory5.py` (swing: klarnet, trąbka z tłumikiem, wibrafon, miotełki w rytmie kół).
   Do muzyki trzeba: `apt install fluidsynth`, `pip install mido pyloudnorm librosa soundfile` i SoundFont `MS Basic.sf3` z repozytorium MuseScore (gałąź `main`, `share/sound/`) w `/home/claude/audio/sf/ms.sf3`.
-- Arkusz miniatur ma 64 miejsca, zajętych jest 58.
+- Arkusz miniatur ma 64 miejsca (zajęte: patrz niżej).
+
+## Motyw „Korytarz pociągu” (3.38.0, 22.12.2026)
+- Wprost życzenie Jakuba: drugi pociąg w tym samym stylu, ale korytarz z przedziałami i drzewami za oknem. Klucz `korytarz`, grupa „Tematyczne”; „Nocny pociąg” zostaje osobno. Bez nazw i znaków prawdziwych pociągów.
+- `grafika/pociag/korytarz.py` (Blender; po lewej okna, po prawej przedziały, otwarty nr 7) → `las.py <kat> cale podszyt` (całe drzewa i krzaki, 80 i 120 px na metr) → `zloz_korytarz.py <wagon> <drzewa> <wynik>` (obraz, arkusz drzew z ziemią, odbicie w szybach).
+  `uklad.json` → `wbudowane/kraj-korytarz.json`, potem `wstaw.py --ren --warstwy`, `zycie.py … korytarz`, `wstaw.py --zyc`; plansza `r_kufer` + `bagaze` (kufer, walizki, klucze): `plansze.py --dodaj`. Niebo i dalekie pasy lasu bierze z arkusza `kraj-pociag`, więc przy jego zmianie sprawdź oba motywy.
+- Las jest w prawdziwej perspektywie. Rzut, rozstaw drzew, prędkość i mgła są w `grafika/pociag/korytarz.json`: te same liczby czyta scena nieruchoma i gra (`AKTY.korytarz` w `zycie.js`). Po zmianie kamery w `korytarz.py` popraw `f`, `vx`, `vy`, `okna` w tym pliku.
+  Paski dalekiego lasu są ścinane (`pan()`), a ziemia kreślona poziomymi paskami; to najdroższy ruch w grze (ok. 33 ms bez karty graficznej), nie dokładać warstw.
+- Latarnia zbliża się z oddali, a gdy nas mija, jasne plamy okien suną po ścianie przedziałów (gradient, nie zagnieżdżone prostokąty, bo robiły pasy).
+- Dźwięk: `dzwiek/utwory6.py` (własne tango: bandoneon, skrzypce, fortepian), `dzwiek/korytarz.py` (`deski`, `drzwi`); stukot, gwizd i przejazd wspólne z „Nocnym pociągiem”. `dodaj.py` podmienia dźwięk o tej samej nazwie bez pytania, a nazwa `skrzyp` jest zajęta przez Halloween – przed dodaniem sprawdź, czy nazwa jest wolna.
+- Arkusz miniatur ma 64 miejsca, zajętych jest 59.

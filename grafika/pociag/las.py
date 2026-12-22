@@ -29,6 +29,17 @@ def sosna(h=11.,seed=0,link=False):
     for i in range(16):
         z=h*r.uniform(.16,.8);a_=r.uniform(0,2*pi);l=r.uniform(.2,1.1);d=np.array([math.cos(a_),math.sin(a_),r.uniform(-.25,.35)]);p=np.array([0,0,z]);b.add(tube(spl([tuple(p),tuple(p+d*l*.5+[0,0,-.03]),tuple(p+d*l+[0,0,r.uniform(-.15,.1)])],4),[.035,.032,.028,.025,.02,.016,.012,.008,.004],6),m)
     return b.obj(link=link)
+def sosna_cala(h=9.5,seed=0,link=False):
+    """sosna z koroną: goły pień, w górnej części konary z kępami igieł"""
+    r=np.random.RandomState(seed);b=MB();P=[(r.uniform(-.04,.04)*k,0,h*k/6) for k in range(7)];S=spl(P,6);b.add(tube(S,[.15-.115*i/36 for i in range(37)],14),KORA());m=mat('#5a4234',.95);ig=leaf('#263c30','#4a6248',.12);Q=[]
+    for i in range(30):
+        f=r.uniform(.50,1.) if i>5 else r.uniform(.30,.5);p=np.array(S[int(f*36)]);a_=r.uniform(0,2*pi);l=(1.75-1.25*max(0,f-.5)/.5)*r.uniform(.55,1.) if i>5 else r.uniform(.2,.6);d=np.array([math.cos(a_),math.sin(a_),r.uniform(.12,.55)]);e=p+d*l+[0,0,.10*l];b.add(tube(spl([tuple(p),tuple(p+d*l*.5-[0,0,.05]),tuple(e)],5),[.035*(1-.85*q/10) for q in range(11)],6),m)
+        if i<=5:continue
+        for k in range(5):
+            c=p+(e-p)*r.uniform(.55,1.05)+r.normal(0,.16,3)*[1,1,.5]
+            for q in range(70):
+                v=r.normal(0,1,3);v[2]=abs(v[2])*.6+.1;v/=np.linalg.norm(v);w=np.cross(v,r.normal(0,1,3));w/=np.linalg.norm(w)+1e-6;L_=r.uniform(.13,.27);Q.append(np.array([[c-w*.010,c+w*.010,c+v*L_+w*.003,c+v*L_-w*.003]]))
+    igly(b,Q,ig);return b.obj(link=link)
 def brzoza(h=9.,seed=0,link=False):
     r=np.random.RandomState(seed);b=MB();bi=nm([(.36,'#1a1614'),(.42,'#d4d0c6'),(.7,'#f2efe6')],2.6,7,.75,.25,.02,0,(.35,.35,2.6),1.1);lean=r.uniform(-.06,.06);P=[(lean*h*(k/6)**1.6*2+r.uniform(-.04,.04),0,h*k/6) for k in range(7)];S=spl(P,6);b.add(tube(S,[.135-.085*i/36 for i in range(37)],16),bi);m=mat('#3a2e28',.9);lm=leaf('#5a6a3a','#8a944e',.3);Q=[]
     for i in range(46):
@@ -55,7 +66,7 @@ def paproc(s=1.,seed=0,link=False):
 def trawa_(h=.5,seed=0):return tuft(h,26,('#4a5a30','#8a8c50'),.012,.22,seed,.6,False)
 # ---------------------------------------------------------------- render pasa
 def pas(n,W,Hh,ppu,z0,kad=False):
-    import OpenEXR;S=kit.S;c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=W/ppu;c.clip_end=500;o=bpy.data.objects.new('c',c);kit.C.objects.link(o);o.location=(0,-60,z0+Hh/ppu/2);o.rotation_euler=(pi/2,0,0);S.camera=o
+    import OpenEXR;S=kit.S;c=bpy.data.cameras.new('c');c.type='ORTHO';c.sensor_fit='HORIZONTAL';c.ortho_scale=W/ppu;c.clip_end=500;o=bpy.data.objects.new('c',c);kit.C.objects.link(o);o.location=(0,-60,z0+Hh/ppu/2);o.rotation_euler=(pi/2,0,0);S.camera=o
     kit.render(16,9,1,A.out+'/_p',dict(bloom=0));S.camera=o;S.render.film_transparent=True;S.cycles.samples=A.s;S.cycles.max_bounces=3;S.cycles.use_denoising=True;S.render.resolution_x=W;S.render.resolution_y=Hh;p=f'{A.out}/{n}.exr';S.render.filepath=p;t=time.time();fd=os.dup(1);dn=os.open('/dev/null',os.O_WRONLY);os.dup2(dn,1)
     try:bpy.ops.render.render(write_still=True)
     finally:os.dup2(fd,1)
@@ -108,4 +119,20 @@ def drzewa():       # pojedyncze drzewa tuż przy torach: 8 × (400×560), dół
 def skarpa():       # skarpa przy torze: trawa, paprocie, krzaki w świetle okien: 2600×130
     P=2600/70;ksiezyc(1.2,170);f=lambda X,Y:.42+.10*pf(X,P,4,7,6)+np.asarray(Y)*.05;grunt(P,f,-2.5,3,.08,'#2c3420','#5a5a3a');r=R_(9);gr=[trawa_(.42,i) for i in range(5)];sadz(gr,[(x,y,float(f(x,y))-.02,r.uniform(.6,1.25),r.uniform(0,6),r.randint(5)) for x,y in zip(r.uniform(-P/2,P/2,2300),r.uniform(-2.2,2.6,2300))],P)
     pp=[paproc(.8,i) for i in range(4)]+[krzak(.85,20+i) for i in range(3)]+[swierk(1.25,80+i,1.2,.03) for i in range(2)];sadz(pp,[(x,y,float(f(x,y))-.03,r.uniform(.6,1.1),r.uniform(0,6),(r.randint(4) if r.rand()<.6 else 4+r.randint(3) if r.rand()<.75 else 7+r.randint(2))) for x,y in zip(r.uniform(-P/2,P/2,170),r.uniform(-1.8,2.4,170))],P);pas('skarpa',2600,150,70,0)
+def cale():         # całe drzewa do widoku w perspektywie (korytarz): 10 × (400×800), 80 px na metr; księżyc z tyłu, dół oświetlony z okien
+    S=[lambda:[(swierk(9.4,60,1.5,.04,szer=.215,link=True,dr=2),0,1.)],lambda:[(swierk(8.3,61,1.4,.05,szer=.20,link=True,dr=2),0,1.)],lambda:[(swierk(6.8,62,1.4,.03,szer=.21,link=True,dr=2),-.6,1.),(swierk(3.6,63,1.2,.03,link=True,dr=1.5),1.2,1.)],lambda:[(sosna_cala(9.5,3,True),0,1.)],lambda:[(sosna_cala(8.8,5,True),-.2,1.),(swierk(2.4,64,1.2,.03,link=True,dr=1.5),1.2,1.)],
+       lambda:[(brzoza(9.3,2,True),0,1.)],lambda:[(brzoza(9.0,5,True),-.8,.95),(brzoza(7.8,7,True),.9,.95)],lambda:[(swierk(4.6,66,1.3,.02,link=True,dr=2),-.9,1.),(swierk(3.2,67,1.2,.02,link=True,dr=1.5),.9,1.),(swierk(2.1,68,1.1,.02,link=True,dr=1.5),-.0,1.)],lambda:[(swierk(9.7,69,1.6,.03,szer=.235,link=True,dr=2),0,1.)],lambda:[(tree(7.0,('#33482c','#65764a'),seed=48,n=110,ls=.075,link=True),-.7,.92)]]
+    for i,fn in enumerate(S):
+        kit.reset(200+i);ksiezyc(1.9,34)
+        for o,x,s in fn():o.location=(x,0,0);o.scale=(s,)*3;o.rotation_euler=(0,0,i*1.7)
+        pas(f'cale{i}',400,800,80,0)
+def podszyt():      # krzaki, paprocie, trawa i małe świerczki przy samym torze: 8 × (300×170), 120 px na metr
+    for i in range(8):
+        kit.reset(300+i);ksiezyc(1.4,60);r=R_(70+i);L=[]
+        if i in(0,3,6):L.append((krzak(1.0+.1*i/6,40+i,True),r.uniform(-.3,.3)))
+        if i in(1,4,7,2):L+=[(paproc(r.uniform(.7,1.),50+i*3+q,True),r.uniform(-.8,.8)) for q in range(3)]
+        if i==5:L.append((swierk(1.25,90,1.1,.02,link=True,dr=1.5),.1))
+        for q in range(9):o=tuft(r.uniform(.3,.55),26,('#4a5a30','#8a8c50'),.010,.2,q+i*9,.6,True);L.append((o,r.uniform(-1.05,1.05)))
+        for o,x in L:o.location=(x,r.uniform(-.3,.3),-.02)
+        pas(f'podszyt{i}',300,170,120,0)
 for n in A.co or ['grzbiet','las','polana','drzewa','skarpa']:kit.reset(sum(map(ord,n)));vars()[n]()

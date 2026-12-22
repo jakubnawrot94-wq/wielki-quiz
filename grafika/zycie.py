@@ -104,6 +104,12 @@ def pociag(s):   # lampy oddychają ciepłym światłem, frędzle przy zasłonac
     for i,x in enumerate((291,400,1013,1112)):s.buja(cv2.GaussianBlur(s.pud(x-13,306,x+13,364)*np.clip((s.Y-300)/50,0,1),(0,0),3).astype(np.float32),.30,.0,.2+.2*i)
     s.buja(cv2.GaussianBlur(s.pud(1336,338,1424,412)*np.clip((430-s.Y)/70,0,1),(0,0),6).astype(np.float32),.16,.05,.55)
 @m
+def korytarz(s):   # lampy oddychają, zasłony z frędzlami i zasłonka w przedziale kołyszą się razem z wagonem
+    for x,y,rx,ry,k in((770,112,120,70,.20),(770,174,60,38,.18),(392,232,62,62,.26),(541,260,34,34,.22),(606,270,24,24,.2),(643,277,20,20,.2),(1058,236,40,44,.22),(1123,236,40,44,.22),(1263,326,74,64,.24),(1557,326,74,64,.24),(893,272,18,20,.2),(943,262,22,24,.2)):s.zar(s.eli(x,y,rx,ry,.9),k,.1+(x%97)/110,MIGOT)
+    zas=lambda P,sila,f:s.buja(cv2.GaussianBlur((s.wiel(P,m=3)).astype(np.float32),(0,0),2.5)*np.clip((s.Y-P[0][1]-20)/160,0,1).astype(np.float32),sila,.05,f)
+    zas([(280,106),(336,122),(357,450),(358,512),(345,605),(300,605)],.34,.15);zas([(393,150),(431,156),(424,540),(394,540)],.30,.35);zas([(496,190),(519,198),(519,455),(500,455)],.24,.55);zas([(534,206),(553,210),(553,442),(536,442)],.22,.7)
+    zas([(1407,80),(1474,64),(1476,732),(1408,700)],.30,.25)
+@m
 def fantasy(s):
     s.swiatlo((s.woda>.4)*(s.L>.62)*.85,.5,BLYSK);s.rzeka(np.clip(s.woda*1.4,0,1),[(640,480),(560,520),(470,585),(640,620),(760,640),(1000,680),(1500,730)],.55)
 @m

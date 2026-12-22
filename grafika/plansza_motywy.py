@@ -515,6 +515,7 @@ M={
 'halloween':lambda:(('drewno','#54307a','#361c54','#1c0c30'),lambda:r_drewno('#3a2440','#160c1c',Z('#ff9a30',.3)),halloween(),Z('#ff9a3a')),
 'niepodleglosc':lambda:(('marmur','#4c5268','#343a4c','#1e2230',.6),lambda:r_biel_czerwien(),flagi(),Z()),
 'pociag':lambda:(('skora','#24468e','#16305e','#0a1834'),lambda:r_drewno('#7c4222','#34160a'),kola_parowozu(),Z()),
+'korytarz':lambda:(('skora','#9a2838','#6c1624','#3c0a14'),lambda:r_kufer(),bagaze(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
 }
 def prezenty_gory():
@@ -560,6 +561,41 @@ def kola_parowozu():
         q=MB()
         for t in np.linspace(a+pi-1.2,a+pi+1.2,13):q.add(box(1.45,.32,.16,.04),dr,False,(x0+4.12*math.cos(t),y0+4.12*math.sin(t),0),(0,0,t))
         q.obj(bevel=.03)
+    return lambda:naroza(f)
+def r_kufer(c1='#8a4e24',c2='#5a2e14'):
+    """rama jak bok starego kufra: skóra ze szwem, pasy z klamrami, mosiężne okucia narożników z nitami"""
+    sk=nm([(.3,c2),(.7,c1)],1.1,9,.42,.35,.10,0,(1,1,1),.4,3.4,Coat_Weight=.25,Coat_Roughness=.3);ms=zloto('#ffd27a',.24);ps=nm([(.3,'#2c140a'),(.7,'#4a2410')],1.4,8,.5,.3,.08,Coat_Weight=.2);ni=mat('#f0dcb0',.7)
+    rama(lista([(0,0),(0,.5),(.16,.86),(.6,1.06),(1.1,1.10),(1.6,1.0),(1.98,.7),(2.12,.3),(2.12,0)],5),sk);listwa(ms)
+    for q in range(4):
+        b=MB()
+        for i in range(74):x=-W_+1.9+(2*W_-3.8)*i/73;b.add(tube([(x-.22,W_+1.72,.93),(x-.1,W_+1.72,1.03),(x+.1,W_+1.72,1.03),(x+.22,W_+1.72,.93)],.055,7),ni)
+        b.obj((0,0,0),(0,0,q*pi/2))
+        for x in(-10.5,10.5):
+            b=MB();P=[(-.02,.5),(.14,.92),(.6,1.15),(1.1,1.20),(1.62,1.10),(2.06,.78),(2.20,.3)];V=np.array([(x+dx,W_+u,z) for dx in(-.95,.95) for u,z in P]);k=len(P);b.add((V,[(j,j+1,k+j+1,k+j) for j in range(k-1)]),ps,False)
+            for dx in(-.80,.80):b.add(tube([(x+dx,W_+u,z+.03) for u,z in P],.045,7),ni)
+            b.add(tube([(x-1.12,W_+.58,1.30),(x+1.12,W_+.58,1.30),(x+1.12,W_+1.52,1.28),(x-1.12,W_+1.52,1.28),(x-1.12,W_+.58,1.30),(x+1.12,W_+.58,1.30)],.13,10),ms);b.add(tube([(x,W_+.5,1.36),(x,W_+1.5,1.34)],.09,9),ms);b.obj((0,0,0),(0,0,q*pi/2))
+        b=MB();y=W_+1.06;b.add(rbox(3.5,3.5,.20,1.0,z=1.06),ms,False)
+        for dx,dy in((-1.15,1.15),(1.15,1.15),(-1.15,-1.15)):b.add(sph(.22,16,10,.7),ms,True,(dx,dy,1.27))
+        b.obj((-y*math.cos(q*pi/2)-y*math.sin(q*pi/2),-y*math.sin(q*pi/2)+y*math.cos(q*pi/2),0),(0,0,q*pi/2),bevel=.10,seg=3)
+def bagaze():
+    """walizka oklejona naklejkami albo klucz do przedziału z numerem na emaliowanej zawieszce"""
+    ms=zloto('#ffd27a',.24)
+    def f(x,y,a,i):
+        if i%2==0:
+            c1,c2=(('#2c5a9a','#1a3a6c'),('#c08a4a','#8a5a28'))[i//2];sk=nm([(.3,c2),(.7,c1)],1.2,8,.45,.3,.08,Coat_Weight=.25);ps=nm([(.3,'#3a1c0c'),(.7,'#6a3a1c')],1.4,8,.5,.3,.06);b=MB();b.add(rbox(6.0,4.1,1.15,.62),sk,False);o=(x+.1*math.cos(a),y+.1*math.sin(a),.02);r=(0,0,a-pi/2+(.10 if i else -.10));b.obj(o,r,bevel=.16,seg=4);b=MB()
+            for u in(-1.75,1.75):b.add(rbox(.52,4.24,1.20,.05),ps,False,(u,0,0));b.add(tube([(u-.36,-.9,1.27),(u+.36,-.9,1.27),(u+.36,-1.5,1.27),(u-.36,-1.5,1.27),(u-.36,-.9,1.27),(u+.36,-.9,1.27)],.075,8),ms)
+            for u in(-1,1):
+                for v in(-1,1):b.add(sph(.52,22,14,.75),ms,True,(u*2.62,v*1.68,.98))
+            b.add(tube(spl([(-.75,-2.0,.7),(-.62,-2.62,.75),(.62,-2.62,.75),(.75,-2.0,.7)],8),.17,10),ps);b.obj(o,r,bevel=.04,seg=2);b=MB()
+            for (u,v,ra,k1,k2) in((-.55,.62,.72,'#f4ecd8','#c8382c'),(.62,-.45,.62,'#f0c24a','#1c3a6c')):b.add(cyl(ra,ra,.03,40),mat(k1,.5),True,(u,v,1.16));b.add(cyl(ra*.80,ra*.80,.03,40),mat(k2,.5),True,(u,v,1.175));V=np.array([(u+ra*.62*(.42 if q%2 else 1)*math.sin(q*pi/5),v+ra*.62*(.42 if q%2 else 1)*math.cos(q*pi/5),1.215) for q in range(10)]);b.add((V,[tuple(range(9,-1,-1))]),mat(k1,.5),False)
+            b.obj(o,r)
+        else:
+            x0,y0=x-.1*math.cos(a),y-.1*math.sin(a);r=(0,0,a-pi/2);b=MB();b.add(lathe(pro([(0,.62),(1.62,.62),(1.78,.52),(1.80,.2),(1.7,.1),(0,.1)],5),72),mat('#f8f2e2',.14,Coat_Weight=1),True,(0,.9,0),(0,0,0),(.92,1.22,1));b.add(tube([(1.72*.96*math.cos(t),.9+1.72*1.24*math.sin(t),.52) for t in np.linspace(0,2*pi,72)],.16,10),ms);b.add(tube([(1.36*.94*math.cos(t),.9+1.36*1.2*math.sin(t),.62) for t in np.linspace(0,2*pi,64)],.045,6),mat('#1c3070',.4));b.add(torus(.34,.10,36,10),ms,True,(0,-1.62,.5),(.5,0,0))
+            Q=(1.5,-1.9)      # klucz: ucho, trzon, pióro
+            b.add(torus(.95,.20,56,12),ms,True,(0,-2.75,.34));L=3.9;d=(-.80,.60);p0=(-.80,-2.1)
+            b.add(tube([(-.72,-2.2,.34),(-.72+d[0]*L,-2.2+d[1]*L,.34)],.21,12),ms);b.add(torus(.24,.12,24,8),ms,True,(-.72+d[0]*.5,-2.2+d[1]*.5,.34),(pi/2,0,math.atan2(d[1],d[0])+pi/2))
+            for t,l in((3.0,.85),(3.55,.85)):e=(-d[1],d[0]);b.add(tube([(-.72+d[0]*t,-2.2+d[1]*t,.34),(-.72+d[0]*t+e[0]*-l,-2.2+d[1]*t+e[1]*-l,.34)],.19,10),ms)
+            b.obj((x0,y0,0),r);c=text(str((7,10)[i//2]),mat('#14224a',.4),(0,0,0),(0,0,0),2.0 if i==1 else 1.55,.02,0);c.rotation_euler=(0,0,-pi/4);c.location=(x0+.9*math.cos(a),y0+.9*math.sin(a),.64)
     return lambda:naroza(f)
 def zrob(k):
     K.reset(sum(map(ord,k)));otoczenie(1.0);swiatla(.95);kamera(BOK);(g,r,o,l)=M[k]()
