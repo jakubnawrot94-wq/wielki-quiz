@@ -8,7 +8,7 @@ R=pathlib.Path(__file__).resolve().parent;G=R/"artefakt"/"grafika";W,H=1600,900
 LAMP,OGIEN,OKNO,FALA,EKRAN,ZAR,ZORZA,BLYSK,MIGOT,NEON,OCZY,LAWA,GWIAZDA=range(13)
 class S:
     def __init__(s,k):
-        p=G/f"noc-{k}.webp";p=p if p.exists() else G/f"tlo-{k}.webp";s.k=k;s.im=cv2.resize(cv2.imread(str(p)),(W,H)).astype(np.float32)/255;s.b,s.g,s.r=[s.im[...,i] for i in range(3)];s.V=s.im.max(2);s.mn=s.im.min(2);s.L=s.r*.3+s.g*.6+s.b*.1
+        p=next(iter(sorted((R.parent/"game"/"plansze").glob(f"noc-{k}.*.webp"))),G/f"tlo-{k}.webp");s.k=k;s.im=cv2.resize(cv2.imread(str(p)),(W,H)).astype(np.float32)/255;s.b,s.g,s.r=[s.im[...,i] for i in range(3)];s.V=s.im.max(2);s.mn=s.im.min(2);s.L=s.r*.3+s.g*.6+s.b*.1
         z=np.zeros((H,W),np.float32);s.A=z.copy();s.P=z.copy();s.T=z.copy();s.fx=z.copy();s.fy=z.copy();s.fb=z.copy();s.Y,s.X=np.mgrid[0:H,0:W].astype(np.float32);s.rs=np.random.RandomState(sum(map(ord,k)))
         q=G/f"ruch-{k}.webp";s.woda=cv2.resize(cv2.imread(str(q)),(W,H)).astype(np.float32)[...,1]/255 if q.exists() else z.copy()
     def pud(s,x0,y0,x1,y1,m=0):
@@ -106,7 +106,7 @@ def gondor(s):s.punkty(((s.r-s.b>.16)&(s.V>.86)&(s.X>930)&(s.X<1300)&(s.Y>60)&(s
 def gory(s):s.punkty((cieple(s,.85,.3)&(s.Y<360)).astype(np.float32),MIGOT,.75,14,60)
 @m
 def grabow(s):
-    f=s.wiel([(1010,352),(1025,330),(1050,316),(1075,308),(1105,316),(1130,330),(1142,352),(1075,372)],m=4)*np.clip((s.L-.42)*3,0,1);s.plyn(np.clip(f*1.1,0,1),(s.X-1075)/75*.45,.8);s.swiatlo(s.eli(1075,352,95,30,.4)*.8,.5,BLYSK)
+    w=s.wiel([(1385,549),(1326,519),(1246,499),(1163,492),(1092,498),(1046,517),(1039,546),(1080,580),(1167,609),(1276,621),(1366,611),(1404,583)],m=3)*np.clip((s.b-s.r-.06)*7,0,1);s.plyn(w*.8,(s.X-1213)/170*.22,(s.Y-549)/60*.16);s.swiatlo(w*.7,.5,BLYSK)
 @m
 def halloween(s):
     j=(cieple(s,.86,.30)&(s.Y>390)&(s.g>.5));s.punkty(j.astype(np.float32),MIGOT,.85,16,30);s.punkty((cieple(s,.72,.18)&(s.Y<245)&(s.X>1020)&(s.X<1180)).astype(np.float32),OKNO,.8,2.6,20)
@@ -223,7 +223,7 @@ def stacja(s):
 def steampunk(s):s.zar(s.eli(1257,360,46,60,.9),.6,.2,MIGOT);s.zar(s.eli(36,405,52,64,.9),.6,.7,MIGOT);s.zar(s.eli(560,118,175,175,.4),.13)
 @m
 def swieta(s):
-    s.plomien((1345,275,52,56),(1256,312,12,32),(12,460,15,34),(85,445,11,26),sila=.85);t=s.wiel([(120,0),(260,0),(320,240),(110,250)]);s.punkty(((s.V>.86)&s.kontrast(6,.12)&((t>.5)|((s.Y<72)&(s.X>1215)))).astype(np.float32),LAMP,.85,5,3,500);s.zar(s.eli(1345,340,190,120,1),.34,.4,MIGOT)
+    s.plomien((1357,243,52,56),(1256,312,12,32),(12,460,15,34),(85,445,11,26),sila=.85);t=s.wiel([(120,0),(260,0),(320,240),(110,250)]);s.punkty(((s.V>.86)&s.kontrast(6,.12)&((t>.5)|((s.Y<72)&(s.X>1215)))).astype(np.float32),LAMP,.85,5,3,500);s.zar(s.eli(1366,350,190,130,1),.34,.4,MIGOT)
 @m
 def sylwester(s):
     s.punkty(((s.V>.93)&s.kontrast(9,.12)&(s.Y>288)&(s.Y<326)).astype(np.float32),LAMP,.62,7,8,900);s.punkty(((s.V>.62)&s.kontrast(6,.15)&(s.Y>140)&(s.Y<288)).astype(np.float32),OKNO,.85,1.8,3,120)

@@ -3,7 +3,7 @@ import kit,importlib
 from mathutils import Vector
 import bpy
 SC={}
-for f in('sc_a','sc_b','sc_c','sc_d','sc_e','sc_f'):SC.update({k[2:]:v for k,v in vars(importlib.import_module(f)).items() if k.startswith('s_')})
+for f in('sc_a','sc_b','sc_c','sc_d','sc_e','sc_f','sc_g'):SC.update({k[2:]:v for k,v in vars(importlib.import_module(f)).items() if k.startswith('s_')})
 W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'wbudowane');LJ=W+'/lights.json';BJ=W+'/bledne.json'   # od 3.28.0 w repozytorium
 NAZ=sys.argv[1:];out=json.load(open(LJ)) if NAZ else {};bl=[]   # z nazwami: tylko dopisuje wybrane sceny
 for n,fn in SC.items():

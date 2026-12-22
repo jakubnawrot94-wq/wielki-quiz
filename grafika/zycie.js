@@ -78,6 +78,9 @@
   /* mały wir pyłu wędrujący po Marsie */
   wir(x0,x1,y,h){return s=>{const u=.5+.5*Math.sin(s*.035),x=x0+(x1-x0)*u;for(let i=0;i<16;i++){const q=i/15,r=(5+19*q*q)*h/90,xx=x+Math.sin(s*1.5+q*4)*5*q+q*q*10;swiatlo("#e8a274",xx+Math.sin(s*3.4-q*9)*r*.5,y-h*q,r*1.5,h*.075,.30*(1-q*.75))}}},
   /* krople fontanny: [x,y środka,promień,wysokość] */
+  /* duża fontanna (Grabów): krople lecą po łukach z obrzeża do środka i w górę w pióropuszu; x,y = środek lustra, rx,ry = basen, h = wysokość łuku, px,py,ph = pióropusz */
+  basen(x,y,rx,ry,h,px,py,ph){return s=>{X.fillStyle="#ffffff";for(let i=0;i<88;i++){const u=(s*.34+i*.6180)%1,a=Math.PI*2*((i%44)+.5)/44,d=1-.70*u,xx=x+Math.cos(a)*rx*d,yy=y+Math.sin(a)*ry*d-h*4*u*(1-u)*(1-.18*u);X.globalAlpha=.55*Math.min(1,u*6)*(1-u*.35);X.beginPath();X.arc(xx,yy,1.35,0,7);X.fill()}
+   for(let i=0;i<40;i++){const u=(s*.42+i*.6180)%1,k=((i*.37)%1-.5)*2,z=.62+.38*((i*.53)%1);X.globalAlpha=.6*(1-u*.6);X.beginPath();X.arc(px+k*26*u,py-ph*z*4*u*(1-u),1.4,0,7);X.fill()}}},
   fontanna(x,y,r,h){return s=>{X.fillStyle="#ffffff";for(let i=0;i<64;i++){const u=(s*.62+i*.6180)%1,a=i*2.39996,d=r*(.35+.65*((i*.37)%1)),xx=x+Math.cos(a)*d*u,yy=y-h*4*u*(1-u)*(.62+.38*((i*.53)%1))+Math.sin(a)*d*.22*u;X.globalAlpha=.62*(1-u*.55);X.beginPath();X.arc(xx,yy,1.25,0,7);X.fill()}}},
   /* zegar pokazujący prawdziwą godzinę i obracające się koła (steampunk) */
   maszyna(o){let im=null;obrazek("zeb-steampunk").then(i=>im=i).catch(()=>{});return s=>{if(!im)return;const M=(a,f)=>{X.save();X.transform(a[2],a[3],a[4],a[5],a[0],a[1]);f();X.restore()};
@@ -90,7 +93,7 @@
  /* co się rusza w którym motywie (dokłada się do cząsteczek z FXT i do masek światła) */
  const AKT={
   sylwester:()=>[...(NOC.sylwester?[AKTY.fajerwerki(40,1560,30,175)]:[]),AKTY.bable([78,418,345,15,9,"#fff0c0",1.5],[1250,408,335,14,8,"#fff0c0",1.4],[10,520,440,15,8,"#fff0c0",1.6])],
-  swieta:()=>[AKTY.blask([[205,40],[150,120],[250,180],[180,210],[230,95],[120,170],[1270,540],[1335,735],[1245,585],[165,810],[245,835]],"#ffe9b8",[.7,2]),AKTY.lampa(1350,330,330,200,"#ff9a4a",.12,8)],
+  swieta:()=>[AKTY.blask([[205,40],[150,120],[250,180],[180,210],[230,95],[120,170],[1270,540],[1335,735],[1245,585],[165,810],[245,835]],"#ffe9b8",[.7,2]),AKTY.lampa(1358,300,330,200,"#ff9a4a",.12,8)],
   jarmark:()=>[AKTY.blask([[770,40],[745,130],[790,155],[760,190],[985,790],[1350,820]],"#fff0c0",[1,3])],
   mikolajki:()=>[AKTY.sanie([62,120]),AKTY.blask([[1085,790],[1030,825],[1150,790],[90,800],[150,790],[1110,470]],"#dfeaff",[1.4,3.6])],
   zima:()=>[AKTY.blask([[1100,330,1290,760],[0,360,150,480],[0,640,200,860],[1090,520,1290,850]],"#dff0ff",[.5,1.4],13)],
@@ -139,7 +142,7 @@
   helmowy:()=>[AKTY.kregi(20,320,880),AKTY.mgla("#7a86a8",[320,44,.10,8])],
   szaruga:()=>[AKTY.kregi(20,340,880),AKTY.mgla("#8a94a8",[290,46,.10,7])],
   bree:()=>[AKTY.mgla("#c8a078",[310,36,.08,5])],
-  grabow:()=>[AKTY.fontanna(1075,322,62,34),AKTY.ptaki({n:6,y:[20,90],r:[5,8],kol:"#55606e",v:32,co:[8,20]}),AKTY.motyle(2,[0,1600],[420,860],MOT.wiosna)],
+  grabow:()=>[AKTY.basen(1213,549,162,56,84,1220,474,104),AKTY.ptaki({n:6,y:[14,60],r:[4,7],kol:"#55606e",v:32,co:[8,20]}),AKTY.motyle(2,[0,1600],[420,860],MOT.wiosna)],
   niepodleglosc:()=>[AKTY.ptaki({n:7,y:[30,120],r:[4,6.5],kol:"#3a2c3c",v:28,co:[12,28]})],
   fantasy:()=>[AKTY.motyle(4,[0,1600],[480,870],MOT.lato),AKTY.ptaki({n:4,y:[40,190],r:[5,8],kol:"#fdfdff",v:26,g:1,co:[10,24],a:.95}),AKTY.blask([[1130,850],[1165,845],[1010,860],[1215,790],[1190,20]],"#fff0b0",[.8,2],19)],
   lorien:()=>[AKTY.mgla("#8ac0e0",[600,60,.08,5])]

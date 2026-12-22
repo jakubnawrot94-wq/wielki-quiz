@@ -12,12 +12,14 @@ def plomienie(x,y,z,w=1.2,h=1.6,n=26,s=7):
         u=(i+.5)/n*2-1;hh=h*(1-.62*abs(u)**1.5)*U(.55,1.1);x0=u*w*.8+U(-.08,.08);lx=U(-.16,.16);r=U(.09,.2);b.add(tube(spl([(x0,U(-.15,.15),0),(x0*.94+lx*.5,U(-.12,.12),hh*.3),(x0*.8+lx,0,hh*.65),(x0*.68-lx*.6,0,hh)],5),[r*(.75+.5*math.sin(pi*min(1,t/16*1.6)))*(1-(t/16)**1.8)+.004 for t in range(16)],9,False),fm)
     f=rr(b.obj((x,y,z)),'ognisko');f.visible_shadow=False;return f
 def s_swieta():
-    cam_table2(1.6);table('#8a5630','#4a2712',14,coat=.3)
+    cam_table2(1.6);table('#8a5630','#4a2712',18,coat=.3,dl=52)  # podłoga na całą szerokość kadru, do samej ściany
     Y=17;sc=nm([(.3,'#7c2a26'),(.7,'#98382f')],.8,5,.9,.15);wall(sc,Y,30)
     # tapeta: delikatne pionowe pasy, biała boazeria i gzyms
     p=MB();lm=mat('#b04a3c',.75)
     for i in range(-16,17):p.add(box(.35,.06,22,-6),lm,False,(i*1.5,Y-.12,0))
     p.obj()
+    # listwa przypodłogowa
+    lp=mat('#e9dfd0',.5,Coat_Weight=.3);b=MB();b.add(box(60,.22,.62,0),lp,False,(0,Y-.2,0));b.add(box(60,.32,.12,.6),lp,False,(0,Y-.22,0));b.add(box(60,.3,.14,0),lp,False,(0,Y-.3,0));b.obj(bevel=.02)
     # okno z zimowym wieczorem
     wx=pok(640,Y,7.4);nb=nm([(.35,'#1c3a78'),(.65,'#3a64a8')],.5,4,1,0);W=mat('#f4efe6',.45,Coat_Weight=.3);g=bpy.data.materials.new('noc');g.use_nodes=True;t=g.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord');q=N('ShaderNodeSeparateXYZ');L(tc.outputs['Generated'],q.inputs[0]);r=ramp(t,[(0,'#5f8ac8'),(.35,'#2c539c'),(1,'#0e1f4e')]);L(q.outputs[2],r.inputs[0]);e=N('ShaderNodeEmission');e.inputs[1].default_value=1.15;L(r.outputs[0],e.inputs[0]);o=N('ShaderNodeOutputMaterial');L(e.outputs[0],o.inputs[0])
     b=MB();b.add(box(6.6,.05,7.4),g,False,(wx,Y-.3,7.4));b.obj();s=MB()
@@ -36,42 +38,43 @@ def s_swieta():
         one((np.array(V),[(i*(h+1)+j,(i+1)*(h+1)+j,(i+1)*(h+1)+j+1,i*(h+1)+j+1) for i in range(n) for j in range(h)]),zm)
     one(tube([(wx-6.2,Y-.8,11.9),(wx+6.2,Y-.8,11.9)],.14,12),BRASS())
     # kominek: cegła, biały gzyms, girlanda, skarpety, polana
-    kx=pok(1345,15.4,2);ky=15.4;z0=-2.2;br=MB();cg=[nm([(.3,c),(.7,d)],3,5,.9,.5,.05) for c,d in(('#7a3a2a','#a8543c'),('#8c4632','#b8644a'),('#6a3226','#94483a'))];sp=mat('#cfc0ae',.95);bk=MB();bk.add(box(6.6,.9,8.2,0),sp,False);bk.obj((kx,ky+.55,z0))
+    kx=pok(1345,15.4,2);ky=15.4;z0=-1.5;HG=7.6;br=MB();cg=[nm([(.3,c),(.7,d)],3,5,.9,.5,.05) for c,d in(('#7a3a2a','#a8543c'),('#8c4632','#b8644a'),('#6a3226','#94483a'))];sp=mat('#cfc0ae',.95);bk=MB();bk.add(box(6.6,.9,HG,0),sp,False);bk.obj((kx,ky+.55,z0))
     for rz in range(20):
         for i in range(-5,6):
             x=i*.66+(.33 if rz%2 else 0);z=.2+rz*.4
+            if z>HG-.15:continue
             if abs(x)<1.95 and z<4.7-.0*abs(x):continue
             if abs(x)<3.25:br.add(box(.61,.3,.35),RC(cg),False,(x,-.02,z))
     br.obj((kx,ky,z0),bevel=.03,seg=2)
     one(box(4.2,.1,5.2,0),mat('#120a08',1),(kx,ky+.12,z0),smooth=False)
-    g=MB();g.add(box(7.6,1.7,.36,0),W,False);g.add(box(7.1,1.3,.3,-.3),W,False);g.obj((kx,ky-.35,z0+8.2),bevel=.06);one(box(6.8,1.5,.25,0),nm([(.3,'#5a5048'),(.7,'#7c7066')],1,5,.7,.3),(kx,ky-.8,z0+1.75-.25),bevel=.05,smooth=False)
+    g=MB();g.add(box(7.6,1.7,.36,0),W,False);g.add(box(7.1,1.3,.3,-.3),W,False);g.obj((kx,ky-.35,z0+HG),bevel=.06);one(box(6.8,1.5,.25,0),nm([(.3,'#5a5048'),(.7,'#7c7066')],1,5,.7,.3),(kx,ky-.8,z0+1.75-.25),bevel=.05,smooth=False)
     lg=nm([(.3,'#3a2314'),(.7,'#7a5232')],3,6,.9,.6,.06)
     for dx,dz,rz in((-.55,.25,.12),(.55,.25,-.1),(0,.66,.05)):one(tube([(-1.35,0,0),(1.35,0,0)],.26,12),lg,(kx+dx*.5,ky-.5-.2*(dz<.5)*dx,z0+1.75+dz),(0,.03,rz))
     plomienie(kx,ky-.5,z0+2.3,1.45,2.5,34,6.5);pt((kx,ky-1.0,z0+3.2),1500,(1,.5,.17),.7,.3);pt((kx,ky-3.2,z0+2.4),420,(1,.55,.22),1.0,.2)
     G=leaf('#14401f','#3a7a3c',.12);Q=[]
     for i in range(3600):
-        u=R()*2-1;c=np.array([kx+u*3.75,ky-1.05+U(-.12,.12),z0+8.3-.55*(1-(2*((u*1.5+1.5)%1)-1)**2)]);a=U(0,2*pi);d=np.array([.6*RC([-1,1])*R(),math.cos(a)*.8,math.sin(a)]);d=d/np.linalg.norm(d)*U(.22,.42);w=np.cross(d,[0,1.,0]);w=w/(np.linalg.norm(w)+1e-6)*.017;Q.append([c-w,c+w,c+d+w*.3,c+d-w*.3])
+        u=R()*2-1;c=np.array([kx+u*3.75,ky-1.05+U(-.12,.12),z0+HG+.1-.55*(1-(2*((u*1.5+1.5)%1)-1)**2)]);a=U(0,2*pi);d=np.array([.6*RC([-1,1])*R(),math.cos(a)*.8,math.sin(a)]);d=d/np.linalg.norm(d)*U(.22,.42);w=np.cross(d,[0,1.,0]);w=w/(np.linalg.norm(w)+1e-6)*.017;Q.append([c-w,c+w,c+d+w*.3,c+d-w*.3])
     MB().quads(np.array(Q),G).obj();L_=MB();B={}
-    for i in range(22):u=(i+.5)/11-1;L_.add(sph(.075,10,7),em('#ffcf80',16),True,(kx+u*3.7,ky-1.4,z0+8.3-.55*(1-(2*((u*1.5+1.5)%1)-1)**2)))
-    for i in range(9):u=(i+.5)/4.5-1;B.setdefault(['#c81e2c','#f0c05a'][i%2],MB()).add(sph(.2,20,12),mat(['#c81e2c','#f0c05a'][i%2],.12,.6,Coat_Weight=1),True,(kx+u*3.6,ky-1.42,z0+8.0-.5*(1-(2*((u*1.5+1.5)%1)-1)**2)))
+    for i in range(22):u=(i+.5)/11-1;L_.add(sph(.075,10,7),em('#ffcf80',16),True,(kx+u*3.7,ky-1.4,z0+HG+.1-.55*(1-(2*((u*1.5+1.5)%1)-1)**2)))
+    for i in range(9):u=(i+.5)/4.5-1;B.setdefault(['#c81e2c','#f0c05a'][i%2],MB()).add(sph(.2,20,12),mat(['#c81e2c','#f0c05a'][i%2],.12,.6,Coat_Weight=1),True,(kx+u*3.6,ky-1.42,z0+HG-.2-.5*(1-(2*((u*1.5+1.5)%1)-1)**2)))
     L_.obj();[m.obj() for m in B.values()]
     for i in range(4):
-        x=kx-2.55+i*1.7;b=MB();c=['#b3202c','#f1e8d8','#2f6b45','#b3202c'][i];b.add(tube(spl([(0,0,0),(0,-.03,-.75),(.03,-.05,-1.3),(.45,-.08,-1.5)],6),[.3]*13+[.29,.28,.26,.22,.15,.08],16),mat(c,.95,Sheen_Weight=.6));b.add(cyl(.36,.36,.34,20),mat('#fbf7ee' if c!='#f1e8d8' else '#b3202c',1,Sheen_Weight=1),True,(0,0,-.1));b.obj((x,ky-1.5,z0+7.55))
-    for dx,h in((-2.9,.9),(-2.3,.6),(2.7,.8)):candle(kx+dx,ky-.5,z0+8.55,h,.2,26,c='#f6e8cc')
+        x=kx-2.55+i*1.7;b=MB();c=['#b3202c','#f1e8d8','#2f6b45','#b3202c'][i];b.add(tube(spl([(0,0,0),(0,-.03,-.75),(.03,-.05,-1.3),(.45,-.08,-1.5)],6),[.3]*13+[.29,.28,.26,.22,.15,.08],16),mat(c,.95,Sheen_Weight=.6));b.add(cyl(.36,.36,.34,20),mat('#fbf7ee' if c!='#f1e8d8' else '#b3202c',1,Sheen_Weight=1),True,(0,0,-.1));b.obj((x,ky-1.5,z0+HG-.65))
+    for dx,h in((-2.9,.9),(-2.3,.6),(2.7,.8)):candle(kx+dx,ky-.5,z0+HG+.35,h,.2,26,c='#f6e8cc')
     # choinka z gwiazdą i prezentami
-    cx,cy=pok(215,14.2,3),14.2;H_=12.2;t=conifer(H_,nm([(.3,'#12401f'),(.7,'#2f7038')],3,3,.8,0),seed=3,dens=1.5);t.location=(cx,cy,-2.6);B={}
+    cx,cy=pok(215,14.2,3),14.2;H_=11.0;PZ=-.75;t=conifer(H_,nm([(.3,'#12401f'),(.7,'#2f7038')],3,3,.8,0),seed=3,dens=1.5);t.location=(cx,cy,PZ);B={}
     rk=lambda z:H_*.25*(1-z/H_)**.85
     for i in range(190):
-        z=U(1.1,H_-1.3);r=rk(z)*1.0;a=U(pi*.95,2.05*pi);c=RC(['#c81e2c','#f0c05a','#e8ecf4','#c81e2c','#2f7fc8']);s=U(.13,.23);B.setdefault(c,MB()).add(sph(s,20,12),mat(c,.1,.55 if c!='#e8ecf4' else .3,Coat_Weight=1),True,(cx+r*math.cos(a),cy+r*math.sin(a),z-2.6-r*.2))
+        z=U(1.1,H_-1.3);r=rk(z)*1.0;a=U(pi*.95,2.05*pi);c=RC(['#c81e2c','#f0c05a','#e8ecf4','#c81e2c','#2f7fc8']);s=U(.13,.23);B.setdefault(c,MB()).add(sph(s,20,12),mat(c,.1,.55 if c!='#e8ecf4' else .3,Coat_Weight=1),True,(cx+r*math.cos(a),cy+r*math.sin(a),z+PZ-r*.2))
     [m.obj() for m in B.values()];L_=MB()
-    for i in range(420):z=U(.8,H_-.8);r=rk(z)*1.03;a=i*2.4;L_.add(sph(.05,8,5),em(['#ffd080','#ffd080','#ffb050','#fff0c8'][i%4],22),True,(cx+r*math.cos(a),cy+r*math.sin(a),z-2.6-r*.2))
+    for i in range(420):z=U(.8,H_-.8);r=rk(z)*1.03;a=i*2.4;L_.add(sph(.05,8,5),em(['#ffd080','#ffd080','#ffb050','#fff0c8'][i%4],22),True,(cx+r*math.cos(a),cy+r*math.sin(a),z+PZ-r*.2))
     L_.obj();gw=MB()
     for k in range(3):
         P=[]
-        for i in range(60):u=i/59;z=2+u*(H_-3.6);a=pi+u*12+k*2.1;r=rk(z)*1.05;P.append((cx+r*math.cos(a),cy+r*math.sin(a),z-2.6-r*.24))
+        for i in range(60):u=i/59;z=2+u*(H_-3.6);a=pi+u*12+k*2.1;r=rk(z)*1.05;P.append((cx+r*math.cos(a),cy+r*math.sin(a),z+PZ-r*.24))
         gw.add(tube(P,.045,6),mat('#f0c05a',.25,1))
-    gw.obj();st=star2d(.75,.2,mat('#ffd76a',.2,.6,Emission_Color='#ffc860',Emission_Strength=2.2),5,.45);st.rotation_euler=(pi/2,0,0);st.location=(cx,cy-.15,H_-2.1);pt((cx,cy-3.4,3),520,'#ffcf88',1.6,.3)
-    for px,w,h,c,rb,y in((90,2.4,1.9,'#2f6b45','#f0c05a',11.8),(175,2.0,1.5,'#b3202c','#fff0d8',10.8),(330,2.2,2.4,'#2a4f8a','#f0c05a',12),(400,1.7,1.3,'#f1e8d8','#c81e2c',11)):giftbox(pok(px,y,0),y,w,h,c,rb,U(-.3,.3),-.35)
+    gw.obj();st=star2d(.75,.2,mat('#ffd76a',.2,.6,Emission_Color='#ffc860',Emission_Strength=2.2),5,.45);st.rotation_euler=(pi/2,0,0);st.location=(cx,cy-.15,H_+PZ+.5);pt((cx,cy-3.4,3),520,'#ffcf88',1.6,.3)
+    for px,w,h,c,rb,y in((90,2.4,1.9,'#2f6b45','#f0c05a',11.8),(175,2.0,1.5,'#b3202c','#fff0d8',10.8),(330,2.2,2.4,'#2a4f8a','#f0c05a',12),(400,1.7,1.3,'#f1e8d8','#c81e2c',11)):giftbox(pok(px,y,0),y,w,h,c,rb,U(-.3,.3),0)
     # światło w pokoju
     area((-1,2,12),(-1,9,2),620,'#ffd9a8',7);area((-9,-3,7),(-3,1,0),260,'#ffcf98',3);area((5,-5,7),(0,0,0),120,'#ffe6c8',3);pt((wx,Y-2.5,7),120,'#8fb4ff',2.0,.2)
     # stół: świece, bombki, gałązki, pierniki, cynamon, pomarańcza, kubek
@@ -107,7 +110,7 @@ def szampan(x,y,s=1):
     for i in range(26):b.add(sph(.008,6,4),k,True,(U(-.09,.09),U(-.09,.09),U(1.0,1.6)))
     b.add(torus(.133,.006,30,6),em('#ffffff',1.6),True,(0,0,1.85));b.add(torus(.3,.008,40,6),em('#a8c4ff',.8),True,(0,0,.012));return b.obj((x,y,0),sc=s)
 def s_sylwester():
-    cam_table2(1.6);K.NOGL[0]=True;table('#2c3a78','#141c46',14,coat=.8)
+    cam_table2(1.6);K.NOGL[0]=True;table('#2c3a78','#141c46',14,coat=.8,dl=52)
     # niebo: granat przechodzący w ciepłą łunę nad miastem
     g=bpy.data.materials.new('niebo');g.use_nodes=True;t=g.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord');q=N('ShaderNodeSeparateXYZ');L(tc.outputs['Generated'],q.inputs[0]);r=ramp(t,[(0,'#e08a4a'),(.3,'#a0508a'),(.48,'#4a3a90'),(.75,'#1a2560'),(1,'#0c1238')]);L(q.outputs[2],r.inputs[0]);e=N('ShaderNodeEmission');e.inputs[1].default_value=.8;L(r.outputs[0],e.inputs[0]);o=N('ShaderNodeOutputMaterial');L(e.outputs[0],o.inputs[0]);one(box(190,.2,46),g,(0,62,4),smooth=False)
     # miasto w dwóch planach i rzeka z odbiciami
@@ -165,7 +168,7 @@ def promien(p,q,c,s=.5,w=1.5):
     """smuga światła reflektora"""
     p,q=np.array(p,float),np.array(q,float);b=MB();b.add(tube([tuple(p+(q-p)*t) for t in np.linspace(0,1,12)],[.08+w*t for t in np.linspace(0,1,12)],24,False),halo(c,s,1.6));o=b.obj();o.visible_shadow=False;return o
 def s_karnawal():
-    cam_table2(1.5);K.NOGL[0]=True;table('#5a2a78','#341250',14,coat=.7);CC=['#ff3a6a','#ffc21e','#22c8e8','#58d050','#ff7a1e','#b060ff'];Y=17
+    cam_table2(1.5);K.NOGL[0]=True;table('#5a2a78','#341250',19,coat=.7,dl=60);CC=['#ff3a6a','#ffc21e','#22c8e8','#58d050','#ff7a1e','#b060ff'];Y=17
     wall(nm([(.3,'#4a1658'),(.7,'#6a2278')],.5,4,.8,.1),Y+3,34);V=mat('#a81440',.7,Sheen_Weight=.9);G=GOLD()
     # scena: kotara z lambrekinem i złotą lamówką
     kurtyna(-24,24,Y+1.2,-6,16,mat('#8e1238',.75,Sheen_Weight=.9),1.5,.6,seed=3)
@@ -209,7 +212,7 @@ def tarcza(x,y,z,R_,h=10,mi=9):
     if not globals().get('BEZ_WSKAZOWEK'):wsk((h+mi/60)*pi/6,R_*.52,.2*R_/2.6);wsk(mi*pi/30,R_*.8,.16*R_/2.6)
     b.add(sph(.17*R_/2.6,20,10),M,True,(0,0,.14));return b.obj((x,y,z),(pi/2,0,0))
 def s_steampunk():
-    cam_table2(1.5);K.NOGL[0]=True;table('#7a4a26','#3c2110',14,coat=.5);Y=16;M1=mat('#e0a848',.36,.62);M2=mat('#d07440',.36,.62);M3=mat('#9a8a7a',.42,.55);M4=mat('#9a6030',.45,.5)
+    cam_table2(1.5);K.NOGL[0]=True;table('#7a4a26','#3c2110',17,coat=.5,dl=52);Y=16;M1=mat('#e0a848',.36,.62);M2=mat('#d07440',.36,.62);M3=mat('#9a8a7a',.42,.55);M4=mat('#9a6030',.45,.5)
     wall(nm([(.3,'#5a3c28'),(.7,'#8a5e3e')],.7,8,.65,.3,.05,.1),Y,34);p=MB()
     for i in range(-7,8):
         p.add(box(.34,.16,24,-8),M4,False,(i*3.4,Y-.2,0))
@@ -332,7 +335,7 @@ def s_mordor():
     o=b.obj();o.visible_shadow=False;area((0,6,12),(0,6,0),520,'#ff9a70',12);area((-10,-6,8),(-2,2,0),240,'#ff8a50',5)
     return dict(fog=('#7a2814',.0055,22,0),bloom=.16,vig=.26,exp=.5,sat=1.0)
 def s_walentynki():
-    cam_table2(1.4);table('#f0d4cc','#c89a94',14,coat=.45);Y=16;wall(nm([(.3,'#a83a5c'),(.7,'#c04c70')],.6,4,.85,.1),Y,32);p=MB();W=mat('#fbeee8',.5,Coat_Weight=.2)
+    cam_table2(1.4);table('#f0d4cc','#c89a94',17,coat=.45,dl=52);Y=16;wall(nm([(.3,'#a83a5c'),(.7,'#c04c70')],.6,4,.85,.1),Y,32);p=MB();W=mat('#fbeee8',.5,Coat_Weight=.2)
     # boazeria i ramki sztukateryjne
     p.add(box(60,.22,.3),W,False,(0,Y-.2,1.1));p.add(box(60,.3,.24),W,False,(0,Y-.24,-1.4))
     for i in range(-5,6):

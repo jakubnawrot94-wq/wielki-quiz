@@ -434,9 +434,9 @@ def stringlights(P,n=24,cs=('#ffcf70',),s=14,r=.05,sag=.6,e=0):
     b.add(tube(Q,.012,5),mat('#1a1a1a',.8))
     for i,q in enumerate(Q[1:-1]):b.add(sph(r,12,8,1.2),em(cs[i%len(cs)],s),True,(q[0],q[1],q[2]-.07))
     return b.obj()
-def table(c1='#7a4a22',c2='#3a1e0b',n=9,w=1.35,z=0,y0=-6.1,back=None,**k):
+def table(c1='#7a4a22',c2='#3a1e0b',n=9,w=1.35,z=0,y0=-6.1,back=None,dl=26,**k):
     m=wood(c1,c2,**k)
-    for i in range(n):one(box(26,w,.4),m,(U(-.6,.6),y0+i*(w+.01),z-.2),bevel=.018,smooth=False)
+    for i in range(n):one(box(dl,w,.4),m,(U(-.6,.6),y0+i*(w+.01),z-.2),bevel=.018,smooth=False)
 def wall(m,y=10,h=20,w=60,z=-6): return one(box(w,.2,h,0),m,(0,y,z),smooth=False)
 def flatfield(zf,x0=-5.5,x1=3,y0=-6,y1=9): return zf
 def at(px,py,z=0):
