@@ -320,6 +320,11 @@ def maska(out,W=480,Hh=270):
         if o.type=='LIGHT':bpy.data.objects.remove(o);continue
         if o.type not in('MESH','CURVE','FONT'):continue
         r=o.get('ruch','');D=o.data
+        if D.users>1:      # wspólna siatka (kwiaty, trawa): materiał raz na siatkę, inaczej każda kopia zajmuje osobną pamięć
+            if D.get('zrob'):continue
+            D['zrob']=1;R_=r or next((q.get('ruch','') for q in bpy.data.objects if q.data==D and q.get('ruch','')),'')
+            for i,m in enumerate(D.materials):D.materials[i]=MM[R_ or (m.get('ruch','') if m else '') or 'brak']
+            continue
         for s in o.material_slots:
             m=s.material;mr=(m.get('ruch','') if m else '');k='brak'
             if r:k=r

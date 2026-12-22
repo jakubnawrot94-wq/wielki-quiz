@@ -327,4 +327,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
   Paski dalekiego lasu są ścinane (`pan()`), a ziemia kreślona poziomymi paskami; to najdroższy ruch w grze (ok. 33 ms bez karty graficznej), nie dokładać warstw.
 - Latarnia zbliża się z oddali, a gdy nas mija, jasne plamy okien suną po ścianie przedziałów (gradient, nie zagnieżdżone prostokąty, bo robiły pasy).
 - Dźwięk: `dzwiek/utwory6.py` (własne tango: bandoneon, skrzypce, fortepian), `dzwiek/korytarz.py` (`deski`, `drzwi`); stukot, gwizd i przejazd wspólne z „Nocnym pociągiem”. `dodaj.py` podmienia dźwięk o tej samej nazwie bez pytania, a nazwa `skrzyp` jest zajęta przez Halloween – przed dodaniem sprawdź, czy nazwa jest wolna.
-- Arkusz miniatur ma 64 miejsca, zajętych jest 59.
+- Arkusz miniatur ma 64 miejsca (zajęte: patrz niżej).
+
+## Motywy „Jezioro o północy” i „Spadające gwiazdy” (3.39.0, 22.12.2026)
+- Wprost życzenie Jakuba: nocna natura – jezioro o północy oraz deszcz spadających gwiazd **na ładnej łące na nizinie, nie w górach**; trzeci z tego zamówienia to „Stary Las” w grupie Władca Pierścieni. Klucze `jezioro`, `meteory`, grupa „Tematyczne”.
+- `grafika/noc/`: `niebo.py` (gwiazdy i Droga Mleczna liczone na piksel; `obraz()` do kadru, `swiat()` do odbić i światła), `scena.py` (kamera bez pochylenia, render z przezroczystym tłem i odległością z przebiegu Mist, który nie robi czarnych kropek na trawie), `jezioro.py`, `laka.py`, `zloz.py jezioro|meteory <render> <wynik>`.
+  Maski ruchu: ten sam skrypt z `--maska` (`kit.maska` ustawia teraz materiał raz na wspólną siatkę, bo tysiące kopii kwiatów zapychały pamięć). Potem `wstaw.py --ren --maski --warstwy`, `zycie.py`, `wstaw.py --zyc`. Drzewa z bliska: `grafika/drzewa.py` (wspólne z `pociag/las.py`).
+- Ruch: `AKTY.meteory` (smugi rozbiegają się z jednego punktu nieba, w trakcie pytania rzadziej; nieruchomy obraz `meteory` ma smugi narysowane, `noc-meteory` nie), `AKTY.plusk` (ryba, kręgi w perspektywie, dźwięk `plusk`). `OGNG` w `modul.html`: jak wysoko latają świetliki w danym motywie.
+- Plansze: `r_pomost` + `grzybienie`, `r_laka` + `komety`, `r_korzenie` + `zoledzie` (Stary Las). Muzyka własna `dzwiek/utwory7.py` (`jezioro`, `meteory`, `starylas`), odgłosy `dzwiek/noc.py` (`zaby`, `plusk`, `konar`).
+- Arkusz miniatur ma 64 miejsca, zajętych jest 61 (Stary Las będzie 62.).

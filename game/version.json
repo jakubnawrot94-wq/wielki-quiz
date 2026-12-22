@@ -1,6 +1,6 @@
 {
-  "version": "3.38.0",
-  "note": "Nowy motyw: Korytarz pociągu (przedziały, las w perspektywie za oknami, plansza z walizkami, tango)",
+  "version": "3.39.0",
+  "note": "Dwa nowe motywy: Jezioro o północy i Spadające gwiazdy nad kwiecistą łąką",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "131286289806768ae3f4b61b01f1306c0d8fca72487fd603acd029b3e561652e",
+    "index.html": "5d26103b2bc68d3092874bb94388468be0f3862fc400464bba0214957a2822a4",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "c313fd2817073d6111178435d0f863701939fc4d2c0a559ee1a8af8c2a11ddd7"
+    "grafika.js": "89c282c4bd660b6700e441c28783ff7d1cf334a61a4518c3322ef2911f37908b"
   }
 }

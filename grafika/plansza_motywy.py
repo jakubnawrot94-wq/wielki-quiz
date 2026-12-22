@@ -515,6 +515,9 @@ M={
 'halloween':lambda:(('drewno','#54307a','#361c54','#1c0c30'),lambda:r_drewno('#3a2440','#160c1c',Z('#ff9a30',.3)),halloween(),Z('#ff9a3a')),
 'niepodleglosc':lambda:(('marmur','#4c5268','#343a4c','#1e2230',.6),lambda:r_biel_czerwien(),flagi(),Z()),
 'pociag':lambda:(('skora','#24468e','#16305e','#0a1834'),lambda:r_drewno('#7c4222','#34160a'),kola_parowozu(),Z()),
+'jezioro':lambda:(('lod','#2a7488','#124a66','#06203a',1,gwiazdki('#eef8ff',.42,1.5)),lambda:r_pomost(),grzybienie(),Z('#e8eef4')),
+'meteory':lambda:(('sukno','#2a3a80','#16225a','#0a1030',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_laka(),komety(),Z('#ffe6a8')),
+'starylas':lambda:(('skora','#6a7040','#424a24','#1e2410'),lambda:r_korzenie(),zoledzie(),Z('#e0c890')),
 'korytarz':lambda:(('skora','#9a2838','#6c1624','#3c0a14'),lambda:r_kufer(),bagaze(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
 }
@@ -596,6 +599,88 @@ def bagaze():
             b.add(tube([(-.72,-2.2,.34),(-.72+d[0]*L,-2.2+d[1]*L,.34)],.21,12),ms);b.add(torus(.24,.12,24,8),ms,True,(-.72+d[0]*.5,-2.2+d[1]*.5,.34),(pi/2,0,math.atan2(d[1],d[0])+pi/2))
             for t,l in((3.0,.85),(3.55,.85)):e=(-d[1],d[0]);b.add(tube([(-.72+d[0]*t,-2.2+d[1]*t,.34),(-.72+d[0]*t+e[0]*-l,-2.2+d[1]*t+e[1]*-l,.34)],.19,10),ms)
             b.obj((x0,y0,0),r);c=text(str((7,10)[i//2]),mat('#14224a',.4),(0,0,0),(0,0,0),2.0 if i==1 else 1.55,.02,0);c.rotation_euler=(0,0,-pi/4);c.location=(x0+.9*math.cos(a),y0+.9*math.sin(a),.64)
+    return lambda:naroza(f)
+def r_pomost():
+    """rama z desek pomostu: gwoździe, lina wzdłuż krawędzi, w rogach pale owinięte liną"""
+    m=[nm([(.25,a),(.6,b_),(.85,c_)],.55,10,.62,.55,.07,0,(3.4,.30,3.4),1.2,Coat_Weight=.12) for a,b_,c_ in(('#3a3028','#6e5e4c','#94826a'),('#332c28','#645a50','#8a7e70'),('#42342a','#7c6850','#a48c6c'))];li=nm([(.3,'#8a7450'),(.7,'#d8c296')],3,6,.9,.5,.05);gw=mat('#4a4a50',.35,.9);rama([(0,0),(0,.35),(2.1,.35),(2.1,0)],mat('#14100c',1));rs=np.random.RandomState(8)
+    for q in range(4):
+        n=27;b=[MB() for _ in m];g=MB()
+        for i in range(n):x=-W_+.2+(2*W_-.4)*(i+.5)/n;d=(2*W_-.4)/n;b[rs.randint(0,3)].add(rbox(d-.16,2.10+rs.uniform(-.10,.12),.86+rs.uniform(-.06,.07),.10),m[0],False,(x,W_+1.03+rs.uniform(-.04,.04),0),(0,0,rs.uniform(-.012,.012)));[g.add(sph(.085,12,6,.6),gw,True,(x+rs.uniform(-.05,.05),W_+yy,.93)) for yy in(.62,1.62)]
+        for k,bb in enumerate(b):
+            if bb.V:bb.M=[m[k]];bb.obj((0,0,0),(0,0,q*pi/2),bevel=.07,seg=3)
+        g.obj((0,0,0),(0,0,q*pi/2));P=[(x,W_+.20+.05*math.sin(x*1.1),1.02) for x in np.linspace(-W_+.4,W_-.4,60)]
+        for k in range(3):one(tube([(x,y+.115*math.cos(x*5.2+k*2.094),z+.115*math.sin(x*5.2+k*2.094)) for x,y,z in [(u,W_+.20+.05*math.sin(u*1.1),1.02) for u in np.linspace(-W_+.3,W_-.3,420)]],.125,8),li,(0,0,0),(0,0,q*pi/2))
+        y=W_+1.03;X,Y=-y*math.cos(q*pi/2)-y*math.sin(q*pi/2),-y*math.sin(q*pi/2)+y*math.cos(q*pi/2);b=MB();b.add(lathe(pro([(0,1.86),(.9,1.84),(1.16,1.70),(1.22,1.4),(1.22,0)],5),44),nm([(.2,'#4a3c2e'),(.5,'#8a745a'),(.8,'#b09a7a')],.9,8,.7,.5,.06,0,(1,1,.3)),True)
+        for k in range(3):b.add(torus(1.30+.02*k,.17,48,10),li,True,(0,0,.62+.30*k))
+        b.obj((X,Y,0))
+def grzybienie(kol=('#f8f2ff','#ffd6e4')):
+    """liście grążeli i kwitnące grzybienie"""
+    def f(x,y,a,i):
+        rs=np.random.RandomState(i+4);LM=[nm([(.3,'#2c6a3c'),(.7,'#5a9a4c')],.8,6,.3,.25,.04,Coat_Weight=.5),nm([(.3,'#3a5c2c'),(.7,'#7a8a3c')],.8,6,.35,.25,.04,Coat_Weight=.4)];b=MB()
+        for j,(d,t,s) in enumerate(((.6,1.3,2.0),(1.9,-1.1,1.75),(3.6,2.75,1.45),(3.9,-2.6,1.25),(2.4,2.2,1.2),(5.1,3.05,.85))):
+            X,Y=x+d*math.cos(a+t),y+d*math.sin(a+t);n=54;V=[(X,Y,.16+.05*j)];q0=rs.uniform(0,6)
+            for k in range(n+1):q=.20+(2*pi-.40)*k/n;r=s*(1+.025*math.sin(5*q+j));px,py=X+r*math.cos(q+q0),Y+r*math.sin(q+q0);V.append((max(-26.8,min(26.8,px)),max(-26.8,min(26.8,py)),.20+.05*j+.05*math.sin(6*q+j)+.06))
+            b.add((np.array(V),[(0,k+1,k+2) for k in range(n)]),LM[j%3==2],True)
+        b.obj()
+        for X,Y,s,c in((x+.35*math.cos(a+1.3),y+.35*math.sin(a+1.3),2.05,kol[i%2]),(x+4.0*math.cos(a+2.85),y+4.0*math.sin(a+2.85),1.15,kol[1-i%2])):
+            q=MB();pm=mat(c,.4,0,Subsurface_Weight=.25,Subsurface_Scale=.2)
+            for k,(m,L_,w,up) in enumerate(((10,1.,.30,.22),(9,.84,.29,.55),(7,.62,.26,.95),(5,.38,.2,1.25))):
+                for z in range(m):
+                    a_=2*pi*(z+.5*(k%2))/m;C_,S_=math.cos(a_),math.sin(a_);Pp=[(s*L_*t*math.cos(up*t*.9),s*w*math.sin(pi*(.08+.92*t))**.8*L_,s*L_*t*math.sin(up*(.35+t*.75))*.62+.38+.05*k) for t in np.linspace(0,1,8)];Q=[]
+                    for (r0,w0,z0),(r1,w1,z1) in zip(Pp,Pp[1:]):
+                        for u0,u1 in((-1,0),(0,1)):Q.append([(r*C_-u*W2*S_,r*S_+u*W2*C_,zz+.10*s*w*abs(u)) for r,W2,zz,u in((r0,w0,z0,u0),(r0,w0,z0,u1),(r1,w1,z1,u1),(r1,w1,z1,u0))])
+                    q.quads(np.array(Q),pm,True)
+            q.add(sph(s*.16,20,12,.7),mat('#ffc83a',.6),True,(0,0,.42+s*.10))
+            for z in range(16):t=z*2.4;q.add(tube([(0,0,.45),(s*.10*math.cos(t),s*.10*math.sin(t),.5+s*.16),(s*.19*math.cos(t),s*.19*math.sin(t),.5+s*.20)],s*.016,6),mat('#ffd860',.5),True)
+            q.obj((X,Y,.10))
+    return lambda:naroza(f)
+def komety():
+    """złota gwiazda z warkoczem: ogon ucieka po łuku wzdłuż rogu"""
+    zl=zloto('#ffd884',.18);og=mat('#bfe8ff',.35,0,Emission_Color='#8fd0ff',Emission_Strength=.25,Coat_Weight=.4);og2=mat('#ffe9b0',.35,0,Emission_Color='#ffd070',Emission_Strength=.22)
+    def f(x,y,a,i):
+        k=1 if i%2 else -1;o=star2d(1.75,.55,zl,5,.44);cx,cy=x+1.9*math.cos(a)-0*k,y+1.9*math.sin(a);o.location=(cx,cy,.25);o.rotation_euler=(0,0,a-pi/2+.2*k)
+        rs=np.random.RandomState(i+3)
+        for j in range(15):      # warkocz: pęk cienkich nitek, w środku dłuższe i jaśniejsze
+            u=(j-7)/7;sz=u*1.25;dl=(6.9-3.4*abs(u)**1.3)*rs.uniform(.88,1.08);w=.15*(1-.45*abs(u));P=[];n=26;d0=a+pi-.62*k
+            for q in range(n+1):t=q/n;r=.9+dl*t;th=d0+.42*k*t;P.append((cx+r*math.cos(th)-sz*(1-.55*t)*math.sin(th),cy+r*math.sin(th)+sz*(1-.55*t)*math.cos(th),.34-.12*t))
+            one(tube(P,[w*(1-q/n)**.7+.012 for q in range(n+1)],8),og if j%5==2 else (zl if j%2 else og2))
+        for d,t,s in((3.0,1.75*k,.55),(5.0,-2.62*k,.42),(2.6,-1.5*k,.42),(6.4,2.6*k,.30)):q=star2d(s,.28,zl,5,.42);q.location=(max(-26.2,min(26.2,x+d*math.cos(a+t))),max(-26.2,min(26.2,y+d*math.sin(a+t))),.12);q.rotation_euler=(0,0,a+t)
+    return lambda:naroza(f)
+def r_laka():
+    """rama z pnączy obrośnięta kwiatami z łąki"""
+    r_pnacze('#4a4028','#241c10',('#2a5a26','#6a9a3c'),380,None,.62);rs=np.random.RandomState(12);K_=[('mak','#e0301c'),('niezapominajka','#4a6cff','#ffe060'),('stokrotka','#ffffff'),('mak','#d8281a'),('stokrotka','#f4f0ff'),('niezapominajka','#5a7cff','#ffe060')]
+    for q in range(4):
+        for i in range(25):
+            u=-W_-.2+(2*W_+.4)*(i+.5+rs.uniform(-.25,.25))/25;y=W_+1.05+rs.uniform(-.45,.45);a=q*pi/2;k=K_[rs.randint(0,6)];kwiat(u*math.cos(a)-y*math.sin(a),u*math.sin(a)+y*math.cos(a),1.55,rs.uniform(.70,1.02)*(1.1 if k[0]=='mak' else 1),k[0],k[1],k[2] if len(k)>2 else '#f2b705',rs.uniform(0,6))
+def r_korzenie():
+    """splecione, omszałe korzenie starych drzew"""
+    def ko(m1,m2,mech):
+        m=nm([(.28,m2),(.5,m1),(.8,'#8a7658')],.8,10,.92,1.,.16,0,(.35,2.2,2.2),1.2);t=m.node_tree;b=K._bsdf(m);N=t.nodes.new;L=t.links.new;g=N('ShaderNodeNewGeometry');sp=N('ShaderNodeSeparateXYZ');L(g.outputs['Normal'],sp.inputs[0]);tc=N('ShaderNodeTexCoord');no=N('ShaderNodeTexNoise');no.inputs['Scale'].default_value=.34;no.inputs['Detail'].default_value=8;L(tc.outputs['Object'],no.inputs['Vector']);ad=N('ShaderNodeMath');ad.operation='MULTIPLY';L(sp.outputs[2],ad.inputs[0]);L(no.outputs[0],ad.inputs[1]);mr=N('ShaderNodeMapRange');mr.inputs[1].default_value=.40;mr.inputs[2].default_value=.58;L(ad.outputs[0],mr.inputs[0]);old=b.inputs['Base Color'].links[0].from_socket;mx=N('ShaderNodeMix');mx.data_type='RGBA';L(mr.outputs[0],mx.inputs[0]);L(old,mx.inputs[6]);n2=N('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=3;r=ramp(t,[(.3,mech[0]),(.7,mech[1])]);L(tc.outputs['Object'],n2.inputs['Vector']);L(n2.outputs[0],r.inputs[0]);L(r.outputs[0],mx.inputs[7]);L(mx.outputs[2],b.inputs['Base Color']);return m
+    ms=[ko('#5e4a34','#2a1e12',('#3a5a1c','#86a83c')),ko('#6a5842','#30241a',('#34521e','#7a9a3a')),ko('#4e3c2a','#221810',('#4a6420','#96b04a'))];rama([(0,0),(0,.3),(2.1,.3),(2.1,0)],mat('#120d08',1));rs=np.random.RandomState(4)
+    for q in range(4):
+        for k in range(5):
+            ph=k*1.257+q*.7;fr=.27+.05*(k%3);R_=[.66,.56,.50,.42,.34][k];xs=np.linspace(-W_-1.5,W_+1.5,150);one(tube([(x,W_+1.02+.58*math.sin(x*fr+ph)+.16*math.sin(x*1.1+k*2),.60+.42*math.cos(x*fr+ph)+.08*math.sin(x*1.7+k)) for x in xs],[R_*(1+.16*math.sin(x*.9+k*1.7)+.08*math.sin(x*2.3+q)) for x in xs],16),ms[(k+q)%3],(0,0,0),(0,0,q*pi/2))
+        y=W_+.95;X,Y=-y*math.cos(q*pi/2)-y*math.sin(q*pi/2),-y*math.sin(q*pi/2)+y*math.cos(q*pi/2);b=MB()
+        for k in range(6):t=k*1.047+q;b.add(tube(spl([(.2*math.cos(t),.2*math.sin(t),1.55),(1.0*math.cos(t+.5),1.0*math.sin(t+.5),1.5),(1.7*math.cos(t+1.1),1.7*math.sin(t+1.1),.95),(2.3*math.cos(t+1.35),2.3*math.sin(t+1.35),.2)],6),[.50*(1-i/24)+.10 for i in range(19)],12),ms[k%3])
+        b.add(sph(1.05,28,14,.7),ms[q%3],True,(0,0,.95));b.obj((X,Y,0))
+        C_=[(rs.uniform(-W_,W_),W_+1.0+rs.normal(0,.6),1.35+rs.uniform(0,.35)) for _ in range(34)];a=q*pi/2;liscie([(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z) for x,y,z in C_],.42,('#c89a2a','#8a9a34'),q+20)
+def zoledzie():
+    """dębowe liście, żołędzie i muchomor – ściółka Starego Lasu"""
+    def li(x,y,z,s,a,c):
+        n=60;V=[(0,0,.10)];P=[]
+        for k in range(n+1):
+            t=k/n*2*pi;u=(1-math.cos(t))/2;w=.46*math.sin(pi*min(1,u*.98+.01))**.7*(1+.32*math.cos(u*22));P.append((s*(u*2-1)*1.25,s*w*(1 if t<pi else -1)*(.55+.75*u),.02+.16*s*(w/.46)*.35))
+        V+=P;m=leaf(c[0],c[1],.15);b=MB();b.add((np.array(V),[(0,k+1,k+2) for k in range(n)]),m,True);b.add(tube([(-s*1.65,0,.02),(-s*.6,0,.12),(s*1.1,0,.10)],[s*.05,s*.04,s*.012],6),mat('#6a4a24',.7));return b.obj((x,y,z),(U(-.12,.12),U(-.12,.12),a))
+    def f(x,y,a,i):
+        kl=[('#c8862a','#a8641c'),('#8a8a2c','#6a7a28'),('#b0561e','#8a3e16'),('#5a7a2c','#3f5e22'),('#d8a83a','#b8862a')]
+        for j,(d,t,r,s) in enumerate(((.4,0,2.3,2.0),(2.7,2.2,.6,1.75),(2.8,-2.2,-1.2,1.75),(4.3,2.85,2.9,1.35),(4.4,-2.8,-.4,1.35),(1.9,1.5,1.4,1.5),(1.9,-1.6,-2.2,1.5))):li(x+d*math.cos(a+t),y+d*math.sin(a+t),.10+.07*j,s,a+r,kl[(i+j)%5])
+        zo=nm([(.3,'#8a5a20'),(.7,'#c89040')],.7,5,.3,.05,.02,0,(4,4,.5),Coat_Weight=.6);cz=nm([(.35,'#4a341c'),(.65,'#80643c')],3,4,.9,1.,.12)
+        for d,t,r,s in((1.0,2.6,.7,1.05),(1.9,-2.7,-.5,.95)) if i%2 else((1.6,2.9,.9,1.05),):b=MB();b.add(lathe(pro([(0,-1.25),(.10,-1.18),(.42,-.9),(.55,-.4),(.54,.1),(.44,.35),(0,.4)],6),30),zo,True);b.add(lathe(pro([(.60,.02),(.68,.18),(.58,.52),(.30,.74),(0,.80)],6),30),cz,True);b.add(tube([(0,0,.75),(.05,0,1.05),(.16,0,1.35)],.08,8),cz);b.obj((x+d*math.cos(a+t),y+d*math.sin(a+t),1.05),(pi/2,0,a+r),s)
+        if i%2==0:
+            for d,t,s,ka in((2.0,-2.3,1.35,0),(3.5,-2.75,.85,.5)):
+                b=MB();b.add(tube(spl([(0,0,-.9),(.06,0,0),(0,0,1.05)],8),[.30-.10*q/16 for q in range(17)],16),mat('#f0e6d0',.6,Subsurface_Weight=.2));b.add(lathe(pro([(0,1.0),(.5,.98),(1.02,.92),(1.12,1.0),(1.0,1.32),(.58,1.64),(0,1.76)],7),44),mat('#b8301c',.25,Coat_Weight=.7))
+                for q in range(12):r=[0,.44,.44,.44,.44,.44,.84,.84,.84,.84,.84,.84][q];th=q*1.2566+(.6 if q>5 else 0);z=1.74 if q==0 else(1.64 if q<6 else 1.40);b.add(sph([.17,.12,.14,.11,.15,.12,.11,.09,.12,.09,.11,.1][q],12,8,.45),mat('#f8f2e2',.8),True,(r*math.cos(th),r*math.sin(th),z))
+                b.obj((x+d*math.cos(a+t),y+d*math.sin(a+t),.55*s),(0,0,0),s).rotation_euler=Euler((0,.62,a+pi+ka))
     return lambda:naroza(f)
 def zrob(k):
     K.reset(sum(map(ord,k)));otoczenie(1.0);swiatla(.95);kamera(BOK);(g,r,o,l)=M[k]()

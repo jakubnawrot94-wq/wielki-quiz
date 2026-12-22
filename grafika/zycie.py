@@ -110,6 +110,13 @@ def korytarz(s):   # lampy oddychają, zasłony z frędzlami i zasłonka w przed
     zas([(280,106),(336,122),(357,450),(358,512),(345,605),(300,605)],.34,.15);zas([(393,150),(431,156),(424,540),(394,540)],.30,.35);zas([(496,190),(519,198),(519,455),(500,455)],.24,.55);zas([(534,206),(553,210),(553,442),(536,442)],.22,.7)
     zas([(1407,80),(1474,64),(1476,732),(1408,700)],.30,.25)
 @m
+def jezioro(s):   # smuga księżyca i odbicia okien migocą na fali, latarnie i chatka lekko przygasają, gwiazdy mrugają
+    w=np.clip(s.woda,0,1);s.swiatlo(cv2.GaussianBlur((s.L>.30).astype(np.float32),(0,0),1.6)*w*(s.X<220)*.62,.5,BLYSK);c=np.clip((s.r-s.b-.06)*4,0,1)*(s.Y>352)*(s.Y<470)*(s.X>1100)*(s.X<1225);s.swiatlo(cv2.GaussianBlur(c.astype(np.float32),(0,0),2.5)*.7,.35,BLYSK)
+    s.zar(s.eli(1257,346,66,68,.95),.36,.2,MIGOT);s.zar(s.eli(1150,328,30,18,.9),.3,.45,MIGOT);s.gwiazdy(s.pud(0,0,W,250)*(1-s.eli(105,128,150,130)),.8,.10)
+@m
+def meteory(s):   # gwiazdy mrugają, latarenka i okna we wsi oddychają, strumień odbija niebo
+    s.gwiazdy(s.pud(0,0,W,478)*(1-s.eli(1210,390,250,220)),.75,.09);s.zar(s.eli(1155,596,54,40,.95),.42,.3,MIGOT);s.punkty((cieple(s,.60,.22)&(s.Y>560)&(s.Y<586)&(s.X>315)&(s.X<640)).astype(np.float32),OKNO,.5,3,2);s.swiatlo(cv2.GaussianBlur(s.woda,(0,0),2)*.4,.6,FALA)
+@m
 def fantasy(s):
     s.swiatlo((s.woda>.4)*(s.L>.62)*.85,.5,BLYSK);s.rzeka(np.clip(s.woda*1.4,0,1),[(640,480),(560,520),(470,585),(640,620),(760,640),(1000,680),(1500,730)],.55)
 @m
