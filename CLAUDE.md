@@ -376,3 +376,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Położenie miejsc: pole `g` w `MES`, pokazywane w panelu i przy przybyciu. Sprawdzone na stronach Tolkien Gateway i Encyclopedia of Arda; nowe fakty też najpierw sprawdzić.
 - Zadań jest 170 (po dwa nowe o geografii w każdym miejscu). `malarz/maska_mordoru.py` wzmacnia ruch dymu i chmur w Mordorze (było ok. 3% obrazu, jest ok. 17%).
 - Panel: w pionie na dole i zwinięty, w poziomie po prawej. Test: `wyprawa/test/panorama.py`.
+
+## Cała muzyka z ElevenLabs (plan, 22.12.2026)
+- Wprost życzenie Jakuba: muzyka **wszystkich** motywów ma być z ElevenLabs. Darmowy limit odnawia się 25. dnia ok. 20:31; na jedno odnowienie starcza ok. 18 utworów po 40 s, a brakuje 51, więc są trzy tury (25.12, 25.01, 25.02). Kolejność, gotowe opisy i sposób pracy: `dzwiek/PLAN_ELEVENLABS.md`.
+- Do nowych motywów można tymczasowo dać muzykę własną; w następnej turze zastąpić ją utworem z ElevenLabs. Kredytów nie zużywać na nic innego i nie przekraczać limitu bez zgody Jakuba (konto „payg”).
