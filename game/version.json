@@ -1,6 +1,6 @@
 {
-  "version": "3.34.1",
-  "note": "Nowe logo 3D w aplikacjach i w menu gry",
+  "version": "3.34.2",
+  "note": "Panel startowy i okno „Gra online” na środku ekranu komputera",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "e2a1123d0d6ca3f153e08c0e654fe1ca6eeb0e8c326992a8362a9b107d73caff",
+    "index.html": "e4507051edbc169481137c05a6077eaba377dc17be4ad2f02428a19e4d1c99bb",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
     "grafika.js": "23896df5b5d10539c639db9b0daa76b9b4e94deaf44ac0cfdea0d231da72cae7"

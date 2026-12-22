@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.34.1"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.34.2"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
 window.APKA=location.protocol=="file:"||!!window.WQApp;
 /* tryb lekki: telefony i małe ekrany dotykowe; localStorage wrlekko "1"/"0" wymusza */
 window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
@@ -1531,13 +1531,15 @@ let tv=null;try{tv=localStorage.getItem("wrtilt")}catch(e){}if(tv!=null&&tv!==""
  /* duże ekrany: powiększ ekran startowy, żeby wypełnił okno (bez przewijania) */
  let busy=false;
  window.startFit=function(){const h=$("hero"),r=$("startrow"),tp=document.querySelector(".top");if(!h||!r||!tp||busy)return;busy=true;
-  try{if(document.body.classList.contains("ingame")||innerWidth<=900){h.style.zoom=r.style.zoom="";return}
-   h.style.zoom=r.style.zoom="1";const top=tp.getBoundingClientRect().bottom,hb=h.getBoundingClientRect(),rb=r.getBoundingClientRect();
+  try{if(document.body.classList.contains("ingame")||innerWidth<=900){h.style.zoom=r.style.zoom=r.style.top="";return}
+   h.style.zoom=r.style.zoom="1";r.style.top="";const top=tp.getBoundingClientRect().bottom,hb=h.getBoundingClientRect(),rb=r.getBoundingClientRect();
    const natH=rb.bottom-hb.top+parseFloat(getComputedStyle(h).marginTop||0)+18,zH=(innerHeight-top-30-innerHeight*.09)/natH,zW=(innerWidth*.92)/Math.max(rb.width,1);
-   const z=Math.max(.8,Math.min(1.5,zH,zW,Math.max(.95,innerHeight/840)));h.style.zoom=r.style.zoom=z.toFixed(3)}finally{busy=false}};
+   const z=Math.max(.8,Math.min(1.5,zH,zW,Math.max(.95,innerHeight/840)));h.style.zoom=r.style.zoom=z.toFixed(3);
+   /* panel na samym środku okna (menu, imiona, „Gra online”); logo zostaje u góry. Gdy panel jest za wysoki, stoi zaraz pod logo. */
+   const k=r.currentCSSZoom?1:z,b=r.getBoundingClientRect(),dol=innerHeight/2-(b.top+b.bottom)*k/2-scrollY;if(dol>0)r.style.top=(dol/z).toFixed(1)+"px"}finally{busy=false}};
  let t=null;const later=()=>{clearTimeout(t);t=setTimeout(startFit,60)};
  addEventListener("resize",later);
- const st2=$("setup");if(st2)new MutationObserver(later).observe(st2,{childList:true,subtree:true});
+ const st2=$("setup"),pr2=$("prefs"),mo=new MutationObserver(()=>startFit());[st2,pr2].forEach(e=>e&&mo.observe(e,{childList:true,subtree:true})); /* od razu, przed narysowaniem klatki, żeby panel nie przeskakiwał */
  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:["class","data-tbl"]});
  later();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(later,600)})();
 </script>

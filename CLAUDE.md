@@ -282,3 +282,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Ikona na pulpicie i w systemie jest w programie, więc zmienia ją dopiero nowy instalator (1.2.0; można zainstalować na stary, statystyki zostają, bo są w danych użytkownika) i nowy APK (1.3, czeka na klucz podpisu). Skróty Windows wskazują teraz `logo.ico` (nowa nazwa omija pamięć podręczną ikon).
 - `scripts/build-win.sh` pobiera NSIS z GitHuba, gdy nie ma go w pamięci podręcznej (potrzebne `wine64` i `p7zip-full`), i nie kopiuje `audio/` ani `plansze/`.
 - Wyprawa ma własne `ic_tlo.png` w swoim kolorze, więc jej ikona się nie zmienia.
+
+## Panel startowy na środku ekranu (3.34.2, 22.12.2026)
+- Wprost życzenie Jakuba: na komputerze panel startowy, imiona, „Gra online” i pokój stoją **dokładnie na środku okna**, a logo z podpisem zostaje u góry. Liczy to `startFit()` (`#startrow` ma `position:relative` i `top`; margines odpada, bo skleja się z marginesem logo). Działa od 901 px szerokości, telefon bez zmian.
+- Przeliczenie idzie od razu po zmianie zawartości `#setup` i `#prefs` (przed narysowaniem klatki), żeby panel nie przeskakiwał. Gdy panel jest wyższy niż miejsce pod logo (pokój z czatem na małym laptopie), stoi zaraz pod logo i stronę można przewinąć. Test: `synchro/test/pulpit.py`.
