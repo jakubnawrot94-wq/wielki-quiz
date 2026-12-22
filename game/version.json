@@ -1,6 +1,6 @@
 {
-  "version": "3.35.0",
-  "note": "Grabów nad Prosną: wierny rynek według planu i zdjęć; podłogi do samej ściany w motywach świątecznych",
+  "version": "3.36.0",
+  "note": "Burza od nowa: ulewa, pioruny i grzmoty; w motywie świątecznym za oknem pada śnieg",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "cdad672a7cb02abb6a58c00b75865bc38fe646e99a0f3afc9cf86f7cc1e29a00",
+    "index.html": "000a6e98ac3dca53254e0b162da28884ef263d72769ad10c8ee01867d249ef84",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "94a166e26c78df6e47c509c681103ea789a2630fbf15ab0cc126e801d2f97093"
+    "grafika.js": "82ab96cf84204f587a801dccd3c18ee5e416d132ed97f506b7168837ea837a69"
   }
 }

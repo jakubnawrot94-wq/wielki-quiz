@@ -8,4 +8,6 @@ Melodie z domeny publicznej: Bach – Preludium C-dur BWV 846 (biblioteka), Sati
 
 **Otoczenie:** większość z ElevenLabs (efekty dźwiękowe); nagrania: Blanket (kominek, świerszcze – domena publiczna, ptaki – CC0), Leminno (wiatr, woda, las – CC0), Kenney (kartki, karty, żetony, sci-fi – CC0).
 
+**Burza (3.36.0):** grzmoty (`grzmot1`–`grzmot4`, `daleki1`, `daleki2`) policzone z kształtu błyskawicy w `burza.py`; ulewa: własna synteza + nagranie deszczu (barkenov, freesound 640655, CC0).
+
 **Efekty gry (kostka, pionek, odpowiedzi):** Kenney (CC0) i własna synteza w `gra.py`.

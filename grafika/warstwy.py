@@ -1,5 +1,5 @@
 """Warstwy do ruchu (3.29.0): Sylwester bez fajerwerków (gra odpala własne) i steampunk bez zębatek i wskazówek (gra kręci je sama).
-v/bin/python -W ignore grafika/warstwy.py <katalog> [sylwester] [steampunk]
+v/bin/python -W ignore grafika/warstwy.py <katalog> [sylwester] [steampunk] [swieta]
 Wynik: <katalog>/noc-sylwester.png, <katalog>/noc-steampunk.png, <katalog>/zeb-steampunk.webp (arkusz zębatek i przodu) i zeby.json."""
 import sys,os,json,math;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import kit,sc_f,bpy,numpy as np,cv2
@@ -18,6 +18,8 @@ if 'sylwester' in CO:
     L,cof=zbieraj('fajerwerk');post=scena('sylwester');cof()
     for o in L:bpy.data.objects.remove(o)
     cicho(lambda:render(1600,900,14,OUT+'/noc-sylwester',post));print('sylwester',flush=True)
+if 'swieta' in CO:   # okno bez nieruchomych płatków: śnieg pada w grze (AKTY.snieg_w_oknie)
+    post=scena('swieta');bpy.data.objects.remove(bpy.data.objects['snieg_za_oknem']);cicho(lambda:render(1600,900,14,OUT+'/noc-swieta',post));print('swieta',flush=True)
 if 'steampunk' in CO:
     W0,H0,DX,DY=1600,900,100,200;W,Hh=W0+2*DX,H0+DY
     def rzut(p):

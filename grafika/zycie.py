@@ -81,7 +81,9 @@ def bree(s):
     for i,((x,y),r) in enumerate(zip(P,(30,30,14))):s.plomien((x,y,r*.55,r),sila=.55);s.swiatlo(s.eli(x,y+30,r*5,r*6,1)*np.clip((s.L-.25)*3,0,1)*.32,.2+i*.3,MIGOT)
     s.swiatlo(((s.Y>650)&cieple(s,.45,.22))*.55,.5,BLYSK)
 @m
-def burza(s):s.swiatlo(((s.L>.62)&(s.Y>205)&(s.X<700)).astype(np.float32)*.9,.5,BLYSK);s.zar(s.eli(1127,42,60,46,.9),.35)
+def burza(s):   # odblask na wodzie, blask latarni i okien na falach, żaglowiec kołysze się na fali
+    s.swiatlo((cv2.GaussianBlur((s.L>.40).astype(np.float32),(0,0),1.5)*(s.Y>342)*(s.X<660)).astype(np.float32)*.55,.5,BLYSK);w=np.clip((s.r-s.b-.10)*4,0,1)*(s.Y>505)*(s.X>1050);s.swiatlo(cv2.GaussianBlur(w.astype(np.float32),(0,0),3)*.75,.4,MIGOT);s.zar(s.eli(1250,202,62,50,.95),.32,.2);s.zar(s.eli(40,372,34,24,.9),.5,.7,MIGOT)
+    s.buja(cv2.GaussianBlur(s.wiel([(8,262),(128,262),(130,404),(4,404)]),(0,0),7),.20,.42)
 @m
 def cyberpunk(s):
     j=((s.V>.62)&(s.V-s.mn>.18)&(s.Y<345+(abs(s.X-800)>330)*230)).astype(np.float32);s.punkty(j,OKNO,.8,1.6,14,900)

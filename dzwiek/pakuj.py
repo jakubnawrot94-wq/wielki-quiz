@@ -5,8 +5,8 @@ import sys,os,json,hashlib,subprocess,tempfile,base64,pathlib,re
 from multiprocessing import Pool
 import numpy as np,soundfile as sf
 R=pathlib.Path(__file__).resolve().parent;G=R.parent/'game';A=G/'audio';SR=48000;Z=.12
-PETLE='ogien zegar kasyno neon statek stacja plaza arcade fajerwerki ptaki bryza laka liscie zima swierszcze puszcza lorien deszcz_morze skaly mars cyber deszcz_miasto strumien karnawal studio maszyny jarmark las_dzien wodospad karczma jaskinia lawa choragwie port kuznia bagno'.split()
-JED='grzmot mewa sowa wilk kruk kon dzwon sanie szept wies strona1 strona2 karty zetony komputer przelot skrzyp'.split()
+PETLE='ogien zegar kasyno neon statek stacja plaza arcade fajerwerki ptaki bryza laka liscie zima swierszcze puszcza lorien deszcz_morze skaly mars cyber deszcz_miasto strumien karnawal studio maszyny jarmark las_dzien wodospad karczma jaskinia lawa choragwie port kuznia bagno ulewa'.split()
+JED='grzmot grzmot1 grzmot2 grzmot3 grzmot4 daleki1 daleki2 mewa sowa wilk kruk kon dzwon sanie szept wies strona1 strona2 karty zetony komputer przelot skrzyp'.split()
 GRA='kostka krok_drewno krok_kamien krok_miekko krok_snieg krok_metal dobrze zle trojkat teleport wygrana tyk'.split()
 K="wood felt biblioteka kosmos kosmos2 czarnadziura nocne mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki karnawal marzanna wielkanoc kupala zaduszki plaza las zorza burza pustynia night retro synthwave arcade cyberpunk teleturniej szachy steampunk shire rivendell bree lorien moria mordor rohan helmowy isengard emynmuil bagna gondor ithilien puszcza przystanie grabow halloween niepodleglosc fantasy".split()
 def mp3(x,br,sr=44100,mono=False):

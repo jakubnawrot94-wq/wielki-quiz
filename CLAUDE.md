@@ -295,3 +295,16 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Animacja fontanny: `AKTY.basen` w `zycie.js` (krople po łukach z obrzeża i pióropusz); położenie na ekranie wylicza się z kamery, więc po zmianie kamery trzeba przeliczyć też `zycie.py` (`grabow`).
 - Wprost uwaga Jakuba: podłoga w motywie świątecznym urywała się po bokach. `table(..., dl=52)` = deski na całą szerokość kadru; w scenach z `cam_table2` zawsze dawać `dl` i tyle desek (`n`), żeby sięgały ściany. Poprawione: `swieta` (też listwa przypodłogowa, kominek i choinka stoją na podłodze), `walentynki`, `karnawal`, `sylwester`, `steampunk`.
 - `zycie.py` bierze tło `noc-<motyw>` z `game/plansze/`, jeśli istnieje (bez tego maska Sylwestra łapała fajerwerki).
+
+## Burza od nowa i śnieg za oknem (3.36.0, 22.12.2026)
+- Wprost życzenie Jakuba: w motywie świątecznym śnieg za oknem ma **padać** (był nieruchomy), a „Burza” ma mieć **intensywny deszcz, pioruny i grzmoty**. To jedyny motyw, w którym ruch nie jest „delikatny”.
+- **Zasada na przyszłość**: nic, co z natury się rusza (śnieg, deszcz, fajerwerki, iskry w powietrzu), nie może być wrenderowane na stałe w tło bez wersji `noc-<motyw>` bez tych elementów i ruchu w grze.
+- `swieta`: `noc-swieta` (`warstwy.py <kat> swieta` usuwa obiekt `snieg_za_oknem`), płatki rysuje `AKTY.snieg_w_oknie([szyby])` w `zycie.js`. Za oknem jest teraz wioska o zmierzchu (`widok_zimowy()` w `sc_f.py`). Po zmianie kamery albo okna popraw wielokąty szyb.
+- `burza`: katalog `grafika/burza/`. `scena.py` (Blender: morze z modyfikatora Ocean, latarnia z domkiem, żaglowiec, skały; trzy oświetlenia tej samej sceny) → `chmury.c` (chmury liczone marszem promienia, kompiluje je `zloz.py`) → `zloz.py`, który daje cztery obrazy:
+  `burza` (nieruchomy, z błyskawicami), `noc-burza` (pod ruch), `blysk-lewy` i `blysk-prawy` (scena rozświetlona piorunem). Potem `wstaw.py --ren --maski --warstwy`, `zycie.py … burza`, `wstaw.py --zyc`. Latarnia stoi tak, żeby w grze mieściła się w pasie między planszą a panelami.
+- Ruch: `AKTY.ulewa`, `AKTY.pioruny` (trzy rodzaje: blisko, daleko, rozbłysk w chmurach; miejsce wybierane tak, by nie zasłaniała go plansza; w trakcie pytania rzadziej i słabiej), `AKTY.bryzgi`, na planszy `PLA.krople` i `PLA.odblask`. Rozkołys morza: `FALE` w `modul.html`.
+  **Najwyżej dwa błyski w jednym uderzeniu i kilka sekund przerwy** – szybsze migotanie jest groźne przy padaczce światłoczułej, nie zwiększać.
+- Grzmot jest zgrany z błyskiem: `DZW.grzmot(x, rodzaj, opóźnienie)`; nagrania i głośność w `GRZMOTY` (`dzwiek/modul.html`). Gdy ruch jest wyłączony (telefon), grzmi samo co 13–28 s. Dźwięki robi `dzwiek/burza.py` (grzmoty policzone z kształtu błyskawicy, ulewa).
+- **`dzwiek/dodaj.py`** dokłada lub podmienia pojedyncze dźwięki (`o:ulewa=plik.wav:112`) bez kompletu plików roboczych; bez argumentów tylko wstawia moduł. `pakuj.py` potrzebuje wszystkich plików, których już nie ma.
+- `wolny()` w `zycie.js` nie rozpoznawał paneli gry (`.fill>*`), więc część ruchu szła pod panele; poprawione dla wszystkich motywów.
+- `burza` nie ma już sceny w `sc_a.py`, więc `run.py` i `lights.py` jej nie znają; światła wpisane ręcznie w `wbudowane/lights.json`.

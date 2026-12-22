@@ -39,7 +39,7 @@ def dokl(n,b):
 for p in sorted(pathlib.Path(A.zyc).glob("zyc-*.webp")) if A.zyc else []:dokl(p.stem,p.read_bytes())
 if A.warstwy:
     D=pathlib.Path(A.warstwy)
-    for p in D.glob("noc-*.png"):b=io.BytesIO();Image.open(p).convert("RGB").save(b,"WEBP",quality=A.q,method=6);dokl(p.stem,b.getvalue())
+    for p in [*D.glob("noc-*.png"),*D.glob("blysk-*.png")]:b=io.BytesIO();Image.open(p).convert("RGB").save(b,"WEBP",quality=A.q,method=6);dokl(p.stem,b.getvalue())
     for p in D.glob("zeb-*.webp"):dokl(p.stem,p.read_bytes())
 PJ.write_text(json.dumps(sp,separators=(",",":")))
 # plansza zapasowa (3.34.0): leży w paczce grafika.js, żeby w aplikacji było co pokazać, zanim pobierze się plansza motywu (rysowanej już nie ma)

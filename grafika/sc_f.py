@@ -11,6 +11,41 @@ def plomienie(x,y,z,w=1.2,h=1.6,n=26,s=7):
     for i in range(n):
         u=(i+.5)/n*2-1;hh=h*(1-.62*abs(u)**1.5)*U(.55,1.1);x0=u*w*.8+U(-.08,.08);lx=U(-.16,.16);r=U(.09,.2);b.add(tube(spl([(x0,U(-.15,.15),0),(x0*.94+lx*.5,U(-.12,.12),hh*.3),(x0*.8+lx,0,hh*.65),(x0*.68-lx*.6,0,hh)],5),[r*(.75+.5*math.sin(pi*min(1,t/16*1.6)))*(1-(t/16)**1.8)+.004 for t in range(16)],9,False),fm)
     f=rr(b.obj((x,y,z)),'ognisko');f.visible_shadow=False;return f
+def widok_zimowy(w=1320,h=1480):
+    """widok za oknem świątecznego pokoju: zmierzch, śnieżne wzgórza, domki ze światłem w oknach, świerki (obraz jako faktura)"""
+    import cv2
+    r=np.random.RandomState(24);f=np.float32;Y,X=np.mgrid[0:h,0:w].astype(f);v=1-Y/h   # v: 0 dół, 1 góra
+    lin=lambda c:np.array(H(c),f);im=np.zeros((h,w,3),f);P=[(0,'#6f86b8'),(.16,'#5f7cb6'),(.30,'#3f63a6'),(.55,'#234384'),(1,'#0c1c48')]
+    for k in range(3):im[...,k]=np.interp(v,[p for p,_ in P],[lin(c)[k] for _,c in P])
+    im+=np.exp(-((X/w-.72)/.42)**2-((v-.17)/.12)**2)[...,None]*lin('#e8a890')*.32                      # ostatnia łuna nad wzgórzami
+    for _ in range(90):
+        x,y=r.randint(0,w),r.randint(0,int(h*.52));cv2.circle(im,(x,y),1,tuple(float(q) for q in lin('#dfe8ff')*r.uniform(.3,1)),-1,cv2.LINE_AA)
+    mx,my=int(w*.125),int(h*.642);d=np.hypot(X-mx,Y-my);im+=(np.exp(-(d/120)**1.1)*.22)[...,None]*lin('#cfdcff');cv2.circle(im,(mx,my),30,tuple(float(q) for q in lin('#fff6dc')*1.25),-1,cv2.LINE_AA)
+    def wzg(b,am,c0,c1,s,o=4):   # zaśnieżone wzgórze: jaśniejszy grzbiet, ciemniejszy dół
+        g=b+am*fbm(np.linspace(0,3.2,w),np.full(w,s*1.7),o,s).astype(f);t=v-g[None];a=np.clip(-t*h/1.6+.5,0,1)[...,None];k_=np.clip(-t/.07,0,1)[...,None];sz=(1+.10*fbm(X/90,Y/40,3,s+5).astype(f))[...,None];im[:]=im*(1-a)+(lin(c0)*(1-k_)+lin(c1)*k_)*sz*a;return g
+    def swierk(x,y,hh,c,sn=.75):
+        n=9;im_=im
+        for i in range(n):
+            t=i/n;yy=y-hh*t;ww=hh*.27*(1-t)**.9+2;p=np.array([(x-ww,yy),(x-ww*.45,yy-hh*.035),(x,yy-hh*.21),(x+ww*.45,yy-hh*.035),(x+ww,yy),(x+ww*.4,yy+hh*.012),(x,yy-hh*.012),(x-ww*.4,yy+hh*.012)],np.int32);cv2.fillPoly(im_,[p],tuple(float(q) for q in lin(c)*(1-.12*t)),cv2.LINE_AA)
+            q=np.array([(x-ww*.96,yy-1),(x-ww*.45,yy-hh*.04),(x,yy-hh*.20),(x+ww*.12,yy-hh*.12),(x-ww*.2,yy-hh*.045)],np.int32);cv2.fillPoly(im_,[q],tuple(float(z) for z in lin('#c6d6f2')*sn),cv2.LINE_AA)
+    def domek(x,y,s,seed):
+        R_=np.random.RandomState(seed);W_,H1,D=s,s*.42,s*.46;sc=lin('#3a3a58');cv2.rectangle(im,(int(x),int(y-H1)),(int(x+W_),int(y)),tuple(float(q) for q in sc*.8),-1)
+        cv2.fillPoly(im,[np.array([(x-s*.10,y-H1),(x+W_*.16,y-H1-D),(x+W_*.84,y-H1-D),(x+W_+s*.10,y-H1)],np.int32)],tuple(float(q) for q in lin('#d6e2f6')*.86),cv2.LINE_AA);cv2.fillPoly(im,[np.array([(x-s*.10,y-H1),(x-s*.08,y-H1+s*.05),(x+W_+s*.08,y-H1+s*.05),(x+W_+s*.10,y-H1)],np.int32)],tuple(float(q) for q in lin('#9fb4d8')*.7),cv2.LINE_AA)
+        cx=x+W_*R_.uniform(.62,.78);cv2.rectangle(im,(int(cx),int(y-H1-D*1.28)),(int(cx+s*.09),int(y-H1-D*.7)),tuple(float(q) for q in sc),-1);cv2.rectangle(im,(int(cx-2),int(y-H1-D*1.36)),(int(cx+s*.09+2),int(y-H1-D*1.26)),tuple(float(q) for q in lin('#e4ecfa')),-1)
+        for k in range(3):
+            u=x+W_*(.14+.29*k);ww=s*.13;y0=y-H1*.78;cv2.rectangle(im,(int(u),int(y0)),(int(u+ww),int(y0+s*.19)),tuple(float(q) for q in lin('#ffc261')*1.9),-1);cv2.line(im,(int(u+ww/2),int(y0)),(int(u+ww/2),int(y0+s*.19)),tuple(float(q) for q in sc),2);cv2.line(im,(int(u),int(y0+s*.095)),(int(u+ww),int(y0+s*.095)),tuple(float(q) for q in sc),2);SW.append((u+ww/2,y0+s*.1,s))
+    SW=[];wzg(.205,.075,'#8ba2d2','#5a74ac',3)
+    for x in np.sort(r.uniform(-10,w+10,34)):swierk(x,h*(1-.178)+r.uniform(-8,16),r.uniform(34,64),'#2a4470',.5)
+    g=wzg(.165,.045,'#b4c6ea','#7c94c8',9)
+    # kościółek i domki
+    kx,ky=int(w*.58),int(h*(1-.150));c_=tuple(float(q) for q in lin('#3c3e5e')*.85);cv2.rectangle(im,(kx,ky-86),(kx+34,ky),c_,-1);cv2.fillPoly(im,[np.array([(kx-5,ky-86),(kx+17,ky-160),(kx+39,ky-86)],np.int32)],tuple(float(q) for q in lin('#c4d4f0')*.8),cv2.LINE_AA);cv2.line(im,(kx+17,ky-160),(kx+17,ky-178),c_,2,cv2.LINE_AA);cv2.line(im,(kx+12,ky-172),(kx+22,ky-172),c_,2,cv2.LINE_AA);cv2.rectangle(im,(kx+12,ky-70),(kx+22,ky-50),tuple(float(q) for q in lin('#ffc261')*1.6),-1)
+    for x,y,s_,sd in((.07,.128,118,1),(.27,.140,96,2),(.40,.120,126,3),(.66,.124,112,4),(.84,.138,104,5)):domek(w*x,h*(1-y),s_,sd)
+    wzg(.100,.035,'#dbe6fa','#93a9d6',14)
+    for x,hh in((.02,250),(.205,190),(.355,150),(.545,170),(.80,205),(.955,270)):swierk(w*x,h*(1-.070),hh,'#16304a',.95)
+    wzg(.052,.02,'#e6eefc','#a9bce2',21)
+    gl=np.zeros((h,w,3),f)
+    for x,y,s_ in SW:gl+=(np.exp(-(((X-x)/(s_*.42))**2+((Y-y)/(s_*.36))**2)))[...,None]*lin('#ffae4a')*.32
+    im=cv2.GaussianBlur(im+gl,(0,0),2.0);I=bpy.data.images.new('widok',w,h,float_buffer=True,is_data=False);I.colorspace_settings.name='Linear Rec.709';I.pixels.foreach_set(np.concatenate([im[::-1],np.ones((h,w,1),f)],-1).ravel().astype(f));I.pack();return I
 def s_swieta():
     cam_table2(1.6);table('#8a5630','#4a2712',18,coat=.3,dl=52)  # podłoga na całą szerokość kadru, do samej ściany
     Y=17;sc=nm([(.3,'#7c2a26'),(.7,'#98382f')],.8,5,.9,.15);wall(sc,Y,30)
@@ -21,14 +56,21 @@ def s_swieta():
     # listwa przypodłogowa
     lp=mat('#e9dfd0',.5,Coat_Weight=.3);b=MB();b.add(box(60,.22,.62,0),lp,False,(0,Y-.2,0));b.add(box(60,.32,.12,.6),lp,False,(0,Y-.22,0));b.add(box(60,.3,.14,0),lp,False,(0,Y-.3,0));b.obj(bevel=.02)
     # okno z zimowym wieczorem
-    wx=pok(640,Y,7.4);nb=nm([(.35,'#1c3a78'),(.65,'#3a64a8')],.5,4,1,0);W=mat('#f4efe6',.45,Coat_Weight=.3);g=bpy.data.materials.new('noc');g.use_nodes=True;t=g.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord');q=N('ShaderNodeSeparateXYZ');L(tc.outputs['Generated'],q.inputs[0]);r=ramp(t,[(0,'#5f8ac8'),(.35,'#2c539c'),(1,'#0e1f4e')]);L(q.outputs[2],r.inputs[0]);e=N('ShaderNodeEmission');e.inputs[1].default_value=1.15;L(r.outputs[0],e.inputs[0]);o=N('ShaderNodeOutputMaterial');L(e.outputs[0],o.inputs[0])
+    wx=pok(640,Y,7.4);W=mat('#f4efe6',.45,Coat_Weight=.3);widok=widok_zimowy()
+    g=bpy.data.materials.new('noc');g.use_nodes=True;t=g.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord');q=N('ShaderNodeSeparateXYZ');L(tc.outputs['Generated'],q.inputs[0]);cc=N('ShaderNodeCombineXYZ');L(q.outputs[0],cc.inputs[0]);L(q.outputs[2],cc.inputs[1]);ti=N('ShaderNodeTexImage');ti.image=widok;ti.extension='EXTEND';L(cc.outputs[0],ti.inputs[0]);e=N('ShaderNodeEmission');e.inputs[1].default_value=.86;L(ti.outputs[0],e.inputs[0]);o=N('ShaderNodeOutputMaterial');L(e.outputs[0],o.inputs[0])
     b=MB();b.add(box(6.6,.05,7.4),g,False,(wx,Y-.3,7.4));b.obj();s=MB()
     for i in range(70):s.add(sph(U(.03,.075),8,5),em('#ffffff',1.6),True,(wx+U(-3.2,3.2),Y-.36,7.4+U(-3.6,3.6)))
-    s.obj();f=MB()
-    for dx in(-3.4,0,3.4):f.add(box(.28 if dx else .18,.3,7.9),W,False,(wx+dx,Y-.42,7.4))
-    for dz in(-3.85,0,3.85):f.add(box(7.1,.3,.3 if dz else .18),W,False,(wx,Y-.42,7.4+dz))
-    f.add(box(8.0,.9,.28),W,False,(wx,Y-.7,3.3));f.obj(bevel=.05);sn=nm([(.3,'#e8f0fa'),(.7,'#ffffff')],3,4,.6,.3)
-    for dx in(-1.7,1.7):one(sph(1.5,24,12,.22),sn,(wx+dx,Y-.5,3.62))
+    s.obj().name='snieg_za_oknem'   # śnieg nieruchomy tylko na zwykłym tle; w „noc-swieta” (warstwy.py) go nie ma, bo pada w grze
+    for dx in(-3.4,0,3.4):one(box(.28 if dx else .18,.30,8.0),W,(wx+dx,Y-.42,7.26),smooth=False,bevel=.04)
+    for dz in(-3.85,0,3.85):one(box(7.06,.24,.3 if dz else .18),W,(wx,Y-.42,7.4+dz),smooth=False,bevel=.03)
+    one(box(8.0,.95,.26),W,(wx,Y-.70,3.28),smooth=False,bevel=.06);sn=nm([(.3,'#e4edf8'),(.7,'#ffffff')],3,5,.7,.35,.03,Subsurface_Weight=.25,Subsurface_Scale=.2)
+    # nawiany śnieg na parapecie: nierówna zaspa, wyższa przy ramie
+    for k,(x0,x1,sg) in enumerate(((-3.24,-.10,-1),(.10,3.24,1))):
+        n=60;m=18;V=[]
+        for i in range(n+1):
+            u=i/n;x=x0+(x1-x0)*u;w=u if sg>0 else 1-u;h=(.20+.42*w**2.2+.07*float(fbm(np.array(x*1.7),np.array(k*3.1),3,4)))*min(1,(min(u,1-u)*n+.4)/3.5)**.5
+            for j in range(m+1):f=pi*j/m;V.append((wx+x,Y-.58-.30*math.cos(f)*(.75+.25*math.sin(u*9+k)),3.40+h*math.sin(f)**.8))
+        one((np.array(V),[(i*(m+1)+j,(i+1)*(m+1)+j,(i+1)*(m+1)+j+1,i*(m+1)+j+1) for i in range(n) for j in range(m)]),sn)
     # zasłony
     zm=mat('#2f6b45',.8,Sheen_Weight=.5)
     for sg in(-1,1):

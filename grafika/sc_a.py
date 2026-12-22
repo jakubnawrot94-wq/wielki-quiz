@@ -139,18 +139,7 @@ def bolt(p0,p1,seed=0,r=.12,s=60,c='#cfdcff',br=3):
         if k:
             for q in range(3):i=rs.randint(3,n-3);go(P[i],P[i]+Vector((rs.uniform(-.5,.5)*v.length*.5,0,v.z*rs.uniform(.2,.38))),r*.5,k-1)
     go(p0,p1,r,br-1);o=b.obj();o.visible_shadow=False;return o
-def s_burza():
-    cam_land(5.2,17,20);sky([(0,'#5a6a7c'),(.12,'#333f4e'),(1,'#10151c')],1,1,clouds=[(.75,'#1c232c',.9),(.45,'#48566a',1.6)],glow=(-30,10,'#8fa6d8',1.2,25),flat='#3a4656');sun(-30,40,.9,'#b8c8e8',12)
-    X=lambda X,Y:(.95*ridge(X*.11+Y*.03,Y*.17,5,2,.55)+.18*fbm(X*.9,Y*1.3,4,5))*(.45+.9*smooth(2,16,Y))-.35
-    w=woda([(.3,'#0c1c24'),(.7,'#17323c')],.3,5,.07,.5,.08,coords='World',Specular_IOR_Level=.7);terrain(-70,70,-8,140,.35,X,w)
-    fm=nm([(.5,'#93a6ae'),(.62,'#e6eef0')],4,6,.7,.5,coords='World');n=9000;xs=np.random.uniform(-40,40,n*4);ys=np.random.uniform(-5,50,n*4);zs=X(xs,ys);k=zs>np.quantile(zs,.9);xs,ys,zs=xs[k][:n],ys[k][:n],zs[k][:n];s=np.random.uniform(.05,.28,len(xs));P=np.stack([xs,ys,zs+.03],-1);u=np.stack([s*1.8,s*.2,0*s],-1);v=np.stack([-s*.1,s*.4,s*.12],-1);MB().quads(np.stack([P-u,P-v,P+u,P+v],1),fm).obj()
-    rk=nm([(.35,'#15181c'),(.65,'#31363c')],2,8,.35,.8,.08)
-    for i,(a,b,s_) in enumerate(((30,845,.9),(150,880,.7),(330,885,.5),(980,880,.6),(1090,850,.95),(1150,700,1.2),(5,620,1.3),(-20,450,1.8),(1110,395,1.7),(1040,360,1.1),(1180,380,2))):x,y=at(a,b);rock((x,y,-.15),s_,i,rk,(1,1,.75),4,.6)
-    x,y=at(1085,330);b=MB();b.add(lathe([(0,0),(1.15,0),(.72,6.2),(.95,6.3),(.95,6.5),(0,6.5)],28),mat('#d8d4ca',.7),False)
-    for i in range(3):z=.8+i*2;b.add(lathe([(1.16-.0694*z,z),(1.16-.0694*(z+1),z+1)],28),mat('#8f2420',.6),False)
-    b.add(cyl(.5,.5,.8,20),em('#ffe6a0',26),False,(0,0,6.5));b.add(lathe([(.72,7.3),(0,8.0)],20),mat('#26211f',.5),False);b.obj((x,y,.8));pt((x,y-1.2,7.9),1500,'#ffdf9a',.4);[rock((x+u,y+v,.1),q,i+3,rk,(1.1,1,.6),4,.6) for i,(u,v,q) in enumerate(((-.9,-.7,1.5),(1.0,-.5,1.6),(.1,-1.2,1.25),(0,.6,1.8)))]
-    pt((-27,80,25),260000,'#b8c8ff',6,.4)
-    return dict(fog=('#4a5868',.012,18,0),bloom=.14,vig=.35,exp=.55,sat=.95)
+# „Burza” od 3.36.0: osobny katalog grafika/burza/ (scena.py, chmury.c, zloz.py)
 def s_pustynia():
     cam_land(4.2,17,20);sky([(0,'#5a3f6a'),(.12,'#2f2a5c'),(.5,'#10143a'),(1,'#050820')],1.1,1,stars=1.1);moon(17,7.4,r=20,c='#ffeccc',s=2.2);sun(22,24,1.5,'#b8c0ff',1);area((-14,4,6),(0,2,0),500,'#ff9a50',6)
     def f(X,Y):
