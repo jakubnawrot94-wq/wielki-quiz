@@ -9,7 +9,7 @@ def r(i):
 with sync_playwright() as p:
     b=tl.chrom(p);rel('czysc');k=tl.komputer(b,18832,E=E,nm='kom');t=tl.telefon(b,18832,E=E,nm='tel')
     D={'wrduel':[r(i) for i in range(1200)],'wrduelimp':'1','wrcareer':{'pl':{f'gracz{i}':gracz(f'Gracz{i}',[50]*6,[30]*6,f=20,w=4) for i in range(20)},'h':[]},'wrsaves':[dict(id='s%d'%i,name='Zapis numer %d'%i,t=T0-i*99999,cur=0,v='3.21.0',p=[dict(n=n,c='#2f7fd8',w=random.randrange(63),pos=random.randrange(60),st=dict(a=[random.randint(0,9) for _ in range(6)],c=[1]*6,s=1,b=4,tm=random.randrange(10**6)),gid=format(random.getrandbits(50),'x'),t0=T0-i*99999,pt=random.randrange(10**7)) for n in('Kuba','Mikołaj','Ala','Ola')]) for i in range(50)]}
-    for c in range(6):D['wrh%d'%c]=random.sample(range(2200),1900)
+    for c in range(6):D['wrh%d'%c]=random.sample(range(3200),2800)
     przyg(k,D);przyg(t)
     kod=k.evaluate("SY.nowyKod()");t0=time.time();k.evaluate("k=>SY.ustaw(k,1)",kod);print('komputer, pierwsze wysłanie: %.1f s'%(time.time()-t0))
     s=rel('')['19201'];print('dokumentów',s['n'],'łącznie KB',s['na']//1024,'największy KB',s['naj']//1024);ok('mieści się w limicie serwerów',s['naj']<60000,s['naj'])

@@ -1,6 +1,6 @@
 {
-  "version": "3.30.0",
-  "note": "Nowe Shire i wspólny, malarski styl teł Władcy Pierścieni (9 z 15 miejsc)",
+  "version": "3.31.0",
+  "note": "6000 nowych pytań (po 1000 w każdej kategorii), razem 19 200",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,7 +8,7 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "330b09d099b985c610549228d0d3eed83e53040c4bf80d88c2cba53069729004",
+    "index.html": "99094f252034a9ca0e83f69aeb94335b2605742bb9413bc51988d9b81f672b49",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "a021847e670bf825519cc875d669a10df173b68152de4fdd07863675827024a8",
     "grafika.js": "7c4f36213d9869858b7e2dee1dfb9196666ca38f6791b9ee3cd260156a2f6144"
