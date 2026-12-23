@@ -530,7 +530,7 @@ M={
 'peron':lambda:(('sukno','#1f6048','#123f30','#07211a',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_tory(),zegary(),Z('#ffe6a8')),
 'wydmy':lambda:(('piasek','#4a4a8c','#2c2c60','#141432'),lambda:r_mozaika(),astrolabia(),Z('#ffdf9a')),
 'tundra':lambda:(('lod','#2f7288','#14405c','#081c34',1,gwiazdki('#f0faff',.62,1.7)),lambda:r_brzoza(),kompasy(),Z('#e6f0f8')),
-'starylasnoc':lambda:(('skora','#20506e','#12324c','#081828',1,gwiazdki('#dcecff',.5,1.5)),lambda:r_korzenie(True),sowy(),Z('#c8e0ea')),
+'starylasnoc':lambda:(('skora','#1f5446','#123630','#071a18',1,gwiazdki('#dcecff',.5,1.5)),lambda:r_korzenie(True),sowy(),Z('#c8e0ea')),
 'starylas':lambda:(('skora','#6a7040','#424a24','#1e2410'),lambda:r_korzenie(),zoledzie(),Z('#e0c890')),
 'korytarz':lambda:(('skora','#9a2838','#6c1624','#3c0a14'),lambda:r_kufer(),bagaze(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
@@ -791,14 +791,14 @@ def r_korzenie(noc=False):
     """splecione, omszałe korzenie starych drzew"""
     def ko(m1,m2,mech):
         m=nm([(.28,m2),(.5,m1),(.8,'#8a7658')],.8,10,.92,1.,.16,0,(.35,2.2,2.2),1.2);t=m.node_tree;b=K._bsdf(m);N=t.nodes.new;L=t.links.new;g=N('ShaderNodeNewGeometry');sp=N('ShaderNodeSeparateXYZ');L(g.outputs['Normal'],sp.inputs[0]);tc=N('ShaderNodeTexCoord');no=N('ShaderNodeTexNoise');no.inputs['Scale'].default_value=.34;no.inputs['Detail'].default_value=8;L(tc.outputs['Object'],no.inputs['Vector']);ad=N('ShaderNodeMath');ad.operation='MULTIPLY';L(sp.outputs[2],ad.inputs[0]);L(no.outputs[0],ad.inputs[1]);mr=N('ShaderNodeMapRange');mr.inputs[1].default_value=.40;mr.inputs[2].default_value=.58;L(ad.outputs[0],mr.inputs[0]);old=b.inputs['Base Color'].links[0].from_socket;mx=N('ShaderNodeMix');mx.data_type='RGBA';L(mr.outputs[0],mx.inputs[0]);L(old,mx.inputs[6]);n2=N('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=3;r=ramp(t,[(.3,mech[0]),(.7,mech[1])]);L(tc.outputs['Object'],n2.inputs['Vector']);L(n2.outputs[0],r.inputs[0]);L(r.outputs[0],mx.inputs[7]);L(mx.outputs[2],b.inputs['Base Color']);return m
-    ms=[ko('#4a4c50','#1c1f24',('#24463c','#5c9a86')),ko('#54565a','#22262c',('#20403a','#4f8c80')),ko('#3e4046','#181b20',('#2c5046','#6cae9a'))] if noc else [ko('#5e4a34','#2a1e12',('#3a5a1c','#86a83c')),ko('#6a5842','#30241a',('#34521e','#7a9a3a')),ko('#4e3c2a','#221810',('#4a6420','#96b04a'))];rama([(0,0),(0,.3),(2.1,.3),(2.1,0)],mat('#120d08',1));rs=np.random.RandomState(4)
+    ms=[ko('#54503f','#201e17',('#2a5428','#6fa650')),ko('#5e5948','#26241c',('#264c26','#62984a')),ko('#484537','#1b1a14',('#32602e','#80b85e'))] if noc else [ko('#5e4a34','#2a1e12',('#3a5a1c','#86a83c')),ko('#6a5842','#30241a',('#34521e','#7a9a3a')),ko('#4e3c2a','#221810',('#4a6420','#96b04a'))];rama([(0,0),(0,.3),(2.1,.3),(2.1,0)],mat('#120d08',1));rs=np.random.RandomState(4)
     for q in range(4):
         for k in range(5):
             ph=k*1.257+q*.7;fr=.27+.05*(k%3);R_=[.66,.56,.50,.42,.34][k];xs=np.linspace(-W_-1.5,W_+1.5,150);one(tube([(x,W_+1.02+.58*math.sin(x*fr+ph)+.16*math.sin(x*1.1+k*2),.60+.42*math.cos(x*fr+ph)+.08*math.sin(x*1.7+k)) for x in xs],[R_*(1+.16*math.sin(x*.9+k*1.7)+.08*math.sin(x*2.3+q)) for x in xs],16),ms[(k+q)%3],(0,0,0),(0,0,q*pi/2))
         y=W_+.95;X,Y=-y*math.cos(q*pi/2)-y*math.sin(q*pi/2),-y*math.sin(q*pi/2)+y*math.cos(q*pi/2);b=MB()
         for k in range(6):t=k*1.047+q;b.add(tube(spl([(.2*math.cos(t),.2*math.sin(t),1.55),(1.0*math.cos(t+.5),1.0*math.sin(t+.5),1.5),(1.7*math.cos(t+1.1),1.7*math.sin(t+1.1),.95),(2.3*math.cos(t+1.35),2.3*math.sin(t+1.35),.2)],6),[.50*(1-i/24)+.10 for i in range(19)],12),ms[k%3])
         b.add(sph(1.05,28,14,.7),ms[q%3],True,(0,0,.95));b.obj((X,Y,0))
-        C_=[(rs.uniform(-W_,W_),W_+1.0+rs.normal(0,.6),1.35+rs.uniform(0,.35)) for _ in range(34)];a=q*pi/2;liscie([(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z) for x,y,z in C_],.42,('#4f8a7c','#2f5f58') if noc else ('#c89a2a','#8a9a34'),q+20)
+        C_=[(rs.uniform(-W_,W_),W_+1.0+rs.normal(0,.6),1.35+rs.uniform(0,.35)) for _ in range(34)];a=q*pi/2;liscie([(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z) for x,y,z in C_],.42,('#5f9c4c','#34682f') if noc else ('#c89a2a','#8a9a34'),q+20)
 def sowy():
     """Stary Las nocą: sowa na omszałej gałęzi (lewy górny i prawy dolny róg), świecące grzyby w pozostałych"""
     def f(x,y,a,i):
