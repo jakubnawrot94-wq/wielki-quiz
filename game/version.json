@@ -1,6 +1,6 @@
 {
-  "version": "3.44.2",
-  "note": "„Stary Las nocą” ciemniejszy i mroczniejszy",
+  "version": "3.44.3",
+  "note": "„Stary Las nocą” gęstszy: więcej starych drzew, paproci i gałęzi",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "08ac5742ecd4065cb676082efd390c3ee58e0e9b127faf2f4de9371ec77f6afb",
+    "index.html": "54ff587e2efe5d7f1f14f92857c554429cc4d894923bbaeb60b25d826bdc0a5b",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "4e6fba6dda263c6a84eb11960f3d5a1077ac68e5ffe97fb53f9a4b41f0093735"
+    "grafika.js": "42d2fa7b7b797d7d795bb7694c613ce9c246c5c0cb49dfe900bf177bd2c419e0"
   }
 }

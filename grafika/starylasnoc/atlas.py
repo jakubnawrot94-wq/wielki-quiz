@@ -44,9 +44,9 @@ def zapis(bl):
     return PR,WA,HA,AT
 if __name__=='__main__':
     noc=S.noc2.obraz().astype(np.float32)
-    n1=S.roz((noc*255).astype(np.uint8)).astype(np.float32)/255;g=S.przeswit(n1);n1=S.popraw(n1);zie0=n1;n1=S.mrok(n1);f=int(W*K);nk=S.mrok(S.popraw(S.roz((noc*255).astype(np.uint8),f,int(H*K)).astype(np.float32)/255))[:int(HO*K)]
+    n1=S.roz((noc*255).astype(np.uint8)).astype(np.float32)/255;g=S.przeswit(n1);n1,dod=S.zagesc(S.popraw(n1),noc);g=g*(1-dod);zie0=n1;n1=S.mrok(n1);f=int(W*K);nk=S.mrok(S.zagesc(S.popraw(S.roz((noc*255).astype(np.uint8),f,int(H*K)).astype(np.float32)/255),noc)[0])[:int(HO*K)]
     a=cv2.resize(1-g,(f,int(H*K)),interpolation=cv2.INTER_CUBIC)[:int(HO*K)];yy=np.arange(a.shape[0])[:,None]/K;a=np.clip(a,0,1)*(1-ss(592,652,yy))
-    A=np.load('alfy.npz');wit=S.roz(A['w']).astype(np.float32)/255*(1-ss(.3,.8,S.roz(A['wie']).astype(np.float32)/255*0));wit=G(wit*ss(170,330,S.YY)*(S.XX<930),7)
+    A=np.load('alfy.npz');wit=S.roz(A['zas']).astype(np.float32)/255*(1-S.roz(A['w']).astype(np.float32)/255);wit=G(wit*ss(170,330,S.YY)*(S.XX<930),7)
     zie=zie0[...,1]-np.maximum(zie0[...,0],zie0[...,2]);lis=G(ss(.03,.10,zie),9)
     bl=[('obr',nk,a)]+[('g'+k,*S.galaz(k)) for k in sorted({q[0] for q in S.GALEZIE})]
     import sowa

@@ -46,7 +46,7 @@
    cz+=dt;const s=cz;kat+=o.obrot*dt*TAU/360;zyj(s,dt);
    /* obraz lasu */
    for(let j=0,i=0;j<=ny;j++)for(let q=0;q<=nx;q++,i++){const x=q*O.oc,y=Math.min(j*O.oc,O.h),n=i*10;let X=x,Y=y;for(let e=0;e<4;e++){const v=wg[n+4+e];if(!v)break;const D=kosc(K[wg[n+e]],x,y);X+=D[0]*v/255;Y+=D[1]*v/255}
-    const z=wg[n+8]/255;if(z){const h=Math.max(0,Math.min(1,(y-180)/440));X+=z*Math.sin(Math.PI*Math.pow(h,.8))*(5.5*wiatr(s*1.05-y*.004,x)+1.4*Math.sin(s*.8-y*.012+x*.02))}
+    const z=wg[n+8]/255;if(z){const h=Math.max(0,Math.min(1,(y-180)/440));X+=z*Math.sin(Math.PI*Math.pow(h,.8))*(3.4*wiatr(s*1.05-y*.004,x)+.9*Math.sin(s*.7-y*.012+x*.02))}
     pod(i,X,y?Y:0,(ob[0]+Math.max(.5,Math.min(ob[2]-.5,x*O.K)))/WA,(ob[1]+Math.max(.5,Math.min(ob[3]-.5,y*O.K)))/HA,0,1,wg[n+9]/255*.9)}
    /* sowa siedzi w dziupli, pod gałęziami */
    sw.t-=dt;if(sw.t<0){if(sw.mr){sw.mr=0;sw.t=los(2.6,8)}else{sw.mr=1;sw.t=Math.random()<.28?los(1.6,4):los(.12,.22)}if(Math.random()<.35)sw.cel=los(-.14,.14)}sw.st=lp(sw.st,sw.mr?1:0,Math.min(1,dt*16));sw.ob=lp(sw.ob,sw.cel,Math.min(1,dt*1.6));
