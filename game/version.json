@@ -1,6 +1,6 @@
 {
-  "version": "3.43.0",
-  "note": "Przegląd całej gry: ponad 1200 poprawionych pytań (260 nowych), czcionki wbudowane w grę, ładniejsze plansze leśne i zimowe tła",
+  "version": "3.44.0",
+  "note": "Nowy stół „Stary Las nocą”: drzewa naprawdę chodzą i wyciągają konary, gwiazdy migoczą, sowa mruga",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "6c7e50577f9698ed8e80171d0c2a87f2441189a4ce3b9bd49caff079c2dd45b7",
+    "index.html": "47fbbf29db52074ce3cb80fab270637997d9d92ccf4877a89326e311be570c3a",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "57dc30be0788545242be48f46ab6d255c3f3409533589688e1ae0be79e64394b"
+    "grafika.js": "8ac6dea7bac7b7715c4bd63ef649e1db3ce89385b7cc4d34e4604803629820c2"
   }
 }

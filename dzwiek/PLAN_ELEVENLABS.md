@@ -39,6 +39,7 @@ Każdy opis kończyć: „Soft dynamics, constant calm energy from first bar to 
 | starylas | 60 | Ancient living forest: low woodwinds, creaking bowed bass, slow harp, soft hand drum like a heartbeat, distant humming. Drowsy, old and enchanted, slightly uneasy |
 
 ## Tury 2 i 3 (25.01 i 25.02.2027)
+Na początek tury 2: `starylasnoc` (60, 3/4) – Ancient forest waking up at night: low alto flute, clarinet, slow harp and celesta like flickering stars, contrabass and bassoon in slow heavy steps as if trees were walking, distant humming. Mysterious, enchanted and calm, D minor.
 wood felt biblioteka kosmos kosmos2 czarnadziura mars stacja wiosna lato jesien szaruga zima gory swieta jarmark mikolajki sylwester walentynki marzanna wielkanoc zaduszki las night retro synthwave arcade cyberpunk teleturniej szachy steampunk grabow niepodleglosc
 
 **Zapytać Jakuba przed turą 3** o motywy ze znaną melodią: `swieta` (Cicha noc), `jarmark` (Deck the Halls), `mikolajki` (Jingle Bells), `sylwester` (Auld Lang Syne), `biblioteka` (Bach), `szaruga` (Satie), `niepodleglosc` (polonez „Pożegnanie Ojczyzny”). Generator nie zagra wiernie konkretnej melodii, więc trzeba by z niej zrezygnować albo zostawić obecne wykonanie.

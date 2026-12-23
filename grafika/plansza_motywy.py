@@ -273,9 +273,10 @@ def grzyb(x,y,s,ob,tr,kr,blaszki,lean=0,z=.0,wys=1.0,ks=0):
     for q,(th,u,r) in enumerate(((.05,.50,.21),(-.75,.62,.16),(.82,.66,.17),(-.38,.22,.15),(.48,.24,.16),(-1.15,.30,.11),(1.18,.32,.12),(-.12,.86,.13),(2.2,.6,.15),(-2.3,.6,.15))):
         th+=ks;f=u*pi/2;R=1.22*math.cos(f)**.9;Z_=h+.10+.98*math.sin(f);b.add(sph(r*.92,14,10,.9),kr,True,(R*math.sin(th),-R*math.cos(th),Z_))
     o=b.obj((x,y,z+.42*s),(0,0,0),s);o.rotation_euler=Euler((-1.27,0,lean));return o
-def grzyby(k=('#58ff9a','#58ffd8'),sw=1.6):
+def grzyby(k=('#58ff9a','#58ffd8'),sw=1.6,rogi=(0,1,2,3)):
     """świecące grzyby: kępka trzech, stoją „pionowo” dla patrzącego (kapeluszem do góry planszy), u podstawy mech i liście"""
     def f(x,y,a,i):
+        if i not in rogi:return
         C_=[];y0=y-2.3
         for j in range(54):t=U(0,6.28);d=U(.2,1)**.6;C_.append((x+4.1*d*math.cos(t),y0+1.3*d*math.sin(t)-.15,.12+U(0,.35)))
         liscie([c for c in C_ if abs(c[0])<26.3 and abs(c[1])<26.3],.85,('#17431f','#3f7a3a'),i)
@@ -529,6 +530,7 @@ M={
 'peron':lambda:(('sukno','#1f6048','#123f30','#07211a',1,gwiazdki('#fff2d0',.62,1.8)),lambda:r_tory(),zegary(),Z('#ffe6a8')),
 'wydmy':lambda:(('piasek','#4a4a8c','#2c2c60','#141432'),lambda:r_mozaika(),astrolabia(),Z('#ffdf9a')),
 'tundra':lambda:(('lod','#2f7288','#14405c','#081c34',1,gwiazdki('#f0faff',.62,1.7)),lambda:r_brzoza(),kompasy(),Z('#e6f0f8')),
+'starylasnoc':lambda:(('skora','#20506e','#12324c','#081828',1,gwiazdki('#dcecff',.5,1.5)),lambda:r_korzenie(True),sowy(),Z('#c8e0ea')),
 'starylas':lambda:(('skora','#6a7040','#424a24','#1e2410'),lambda:r_korzenie(),zoledzie(),Z('#e0c890')),
 'korytarz':lambda:(('skora','#9a2838','#6c1624','#3c0a14'),lambda:r_kufer(),bagaze(),Z()),
 'fantasy':lambda:(('skora','#3468c8','#204a98','#112c64'),lambda:r_metal(Z('#ffd27a',.2)),monety(),Z()),
@@ -785,18 +787,37 @@ def kompasy():
         b.obj((x,y,.02),bevel=.02,seg=2)
         for k,(d,t) in enumerate(((3.9,2.45),(3.9,-2.45),(4.9,pi))):o=star2d(.40 if k<2 else .30,.18,sr,4,.36);o.location=(x+d*math.cos(a+t),y+d*math.sin(a+t),.05)
     return lambda:naroza(f)
-def r_korzenie():
+def r_korzenie(noc=False):
     """splecione, omszałe korzenie starych drzew"""
     def ko(m1,m2,mech):
         m=nm([(.28,m2),(.5,m1),(.8,'#8a7658')],.8,10,.92,1.,.16,0,(.35,2.2,2.2),1.2);t=m.node_tree;b=K._bsdf(m);N=t.nodes.new;L=t.links.new;g=N('ShaderNodeNewGeometry');sp=N('ShaderNodeSeparateXYZ');L(g.outputs['Normal'],sp.inputs[0]);tc=N('ShaderNodeTexCoord');no=N('ShaderNodeTexNoise');no.inputs['Scale'].default_value=.34;no.inputs['Detail'].default_value=8;L(tc.outputs['Object'],no.inputs['Vector']);ad=N('ShaderNodeMath');ad.operation='MULTIPLY';L(sp.outputs[2],ad.inputs[0]);L(no.outputs[0],ad.inputs[1]);mr=N('ShaderNodeMapRange');mr.inputs[1].default_value=.40;mr.inputs[2].default_value=.58;L(ad.outputs[0],mr.inputs[0]);old=b.inputs['Base Color'].links[0].from_socket;mx=N('ShaderNodeMix');mx.data_type='RGBA';L(mr.outputs[0],mx.inputs[0]);L(old,mx.inputs[6]);n2=N('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=3;r=ramp(t,[(.3,mech[0]),(.7,mech[1])]);L(tc.outputs['Object'],n2.inputs['Vector']);L(n2.outputs[0],r.inputs[0]);L(r.outputs[0],mx.inputs[7]);L(mx.outputs[2],b.inputs['Base Color']);return m
-    ms=[ko('#5e4a34','#2a1e12',('#3a5a1c','#86a83c')),ko('#6a5842','#30241a',('#34521e','#7a9a3a')),ko('#4e3c2a','#221810',('#4a6420','#96b04a'))];rama([(0,0),(0,.3),(2.1,.3),(2.1,0)],mat('#120d08',1));rs=np.random.RandomState(4)
+    ms=[ko('#4a4c50','#1c1f24',('#24463c','#5c9a86')),ko('#54565a','#22262c',('#20403a','#4f8c80')),ko('#3e4046','#181b20',('#2c5046','#6cae9a'))] if noc else [ko('#5e4a34','#2a1e12',('#3a5a1c','#86a83c')),ko('#6a5842','#30241a',('#34521e','#7a9a3a')),ko('#4e3c2a','#221810',('#4a6420','#96b04a'))];rama([(0,0),(0,.3),(2.1,.3),(2.1,0)],mat('#120d08',1));rs=np.random.RandomState(4)
     for q in range(4):
         for k in range(5):
             ph=k*1.257+q*.7;fr=.27+.05*(k%3);R_=[.66,.56,.50,.42,.34][k];xs=np.linspace(-W_-1.5,W_+1.5,150);one(tube([(x,W_+1.02+.58*math.sin(x*fr+ph)+.16*math.sin(x*1.1+k*2),.60+.42*math.cos(x*fr+ph)+.08*math.sin(x*1.7+k)) for x in xs],[R_*(1+.16*math.sin(x*.9+k*1.7)+.08*math.sin(x*2.3+q)) for x in xs],16),ms[(k+q)%3],(0,0,0),(0,0,q*pi/2))
         y=W_+.95;X,Y=-y*math.cos(q*pi/2)-y*math.sin(q*pi/2),-y*math.sin(q*pi/2)+y*math.cos(q*pi/2);b=MB()
         for k in range(6):t=k*1.047+q;b.add(tube(spl([(.2*math.cos(t),.2*math.sin(t),1.55),(1.0*math.cos(t+.5),1.0*math.sin(t+.5),1.5),(1.7*math.cos(t+1.1),1.7*math.sin(t+1.1),.95),(2.3*math.cos(t+1.35),2.3*math.sin(t+1.35),.2)],6),[.50*(1-i/24)+.10 for i in range(19)],12),ms[k%3])
         b.add(sph(1.05,28,14,.7),ms[q%3],True,(0,0,.95));b.obj((X,Y,0))
-        C_=[(rs.uniform(-W_,W_),W_+1.0+rs.normal(0,.6),1.35+rs.uniform(0,.35)) for _ in range(34)];a=q*pi/2;liscie([(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z) for x,y,z in C_],.42,('#c89a2a','#8a9a34'),q+20)
+        C_=[(rs.uniform(-W_,W_),W_+1.0+rs.normal(0,.6),1.35+rs.uniform(0,.35)) for _ in range(34)];a=q*pi/2;liscie([(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z) for x,y,z in C_],.42,('#4f8a7c','#2f5f58') if noc else ('#c89a2a','#8a9a34'),q+20)
+def sowy():
+    """Stary Las nocą: sowa na omszałej gałęzi (lewy górny i prawy dolny róg), świecące grzyby w pozostałych"""
+    def f(x,y,a,i):
+        if i%2:return
+        pi_=nm([(.3,'#5c5248'),(.7,'#9a8c7c')],2.2,6,.9,.35,.08,0,(2,.7,1));ja=nm([(.3,'#c4b6a0'),(.7,'#efe6d4')],2.6,6,.9,.3,.06,0,(2,.6,1));cz=mat('#0a0808',.12,Coat_Weight=1);dz=mat('#e8a830',.35);zl=mat('#ffb01e',.18,Emission_Color='#ff9a10',Emission_Strength=.9,Coat_Weight=1);sk=nm([(.3,'#3c342c'),(.7,'#6a5c4e')],2.4,6,.9,.4,.1,0,(1.6,.6,1))
+        C_=[(x+U(-4.2,4.2),y-3.4+U(-.8,.7),.15+U(0,.3)) for _ in range(26)];liscie([c for c in C_ if abs(c[0])<26.2 and abs(c[1])<26.2],.8,('#2c6a5c','#4f9a86'),i)
+        kz=nm([(.3,'#2c2a2a'),(.7,'#5a5450')],1.2,8,.9,.8,.15,0,(.5,2,2));one(tube(spl([(x-4.3,y-3.25,.5),(x-1.6,y-3.0,.72),(x+1.4,y-3.2,.72),(x+4.3,y-2.85,.45)],8),[.42+.1*math.sin(q*.9) for q in range(25)],12),kz)
+        b=MB();b.add(sph(1,40,26),pi_,True,(0,-.55,.35),(0,0,0),(2.25,2.75,1.25));b.add(sph(1,40,24),ja,True,(0,-.85,.75),(0,0,0),(1.45,2.1,1.05));b.add(sph(1,40,26),pi_,True,(0,2.05,.6),(0,0,0),(2.2,1.85,1.35))
+        for q in(-1,1):
+            b.add(sph(1,30,20),sk,True,(q*2.0,-.85,.55),(0,0,-q*.16),(.62,2.35,.95));b.add(lathe([(0,0),(.62,0),(.30,.75),(0,1.35)],16),sk,True,(q*1.45,3.25,.75),(-pi/2,0,-q*.42),(1,.6,1))
+            b.add(sph(1,40,20),ja,True,(q*.93,2.0,1.35),(0,0,0),(1.08,1.16,.62));b.add(sph(1,36,18),zl,True,(q*.93,2.02,1.86),(0,0,0),(.74,.74,.26));b.add(sph(1,30,16),cz,True,(q*.93,2.02,2.02),(0,0,0),(.42,.42,.20));b.add(sph(.11,12,8),mat('#ffffff',.1,Emission_Color='#ffffff',Emission_Strength=1.),True,(q*.93+.15,2.2,2.21))
+            for t in(-.22,0,.22):b.add(tube([(q*.75+t,-2.75,.9),(q*.75+t*1.3,-3.05,1.28),(q*.75+t*1.4,-3.4,1.05)],[.15,.14,.06],8),dz)
+        b.add(lathe([(0,0),(.36,0),(.20,.5),(0,.95)],14),dz,True,(0,1.62,1.85),(pi/2+.5,0,0),(1,.8,1))
+        for r_ in range(5):   # ciemne kreski piór na piersi
+            for c_ in range(-2+r_%2,3):
+                X=c_*.55-(.27 if r_%2 else 0);Y=.55-r_*.62
+                if abs(X)<1.25-.05*r_:b.add(sph(1,10,6),sk,True,(X,Y,1.78-.09*abs(r_-2)**1.6-.22*X*X),(0,0,0),(.11,.22,.05))
+        b.obj((x,y-(.35 if y>0 else -.1),.15),(0,0,0),.95)
+    g=grzyby(('#4ff0d0','#8affc0'),1.5,(1,3));return lambda:(naroza(f),g())
 def zoledzie():
     """dębowe liście, żołędzie i muchomor – ściółka Starego Lasu"""
     def li(x,y,z,s,a,c):

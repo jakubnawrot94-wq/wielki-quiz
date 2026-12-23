@@ -402,6 +402,17 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `odst.py` czasem zgłasza błąd, który jest wadą testu (gubienie `localStorage` na `file://`), a `rem.py dwa` sam klika „Rewanż” za wcześnie (raz na kilka uruchomień) – powtórzyć. Losowanie w `kto.py` jest już odporne (kostka podstawiana dopiero w chwili kliknięcia).
 - Panel startowy, gdy jest odrobinę za wysoki, żeby stać na środku (4 graczy na małym laptopie), sam się lekko zmniejsza (`startFit()`, najmniej do 75%).
 
+## Motyw „Stary Las nocą” (3.44.0, 23.12.2026)
+- Wprost życzenie Jakuba: „Stary Las nocą, ruszające się drzewa, gwiazdy błyszczące słabiej i mocniej, las ma żyć”, bo „w starym lesie właśnie tak było”. **Drzewa naprawdę chodzą i ruszają konarami** – to nie jest kołysanie obrazu, więc nie zastępować go zwykłą maską ruchu. Klucz `starylasnoc`, grupa „Władca Pierścieni”; dzienny `starylas` zostaje osobno.
+- `grafika/las.js` – silnik żywych drzew (`zyweDrzewa(motyw, układ, opcje)`, scena w `starylasNoc()`): osobne płótno WebGL `.las` nad tłem w `#tlo`. Każde drzewo to siatka z kośćmi (szkielet i wagi w `wbudowane/las-starylasnoc.json`, obrazki na jednym arkuszu `kraj-starylasnoc`).
+  Trzy drzewa chodzą (`idz`), dąb i wierzba z obrazu wyciągają konary, w tle przesuwają się trzy rzędy lasu, do tego witki wierzby, mrugająca sowa i gwiazdy – każda migocze własnym tempem. **Nadaje się do kolejnych motywów**: wystarczy arkusz i układ.
+  `wstaw.py` i `wyprawa/zbuduj.py` wstawiają go w miejsce `@@las@@` / `@@lasdane@@` (w Wyprawie puste dane). Ok. 1,5 ms na klatkę.
+- Gdy ruchu nie ma (wyłączony, brak WebGL, za wolno, utrata karty graficznej), widać `tlo-starylasnoc` = zrzut z samego silnika, z drzewami. Tło pod ruch (`noc-starylasnoc`) jest bez drzew. Po zmianie drzew zrób nowy zrzut (1600×900 bez interfejsu) i `wstaw.py --ren`.
+- Limit generatora był wyczerpany, więc noc powstała z obrazu dziennego: `grafika/starylasnoc/` (`zrob.sh <katalog>` składa całość) – `gleb.py` (głębia z MiDaS; wejście dzielone tylko przez 255), `wytnij.py`, `swiatlo.py` (`noc()` = przemalowanie dowolnego obrazu na światło księżyca, **przyda się do innych nocnych wersji**), `drzewo.py` (sękate drzewa malowane korą z obrazu), `atlas.py`, `tlo.py`, `sowa.py`, `maski.py`.
+- Plansza: `r_korzenie(noc=True)` + `sowy()` i świecące grzyby. Dźwięk: `dzwiek/utwory10.py` (własny nokturn, do zastąpienia w turze ElevenLabs), `dzwiek/las_noca.py` (`chod` – ciężki krok drzewa, najwyżej co 17 s).
+- Test: `synchro/test/las.py` (ruch drzew, zmiana stołów, brak WebGL, za wolny komputer, telefon). Podgląd stanu w testach: `window.LASTEST=1` → `window.LASY`.
+- Arkusz miniatur: zajęte 66 z 80 miejsc.
+
 ## Cała muzyka z ElevenLabs (plan, 22.12.2026)
-- Wprost życzenie Jakuba: muzyka **wszystkich** motywów ma być z ElevenLabs. Darmowy limit odnawia się 25. dnia ok. 20:31; na jedno odnowienie starcza ok. 18 utworów po 40 s, a brakuje 51, więc są trzy tury (25.12, 25.01, 25.02). Kolejność, gotowe opisy i sposób pracy: `dzwiek/PLAN_ELEVENLABS.md`.
+- Wprost życzenie Jakuba: muzyka **wszystkich** motywów ma być z ElevenLabs. Darmowy limit odnawia się 25. dnia ok. 20:31; na jedno odnowienie starcza ok. 18 utworów po 40 s, a brakuje 52, więc są trzy tury (25.12, 25.01, 25.02). Kolejność, gotowe opisy i sposób pracy: `dzwiek/PLAN_ELEVENLABS.md`.
 - Do nowych motywów można tymczasowo dać muzykę własną; w następnej turze zastąpić ją utworem z ElevenLabs. Kredytów nie zużywać na nic innego i nie przekraczać limitu bez zgody Jakuba (konto „payg”).
