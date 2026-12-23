@@ -84,7 +84,7 @@ def snowland(n=26,spots=None,moonl=True,amp=.22,seed=0,hmax=9):
     return f
 def s_zima():
     cam_land(3.8,17,20);sky([(0,'#5f86b8'),(.2,'#274a80'),(1,'#081634')],1.1,.9,stars=.6);f=snowland();moon(17,7.6,r=20,s=2.2);sun(20,32,1.1,'#a9c8ff',1)
-    snowman(*at(1085,470),1.15,-.3);lantern(*at(95,600),0,1.0,120);lantern(*at(1000,850),0,.7,60);b=MB()
+    snowman(*at(1218,440),1.05,-.3);lantern(*at(95,600),0,1.0,120);lantern(*at(1000,850),0,.7,60);b=MB()
     for a,bb in((300,850),(360,868),(540,846)):
         x,y=at(a,bb);b.add(sph(.18,24,14,1),SNOW(.2),True,(x,y,.1))
     b.obj();branch_holly(*at(680,858))
@@ -109,7 +109,7 @@ def s_gory():
     b=MB();c=['#d2321e','#2468c8']
     for i in range(2):
         for q in(0,.12):b.add(box(.09,1.9,.03,0),mat(c[i],.2,Coat_Weight=.7),False,(i*.5+q,0,.02+q*.1))
-    b.obj((*at(160,850),.04),(0,0,1.2));snowman(*at(1100,610),.9,-.4)
+    b.obj((*at(160,850),.04),(0,0,1.2));snowman(*at(1220,470),.95,-.4)
     return dict(fog=('#c6def4',.003,30,0),bloom=.04,vig=.18,exp=-.15)
 def s_las():
     cam_land(3.4,15,20);sky([(0,'#2a4a44'),(.25,'#12302c'),(1,'#040d0e')],.9,.8,stars=.35);moon(18.5,8.5,r=20,c='#eef4d8',s=2);sun(20,38,.75,'#b4d8c0',1)

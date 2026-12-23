@@ -385,6 +385,23 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Arkusz miniatur: zajęte 65 z 80 miejsc.
 - Wyprawy z tej okazji nie wydano (ma własne tła), sprawdzone tylko próbne złożenie. `wyprawa/test/wt.py` ma ścieżkę repozytorium wpisaną na stałe – przy teście na kopii trzeba ją podmienić.
 
+## Przegląd całej gry (3.43.0, 23.12.2026)
+- Wprost życzenie Jakuba: przegląd wszystkiego łącznie z pytaniami. Puszczone wszystkie testy, obejrzane wszystkie 65 stołów, okna i telefon.
+- **Czcionki** (Baloo 2, Nunito, Lora, Press Start 2P) są wbudowane w `index.html` (blok „CZCIONKI”, `python3 czcionki/wstaw.py`). Wcześniej szły z serwerów Google, więc w Claude i bez internetu gra miała zastępczą czcionkę. Testy też pokazują teraz prawdziwy wygląd.
+- **Pytania**: 1267 zmienionych, w tym 260 wymienionych na nowe (powtórki tego samego faktu innymi słowami, oba kierunki tej samej pary, zbyt szczegółowe). Liczba bez zmian: 20 000, kolejność bez zmian. W całości, z odpowiedziami, przeczytane było ok. 3000 najbardziej ryzykownych i 469 zmiennych w czasie; reszta przeszła kontrole automatyczne i pisownię (cała pula była czytana 21.12).
+  Zmiana w miejscu: podmiana jednego napisu w `Q`/`ADDQ` (każde pytanie jest w pliku dokładnie raz).
+- **Zasady pisania pytań** (czego szukać też w nowych):
+  1. dopowiedzenie w nawiasie nie może stać tylko przy dobrej odpowiedzi; dobra odpowiedź nie może być jako jedyna długa;
+  2. przyimek („w/we”, „na”, „z/ze”) idzie do odpowiedzi, jeśli końcówka treści pasuje tylko do części z nich;
+  3. „Kto napisał…?”, „Kto wygrał…?” zamiast czasownika, którego rodzaj wskazuje kobietę albo mężczyznę;
+  4. nie pytać o to samo w dwie strony (symbol ↔ pierwiastek, stolica ↔ państwo), a treść jednego pytania nie może podawać odpowiedzi innego (rok, miasto);
+  5. rzeczy zmienne sprawdzić w internecie i pytać z datą.
+- **`node scripts/duplikaty.mjs [próg] [nowe.txt]`** – lepsza wyszukiwarka powtórek niż `powtorki.mjs`; nowe pytania najpierw zapisać do pliku i porównać z pulą z progiem 0.55.
+- Plansze: `grzyb()` / `grzyby()` w `plansza_motywy.py` – grzyby leżą bokiem do patrzącego, kapeluszem do góry planszy (poprzednie, widziane od góry, wyglądały jak żółwie): las, Mroczna Puszcza, Martwe Bagna, Stary Las. **Ozdoby w rogach mają się dać rozpoznać z góry** – sprawdzać na zrzucie z gry.
+  Stal na „Stacji orbitalnej” bez pomarańczowych smug, dynie na Halloween bez różowej. Bałwany w „Zimie” i „Zimie w górach” stoją w pasie między planszą a panelami (wystawała sama ręka).
+- `odst.py` czasem zgłasza błąd, który jest wadą testu (gubienie `localStorage` na `file://`), a `rem.py dwa` sam klika „Rewanż” za wcześnie (raz na kilka uruchomień) – powtórzyć. Losowanie w `kto.py` jest już odporne (kostka podstawiana dopiero w chwili kliknięcia).
+- Panel startowy, gdy jest odrobinę za wysoki, żeby stać na środku (4 graczy na małym laptopie), sam się lekko zmniejsza (`startFit()`, najmniej do 75%).
+
 ## Cała muzyka z ElevenLabs (plan, 22.12.2026)
 - Wprost życzenie Jakuba: muzyka **wszystkich** motywów ma być z ElevenLabs. Darmowy limit odnawia się 25. dnia ok. 20:31; na jedno odnowienie starcza ok. 18 utworów po 40 s, a brakuje 51, więc są trzy tury (25.12, 25.01, 25.02). Kolejność, gotowe opisy i sposób pracy: `dzwiek/PLAN_ELEVENLABS.md`.
 - Do nowych motywów można tymczasowo dać muzykę własną; w następnej turze zastąpić ją utworem z ElevenLabs. Kredytów nie zużywać na nic innego i nie przekraczać limitu bez zgody Jakuba (konto „payg”).

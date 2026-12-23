@@ -29,7 +29,7 @@ def grunt(rodz,c1,c2,c3,moc=1.0,wzor=None):
     elif rodz=='lupek':
         f=szum(.22,13,.3,(1,1,1),.62);kol=razy(f,.62,1.35);no=wyp(f,.75,.9);v=N('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=.075;L(O,v.inputs['Vector']);no=wyp(v.outputs['Distance'],.0,.1,no);ro=.72
     elif rodz=='metal':
-        f=szum(1.2,6,0,(.03,9,1));kol=razy(f,.84,1.16);no=wyp(f,.05,.05);ro=.34;b.inputs['Metallic'].default_value=.55
+        f=szum(1.2,6,0,(.03,9,1));kol=razy(f,.84,1.16);no=wyp(f,.05,.05);jas=sum(H(c1))>2;ro=.6 if jas else .34;b.inputs['Metallic'].default_value=.2 if jas else .55
     elif rodz=='piasek':
         f=szum(4.5,10,0,(1,1,1),.85);kol=razy(f,.84,1.13);w=N('ShaderNodeTexWave');w.inputs['Scale'].default_value=.19;w.inputs['Distortion'].default_value=5.5;w.inputs['Detail'].default_value=2;w.inputs['Detail Scale'].default_value=.5;L(O,w.inputs['Vector']);no=wyp(w.outputs[0],.38,.55,wyp(f,.45,.1));ro=.9
     elif rodz=='len':
@@ -262,18 +262,27 @@ def krysztaly(k=('#7fd8ff','#c8f0ff'),sw=.35,s=1.0):
             t=a+pi+(j-4)*.62;d=[.2,1.6,1.7,1.4,2.7,1.5,1.8,1.6,2.6][j];h=[3.0,2.1,1.7,1.4,1.3,1.5,1.9,2.2,1.2][j]*s;r=.34*h**.6*s;V=[(r*math.cos(q*pi/3),r*math.sin(q*pi/3),0) for q in range(6)]+[(r*.86*math.cos(q*pi/3),r*.86*math.sin(q*pi/3),h*.72) for q in range(6)]+[(0,0,h)];F=[(q,(q+1)%6,6+(q+1)%6,6+q) for q in range(6)]+[(6+q,6+(q+1)%6,12) for q in range(6)];c=k[j%2]
             one((np.array(V),F),mat(c,.08,0,Transmission_Weight=.45,Emission_Color=c,Emission_Strength=sw,Coat_Weight=1),(x+.8*math.cos(a)+d*math.cos(t),y+.8*math.sin(a)+d*math.sin(t),0),(.55*math.sin(-t),.55*math.cos(t),0),1,False)
     return lambda:naroza(f)
+def grzyb(x,y,s,ob,tr,kr,blaszki,lean=0,z=.0,wys=1.0,ks=0):
+    """jeden grzyb położony na planszy tak, że patrzący od góry widzi go z boku: trzon na dole, kapelusz u góry"""
+    b=MB();h=1.9*wys
+    b.add(lathe(pro([(0,-.12),(.42,-.08),(.46,.12),(.34,.5*wys),(.27,1.1*wys),(.25,h)],6),26),tr,True)
+    b.add(lathe(pro([(.24,h-.62),(.52,h-.56),(.50,h-.50),(.25,h-.40)],5),30),tr,True)                       # pierścień
+    b.add(lathe(pro([(.22,h+.06),(.8,h-.02),(1.18,h-.10)],6),44),blaszki,True)                                # spód kapelusza
+    b.add(lathe(pro([(1.18,h-.10),(1.30,h-.02),(1.27,h+.22),(1.02,h+.66),(.58,h+.98),(0,h+1.10)],8),52),ob,True)
+    # kropki na widocznej stronie kapelusza (kąt liczony od patrzącego)
+    for q,(th,u,r) in enumerate(((.05,.50,.21),(-.75,.62,.16),(.82,.66,.17),(-.38,.22,.15),(.48,.24,.16),(-1.15,.30,.11),(1.18,.32,.12),(-.12,.86,.13),(2.2,.6,.15),(-2.3,.6,.15))):
+        th+=ks;f=u*pi/2;R=1.22*math.cos(f)**.9;Z_=h+.10+.98*math.sin(f);b.add(sph(r*.92,14,10,.9),kr,True,(R*math.sin(th),-R*math.cos(th),Z_))
+    o=b.obj((x,y,z+.42*s),(0,0,0),s);o.rotation_euler=Euler((-1.27,0,lean));return o
 def grzyby(k=('#58ff9a','#58ffd8'),sw=1.6):
-    """świecące grzyby, pochylone na zewnątrz – widać kapelusz, blaszki i trzon"""
+    """świecące grzyby: kępka trzech, stoją „pionowo” dla patrzącego (kapeluszem do góry planszy), u podstawy mech i liście"""
     def f(x,y,a,i):
-        C_=[]
-        for j in range(60):t=U(0,6.28);d=U(.3,4.0);C_.append((x+d*math.cos(t),y+d*math.sin(t),.12+U(0,.2)))
-        liscie([c for c in C_ if abs(c[0])<26.3 and abs(c[1])<26.3],.8,('#17431f','#3f7a3a'),i)
-        for j,(d,t,s) in enumerate(((.2,0,1.75),(2.2,2.35,1.25),(2.3,-2.3,1.1),(3.5,2.95,.8),(3.4,-2.9,.7))):
-            X,Y=x+d*math.cos(a+t),y+d*math.sin(a+t);c=k[(i+j)%2];h=H(c);b=MB();ob=mat(tuple(v*.55+.02 for v in h),.35,Emission_Color=c,Emission_Strength=.1*sw,Coat_Weight=.7);tr=mat('#e8fff0',.6,Emission_Color=c,Emission_Strength=.22*sw,Subsurface_Weight=.2)
-            b.add(tube(spl([(0,0,-.9),(.08,.05,-.2),(0,0,.55),(0,0,1.05)],5),[.36,.34,.31,.28,.26,.24,.23,.22,.21,.2,.2,.2,.2,.2,.2,.2][:16],14),tr);b.add(lathe(pro([(0,1.0),(.5,.98),(.96,.9),(1.06,.98),(.95,1.3),(.55,1.62),(0,1.74)],7),40),ob)
-            for q in range(11):
-                r=[0,.42,.42,.42,.42,.42,.8,.8,.8,.8,.8][q];th=q*1.2566+(.6 if q>5 else 0);z=1.72 if q==0 else(1.62 if q<6 else 1.38);b.add(sph([.19,.13,.15,.12,.16,.13,.12,.1,.13,.1,.12][q],12,8,.45),tr,True,(r*math.cos(th),r*math.sin(th),z))
-            ka=a+pi+[0,.9,-.9,.5,-.5][j];b.obj((X,Y,.55*s),(0,0,0),s).rotation_euler=Euler((0,.78,ka)) 
+        C_=[];y0=y-2.3
+        for j in range(54):t=U(0,6.28);d=U(.2,1)**.6;C_.append((x+4.1*d*math.cos(t),y0+1.3*d*math.sin(t)-.15,.12+U(0,.35)))
+        liscie([c for c in C_ if abs(c[0])<26.3 and abs(c[1])<26.3],.85,('#17431f','#3f7a3a'),i)
+        g=1 if i in(1,2) else -1
+        for j,(dx,dy,s,le,w) in enumerate(((0,0,1.75,.04,1.0),(-2.15*g,-.25,1.15,.34*g,.86),(2.0*g,-.1,1.3,-.30*g,.72))):
+            c=k[(i+j)%2];h=H(c);ob=mat(tuple(v*.55+.02 for v in h),.32,Emission_Color=c,Emission_Strength=.1*sw,Coat_Weight=.7);tr=mat('#eefbe8',.6,Emission_Color=c,Emission_Strength=.12*sw,Subsurface_Weight=.2);kr=mat('#f4fff4',.6,Emission_Color=c,Emission_Strength=.16*sw)
+            grzyb(x+dx,y0+dy,s,ob,tr,kr,mat(tuple(v*.28+.02 for v in h),.7,Emission_Color=c,Emission_Strength=.12*sw),le,.1+.25*(j==0),w,.2*j)
     return lambda:naroza(f)
 def serca():
     def f(x,y,a,i):
@@ -304,7 +313,7 @@ def halloween():
         naroza(f)
         for i,(x,y) in enumerate(((22.7,-22.7),(-22.7,-22.7),(-23.6,23.6),(23.6,23.6))):
             a=math.atan2(y,x)
-            if i<2:pumpkin(x+.4*math.cos(a),y+.4*math.sin(a),2.6,'#e0641a',a);pumpkin(x-3.0*math.cos(a+.7),y-3.0*math.sin(a+.7),1.3,'#c84a14',a+1);pumpkin(x-2.9*math.cos(a-.7),y-2.9*math.sin(a-.7),1.1,'#8a5ac8',a+2)
+            if i<2:pumpkin(x+.4*math.cos(a),y+.4*math.sin(a),2.6,'#e0641a',a);pumpkin(x-3.0*math.cos(a+.7),y-3.0*math.sin(a+.7),1.3,'#c84a14',a+1);pumpkin(x-2.9*math.cos(a-.7),y-2.9*math.sin(a-.7),1.1,'#e8a040',a+2)
             else:
                 s=MB();q=mat('#120c18',.3,Coat_Weight=.6);s.add(sph(.9,24,16,.8),q,True,(0,0,.8));s.add(sph(.5,20,12),q,True,(.95,0,.7));[s.add(tube(spl([(0,0,.8),(1.2*math.cos(t),1.2*math.sin(t),1.5),(2.3*math.cos(t),2.3*math.sin(t),.1)],6),.09,6),q) for t in(.5,1.1,1.8,2.5,-.5,-1.1,-1.8,-2.5)];s.obj((x-2.8*math.cos(a),y-2.8*math.sin(a),0),(0,0,a+pi))
     return g
@@ -801,10 +810,8 @@ def zoledzie():
         zo=nm([(.3,'#8a5a20'),(.7,'#c89040')],.7,5,.3,.05,.02,0,(4,4,.5),Coat_Weight=.6);cz=nm([(.35,'#4a341c'),(.65,'#80643c')],3,4,.9,1.,.12)
         for d,t,r,s in((1.0,2.6,.7,1.05),(1.9,-2.7,-.5,.95)) if i%2 else((1.6,2.9,.9,1.05),):b=MB();b.add(lathe(pro([(0,-1.25),(.10,-1.18),(.42,-.9),(.55,-.4),(.54,.1),(.44,.35),(0,.4)],6),30),zo,True);b.add(lathe(pro([(.60,.02),(.68,.18),(.58,.52),(.30,.74),(0,.80)],6),30),cz,True);b.add(tube([(0,0,.75),(.05,0,1.05),(.16,0,1.35)],.08,8),cz);b.obj((x+d*math.cos(a+t),y+d*math.sin(a+t),1.05),(pi/2,0,a+r),s)
         if i%2==0:
-            for d,t,s,ka in((2.0,-2.3,1.35,0),(3.5,-2.75,.85,.5)):
-                b=MB();b.add(tube(spl([(0,0,-.9),(.06,0,0),(0,0,1.05)],8),[.30-.10*q/16 for q in range(17)],16),mat('#f0e6d0',.6,Subsurface_Weight=.2));b.add(lathe(pro([(0,1.0),(.5,.98),(1.02,.92),(1.12,1.0),(1.0,1.32),(.58,1.64),(0,1.76)],7),44),mat('#b8301c',.25,Coat_Weight=.7))
-                for q in range(12):r=[0,.44,.44,.44,.44,.44,.84,.84,.84,.84,.84,.84][q];th=q*1.2566+(.6 if q>5 else 0);z=1.74 if q==0 else(1.64 if q<6 else 1.40);b.add(sph([.17,.12,.14,.11,.15,.12,.11,.09,.12,.09,.11,.1][q],12,8,.45),mat('#f8f2e2',.8),True,(r*math.cos(th),r*math.sin(th),z))
-                b.obj((x+d*math.cos(a+t),y+d*math.sin(a+t),.55*s),(0,0,0),s).rotation_euler=Euler((0,.62,a+pi+ka))
+            ob=mat('#b8301c',.25,Coat_Weight=.7);tr=mat('#f0e6d0',.6,Subsurface_Weight=.2);kr=mat('#f8f2e2',.8);bl=mat('#d8c8a4',.8)
+            grzyb(x+.5,y-2.2,1.55,ob,tr,kr,bl,.10,1.2);grzyb(x-1.75,y-2.35,.98,ob,tr,kr,bl,.42,.9,.8,.3)
     return lambda:naroza(f)
 def zrob(k):
     K.reset(sum(map(ord,k)));otoczenie(1.0);swiatla(.95);kamera(BOK);(g,r,o,l)=M[k]()

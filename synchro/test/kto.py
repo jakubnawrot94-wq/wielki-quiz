@@ -10,14 +10,15 @@ src=open(os.path.join(H,'rem.py'),encoding='utf8').read();exec(src[src.index('de
 OKNO="""()=>{const o=document.getElementById('rov');if(!o)return null;return {w:[...o.querySelectorAll('.kzw')].map(e=>({n:e.querySelector('.kzn b').textContent,ty:e.classList.contains('kzty'),s:e.querySelector('small').textContent,v:e.querySelector('.kzv').textContent,odp:e.classList.contains('kzodp'),win:e.classList.contains('kzwin')})),m:o.querySelector('.kzm').innerText.trim(),h:o.querySelector('.kzh').textContent,b:!!o.querySelector('button.kzb')}}"""
 def okno(x):return x.evaluate(OKNO)
 def los(x,v):  # następny rzut kostką na tym urządzeniu da v
-    x.evaluate("v=>{const r=Math.random;Math.random=()=>{Math.random=r;return (v-.5)/6}}",v)
+    x.evaluate("v=>{window.__los=v}",v)   # podstawiane dopiero w chwili kliknięcia, bo tło też używa Math.random
+KLIK="(()=>{const v=window.__los;if(v){window.__los=0;const r=Math.random;Math.random=()=>{Math.random=r;return (v-.5)/6}}document.querySelector('#rov button.kzb').click()})()"
 def rzuc(*L,naraz=False):
     if naraz:
         T=L[0].evaluate("Date.now()+400")
-        for x in L:x.evaluate("T=>setTimeout(()=>document.querySelector('#rov button.kzb').click(),T-Date.now())",T)
+        for x in L:x.evaluate("T=>{setTimeout(()=>{"+KLIK+"},T-Date.now())}",T)
         L[0].wait_for_timeout(500)
     else:
-        for x in L:x.evaluate("document.querySelector('#rov button.kzb').click()")
+        for x in L:x.evaluate(KLIK)
 def czekaj(x,js,ms=12000):
     try:x.wait_for_function(js,timeout=ms);return True
     except Exception:return False

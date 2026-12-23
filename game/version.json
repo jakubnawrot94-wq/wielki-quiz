@@ -1,6 +1,6 @@
 {
-  "version": "3.42.0",
-  "note": "Stary Las i nowe tła Śródziemia: Isengard, Helmowy Jar, Mroczna Puszcza, Emyn Muil, Martwe Bagna i Gondor we wspólnym stylu",
+  "version": "3.43.0",
+  "note": "Przegląd całej gry: ponad 1200 poprawionych pytań (260 nowych), czcionki wbudowane w grę, ładniejsze plansze leśne i zimowe tła",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -8,9 +8,9 @@
     "grafika.js"
   ],
   "sha256": {
-    "index.html": "0429adb6f1647060396e2973cfd0d23c56b0978e240cae3015333c57ba65283e",
+    "index.html": "6c7e50577f9698ed8e80171d0c2a87f2441189a4ce3b9bd49caff079c2dd45b7",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "11a7a9075912a3894ba11f912d4158c7fc7ab88be50e336c1334df412a8fca07"
+    "grafika.js": "57dc30be0788545242be48f46ab6d255c3f3409533589688e1ae0be79e64394b"
   }
 }
