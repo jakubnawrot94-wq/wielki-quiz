@@ -402,8 +402,9 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `odst.py` czasem zgłasza błąd, który jest wadą testu (gubienie `localStorage` na `file://`), a `rem.py dwa` sam klika „Rewanż” za wcześnie (raz na kilka uruchomień) – powtórzyć. Losowanie w `kto.py` jest już odporne (kostka podstawiana dopiero w chwili kliknięcia).
 - Panel startowy, gdy jest odrobinę za wysoki, żeby stać na środku (4 graczy na małym laptopie), sam się lekko zmniejsza (`startFit()`, najmniej do 75%).
 
-## Motyw „Stary Las nocą” (3.44.0 i 3.44.1, 23.12.2026)
+## Motyw „Stary Las nocą” (3.44.0–3.44.2, 23.12.2026)
 - Wprost życzenie Jakuba: „ruszające się drzewa, gwiazdy błyszczące słabiej i mocniej, las ma żyć”, a po wersji 3.44.0: „ten las się za mocno rusza i musi mieć liście, musi być stary, gęsty, ale jednak zielony”.
+  Potem (3.44.2): „trochę ciemniej, dość mroczny las”. Robi to `mrok()` i `MROK` w `scena.py`: ciemne głębie i brzegi, smugi księżyca pod prześwitami i na drzewach widocznych obok planszy (bez nich boki w grze były prawie czarne).
   Dlatego od 3.44.1 **nie ma chodzących, prawie gołych drzew**: jest cały gęsty, ulistniony las w zieleni, a ruch jest ledwo zauważalny (najwyżej ok. 2 px na sekundę). Nie zwiększać go z powrotem. Klucz `starylasnoc`, grupa „Władca Pierścieni”; dzienny `starylas` zostaje osobno, to to samo miejsce.
 - `grafika/las.js` (`zywyLas(motyw, dane, opcje)`, scena w `starylasNoc()`): osobne płótno WebGL `.las` nad niebem w `#tlo`: migoczące gwiazdy, a na nich cały obraz lasu z prześwitami, rozpięty na siatce z kośćmi. Pnie i konary uginają się o stopień–dwa (`poza`), dalsze drzewa raz na minutę–dwie przesuwają się o kilka pikseli (`krok`),
   witki wierzby falują, liście lekko drżą (shader), na wierzchu 23 ulistnione gałęzie, w dziupli mruga sowa. **Nadaje się do kolejnych motywów**: wystarczy arkusz i dane. `wstaw.py` i `wyprawa/zbuduj.py` wstawiają go w miejsce `@@las@@` / `@@lasdane@@` (w Wyprawie puste dane). Ok. 0,8 ms na klatkę.

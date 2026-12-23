@@ -18,7 +18,7 @@ def przeswit(noc):
     g=np.clip(np.maximum.reduce([g,g2,g3]),0,1);l=noc@noc2.LU;t=(l-G(l,9))/(.02+G(abs(l-G(l,9)),14));m=G(g,7);w=np.clip(m*(1-m)*4,0,1)**.5   # na brzegu zostają jaśniejsze liście
     e=ss(.38,.62,m-.17*np.clip(t,-1.5,1.5));return np.clip(g*(1-w)+np.minimum(e,1-ss(.3,.7,np.maximum(zas,f('dab'))))*w,0,1)
 def niebo():
-    n=tlo.niebo();return np.clip(n*np.array([.86,1.02,1.12])*.92,0,1)
+    n=tlo.niebo();return np.clip(n*np.array([.86,1.02,1.12])*.80,0,1)
 GAL=dict(   # gałęzie z liśćmi: wycinek obrazu (x0,y0,x1,y1) w pikselach 2048×1152
  a=(0,0,262,172),b=(300,0,712,276),c=(690,150,1100,372),d=(752,0,1130,240),e=(960,0,1345,240),f=(1120,0,1395,196),g=(500,325,730,494),h=(1690,0,2048,292),i=(1072,212,1268,440),j=(742,365,1010,495))
 def galaz(k,jas=1.0):
@@ -28,6 +28,15 @@ def galaz(k,jas=1.0):
     r=np.random.default_rng(ord(k));q=cv2.resize(r.random((h//26+2,w//26+2),np.float32),(w,h),interpolation=cv2.INTER_CUBIC);y,x=np.mgrid[0:h,0:w].astype(np.float32);b=np.minimum.reduce([x,w-x,h-y,y+(999 if y0==0 else 0)])
     l=G(L,1.2);l=(l-G(l,14))*3.2+.5;pr=1-np.clip((b+(q-.5)*34)/46,0,1);m=m*ss(-.05,.10,l-pr*1.15+.10)*ss(1,5,b)
     return lisc.ziel(np.clip(L*jas,0,1)),m
+MROK=.66   # jasność liści na pierwszym planie po przyciemnieniu
+def mrok(o):
+    """mroczny las (życzenie Jakuba): głębie prawie czarne, brzegi ciemne, światło księżyca tylko pod prześwitami; kolor zostaje zielony"""
+    h,w=o.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32)*W/w
+    L=(o@noc2.LU)[...,None];k=np.clip(o,0,1)**1.26*.90                                              # ciemniej i mocniejszy kontrast
+    e=lambda cx,cy,rx,ry:np.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2))
+    sw=.70+.42*np.maximum.reduce([e(600,430,270,330),1.15*e(1200,420,130,380),.7*e(700,700,330,150),1.1*e(90,360,150,260)])   # smugi księżyca
+    sw=sw*(1-.34*np.clip(np.hypot((x-760)/930,(y-430)/600)-.45,0,1));k=k*sw[...,None]
+    return k*(1-.10)+k.mean(2,keepdims=True)*np.array([1.02,1.04,.80],np.float32)*.10
 # (wycinek, x, y górnego środka, wielkość, obrót °, odbicie, jasność, mgła, konar, na którym rośnie)
 GALEZIE=[('c',570,222,.60,0,0,.62,.52,''),('g',450,232,.72,4,1,.55,.50,'m2'),('j',690,252,.62,0,0,.55,.50,''),('g',1235,196,.42,0,0,.5,.45,'d'),
  ('b',395,-60,.74,3,0,.50,.05,'p'),('a',60,-30,.80,4,0,.50,.05,'l'),('d',905,-60,.70,3,0,.50,.05,'a'),('h',1420,-40,.72,0,0,.50,.05,'d'),('e',760,-70,.62,0,0,.52,.05,'a2'),

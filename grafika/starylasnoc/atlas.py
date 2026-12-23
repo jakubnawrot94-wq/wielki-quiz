@@ -44,13 +44,13 @@ def zapis(bl):
     return PR,WA,HA,AT
 if __name__=='__main__':
     noc=S.noc2.obraz().astype(np.float32)
-    n1=S.roz((noc*255).astype(np.uint8)).astype(np.float32)/255;g=S.przeswit(n1);n1=S.popraw(n1);f=int(W*K);nk=S.popraw(S.roz((noc*255).astype(np.uint8),f,int(H*K)).astype(np.float32)/255)[:int(HO*K)]
+    n1=S.roz((noc*255).astype(np.uint8)).astype(np.float32)/255;g=S.przeswit(n1);n1=S.popraw(n1);zie0=n1;n1=S.mrok(n1);f=int(W*K);nk=S.mrok(S.popraw(S.roz((noc*255).astype(np.uint8),f,int(H*K)).astype(np.float32)/255))[:int(HO*K)]
     a=cv2.resize(1-g,(f,int(H*K)),interpolation=cv2.INTER_CUBIC)[:int(HO*K)];yy=np.arange(a.shape[0])[:,None]/K;a=np.clip(a,0,1)*(1-ss(592,652,yy))
     A=np.load('alfy.npz');wit=S.roz(A['w']).astype(np.float32)/255*(1-ss(.3,.8,S.roz(A['wie']).astype(np.float32)/255*0));wit=G(wit*ss(170,330,S.YY)*(S.XX<930),7)
-    zie=n1[...,1]-np.maximum(n1[...,0],n1[...,2]);lis=G(ss(.03,.10,zie),9)
+    zie=zie0[...,1]-np.maximum(zie0[...,0],zie0[...,2]);lis=G(ss(.03,.10,zie),9)
     bl=[('obr',nk,a)]+[('g'+k,*S.galaz(k)) for k in sorted({q[0] for q in S.GALEZIE})]
     import sowa
     for i in range(3):bl.append((f's{i}',*sowa.sowa(i)))
     PR,WA,HA,AT=zapis(bl);from PIL import Image
-    Image.fromarray(cv2.cvtColor(AT,cv2.COLOR_BGRA2RGBA)).save('kraj-starylasnoc.webp',quality=82,method=6,alpha_quality=85);J=dict(r=PR,w=[WA,HA],o=siatka(a,wit,lis),g=S.GALEZIE);json.dump(J,open('las.json','w'),separators=(',',':'));print(WA,HA,os.path.getsize('kraj-starylasnoc.webp')//1024,'KB, dane',os.path.getsize('las.json')//1024,'KB')
+    Image.fromarray(cv2.cvtColor(AT,cv2.COLOR_BGRA2RGBA)).save('kraj-starylasnoc.webp',quality=82,method=6,alpha_quality=85);J=dict(r=PR,w=[WA,HA],o=siatka(a,wit,lis),g=[(*q[:6],round(q[6]*S.MROK,3),*q[7:]) for q in S.GALEZIE]);json.dump(J,open('las.json','w'),separators=(',',':'));print(WA,HA,os.path.getsize('kraj-starylasnoc.webp')//1024,'KB, dane',os.path.getsize('las.json')//1024,'KB')
     t=S.niebo();m=ss(430,520,S.YY)[...,None];cv2.imwrite('noc-tlo.png',(np.clip(S.grzybki(t*(1-m)+n1*m),0,1)*255+.5).astype(np.uint8))
