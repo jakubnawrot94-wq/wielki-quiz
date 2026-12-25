@@ -440,3 +440,12 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Podział źródeł nie zmienił działania gry (testy 86/86), więc wydana wersja została 2.2.0; `wyprawa/gra/` złoży się z nowych źródeł przy następnym wydaniu.
 - Składanie programu na Windows bez wine: paczka `electron-v45.7.0-win32-x64.zip` bez `default_app.asar`, ikona i opis przez `resedit` (npm), pliki z `aplikacje/komputer/` do `program/resources/app/`, `version.json` jako `program/wersja.json`.
 - Test: `NODE_PATH=$(npm root -g) xvfb-run node wyprawa/test/program.js <electron> <katalog roboczy>` (22 sprawdzenia).
+
+## Wersje 3.46.0–3.48.0 (25.12.2026, robione na komputerze Jakuba bez tego repozytorium)
+- **Każde wydanie musi trafić do `game/` w repozytorium ORAZ do artefaktu.** 3.46.0 i 3.47.0 były tylko w Claude, więc aplikacje zostały na 3.45.1.
+- **Zmiany zrobiono wprost w `game/index.html`, a nie w `grafika/modul.html` i `dzwiek/modul.html`.** Przed następnym składaniem modułów przenieś je do źródeł, inaczej `wstaw.py` je cofnie.
+- Start gry (życzenie Jakuba): każde uruchomienie zaczyna od motywu dnia. Stół wybrany ręcznie trzyma się do zamknięcia gry (`sessionStorage wrtbl`, tylko przy `location.reload`) i nie jest synchronizowany między urządzeniami (`USTA` bez `wrtbl`).
+- Paczka teł dla aplikacji jest w dwóch plikach: `grafika.js` (`window.WQG`, klucz `_2` = nazwa drugiej części) i `grafika2.js`. `paczka()` wczytuje drugą część tylko, gdy jest `_2`, więc jeden duży `grafika.js` też zadziała. `scripts/release.py` sam dopisuje `grafika2.js` do `version.json`.
+- Sówka Pytek: arkusze klatek `plansze/pytek-*.webp` przez `PL`/`plik3` (`window.WQPLIK`), nie z `grafika/`, bo tego katalogu aplikacje nie mają.
+- Nowe tła, ruch i maski `zyc-*`: pustynia, plaza, gory, mars, zorza, nocne, mikolajki, jarmark, zima, kosmos (tła także kupala, wielkanoc) oraz plansza niepodleglosc.
+- Muzyka: `MUZ2` = drugi utwór motywu, grany na zmianę z pierwszym (swieta, jarmark, mikolajki, sylwester: znana melodia zostaje). Nowe z ElevenLabs: gory, jarmark, jezioro, korytarz, meteory, mikolajki, peron, pociag, swieta, sylwester, tundra, wydmy, zima, zorza.
