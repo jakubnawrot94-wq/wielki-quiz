@@ -417,11 +417,14 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Test: `synchro/test/las.py` (las zielony, ruch jest, ale mały i powolny; zmiana stołów, brak WebGL, za wolny komputer, telefon). Podgląd stanu w testach: `window.LASTEST=1` → `window.LASY`.
 - Arkusz miniatur: zajęte 66 z 80 miejsc.
 
-## Muzyka w tle na komputerze (3.45.0, 25.12.2026)
+## Muzyka w tle na komputerze (3.45.0 i 3.45.1, 25.12.2026)
 - Wprost życzenie Jakuba: gdy gra jest w tle (inne okno na pełnym ekranie, zminimalizowana), muzyka ma na komputerze lecieć dalej. Windows oznacza zasłonięte okno jako ukryte (`document.hidden`), a `wqUkryta()` uciszało wtedy muzykę wszędzie poza aplikacją na telefonie. Teraz także komputer (`wqPC`) gra w tle.
 - Przełącznik „gra dalej, gdy korzystasz z innego okna” w Ustawieniach pod „Muzyką w tle” (`tloPrzelacznik()`, `wrmtlo`, domyślnie włączony; na telefonie ten sam przełącznik z innym opisem). Przeglądarka na telefonie bez zmian: w tle cicho.
 - Grafika w tle nadal stoi (oszczędza procesor). Zapasowa muzyka grana na żywo planuje w tle nuty 2,2 s naprzód, bo zegar ukrytej strony tyka raz na sekundę.
 - Test: `xvfb-run -a app/node_modules/electron/dist/electron --no-sandbox synchro/test/tlo_komputer.js` – chowa prawdziwe okno i mierzy dźwięk; `DLUGO=430` sprawdza kilka minut bez przerwy.
+- **Zamknięcie = cisza** (3.45.1, wprost życzenie Jakuba: „jak zamknę okno całkowicie, to niech się wyłącza”; grało dalej po zamknięciu Claude). Program Claude po krzyżyku chowa okno przy zegarze i działa dalej, a strona widzi to tak samo jak zasłonięcie (`document.hidden`). Nie da się tego odróżnić, więc w programie Claude (`wqSchowek`) muzyka w tle jest **domyślnie wyłączona**; przełącznik pozwala ją włączyć. W programie Wielki Quiz i w przeglądarce domyślnie włączona, a zamknięcie kończy wszystko.
+  Zamknięty panel z grą obok czatu wykrywa `wqZamkniety` (IntersectionObserver i brak klatek przez 2,6 s). `uciszWszystko()` w `dzwiek/modul.html` ucisza też długie pojedyncze odgłosy (przejazd pociągu, grzmot).
+  Test: `xvfb-run -a app/node_modules/electron/dist/electron --no-sandbox synchro/test/zamkniecie.js`.
 - Wyprawa ma własne `wqUkryta` w `wyprawa/podstawy.js` i na komputerze nadal cichnie w tle.
 
 ## Cała muzyka z ElevenLabs (plan, 22.12.2026)

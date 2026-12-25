@@ -1,12 +1,21 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.45.0"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trivial Pursuit</title><meta name="wq-version" content="3.45.1"><script>/* aplikacja na komputer (file:) albo na telefon (most WQApp z app-android) */
 window.APKA=location.protocol=="file:"||!!window.WQApp;
 /* tryb lekki: telefony i małe ekrany dotykowe; localStorage wrlekko "1"/"0" wymusza */
 window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
 if(LEKKO)document.documentElement.classList.add("lekko");
 /* muzyka w tle (inne okno na pełnym ekranie, gra zminimalizowana, wygaszony ekran telefonu): komputer i aplikacja na telefon od wersji 1.2; wrmtlo "0" = wyłączone, wqCiszaT = chwilowo uciszona */
 window.wqPC=!window.WQApp&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-window.wqTloOn=true;try{wqTloOn=localStorage.getItem("wrmtlo")!=="0"}catch(e){}window.wqCiszaT=false;
-window.wqUkryta=()=>document.hidden&&!((wqPC||window.WQApp&&typeof WQApp.muzyka=="function")&&wqTloOn&&!wqCiszaT);
+/* gra otwarta w programie Claude: zamknięte okno chowa się tam przy zegarze i działa dalej, a strona nie odróżni tego od zasłonięcia innym oknem – dlatego w tle domyślnie cisza */
+window.wqSchowek=!APKA&&wqPC&&(()=>{const u=navigator.userAgent,B=((navigator.userAgentData||{}).brands||[]).map(b=>b.brand);return /Electron\/|Claude\//.test(u)||/Chrome\//.test(u)&&isSecureContext&&!B.some(x=>!/Chromium|Not/.test(x))})();
+window.wqTloOn=!wqSchowek;try{const v=localStorage.getItem("wrmtlo");if(v!==null)wqTloOn=v!=="0"}catch(e){}window.wqCiszaT=false;
+/* gra w ramce (Claude): gdy panel z grą zostaje zamknięty, a strona obok dalej jest otwarta, ma być cicho */
+window.wqZamkniety=false;if(window.top!==window){let t=null,poza=false,stoi=false,o=performance.now(),cz=0;
+ const licz=()=>{const n=poza||stoi;clearTimeout(t);t=setTimeout(()=>{if(n===wqZamkniety)return;wqZamkniety=n;try{MUSIC.start()}catch(e){}},n?500:50)};
+ if(window.IntersectionObserver)new IntersectionObserver(L=>{poza=!L[L.length-1].isIntersecting;licz()}).observe(document.documentElement);
+ /* przeglądarka nie rysuje klatek w ukrytym panelu (komputer: jedna próba na sekundę; telefon ma w bezruchu nie rysować nic) */
+ if(wqPC)setInterval(()=>{const x=performance.now();if(document.hidden){o=x;return}if(!cz){cz=1;requestAnimationFrame(()=>{cz=0;o=performance.now();if(stoi){stoi=false;licz()}})}const n=x-o>2600;if(n&&!stoi){stoi=true;licz()}},1000);
+ document.addEventListener("visibilitychange",()=>{o=performance.now()})}
+window.wqUkryta=()=>wqZamkniety||document.hidden&&!((wqPC||window.WQApp&&typeof WQApp.muzyka=="function")&&wqTloOn&&!wqCiszaT);
 if(window.WQApp){document.documentElement.classList.add("apk");
  /* WebView nie ma syntezy mowy – lektor mówi głosem systemu */
  const U=function(t){this.text=t;this.volume=1;this.lang="pl-PL"},S={speaking:false,getVoices:()=>{let g=1;try{g=WQApp.glos()}catch(e){}return g===0?[]:[{lang:"pl-PL",name:"Android"}]},speak:u=>{try{WQApp.czytaj(String(u.text),+u.volume||1)}catch(e){}},cancel:()=>{try{WQApp.cicho()}catch(e){}},addEventListener(){}};
@@ -3197,7 +3206,8 @@ window.DZW=(function(){
   /* gdy ruch w tle jest wyłączony (np. na telefonie), nie ma błysków – wtedy grzmi samo co kilkanaście–kilkadziesiąt sekund */
   if(S.g){if(!window.LEKKO)for(const[n]of GRZMOTY)n.forEach(x=>buf(JED[x]).catch(()=>{}));const raz=()=>{if(my!=nr)return;if(performance.now()-blysk>30000)grzmi(Math.random()<.3?0:Math.random()<.5?1:2);potem(raz,los(13,28))};potem(raz,los(5,9))}}
  let grOst="";function grzmi(typ,pan,op){const[N,g]=GRZMOTY[typ]||GRZMOTY[1],n=N.find(x=>x!=grOst&&Math.random()<.6)||N.find(x=>x!=grOst);grOst=n;odglos(n,g,pan,op)}
- function start(armed){if(!armed||window.wqUkryta()){if(cur)zgas(.25);return true}if(!MUZ[TBL])return false;
+ const uciszWszystko=()=>{if(cur)zgas(.25);if(c&&gm){cel(gm.gain,0,.15);cel(go.gain,0,.15)}};
+ function start(armed){if(!armed||window.wqUkryta()){uciszWszystko();return true}if(!MUZ[TBL])return false;
   const m=pozM(),o=pozO();if(m<=0&&o<=0){if(cur)zgas(.25);return true}
   try{tor();if(c.state=="suspended")c.resume()}catch(e){return false}
   cel(gm.gain,m,.3);cel(go.gain,o,.3);
@@ -3206,7 +3216,7 @@ window.DZW=(function(){
  /* ciche doczytanie reszty plików na dysk (tylko aplikacja) */
  let zap=0;function zapas(){if(!PLIK||zap||(window.LEKKO&&!window.WQ_WSZYSTKO))return;zap=1;setTimeout(async()=>{const W=[...Object.values(MUZ).map(q=>q[0]),...Object.values(OTO).map(q=>q[0]),...Object.values(JED)];try{const d=await baza();if(!d)return;const K=await new Promise(ok=>{const r=d.transaction("p").objectStore("p").getAllKeys();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok([])});K.filter(k=>!W.includes(k)).forEach(k=>{try{d.transaction("p","readwrite").objectStore("p").delete(k)}catch(e){}});let bl=0;for(const n of W){if(K.includes(n))continue;try{await bajty(n,60000)}catch(e){if(++bl>3)return}await new Promise(r=>setTimeout(r,700))}}catch(e){}},15000)}
  function scisz(k){if(!gd||k=="step"||k=="tick")return;const t=c.currentTime,w=k=="roll"?1.1:k=="win"?4:k=="wedge"?1.8:.8;gd.gain.cancelScheduledValues(t);gd.gain.setTargetAtTime(k=="win"?.22:.42,t,.04);gd.gain.setTargetAtTime(1,t+w,.5)}
- document.addEventListener("visibilitychange",()=>{if(window.wqUkryta()&&c&&cur)zgas(.25)});
+ document.addEventListener("visibilitychange",()=>{if(window.wqUkryta()&&c)uciszWszystko()});
  /* ---- dźwięki gry ---- */
  let kr=0;const NAZ={roll:["kostka",1],ok:["dobrze",.9],bad:["zle",.95],wedge:["trojkat",1],tp:["teleport",.9],win:["wygrana",1.05],tick:["tyk",.8]};
  const stare=sfx;sfx=function(k){try{if(TBL!="retro"&&TBL!="arcade"&&c&&(k=="step"||NAZ[k])){const kn="krok_"+(KROK[MAT[TBL]]||"drewno"),n=k=="step"?kn:NAZ[k][0],b=gotoweGra[n];if(b){if(!SND||VOL<=0)return;if(c.state=="suspended")c.resume();MUSIC.duck(k);const s=c.createBufferSource(),w=c.createGain();s.buffer=b;w.gain.value=glowna()*(k=="step"?.85:NAZ[k][1]);s.connect(w);w.connect(c.destination);if(k=="step"){kr=(kr+1+Math.floor(Math.random()*2))%3;s.playbackRate.value=los(.95,1.06);s.start(0,kr*.4,.34)}else s.start();return}}}catch(e){}return stare.apply(this,arguments)};
@@ -4107,7 +4117,7 @@ html.apk{-webkit-tap-highlight-color:transparent}html.apk body{overscroll-behavi
  /* „Muzyka w tle” w Ustawieniach */
  const tloPrzelacznik=(opis,po)=>{const st=q("set");if(st)st.addEventListener("click",()=>{const p=q("setp"),mv=p&&p.querySelector("#mvol");if(!mv||p.querySelector("#mtlo"))return;mv.closest(".mvl").insertAdjacentHTML("afterend",`<div class="mvl" style="margin-bottom:14px"><button class="tg" id="mtlo"></button><span style="font-size:13px;opacity:.8;flex:1">${opis}</span></div>`);
    const b=q("mtlo"),syn=()=>{b.textContent=wqTloOn?"Wł.":"Wył.";b.classList.toggle("off",!wqTloOn)};b.onclick=()=>{wqTloOn=!wqTloOn;try{localStorage.setItem("wrmtlo",wqTloOn?"1":"0")}catch(e){}syn();if(po)po()};syn()})};
- if(wqPC)tloPrzelacznik("gra dalej, gdy korzystasz z innego okna");
+ if(wqPC)tloPrzelacznik(wqSchowek?"gra dalej w tle, też po zamknięciu okna Claude":"gra dalej, gdy korzystasz z innego okna");
  if(!A)return;
  const w=(n,...a)=>{try{return A[n](...a)}catch(e){}};
  w("online",false,"");
