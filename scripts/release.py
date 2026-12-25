@@ -13,6 +13,7 @@ html, n = re.subn(r'<meta name="wq-version" content="[^"]*">', f'<meta name="wq-
 assert n == 1, "brak meta wq-version w index.html"
 idx.write_text(html, encoding="utf-8")
 files = ["index.html", "peerjs.min.js", "icon.png"] + (["grafika.js"] if (root / "grafika.js").exists() else [])
+if "grafika.js" in files and '"_2"' in (root / "grafika.js").read_text(encoding="utf-8")[:400]: files.append("grafika2.js") # druga część paczki teł
 sha = {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in files}
 (root / "version.json").write_text(json.dumps({"version": ver, "note": note, "files": files, "sha256": sha}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("wersja", ver, sha)
