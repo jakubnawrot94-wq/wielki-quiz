@@ -1,0 +1,418 @@
+{
+ "version": "2.2.0",
+ "note": "Cały szlak jako jeden ruchomy obraz, prawdziwe położenie miejsc i 18 nowych pytań o geografię",
+ "pliki": {
+  "audio/j-kruk.mp3": {
+   "z": "game/audio/j-kruk.3b32af22.mp3",
+   "sha256": "3b32af223d9250def76d2dfece2320117666f3c6ef922bb759f47bcacc044200"
+  },
+  "audio/j-mewa.mp3": {
+   "z": "game/audio/j-mewa.fc360fe6.mp3",
+   "sha256": "fc360fe65fcb70cadc95ca5a8decc43d8603b52bc6ec83650f21ff48c677bb9f"
+  },
+  "audio/j-szept.mp3": {
+   "z": "game/audio/j-szept.05063bcf.mp3",
+   "sha256": "05063bcf5c81c0ffce6c467070ab0099508028afee7acf681549326d2bc62d44"
+  },
+  "audio/j-wies.mp3": {
+   "z": "game/audio/j-wies.f36e0275.mp3",
+   "sha256": "f36e0275bc21d1d8fe613a758363b1c1f2baa80d993f62becf9be86de4270dc3"
+  },
+  "audio/m-bagna.mp3": {
+   "z": "game/audio/m-bagna.3ec830c2.mp3",
+   "sha256": "3ec830c29d773d97ebd3c583cd6f7e3f9e56aad438ae559e517c1490095adced"
+  },
+  "audio/m-bree.mp3": {
+   "z": "game/audio/m-bree.dafb547c.mp3",
+   "sha256": "dafb547c1d97fc34194e4e449bc9fc7caaa530ff1c54c5125e78f24fa6803f54"
+  },
+  "audio/m-emynmuil.mp3": {
+   "z": "game/audio/m-emynmuil.c14273fb.mp3",
+   "sha256": "c14273fbb1ed232875c3b3a107f86845c4b52e731bc68a21ec47028b95d02ce1"
+  },
+  "audio/m-ithilien.mp3": {
+   "z": "game/audio/m-ithilien.7b24d700.mp3",
+   "sha256": "7b24d7002fd8df8c4010f4a685cf5b53866a08aea83387f325112c465a9a65f9"
+  },
+  "audio/m-lorien.mp3": {
+   "z": "game/audio/m-lorien.13ca7764.mp3",
+   "sha256": "13ca77649a597f26c160d7bcb9e662d6c2182f5d670d88df7e29a7ce0deced91"
+  },
+  "audio/m-mordor.mp3": {
+   "z": "game/audio/m-mordor.36065e58.mp3",
+   "sha256": "36065e58f1bcb4c098b0f3e99cd1e699cf3d283771782fd8632b7f855da5c8e7"
+  },
+  "audio/m-moria.mp3": {
+   "z": "game/audio/m-moria.737a55d2.mp3",
+   "sha256": "737a55d2e1eb72a6848088c4b9eaa906baeb442a2ed61b4a7a7c0890afbffc94"
+  },
+  "audio/m-przystanie.mp3": {
+   "z": "game/audio/m-przystanie.79ba0315.mp3",
+   "sha256": "79ba0315cc7823f2c48b363f5b4402632cebf13bace624f91a30fc303cccfea9"
+  },
+  "audio/m-rivendell.mp3": {
+   "z": "game/audio/m-rivendell.9ce23ec0.mp3",
+   "sha256": "9ce23ec039247425e1dde0c09316bb2c32e61d039b9d1f0383ed38572b93163e"
+  },
+  "audio/m-shire.mp3": {
+   "z": "game/audio/m-shire.ac85accd.mp3",
+   "sha256": "ac85accdf8550475c7ba9d545f3bcafe6169dad5523d9155239640f445ed7a15"
+  },
+  "audio/o-bagno.mp3": {
+   "z": "game/audio/o-bagno.7b127fec.mp3",
+   "sha256": "7b127fec206012c818489ffbdf4a1aff3845d7841611832b0daf6f21db10d335"
+  },
+  "audio/o-bryza.mp3": {
+   "z": "game/audio/o-bryza.bb75bf43.mp3",
+   "sha256": "bb75bf43f1776de7d87a836c59aff1c0933ea425d1515e241ecdb64ba9b0485a"
+  },
+  "audio/o-jaskinia.mp3": {
+   "z": "game/audio/o-jaskinia.e5507e66.mp3",
+   "sha256": "e5507e6627e29d1ef80c9f26b385d2cac23b9122d72dbb28d1e3dac3d05c9737"
+  },
+  "audio/o-karczma.mp3": {
+   "z": "game/audio/o-karczma.75e94020.mp3",
+   "sha256": "75e9402073380feb23d2be9afd681c055cfc580d15caefa27c4ce6d65eaf835e"
+  },
+  "audio/o-las_dzien.mp3": {
+   "z": "game/audio/o-las_dzien.bf143289.mp3",
+   "sha256": "bf143289bd81838a89cf3b84cc1e26247e1e7efed98ce4a8733a6cc4714bd44d"
+  },
+  "audio/o-lawa.mp3": {
+   "z": "game/audio/o-lawa.7720f0f3.mp3",
+   "sha256": "7720f0f372acc41bff6a3ba453185c816799e6704e2053322dfc765a28e43de1"
+  },
+  "audio/o-lorien.mp3": {
+   "z": "game/audio/o-lorien.7b935a18.mp3",
+   "sha256": "7b935a18c226610e8b06d8449f86f35f567ea2851a6980878c56369dbfe2de34"
+  },
+  "audio/o-port.mp3": {
+   "z": "game/audio/o-port.21079fd2.mp3",
+   "sha256": "21079fd2926c88f2a50a9ac3d0710e68a6061432e3bb9f8aafa653a02d34bb92"
+  },
+  "audio/o-ptaki.mp3": {
+   "z": "game/audio/o-ptaki.7ee80673.mp3",
+   "sha256": "7ee80673ace9c6b64da688912d18f7442f5fcccfb6d3843ee3ab844d72ae4ab3"
+  },
+  "audio/o-skaly.mp3": {
+   "z": "game/audio/o-skaly.c34ea243.mp3",
+   "sha256": "c34ea2434e1bffcde0094d9f8688a3937e40dc2c8262c1e3554fa9e8ea996bc2"
+  },
+  "audio/o-wodospad.mp3": {
+   "z": "game/audio/o-wodospad.569bc7af.mp3",
+   "sha256": "569bc7afe6bb7013c79f6bd1b92f786baa485ffdfa9f681dc0a8ceacd9688c03"
+  },
+  "fonty/alegreya-sans-latin-500-normal.woff2": {
+   "z": "wyprawa/edycja/gra/fonty/alegreya-sans-latin-500-normal.woff2",
+   "sha256": "55b61d22cc7afd0bca94d17a84f0e92963b8f5216dbfbde56b2f6cf530c9b2dd"
+  },
+  "fonty/alegreya-sans-latin-700-normal.woff2": {
+   "z": "wyprawa/edycja/gra/fonty/alegreya-sans-latin-700-normal.woff2",
+   "sha256": "5acd19a588614d23e52b741a21dd8555178ab4932c3195c6d8fb4b296f84acae"
+  },
+  "fonty/alegreya-sans-latin-ext-500-normal.woff2": {
+   "z": "wyprawa/edycja/gra/fonty/alegreya-sans-latin-ext-500-normal.woff2",
+   "sha256": "578e5203186650ae0a335692f1ecc71b0591f569f3bbeae7bfcf55874e199514"
+  },
+  "fonty/alegreya-sans-latin-ext-700-normal.woff2": {
+   "z": "wyprawa/edycja/gra/fonty/alegreya-sans-latin-ext-700-normal.woff2",
+   "sha256": "8f289f338a955d3a9d51cd59a0a99e96627fe54d3c54859f4eeeacb9f24b80bc"
+  },
+  "fonty/fondamento-latin-400-normal.woff2": {
+   "z": "wyprawa/edycja/gra/fonty/fondamento-latin-400-normal.woff2",
+   "sha256": "01e17adcd642631e89b529fd50fb42a236abd603455d4b9aa63304de46f00794"
+  },
+  "fonty/fondamento-latin-ext-400-normal.woff2": {
+   "z": "wyprawa/edycja/gra/fonty/fondamento-latin-ext-400-normal.woff2",
+   "sha256": "cde009c2b33983777a782618eca10239c2221b3019d65c4a1cfe19cee8ef77fb"
+  },
+  "fonty/fonty.css": {
+   "z": "wyprawa/edycja/gra/fonty/fonty.css",
+   "sha256": "80cb7a4e66e3916ff541eb2c3f24d8bd36ec01762aa91d8c6e683603632fd9b1"
+  },
+  "gra.js": {
+   "z": "wyprawa/edycja/gra/gra.js",
+   "sha256": "d4d32598fcd4e6ec27f0055baeb551bd073facf6f93fddfe412f0d5061cad649"
+  },
+  "grafika/medaliony.webp": {
+   "z": "wyprawa/edycja/gra/grafika/medaliony.webp",
+   "sha256": "3508f3ecfcd1228293543009f64f608f5c120d9c2a6c33aa2c8c2a37cd5b8e2c"
+  },
+  "grafika/pan-0.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-0.webp",
+   "sha256": "e7b8cf3ad9467bda0d63961a3363bb1efdac4aee61d1813fab1c139058a41615"
+  },
+  "grafika/pan-1.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-1.webp",
+   "sha256": "167392832ba7a9e1bd956037e7002b6a3fd84015036216fa2c247cdb4a4bee20"
+  },
+  "grafika/pan-2.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-2.webp",
+   "sha256": "01566dfe6ff45377a9131cabcde0e03690c7c4d9bf0598f19b0f1b43854174e4"
+  },
+  "grafika/pan-3.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-3.webp",
+   "sha256": "4469f841e8595d68bd23a87e7ce596dd91996790c77b36da4d4f1c7d40464589"
+  },
+  "grafika/pan-4.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-4.webp",
+   "sha256": "11c00e6cffd77e4cf7d142376771c5a42baac0c068c78b654271f434ab92e63d"
+  },
+  "grafika/pan-5.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-5.webp",
+   "sha256": "20b3b705d693c140c62e5b7db73b18e20aaa5c1d590fc32c23c0ff29ff09747e"
+  },
+  "grafika/pan-6.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-6.webp",
+   "sha256": "0f2960b4445e7fb56602f87c54235a6fa83261aef28a00348337d91f8afe3de2"
+  },
+  "grafika/pan-7.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-7.webp",
+   "sha256": "9c660da62bf472962c275405148c8356eadc21345e6cb3b7946c776684ac822c"
+  },
+  "grafika/pan-8.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-8.webp",
+   "sha256": "bd57d14c1c19d0e42179493ceab602a358214400c0533efd442879692e8c8536"
+  },
+  "grafika/pan-9.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-9.webp",
+   "sha256": "a81e7d77a29f1859f8fb03f2645da2ef8d21ab2765b50e0b9f3f50b51161e671"
+  },
+  "grafika/pan-m0.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m0.webp",
+   "sha256": "29256fae65952ca251f9593a87bca66e6eb2bdeb483c7ca284ecb563d69e8931"
+  },
+  "grafika/pan-m1.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m1.webp",
+   "sha256": "d752246655dcff4e5c9a7f07807e261e44ae8b0426fd59fec175ca392d34b50d"
+  },
+  "grafika/pan-m2.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m2.webp",
+   "sha256": "78337ac60b2ce0cb33a38db9a653e8160ccfe69155ea80189c6ebc616eeccf60"
+  },
+  "grafika/pan-m3.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m3.webp",
+   "sha256": "e4aa20beee6afff02cb58ebfd4841df4155d0fa320c13f8fecd6730f1175cc7c"
+  },
+  "grafika/pan-m4.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m4.webp",
+   "sha256": "5ffe4eaf5a69518353db62e1cb0da74bc299091cfb8f3d230fac553747b75775"
+  },
+  "grafika/pan-m5.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m5.webp",
+   "sha256": "da865c565fc60a4b058df64684632317e6ed984bc4af5feb00f9f1c0266092c7"
+  },
+  "grafika/pan-m6.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m6.webp",
+   "sha256": "7db3fc87d74f4acf2983c14c19eeecf607a0aa07bfdbbc03ea37f2ff22c36b33"
+  },
+  "grafika/pan-m7.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m7.webp",
+   "sha256": "31d7fa1f000f3272f34bacbe24f4ae6f4810599e629a292798432fe73667c589"
+  },
+  "grafika/pan-m8.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m8.webp",
+   "sha256": "df71c4e311e0bf10f7ba0eb290c343f2bcdea69ccbfd6e6002b47337b6b83f46"
+  },
+  "grafika/pan-m9.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-m9.webp",
+   "sha256": "a04d457ca305df0772deb103b72765a93cf327b76fc44b434671afefbc089220"
+  },
+  "grafika/pan-z0.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z0.webp",
+   "sha256": "322518fc21ca0a8e50b9bea778d1f0fe60c6d1462ee380c7c4d318e8962cf976"
+  },
+  "grafika/pan-z1.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z1.webp",
+   "sha256": "a2370cd10d07e062d2bb6935bdecb06e610c967b3488d6d657c2644a02ddb14b"
+  },
+  "grafika/pan-z2.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z2.webp",
+   "sha256": "3287173d210f616637237ad76c23c6b4615bdff952840a0b71f4b24228db8180"
+  },
+  "grafika/pan-z3.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z3.webp",
+   "sha256": "873324baa2f2f94e4b46b56ae37e252cd7205a12e5bcc179abe200a383f5eae2"
+  },
+  "grafika/pan-z4.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z4.webp",
+   "sha256": "2f0a2a82002d8bf4fc4dc172161558c7084b43adf021ac5ec389f16440df2adc"
+  },
+  "grafika/pan-z5.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z5.webp",
+   "sha256": "9abd1b6d835ea0e09660d276e7ec1fbd795baa2c3af9bb54a68416cb580e3cdf"
+  },
+  "grafika/pan-z6.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z6.webp",
+   "sha256": "f89229bc4831f54cb6370b916586b61119441e0b28e9d28e61d9573cf1bd91a3"
+  },
+  "grafika/pan-z7.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z7.webp",
+   "sha256": "4a4bb9997d1965a2d00b68c40fb05fdf4871546df876be0cd862c7872e5cbb17"
+  },
+  "grafika/pan-z8.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z8.webp",
+   "sha256": "01472c3f9f6edc5c126b152c60521a88fa52a9792141402ca1da0fd4688cfa26"
+  },
+  "grafika/pan-z9.webp": {
+   "z": "wyprawa/edycja/gra/grafika/pan-z9.webp",
+   "sha256": "c68cc9fb63eb36575239d42a0dec5f32e65927c182694ea9f80f67f724abe4b2"
+  },
+  "grafika/ruch-bagna.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-bagna.webp",
+   "sha256": "6599414440d72ae54e3743a09846a6de024759739f3f6379deef831b9469cb41"
+  },
+  "grafika/ruch-bree.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-bree.webp",
+   "sha256": "8849f6459f46c8136230d86e93e9d8f3736fcdb0c0c73169d87e7c9a170bd2f9"
+  },
+  "grafika/ruch-emynmuil.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-emynmuil.webp",
+   "sha256": "466e84005b606894b9a350960b61c86c3ab710187c21a74ef9ce0fdea37a27a2"
+  },
+  "grafika/ruch-ithilien.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-ithilien.webp",
+   "sha256": "8ee48feb0c9451a057b9a90d213e198e746e8c1e6bc456f304f4453de3f66a17"
+  },
+  "grafika/ruch-lorien.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-lorien.webp",
+   "sha256": "f2b9ed11dd1e519fc29bef00d35e941faf3de09f51c36d24a0f095c7e6b89c42"
+  },
+  "grafika/ruch-mordor.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-mordor.webp",
+   "sha256": "2d5b7cb51506175e17f3ac8a6b83868cdc6fc954fe6589cee0c56ace09288fcf"
+  },
+  "grafika/ruch-przystanie.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-przystanie.webp",
+   "sha256": "301135467f6833e05e7bf5c4aa21fc3644efb3dfd30f51df8c4c6e5992dc3654"
+  },
+  "grafika/ruch-rivendell.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-rivendell.webp",
+   "sha256": "007271d5e1610ed4ef7fb995a2177c4813979badee41d4eaee74604d0366af68"
+  },
+  "grafika/ruch-shire.webp": {
+   "z": "wyprawa/edycja/gra/grafika/ruch-shire.webp",
+   "sha256": "31d8d5a5a6e6170e039ee014c40b9d8f7f76df9a8bb354519474cd4abea95e9b"
+  },
+  "grafika/tlo-bagna.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-bagna.webp",
+   "sha256": "30776c02a826680b445c41eae813410abb95ad1a326124c300f674b7133bf021"
+  },
+  "grafika/tlo-bree.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-bree.webp",
+   "sha256": "cdf458add485fffd3da42b7c46974223180974c5a03f00a63e29de6f39bc97e1"
+  },
+  "grafika/tlo-emynmuil.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-emynmuil.webp",
+   "sha256": "88c471b99ee89e424a2646a1d90d7aa792ad5dc60aa308840848574db9e5d25e"
+  },
+  "grafika/tlo-ithilien.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-ithilien.webp",
+   "sha256": "82c856be3a09a0fc1b22537a28a9bf6c77e958974c551464d34aad6689f60693"
+  },
+  "grafika/tlo-lorien.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-lorien.webp",
+   "sha256": "1ef24cff45c926eb4b41fe60e51d6f42391fcf7b22c9ddfe980d1b786f252a9f"
+  },
+  "grafika/tlo-mordor.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-mordor.webp",
+   "sha256": "4ac95df2d58323994bf659660ab2b90a8e879bd80f02f14d341c33a50ab8b76e"
+  },
+  "grafika/tlo-moria.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-moria.webp",
+   "sha256": "4d4fe7b1f86f9b36a005c48ea499d7bc64516e5eb6dec032a91ade3614fc2080"
+  },
+  "grafika/tlo-przystanie.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-przystanie.webp",
+   "sha256": "9d394f46b2f1ab1debd443da53bb25e4d069ba5dc05bdeb5382471f15931be2b"
+  },
+  "grafika/tlo-rivendell.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-rivendell.webp",
+   "sha256": "f37be192d8574c6a14b011b795c97ceebe80cde45fc4b7c6f0a7acbfc8a6dba9"
+  },
+  "grafika/tlo-shire.webp": {
+   "z": "wyprawa/edycja/gra/grafika/tlo-shire.webp",
+   "sha256": "dbbebc1dac7f56649a71fc8dd871561115e89f3ee3fced718dfb5a416717c44c"
+  },
+  "grafika/zyc-bree.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-bree.webp",
+   "sha256": "404f9a135d93af8a790917f9918e3759503c2c89955e57150bfe11753e171398"
+  },
+  "grafika/zyc-ithilien.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-ithilien.webp",
+   "sha256": "4cf5bfd0596c71c90b28719edc8d478d9a2ce48caf64d41cb1c92fdce76051e3"
+  },
+  "grafika/zyc-lorien.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-lorien.webp",
+   "sha256": "5c3dede0663331896e45ac0642753b754783020bf6dcf9cbffc02bd99b940236"
+  },
+  "grafika/zyc-mordor.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-mordor.webp",
+   "sha256": "0e197e162d7f88674ce0decd225bc0ab472f40d3d1a62b150121cf6e10b94f62"
+  },
+  "grafika/zyc-moria.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-moria.webp",
+   "sha256": "39f777fec9dea0fff15c665a2c3ffa1652b87fa91a357427f0416045e738be6f"
+  },
+  "grafika/zyc-przystanie.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-przystanie.webp",
+   "sha256": "44fa9383e29496933fa841b3639edd56256981fff186a09b994ecaec746fb1b6"
+  },
+  "grafika/zyc-rivendell.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-rivendell.webp",
+   "sha256": "64ba90ff8fd27e26a6176e1292226d2a70fa66f3bfa4d14e93ba398ef31879e1"
+  },
+  "grafika/zyc-shire.webp": {
+   "z": "wyprawa/edycja/gra/grafika/zyc-shire.webp",
+   "sha256": "74d1e46e6b85cc8aba2fe015fb4f7d92506075c31c9538616c298c3b1b84d00b"
+  },
+  "icon.png": {
+   "z": "wyprawa/edycja/gra/icon.png",
+   "sha256": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
+  },
+  "index.html": {
+   "z": "wyprawa/edycja/gra/index.html",
+   "sha256": "53a6d859ed8cfe5bb572a77e03b1ab42467bd17d9651512918ce1cacaf69aa5f"
+  },
+  "miejsca.js": {
+   "z": "wyprawa/edycja/gra/miejsca.js",
+   "sha256": "7a7e399e44a9c2fa0dc42c442208b476997fbb1658a53a17c188cbe3b46b89b2"
+  },
+  "panorama-dane.js": {
+   "z": "wyprawa/edycja/gra/panorama-dane.js",
+   "sha256": "adb4122df4b3cbcad44016b9bce2f49cdca7f93edd85067a67a27ff3467261b5"
+  },
+  "panorama.js": {
+   "z": "wyprawa/edycja/gra/panorama.js",
+   "sha256": "49220f566f36d87195d2f0243fd1c2cf4f64ebf321028cd0a0032506534700da"
+  },
+  "podstawy.js": {
+   "z": "wyprawa/edycja/gra/podstawy.js",
+   "sha256": "f66b1607064f047dbff338d0e7932cce07097b4c2ee3a1bacd30d0ebef52d903"
+  },
+  "pytania.js": {
+   "z": "wyprawa/edycja/gra/pytania.js",
+   "sha256": "965ca3d291f2066747a1a26f0b05aa30fb13653eee9c0ddbc6b9e7a5b899084e"
+  },
+  "silnik/dzwiek.js": {
+   "z": "wyprawa/edycja/gra/silnik/dzwiek.js",
+   "sha256": "22d186b9bde99d6b18bf89101a467113b04b112e1d9268c833a71bc2238fc315"
+  },
+  "silnik/grafika.css": {
+   "z": "wyprawa/edycja/gra/silnik/grafika.css",
+   "sha256": "3a787560232ac2b63971fa00d0c3ee85234dc02ff9f324a3412cfbdca32f6420"
+  },
+  "silnik/grafika.js": {
+   "z": "wyprawa/edycja/gra/silnik/grafika.js",
+   "sha256": "25c02a05b99d6d306b398f56a6e8cbfef197bf8d590bdf72cfe46c77da362944"
+  },
+  "wyglad.css": {
+   "z": "wyprawa/edycja/gra/wyglad.css",
+   "sha256": "b6d695e63e9498d1f6ec8a370b24144d3ddd7a50e18cbff47d4cac33c1722f1f"
+  },
+  "zadania.js": {
+   "z": "wyprawa/edycja/gra/zadania.js",
+   "sha256": "58ca203531398e1d61847793df985475130022cd67181d0a5c046f3e730cb860"
+  }
+ }
+}

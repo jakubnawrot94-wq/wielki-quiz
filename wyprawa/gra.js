@@ -1,0 +1,1112 @@
+/* ===== Wyprawa przez Śródziemie ===== */
+(function () {
+  const KEY = "wrme",
+    BEST = "wrmebest",
+    UZ = "wrmeu",
+    UZ2 = "wrmeu2",
+    LIVES = 3,
+    APP = window.WQApp,
+    ILE = (MEQ.reduce((a, x) => a + x.length, 0) + Object.values(MEZ).reduce((a, x) => a + x.length, 0))
+      .toLocaleString("pl")
+      .replace(/\s/g, "\u00a0");
+  const IK = {
+    pin: '<path d="M12 21.500s7-6.300 7-11.800A7 7 0 0 0 5 9.700C5 15.200 12 21.500 12 21.500z"/><circle cx="12" cy="9.700" r="2.400"/>',
+    map: '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    ust: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    fs: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+    snd: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    muz: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/>',
+    las: '<path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/>',
+    lek: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+    ruch: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
+    tel: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+    pos: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    pol: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+    cza: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+    inn: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>'
+  };
+  const ik = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg>`,
+    GW = '<path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/>';
+  const gwi = on => `<svg viewBox="0 0 24 24" class="${on ? "on" : ""}" aria-hidden="true">${GW}</svg>`,
+    serce = on =>
+      `<svg viewBox="0 0 24 24" class="${on ? "on" : ""}" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.2 4.5 6.7 4.5c2.1 0 4 1.1 5.3 3 1.3-1.9 3.2-3 5.3-3 3.5 0 5.7 3.5 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
+  const sum = a => a.reduce((x, y) => x + (y || 0), 0),
+    starsOf = (g, ok) => (ok < g.need ? 0 : ok >= g.q ? 3 : ok >= g.q - 1 ? 2 : 1);
+  /* ---- postęp: S = trwająca wyprawa (null = żadna); od 2.0: z = użyte zadania miejsc, po = pomoce [pół na pół, czas, inne pytanie], se = seria ---- */
+  const POM = [
+      ["pol", "Dwie odpowiedzi mniej"],
+      ["cza", "15 sekund więcej"],
+      ["inn", "Inne pytanie"]
+    ],
+    MAXP = 3;
+  const zdrowe = s =>
+    !!(
+      s &&
+      s.v == 1 &&
+      Number.isInteger(s.st) &&
+      s.st >= 0 &&
+      s.st < MES.length &&
+      s.lv > 0 &&
+      s.lv <= LIVES &&
+      Array.isArray(s.stars) &&
+      Array.isArray(s.used) &&
+      s.used.length == 6 &&
+      s.used.every((u, c) => Array.isArray(u) && u.every(i => Number.isInteger(i) && i >= 0 && i < MEQ[c].length))
+    );
+  const pusto = () => [[], [], [], [], [], []],
+    uzyte = () => {
+      const u = ls.j(UZ);
+      return Array.isArray(u) && u.length == 6 && u.every(Array.isArray) ? u : pusto();
+    },
+    zuz = () => {
+      const u = ls.j(UZ2);
+      return u && typeof u == "object" && !Array.isArray(u) ? u : {};
+    };
+  const dopelnij = s => {
+    if (!s) return s;
+    if (!s.z || typeof s.z != "object") s.z = zuz();
+    for (const k in s.z) if (!MEZ[k] || !Array.isArray(s.z[k])) delete s.z[k];
+    if (!Array.isArray(s.po) || s.po.length != 3 || !s.po.every(x => x >= 0 && x <= MAXP)) s.po = [1, 1, 1];
+    if (!(s.se >= 0)) s.se = 0;
+    return s;
+  };
+  const best = () => {
+      const b = ls.j(BEST);
+      return b && typeof b.stars == "number" ? b : null;
+    },
+    lepszy = (a, b) => !!b && (!a || (!!b.done && !a.done) || (!!a.done == !!b.done && b.stars > a.stars));
+  let S = ls.j(KEY),
+    R = null,
+    widok = "mapa",
+    skok = null;
+  S = zdrowe(S) ? dopelnij(S) : null;
+  const fresh = () => dopelnij({ v: 1, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
+  function sv() {
+    if (S) {
+      dopelnij(S);
+      ls.s(KEY, JSON.stringify(S));
+      ls.s(UZ, JSON.stringify(S.used));
+      ls.s(UZ2, JSON.stringify(S.z));
+    } else ls.s(KEY, null);
+    ls.s("wrmet", Date.now());
+    CH.zapisz();
+  }
+  function saveBest(done) {
+    const n = { stars: sum(S.stars), done: !!done, ok: S.ok, tot: S.tot, t: Date.now() };
+    if (lepszy(best(), n)) ls.s(BEST, JSON.stringify(n));
+  }
+  /* ---- w Claude: kopia postępu w prywatnej części bazy, wspólna dla wszystkich miejsc, w których Jakub otwiera Claude ---- */
+  const CH = (() => {
+    let doc = null,
+      czek = 0,
+      trwa = false,
+      zn = false;
+    const stan = () => ({
+      v: 1,
+      s: S ? JSON.stringify(S) : "",
+      b: JSON.stringify(best()),
+      u: JSON.stringify(uzyte()),
+      z: JSON.stringify(zuz()),
+      t: +ls.g("wrmet", 0) || 0
+    });
+    async function wyslij() {
+      if (!doc) return;
+      if (trwa) {
+        zn = true;
+        return;
+      }
+      trwa = true;
+      try {
+        await doc.set(stan());
+      } catch (e) {}
+      trwa = false;
+      if (zn) {
+        zn = false;
+        wyslij();
+      }
+    }
+    async function pobierz() {
+      if (!doc || R) return;
+      try {
+        const p = await doc.get();
+        if (p.metadata && p.metadata.fromCache && !p.exists) return;
+        if (!p.exists) {
+          if (+ls.g("wrmet", 0)) wyslij();
+          return;
+        }
+        const d = p.data(),
+          b = JSON.parse(d.b || "null");
+        if (b && typeof b.stars == "number" && lepszy(best(), b)) ls.s(BEST, JSON.stringify(b));
+        const mt = +ls.g("wrmet", 0) || 0;
+        if (R || !(d.t > mt)) {
+          if (d.t < mt) wyslij();
+          else render();
+          return;
+        }
+        const s = d.s ? JSON.parse(d.s) : null;
+        if (s && !zdrowe(s)) return;
+        S = s;
+        ls.s(KEY, s ? JSON.stringify(s) : null);
+        try {
+          const u = JSON.parse(d.u);
+          if (Array.isArray(u) && u.length == 6) ls.s(UZ, d.u);
+        } catch (e) {}
+        try {
+          const u = JSON.parse(d.z || "null");
+          if (u && typeof u == "object") ls.s(UZ2, d.z);
+        } catch (e) {}
+        ls.s("wrmet", d.t);
+        if (widok == "mapa") render();
+      } catch (e) {}
+    }
+    if (!window.APKA && window.claude && claude.use)
+      (async () => {
+        try {
+          const db = await claude.use("db"),
+            us = await claude.use("user"),
+            id = db && us ? await us.id() : null;
+          if (!id) return;
+          doc = db.collection("data/users/" + id).doc("wyprawa");
+          await pobierz();
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) pobierz();
+          });
+        } catch (e) {}
+      })();
+    return {
+      zapisz() {
+        if (!doc) return;
+        clearTimeout(czek);
+        czek = setTimeout(wyslij, 900);
+      }
+    };
+  })();
+  /* ---- lektor ---- */
+  const LEK = (() => {
+    const Y = window.speechSynthesis;
+    let on = ls.g("wrtts", "0") === "1",
+      CT = null,
+      glos = null;
+    (async () => {
+      try {
+        CT = await claude.use("tts");
+      } catch (e) {}
+    })();
+    const wyb = () => {
+      const v = Y ? Y.getVoices() || [] : [];
+      glos = v.find(x => /^pl(-|_|$)/i.test(x.lang) && /natural|online/i.test(x.name)) || v.find(x => /^pl(-|_|$)/i.test(x.lang)) || null;
+    };
+    if (Y) {
+      wyb();
+      try {
+        Y.addEventListener("voiceschanged", wyb);
+      } catch (e) {}
+    }
+    const stop = () => {
+        try {
+          if (APP) APP.cicho();
+          else {
+            if (CT) CT.stop();
+            if (Y) Y.cancel();
+          }
+        } catch (e) {}
+      },
+      gl = Math.max(0.2, Math.min(1, VOL / 60));
+    const sys = t => {
+      if (!Y) return;
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = "pl-PL";
+      if (glos) u.voice = glos;
+      u.volume = gl;
+      Y.speak(u);
+    };
+    const mow = t => {
+      stop();
+      try {
+        MUSIC.duck("win");
+      } catch (e) {}
+      if (APP) {
+        try {
+          APP.czytaj(t, gl);
+        } catch (e) {}
+        return;
+      }
+      if (CT) {
+        CT.speak(t, { language: "pl" }).catch(e => {
+          if (!/stop|replac|interrupt|cancel/.test(String(e && e.code))) sys(t);
+        });
+        return;
+      }
+      sys(t);
+    };
+    return {
+      stop,
+      get on() {
+        return on;
+      },
+      jest: () => !!(APP || CT || Y),
+      ust(v) {
+        on = v;
+        ls.s("wrtts", v ? 1 : 0);
+        v ? mow("Lektor włączony.") : stop();
+      },
+      czytaj(q) {
+        if (on) mow(q);
+      }
+    };
+  })();
+  /* ---- ekran ---- */
+  const el = $("gra"),
+    RUCHWL = () => document.documentElement.classList.contains("ruchwl");
+  function theme(k) {
+    TBL = k;
+    document.body.dataset.tbl = k;
+    try {
+      drawScene();
+    } catch (e) {}
+    MUSIC.start();
+  }
+  function ekran(w) {
+    widok = w;
+    document.body.dataset.w = w;
+    window.STOP = w == "mapa";
+    el.className = w == "wynik" ? "gra" : w;
+    if (w != "mapa") MAPA.stop();
+  }
+  const gora = w =>
+    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z 27</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na szlak" aria-label="Wróć na szlak">${ik("map")}<span>Szlak</span></button>` : ""}<button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
+  function pod() {
+    $("bust").onclick = ustawienia;
+    const f = $("bfs");
+    if (f)
+      f.onclick = () => {
+        try {
+          document.fullscreenElement
+            ? document.exitFullscreen()
+            : document.documentElement.requestFullscreen().catch(() => toast("Pełny ekran nie jest tu dostępny"));
+        } catch (e) {}
+      };
+    const w = $("wroc");
+    if (w) w.onclick = naMape;
+  }
+  let pytW = 0;
+  function naMape() {
+    if (R && R.kr.length && Date.now() - pytW > 3000) {
+      pytW = Date.now();
+      toast("Etap zacznie się od nowa. Kliknij jeszcze raz, aby wrócić na szlak");
+      return;
+    }
+    pytW = 0;
+    clearInterval(TMR);
+    LEK.stop();
+    const q = $("qov");
+    if (q) q.remove();
+    R = null;
+    render();
+  }
+  const rekord = b => (b ? `<p class="rek">Najlepszy wynik: ${gwi(1)} ${b.stars} z 27${b.done ? ", wyprawa ukończona" : ""}</p>` : "");
+  const zasady = () =>
+    `<details><summary>Jak grać</summary><p>Pytania, prawda czy fałsz, układanie kolejności, łączenie par i zgadywanie po poszlakach. Czas biegnie, a im dalej, tym mniej wolno błędów.</p><ul class="zas"><li>Shire, Bree, Rivendell <b>5 z 7 dobrych</b></li><li>Moria, Lothlórien, Emyn Muil <b>6 z 7</b></li><li>Martwe Bagna, Ithilien <b>7 z 8</b></li><li>Mordor <b>9 z 10</b></li></ul><p>Nieudany etap kosztuje jedno z trzech serc, a po utracie wszystkich wyprawa zaczyna się od nowa. Bezbłędny etap to 3 gwiazdki, jeden błąd to 2.</p><p>Pomoce dostajesz za bezbłędny etap i za każde 5 dobrych odpowiedzi z rzędu.</p></details>`;
+  const pomoce = () =>
+    `<div class="pomo" aria-label="Pomoce">${POM.map(([k, n], i) => `<span title="${n}">${ik(k)}${n} <b>${S.po[i]}</b></span>`).join("")}</div>`;
+  const gd = g => `<p class="gd">${ik("pin")}<span>${g.g}</span></p>`;
+  /* opis w panelu zmienia się razem z miejscem, które widać na środku; przycisk zawsze prowadzi do bieżącego etapu */
+  const opisM = i => {
+    const g = MES[i],
+      st = S ? S.st : 0,
+      k = (S && S.stars[i]) || 0;
+    return `<div class="okl"><p>${i < st ? `Etap ${i + 1}, zaliczony ${"★".repeat(k)}` : `Etap ${i + 1} z 9`}</p><h2>${g.n}</h2></div>${gd(g)}<p class="zw">${g.d}</p>`;
+  };
+  let czMuz = 0;
+  function render() {
+    const b = best(),
+      g = MES[S ? S.st : 0],
+      st = S ? S.st : 0,
+      sk = skok;
+    skok = null;
+    clearTimeout(czMuz);
+    ekran("mapa");
+    const pan = `<div id="opis">${S ? opisM(st) : '<div class="okl"><h2>Dziewięć etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. Przesuń obraz, a zobaczysz, co Cię czeka.</p>'}</div><button class="b" id="go">${S ? "Wyrusz " + g.do : "Rozpocznij wyprawę"}</button><div class="zw">${S ? `<p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}` : ""}${rekord(b)}${zasady()}</div>`;
+    el.innerHTML =
+      gora() +
+      `<main><div class="ram">${MAPA.html(MES, S, sk)}</div><section class="pan">${pan}<button class="wiec" id="wiec" aria-expanded="false">Szczegóły</button></section></main>`;
+    pod();
+    $("wiec").onclick = e => {
+      const p = el.querySelector(".pan"),
+        o = p.classList.toggle("otw");
+      e.target.textContent = o ? "Zwiń" : "Szczegóły";
+      e.target.setAttribute("aria-expanded", o);
+    };
+    TBL = g.k;
+    pokazSzlak(sk != null ? sk : st);
+    if (sk != null) MAPA.idz(el.querySelector(".ram"), st, () => {});
+    $("go").onclick = rusz;
+    const cu = el.querySelector(".men.cur");
+    if (cu) cu.onclick = rusz;
+    theme(g.k);
+    if (APP) most();
+  }
+  function pokazSzlak(nr, ruch = RUCHWL()) {
+    let pierw = true;
+    MAPA.wstaw(el.querySelector(".ram"), ruch, nr, i => {
+      if (pierw) {
+        pierw = false;
+        return;
+      }
+      const o = $("opis");
+      if (!o || widok != "mapa") return;
+      const n = o.cloneNode(false);
+      n.innerHTML = opisM(i);
+      o.replaceWith(n);
+      /* muzyka miejsca wchodzi dopiero, gdy ktoś zatrzyma się tam na dłużej */ clearTimeout(czMuz);
+      czMuz = setTimeout(() => {
+        if (widok == "mapa" && TBL != MES[i].k) {
+          TBL = MES[i].k;
+          MUSIC.start();
+        }
+      }, 1100);
+    });
+  }
+  /* przybycie: najpierw samo miejsce, dopiero potem pytania */
+  function rusz() {
+    clearTimeout(czMuz);
+    if (!S) {
+      S = fresh();
+      sv();
+    }
+    scrollTo(0, 0);
+    const g = MES[S.st];
+    R = null;
+    KAMERA.ust(1, 0.5, 1);
+    ekran("wejscie");
+    theme(g.k);
+    el.innerHTML =
+      gora(1) +
+      `<section class="wej"><p class="nr">Etap ${S.st + 1} z 9</p><h2>${g.n}</h2><p>${g.d}</p>${gd(g)}<p class="cel">Potrzeba ${g.need} dobrych odpowiedzi z ${g.q}</p><button class="b" id="start">Zaczynamy</button></section>`;
+    pod();
+    requestAnimationFrame(() => KAMERA.ust(0.12, 0.4));
+    $("start").onclick = zacznij;
+    if (APP) most();
+  }
+  function zacznij() {
+    const g = MES[S.st];
+    R = { i: 0, ok: 0, kr: [], taken: [] };
+    R.plan = plan(g);
+    hud();
+    if (APP) most();
+    setTimeout(ask, 280);
+  }
+  function hud() {
+    ekran("gra");
+    const g = MES[S.st];
+    el.innerHTML =
+      gora(1) +
+      `<div class="hud"><span>${g.n}</span><span class="kr" role="img" aria-label="Pytanie ${R.i + 1} z ${g.q}, dobrych ${R.ok}">${Array.from({ length: g.q }, (_, i) => `<i class="${i < R.kr.length ? (R.kr[i] ? "d" : "z") : i == R.i ? "t" : ""}"></i>`).join("")}</span><span>dobre ${R.ok} z ${g.need}<em> potrzebnych</em></span>${S.se > 1 ? `<span class="ser">seria ${S.se}</span>` : ""}</div>`;
+    pod();
+  }
+  function pickQ(g) {
+    const K = g.c.slice();
+    for (let t = 0; t < 60; t++) {
+      const c = K[rr(K.length)],
+        L = MEQ[c];
+      if (S.used[c].length >= L.length) S.used[c] = [];
+      const U = new Set(S.used[c]),
+        free = [];
+      for (let i = 0; i < L.length; i++) if (!U.has(i) && !R.taken.some(x => x[0] == c && x[1] == i)) free.push(i);
+      if (!free.length) {
+        S.used[c] = [];
+        continue;
+      }
+      const i = free[rr(free.length)];
+      R.taken.push([c, i]);
+      S.used[c].push(i);
+      sv();
+      return [c, i];
+    }
+    return [K[0], 0];
+  }
+  function tasuj(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = rr(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  /* układ etapu: ok. 60% zadań z tego miejsca (różne rodzaje), reszta z dużej puli; pierwsze pytanie zawsze proste w obsłudze */
+  function plan(g) {
+    const L = MEZ[g.k] || [],
+      n = Math.min(L.length, Math.round(g.q * 0.6));
+    let u = S.z[g.k] || [];
+    if (L.length - u.length < 1) u = [];
+    S.z[g.k] = u.slice();
+    const wol = tasuj(L.map((_, i) => i).filter(i => !u.includes(i))),
+      W = [],
+      wez = (...t) => {
+        const i = wol.findIndex(x => t.includes(L[x][0]));
+        if (i >= 0 && W.length < n) W.push(wol.splice(i, 1)[0]);
+      };
+    wez("kol", "par");
+    wez("kto");
+    wez("pf");
+    if (n > 5) {
+      const byl = L[W[0]] && L[W[0]][0];
+      wez(byl == "kol" ? "par" : "kol");
+    }
+    while (W.length < n && wol.some(x => L[x][0] == "w")) wez("w");
+    while (W.length < n && wol.length) W.push(wol.shift());
+    const P = tasuj([...W.map(m => ({ m })), ...Array.from({ length: g.q - W.length }, () => ({}))]),
+      pr = P.findIndex(x => x.m == null || ["w", "pf"].includes(L[x.m][0]));
+    if (pr > 0) [P[0], P[pr]] = [P[pr], P[0]];
+    return P;
+  }
+  let KL = null;
+  function zadanie(g, p) {
+    if (p.m != null) {
+      const x = MEZ[g.k][p.m];
+      if (!S.z[g.k].includes(p.m)) S.z[g.k].push(p.m);
+      sv();
+      const b = { kat: g.n, kol: "#ecc268", t: x[0], q: x[1], f: x[x.length - 1] };
+      if (x[0] == "w") return { ...b, ok: x[2][0], o: tasuj(x[2].slice()), s: 20 };
+      if (x[0] == "pf") return { ...b, ok: x[2] ? "Prawda" : "Fałsz", o: ["Prawda", "Fałsz"], s: 20, pod: "Prawda czy fałsz?" };
+      if (x[0] == "kto") return { ...b, h: x[2], ok: x[3][0], o: tasuj(x[3].slice()), s: 30 };
+      if (x[0] == "kol") return { ...b, ok: x[2], o: miesz(x[2]), s: 40, pod: "Klikaj po kolei, od pierwszego do ostatniego" };
+      return { ...b, ok: x[2], o: miesz(x[2].map(y => y[1])), s: 50, pod: "Wybierz z lewej, potem z prawej" };
+    }
+    const [c, i] = pickQ(g),
+      q = MEQ[c][i];
+    return { kat: MEC[c][0], kol: MEC[c][1], t: "w", q: q[0], ok: q[1], o: tasuj(q.slice(1)), s: 20, f: "" };
+  }
+  const miesz = a => {
+    let b;
+    do b = tasuj(a.slice());
+    while (b.every((x, i) => x === a[i]));
+    return b;
+  };
+  function ask(zam) {
+    if (!R) return;
+    const g = MES[S.st],
+      z = (KL = zadanie(g, zam ? {} : R.plan[R.i])),
+      old = $("qov");
+    if (old) old.remove();
+    hud();
+    KAMERA.etap(R.i, g.q);
+    const T = z.t;
+    let s = z.s;
+    const lit = (x, k) => `<button class="o" data-k="${k}">${T == "pf" ? "" : `<span class="lt">${"ABCD"[k]}</span>`}<span>${esc(x)}</span></button>`;
+    const cialo =
+      T == "kol"
+        ? `<div class="kol">${z.o.map((x, k) => `<button class="k" data-k="${k}"><span class="lt"></span><span>${esc(x)}</span></button>`).join("")}</div>`
+        : T == "par"
+          ? `<div class="par">${z.ok.map((x, k) => `<button class="pl" data-k="${k}" style="grid-row:${k + 1};grid-column:1"><span class="lt">${k + 1}</span><span>${esc(x[0])}</span></button><button class="pr" data-k="${k}" style="grid-row:${k + 1};grid-column:2"><span class="lt"></span><span>${esc(z.o[k])}</span></button>`).join("")}</div>`
+          : `<div class="od">${z.o.map(lit).join("")}</div>`;
+    const o = document.createElement("div");
+    o.id = "qov";
+    o.setAttribute("role", "dialog");
+    o.setAttribute("aria-label", "Pytanie");
+    o.innerHTML = `<div class="qc t-${T}" style="--cc:${z.kol}"><div class="qh"><span class="kat">${esc(z.kat)}</span><div class="pom">${POM.map(([k, n], i) => `<button data-p="${i}" title="${n}" aria-label="${n}, zostało ${S.po[i]}">${ik(k)}<b>${S.po[i]}</b></button>`).join("")}</div><div class="tmr"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="cz" cx="18" cy="18" r="15.9" pathLength="100"/></svg><span>${s}</span></div></div><div class="qb"><p class="qt">${esc(z.q)}</p>${z.pod ? `<p class="pod">${z.pod}</p>` : ""}${z.h ? '<ul class="posz"></ul>' : ""}${cialo}${T == "kol" || T == "par" ? '<button class="b spr" id="spr" disabled>Sprawdź</button>' : ""}</div></div>`;
+    document.body.appendChild(o);
+    const qc = o.querySelector(".qc"),
+      br = qc.querySelector(".cz"),
+      lb = qc.querySelector(".tmr span"),
+      A = x => [...o.querySelectorAll(x)];
+    let t0 = performance.now(),
+      pocz = t0,
+      pel = s,
+      tk = 6,
+      kon = false,
+      hn = 0,
+      wyb = [],
+      akt = 0,
+      pa = [null, null, null, null];
+    const poszl = () => {
+      if (!z.h || (kon && hn >= 3)) return;
+      const u = o.querySelector(".posz");
+      u.querySelector(".czeka")?.remove();
+      if (hn < 3) {
+        u.insertAdjacentHTML("beforeend", `<li>${esc(z.h[hn])}</li>`);
+        hn++;
+      }
+      if (hn < 3) u.insertAdjacentHTML("beforeend", '<li class="czeka">kolejna poszlaka za chwilę</li>');
+    };
+    if (z.h) poszl();
+    const pomSyn = () =>
+      A(".pom button").forEach(b => {
+        const i = +b.dataset.p;
+        b.querySelector("b").textContent = S.po[i];
+        b.disabled = kon || S.po[i] < 1 || (i == 0 && (z.pol || (T != "w" && T != "kto")));
+      });
+    pomSyn();
+    const koniec = (good, czas) => {
+      if (kon) return;
+      kon = true;
+      clearInterval(TMR);
+      LEK.stop();
+      qc.classList.add("done");
+      qc.classList.remove("hurry");
+      while (z.h && hn < 3) poszl();
+      const sp = $("spr");
+      if (sp) sp.remove();
+      sfx(good ? "ok" : "bad");
+      let nag = "";
+      S.tot++;
+      if (good) {
+        R.ok++;
+        S.ok++;
+        S.se++;
+        if (S.se % 5 == 0) nag = dajPomoc();
+      } else S.se = 0;
+      R.kr.push(good);
+      sv();
+      hud();
+      pomSyn();
+      const last = R.i + 1 >= g.q,
+        pop = T == "kol" || T == "par" ? "" : " Poprawna odpowiedź: " + esc(z.ok);
+      o.querySelector(".qb").insertAdjacentHTML(
+        "beforeend",
+        `<div class="dol" role="status"><div><p class="res ${good ? "ok" : "no"}">${good ? "Dobrze!" : czas ? "Czas minął." + pop : T == "kol" || T == "par" ? "Nie całkiem. Tak powinno być." : "Źle." + pop}</p>${z.f ? `<p class="fakt">${esc(z.f)}</p>` : ""}${nag ? `<p class="nag">${ik(POM[nag - 1][0])}Seria ${S.se}! Dodatkowa pomoc: ${POM[nag - 1][1].toLowerCase()}</p>` : ""}</div><button class="b" id="dalej">${last ? "Zakończ etap" : "Dalej"}</button></div>`
+      );
+      const d = $("dalej");
+      d.onclick = () => {
+        d.onclick = null;
+        o.classList.add("out");
+        setTimeout(() => {
+          o.remove();
+          if (!R) return;
+          R.i++;
+          R.i >= g.q ? end() : ask();
+        }, 300);
+      };
+      if (matchMedia("(pointer:fine)").matches) d.focus({ preventScroll: true });
+      d.scrollIntoView({ block: "nearest" });
+    };
+    const pick = b => {
+      if (kon) return;
+      const good = !!b && z.o[+b.dataset.k] === z.ok;
+      A(".o").forEach(x => {
+        x.onclick = null;
+        x.classList.add(z.o[+x.dataset.k] === z.ok ? "good" : x === b ? "bad" : "dim");
+      });
+      koniec(good, !b);
+    };
+    const kolSyn = () => {
+      A(".k").forEach(b => {
+        const i = wyb.indexOf(+b.dataset.k);
+        b.classList.toggle("wyb", i >= 0);
+        b.querySelector(".lt").textContent = i >= 0 ? i + 1 : "";
+      });
+      $("spr").disabled = wyb.length < 4;
+    };
+    const kolKon = czas => {
+      if (kon) return;
+      const dob = !czas && wyb.length == 4 && wyb.every((k, i) => z.o[k] === z.ok[i]),
+        moje = wyb.map(k => z.o[k]);
+      o.querySelector(".kol").innerHTML = z.ok
+        .map((x, i) => `<div class="k ${moje[i] === x ? "good" : "bad"}"><span class="lt">${i + 1}</span><span>${esc(x)}</span></div>`)
+        .join("");
+      koniec(dob, czas);
+    };
+    const parSyn = () => {
+      A(".pl").forEach(b => {
+        const k = +b.dataset.k;
+        b.classList.toggle("akt", akt === k && !kon);
+        pa[k] != null ? (b.dataset.c = k) : delete b.dataset.c;
+      });
+      A(".pr").forEach(b => {
+        const l = pa.indexOf(+b.dataset.k);
+        b.querySelector(".lt").textContent = l >= 0 ? l + 1 : "";
+        l >= 0 ? (b.dataset.c = l) : delete b.dataset.c;
+      });
+      $("spr").disabled = pa.includes(null);
+    };
+    const parKon = czas => {
+      if (kon) return;
+      const d = z.ok.map((x, i) => pa[i] != null && z.o[pa[i]] === x[1]),
+        dob = !czas && d.every(Boolean);
+      o.querySelector(".par").innerHTML = z.ok
+        .map(
+          (x, i) =>
+            `<div class="pl ${d[i] ? "good" : "bad"}"><span class="lt">${i + 1}</span><span>${esc(x[0])}</span></div><div class="pr ${d[i] ? "good" : "bad"}"><span class="lt">${i + 1}</span><span>${esc(x[1])}</span></div>`
+        )
+        .join("");
+      koniec(dob, czas);
+    };
+    A(".o").forEach(b => (b.onclick = () => pick(b)));
+    if (T == "kol") {
+      A(".k").forEach(
+        b =>
+          (b.onclick = () => {
+            const k = +b.dataset.k,
+              i = wyb.indexOf(k);
+            if (i >= 0) wyb.splice(i, 1);
+            else if (wyb.length < 4) wyb.push(k);
+            sfx("step");
+            kolSyn();
+          })
+      );
+      $("spr").onclick = () => kolKon();
+    }
+    if (T == "par") {
+      parSyn();
+      A(".pl").forEach(
+        b =>
+          (b.onclick = () => {
+            const k = +b.dataset.k;
+            pa[k] = null;
+            akt = k;
+            parSyn();
+          })
+      );
+      A(".pr").forEach(
+        b =>
+          (b.onclick = () => {
+            const r = +b.dataset.k,
+              l = pa.indexOf(r);
+            if (l >= 0) {
+              pa[l] = null;
+              akt = l;
+            } else {
+              if (akt == null || akt < 0) akt = pa.indexOf(null);
+              if (akt < 0) return;
+              pa[akt] = r;
+              akt = pa.indexOf(null);
+            }
+            sfx("step");
+            parSyn();
+          })
+      );
+      $("spr").onclick = () => parKon();
+    }
+    A(".pom button").forEach(
+      b =>
+        (b.onclick = () => {
+          const i = +b.dataset.p;
+          if (kon || S.po[i] < 1) return;
+          S.po[i]--;
+          sv();
+          if (i == 0) {
+            z.pol = 1;
+            tasuj(A(".o").filter(x => z.o[+x.dataset.k] !== z.ok))
+              .slice(0, 2)
+              .forEach(x => {
+                x.classList.add("nie");
+                x.onclick = null;
+              });
+          } else if (i == 1) {
+            t0 += 15000;
+            pel = Math.max(pel, s - (performance.now() - t0) / 1000);
+            tk = 6;
+            qc.classList.remove("hurry");
+          } else {
+            clearInterval(TMR);
+            LEK.stop();
+            o.classList.add("out");
+            kon = true;
+            setTimeout(() => {
+              o.remove();
+              ask(1);
+            }, 280);
+            return;
+          }
+          pomSyn();
+        })
+    );
+    setTimeout(() => {
+      if (o.isConnected && !kon)
+        LEK.czytaj(
+          z.q +
+            (/[.?!:]$/.test(z.q) ? " " : ". ") +
+            (z.h ? z.h[0] + " " : "") +
+            (T == "pf" ? "Prawda czy fałsz?" : T == "par" ? "" : z.o.map((x, i) => (T == "kol" ? "" : "ABCD"[i] + ": ") + x + ".").join(" "))
+        );
+    }, 350);
+    TMR = setInterval(
+      () => {
+        const left = Math.max(0, s - (performance.now() - t0) / 1000);
+        br.style.strokeDashoffset = 100 - 100 * Math.min(1, left / pel);
+        lb.textContent = Math.ceil(left);
+        if (z.h && hn < 3 && performance.now() - pocz > hn * 7000) poszl();
+        if (left <= 5) {
+          qc.classList.add("hurry");
+          if (Math.ceil(left) < tk && left > 0) {
+            tk = Math.ceil(left);
+            sfx("tick");
+          }
+        }
+        if (left <= 0) {
+          clearInterval(TMR);
+          T == "kol" ? kolKon(1) : T == "par" ? parKon(1) : pick(null);
+        }
+      },
+      LEKKO ? 200 : 100
+    );
+  }
+  function dajPomoc() {
+    const m = S.po
+      .map((x, i) => [x, i])
+      .filter(x => x[0] < MAXP)
+      .sort((a, b) => a[0] - b[0]);
+    if (!m.length) return "";
+    const naj = m.filter(x => x[0] == m[0][0]),
+      i = naj[rr(naj.length)][1];
+    S.po[i]++;
+    return i + 1;
+  }
+  const karta = (h, p) => {
+    ekran("wynik");
+    KAMERA.ust(0.5, 0.35);
+    el.innerHTML = gora() + `<div class="wyn"><section class="pan">${h}</section></div>`;
+    pod();
+    Object.keys(p).forEach(k => {
+      $(k).onclick = p[k];
+    });
+    if (APP) most();
+  };
+  function end() {
+    const g = MES[S.st],
+      ok = R.ok,
+      k = starsOf(g, ok);
+    R = null;
+    if (k) {
+      S.stars[S.st] = Math.max(S.stars[S.st] || 0, k);
+      const nag = k == 3 ? dajPomoc() : "";
+      S.st++;
+      sfx("wedge");
+      if (S.st >= MES.length) return win();
+      sv();
+      const od = S.st - 1;
+      return karta(
+        `<div class="gwi" role="img" aria-label="Gwiazdki: ${k} z 3">${[0, 1, 2].map(i => gwi(i < k)).join("")}</div><h2>${g.n}: etap zaliczony</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b></p>${nag ? `<p class="nag">${ik(POM[nag - 1][0])}Bezbłędnie! Pomoc: ${POM[nag - 1][1].toLowerCase()}</p>` : ""}<button class="b" id="na">Dalej, ${MES[S.st].do}</button>`,
+        {
+          na: () => {
+            skok = od;
+            scrollTo(0, 0);
+            render();
+          }
+        }
+      );
+    }
+    S.lv--;
+    S.se = 0;
+    sfx("bad");
+    if (S.lv <= 0) return lose();
+    sv();
+    karta(
+      `<h2>${g.n}: nie tym razem</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b>, a trzeba było ${g.need}.</p><p>Drużyna traci jedno serce. Zostało: <b>${S.lv}</b>. Przy następnej próbie pytania będą inne.</p><button class="b" id="na">Na szlak</button>`,
+      { na: render }
+    );
+  }
+  const nowa = () => {
+    S = fresh();
+    sv();
+    render();
+  };
+  function win() {
+    saveBest(true);
+    const t = sum(S.stars),
+      ok = S.ok,
+      tot = S.tot,
+      pc = tot ? Math.round((100 * ok) / tot) : 0;
+    S = null;
+    sv();
+    theme("przystanie");
+    sfx("win");
+    karta(
+      `<div class="gwi" role="img" aria-label="Wyprawa ukończona">${gwi(1) + gwi(1) + gwi(1)}</div><h2>Pierścień zniszczony!</h2><p>Cały szlak za Tobą, od Shire po Górę Przeznaczenia. Czas odpocząć w Szarych Przystaniach.</p><p>Gwiazdki: <b>${t} z 27</b><br>Dobre odpowiedzi: <b>${ok} z ${tot}</b> (${pc}%)</p><button class="b" id="na">Nowa wyprawa</button><button class="lnk" id="mp">Na szlak</button>`,
+      { na: nowa, mp: render }
+    );
+  }
+  function lose() {
+    const at = MES[S.st].n,
+      t = sum(S.stars);
+    saveBest(false);
+    S = null;
+    sv();
+    karta(
+      `<h2>Wyprawa przerwana</h2><p>Siły drużyny wyczerpały się w miejscu: <b>${at}</b>.</p><p>Zdobyte gwiazdki: <b>${t} z 27</b></p><button class="b" id="na">Spróbuj od nowa</button><button class="lnk" id="mp">Na szlak</button>`,
+      { na: nowa, mp: render }
+    );
+  }
+  /* ---- ustawienia ---- */
+  const opisz = s => (s ? `etap ${s.st + 1} z 9 (${MES[s.st].n}), serca: ${s.lv}, gwiazdki: ${sum(s.stars)}` : "brak trwającej wyprawy");
+  function wczytaj(t) {
+    const m = String(t).match(/WP1\.([A-Za-z0-9+/=]+)/);
+    if (!m) throw "To nie jest tekst z postępem wyprawy";
+    let d;
+    try {
+      d = JSON.parse(atob(m[1]));
+    } catch (e) {
+      throw "Tekst jest niepełny, skopiuj go jeszcze raz";
+    }
+    if (d.s && !zdrowe(d.s)) throw "Tekst jest uszkodzony, skopiuj go jeszcze raz";
+    if (!d.s && !d.b) throw "W tym tekście nie ma postępu";
+    if (d.b && typeof d.b.stars == "number" && lepszy(best(), d.b))
+      ls.s(BEST, JSON.stringify({ stars: +d.b.stars, done: !!d.b.done, ok: +d.b.ok || 0, tot: +d.b.tot || 0, t: +d.b.t || 0 }));
+    if (d.s) S = d.s;
+    sv();
+    return d.s ? "Wczytano: " + opisz(d.s) : "Wczytano najlepszy wynik";
+  }
+  async function kopiuj(t) {
+    try {
+      await navigator.clipboard.writeText(t);
+      return true;
+    } catch (e) {}
+    const a = document.createElement("textarea");
+    a.value = t;
+    a.style.cssText = "position:fixed;left:-99px;top:0;width:10px";
+    document.body.appendChild(a);
+    a.select();
+    let r = false;
+    try {
+      r = document.execCommand("copy");
+    } catch (e) {}
+    a.remove();
+    return r;
+  }
+  function ustawienia() {
+    if ($("ust")) return;
+    const u = document.createElement("div");
+    u.id = "ust";
+    u.setAttribute("role", "dialog");
+    u.setAttribute("aria-label", "Ustawienia");
+    const ru = (i, n, id, sl) =>
+      `<div class="ru">${ik(i)}<b>${n}</b>${sl ? `<input type="range" id="${id}s" min="0" max="100" step="5" aria-label="${n}, głośność">` : ""}<button class="tg" id="${id}"></button></div>`;
+    u.innerHTML = `<section class="pan"><h2>Ustawienia</h2>${ru("snd", "Dźwięk", "u1", 1)}${ru("muz", "Muzyka", "u2", 1)}${ru("las", "Odgłosy otoczenia", "u3", 1)}${APP && APP.muzyka ? ru("tel", "Muzyka po wygaszeniu ekranu", "u6") : ""}${ru("lek", "Lektor czyta pytania", "u4")}${ru("ruch", "Ruch w tle", "u5")}
+   <div class="ru">${ik("pos")}<b>Postęp</b><small>${esc(opisz(S))}. Możesz go przenieść z innego urządzenia albo z Wielkiego Quizu: tam skopiuj, tu wklej.</small></div><div class="pp"><button class="ma" id="pk">Skopiuj postęp</button><button class="ma" id="pw">Wklej postęp</button>${S ? `<button class="ma" id="pn">Zacznij od nowa</button>` : ""}<textarea id="pt" hidden placeholder="Wklej tu skopiowany tekst (zaczyna się od WP1)" aria-label="Skopiowany postęp"></textarea><button class="ma" id="po" hidden>Wczytaj</button></div>
+   <button class="b" id="uz">Gotowe</button><p class="m" style="text-align:center;font-size:15px">Wersja ${esc(document.querySelector('meta[name="wq-version"]').content)} · ${ILE} pytań</p></section>`;
+    document.body.appendChild(u);
+    const zam = () => u.remove();
+    u.onclick = e => {
+      if (e.target === u) zam();
+    };
+    $("uz").onclick = zam;
+    const P = [
+      [
+        "u1",
+        () => SND,
+        v => {
+          SND = v;
+          ls.s("wrsnd", v ? 1 : 0);
+          MUSIC.start();
+        },
+        () => VOL,
+        v => {
+          VOL = v;
+          ls.s("wrvol", v);
+          MUSIC.start();
+        }
+      ],
+      ["u2", () => MUSIC.on, v => MUSIC.wl(v), () => MUSIC.vol, v => MUSIC.setVol(v)],
+      ["u3", () => DZW.ov > 0, v => DZW.setOv(v ? 50 : 0), () => DZW.ov, v => DZW.setOv(v)],
+      [
+        "u4",
+        () => LEK.on,
+        v => {
+          if (v && !LEK.jest()) {
+            toast("To urządzenie nie ma lektora");
+            return;
+          }
+          LEK.ust(v);
+        }
+      ],
+      ["u5", () => document.documentElement.classList.contains("ruchwl"), v => setRuch(v)],
+      [
+        "u6",
+        () => wqTloOn,
+        v => {
+          wqTloOn = v;
+          ls.s("wrmtlo", v ? 1 : 0);
+          if (APP) most();
+        }
+      ]
+    ].filter(p => $(p[0]));
+    const syn = () =>
+      P.forEach(([id, g, , sg]) => {
+        const b = $(id),
+          w = !!g();
+        b.textContent = w ? "Wł." : "Wył.";
+        b.classList.toggle("off", !w);
+        b.setAttribute("aria-pressed", w);
+        const s = $(id + "s");
+        if (s && document.activeElement !== s) s.value = sg();
+      });
+    P.forEach(([id, g, st, sg, ss]) => {
+      $(id).onclick = () => {
+        st(!g());
+        syn();
+      };
+      const s = $(id + "s");
+      if (s)
+        s.oninput = () => {
+          const v = +s.value;
+          ss(v);
+          if (v > 0 && !g()) st(true);
+          syn();
+          if (id == "u3" && v > 0) ss(v);
+        };
+    });
+    syn();
+    $("pk").onclick = async () => {
+      if (!S && !best()) {
+        toast("Nie ma jeszcze postępu do skopiowania");
+        return;
+      }
+      toast(
+        (await kopiuj("WP1." + btoa(JSON.stringify({ s: S, b: best() })))) ? "Skopiowano. Wklej na drugim urządzeniu" : "Nie udało się skopiować"
+      );
+    };
+    $("pw").onclick = () => {
+      $("pt").hidden = $("po").hidden = false;
+      $("pt").focus();
+    };
+    $("po").onclick = () => {
+      try {
+        const t = wczytaj($("pt").value);
+        zam();
+        R = null;
+        const q = $("qov");
+        if (q) {
+          clearInterval(TMR);
+          q.remove();
+        }
+        render();
+        toast(t);
+      } catch (e) {
+        toast(String(e));
+      }
+    };
+    const n = $("pn");
+    if (n)
+      n.onclick = () => {
+        if (!n.dataset.c) {
+          n.dataset.c = 1;
+          n.textContent = "Na pewno? Kliknij jeszcze raz";
+          return;
+        }
+        saveBest(false);
+        S = null;
+        R = null;
+        clearInterval(TMR);
+        const q = $("qov");
+        if (q) q.remove();
+        sv();
+        zam();
+        render();
+      };
+  }
+  /* ---- klawiatura ---- */
+  addEventListener("keydown", e => {
+    const t = e.target;
+    if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName) && e.key != "Escape") return;
+    if (e.key == "Escape") {
+      const u = $("ust");
+      if (u) u.remove();
+      else if (widok == "gra" || widok == "wejscie") naMape();
+      return;
+    }
+    if ($("ust")) return;
+    if (widok == "wejscie" && e.key == "Enter" && document.activeElement !== $("start")) {
+      e.preventDefault();
+      $("start").click();
+      return;
+    }
+    const o = $("qov");
+    if (!o || e.ctrlKey || e.altKey || e.metaKey) return;
+    const k = "abcd".indexOf(e.key.toLowerCase()),
+      n = k >= 0 ? k : "1234".indexOf(e.key);
+    if (n >= 0 && e.key.length == 1) {
+      const b = o.querySelectorAll(".o,button.k")[n];
+      if (b && b.onclick) b.click();
+    } else if (e.key == "Enter") {
+      const d = $("dalej") || $("spr");
+      if (d && !d.disabled && document.activeElement !== d) {
+        e.preventDefault();
+        d.click();
+      }
+    }
+  });
+  /* ---- aplikacja na telefon (most WQApp) ---- */
+  let mt = null;
+  function most() {
+    const w = (n, ...a) => {
+      try {
+        return APP[n](...a);
+      } catch (e) {}
+    };
+    w("ekran", widok != "mapa");
+    if (typeof APP.muzyka == "function") {
+      let v = false;
+      try {
+        v = !!(wqTloOn && DZW.slychac());
+      } catch (e) {}
+      if (v !== mt) {
+        mt = v;
+        w("muzyka", v);
+      }
+    }
+  }
+  if (APP) {
+    try {
+      APP.online(false, "");
+    } catch (e) {}
+    setInterval(most, 1500);
+    window.wqCisza = v => {
+      wqCiszaT = !!v;
+      MUSIC.start();
+    };
+    let ost = 0;
+    window.wqWstecz = () => {
+      const u = $("ust");
+      if (u) {
+        u.remove();
+        return 1;
+      }
+      if (widok == "gra") {
+        naMape();
+        return 1;
+      }
+      if (widok == "wynik" || widok == "wejscie") {
+        render();
+        return 1;
+      }
+      if (Date.now() - ost < 2600) return 0;
+      ost = Date.now();
+      toast("Naciśnij Wstecz jeszcze raz, aby zamknąć grę");
+      return 1;
+    };
+    let nw = 0;
+    window.wqNowaWersja = () => {
+      if (nw) return;
+      nw = 1;
+      const t = setInterval(() => {
+        if (widok == "mapa" && !$("ust")) {
+          clearInterval(t);
+          try {
+            APP.uruchomNowa();
+          } catch (e) {}
+        }
+      }, 1500);
+    };
+  }
+  const up = (location.search.match(/[?&]upd=([\d.]+)/) || [])[1];
+  render();
+  if (up) setTimeout(() => toast("Gra zaktualizowana do wersji " + up), 900);
+  const _sr = window.setRuch;
+  window.setRuch = v => {
+    _sr(v);
+    if (widok == "mapa" && el.querySelector(".ram")) render();
+  };
+  window.WYP = {
+    MEZ,
+    stan: () => ({ S, R, widok }),
+    wczytaj,
+    MES,
+    klucz: () => KL,
+    skacz: n => {
+      S = fresh();
+      S.st = n;
+      S.stars = Array(n).fill(3);
+      sv();
+      render();
+    }
+  };
+})();

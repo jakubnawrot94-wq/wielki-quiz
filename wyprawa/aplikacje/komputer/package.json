@@ -1,0 +1,8 @@
+{
+  "name": "wyprawa-srodziemie-edycja",
+  "productName": "Wyprawa przez Śródziemie",
+  "version": "2.0.0",
+  "description": "Quiz o świecie Tolkiena – wersja, której pliki można zmieniać",
+  "author": "Jakub Nawrot",
+  "main": "main.js"
+}

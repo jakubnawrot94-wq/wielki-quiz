@@ -1,0 +1,30 @@
+﻿WYPRAWA PRZEZ ŚRÓDZIEMIE – JAK ZMIENIAĆ GRĘ
+
+GRANIE
+Uruchom skrót „Wyprawa przez Śródziemie”. Internet nie jest potrzebny.
+
+ZMIENIANIE Z AI, KTÓRE WIDZI PLIKI NA KOMPUTERZE (np. Codex, Claude, Cursor)
+1. Otwórz w nim ten folder: „Wyprawa przez Śródziemie”.
+2. Napisz, co chcesz zmienić, na przykład:
+   „Przeczytaj AGENTS.md i dopisz 10 pytań o Rohan”.
+3. W grze wciśnij F5, a zobaczysz zmianę.
+
+ZMIENIANIE Z AI W PRZEGLĄDARCE (np. ChatGPT, Gemini)
+1. Dołącz do rozmowy plik AGENTS.md i ten plik z folderu „gra”, który ma się zmienić:
+   - pytania.js albo zadania.js: pytania
+   - miejsca.js: nazwy i opisy miejsc
+   - wyglad.css: kolory, pismo, układ
+   - gra.js: zasady gry
+2. Poproś o cały poprawiony plik i zapisz go w folderze „gra” w miejsce starego.
+3. W grze wciśnij F5.
+
+GDY COŚ SIĘ ZEPSUJE
+- Gra, która nie chce wstać, sama zaproponuje powrót do ostatniej działającej wersji.
+- Do starszej wersji wrócisz też sam: wciśnij Alt, potem Gra, „Przywróć wersję z…”.
+- Postęp w grze przy tym nie ginie.
+
+SKRÓTY
+F5 – pokaż zmiany, F11 – pełny ekran, Alt – menu programu.
+
+Zmiany w tym folderze działają tylko na tym komputerze. Żeby trafiły też na telefon
+i do Claude, poproś Claude: „przenieś zmiany z folderu Wyprawy do gry na telefonie”.

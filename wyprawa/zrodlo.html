@@ -1,142 +1,15 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Wyprawa przez Śródziemie</title>
 <meta name="claude:search" content="Gra quizowa dla jednej osoby o świecie Tolkiena. Cały szlak od Shire do Mordoru to jeden długi, malowany i ruchomy obraz, który przesuwa się palcem; przechodzi się 9 etapów, a przy każdym jest napisane, gdzie to miejsce leży. Pytania wyboru, prawda i fałsz, układanie kolejności, łączenie par i poszlaki na czas; są serca, gwiazdki, pomoce i muzyka. Inne nazwy: quiz Władca Pierścieni, gra Śródziemie.">
 <meta name="wq-version" content="0.0.0">
-<!-- Plik składany przez wyprawa/zbuduj.py z wyprawa/zrodlo.html, pytania.js, zadania.js, panorama.js, obrazy/, grafika/modul.html i dzwiek/modul.html. Zmieniaj źródła, nie ten plik. -->
+<!-- Plik składany przez wyprawa/zbuduj.py z wyprawa/zrodlo.html, wyglad.css, podstawy.js, miejsca.js, pytania.js, zadania.js, panorama.js, gra.js, obrazy/, grafika/modul.html i dzwiek/modul.html. Zmieniaj źródła, nie ten plik. -->
 <style>
 @@fonty@@
-:root{--noc:#0d1418;--szk:rgba(13,20,24,.90);--perg:#f5ead0;--perg2:#c9bd9f;--zloto:#ecc268;--zl2:#a87a2c;--lin:rgba(236,194,104,.34);--lin2:rgba(245,234,208,.17);--zle:#d2543c;--dob:#5fae5a;color-scheme:dark;--t:Fondamento,"Palatino Linotype",Georgia,serif}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{background:var(--noc);height:100%;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;color:var(--perg);font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;background:var(--noc);overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--zloto);outline-offset:3px}
-h1,h2,h3{font:400 30px/1.1 var(--t);margin:0}p{margin:0}
-/* scena: obraz miejsca, po którym wędruje kamera */
-#kamera{position:fixed;left:0;top:0;z-index:-2;transition:transform 5.5s cubic-bezier(.4,.02,.25,1),opacity 1.1s;will-change:transform;opacity:0}
-#dryf{position:absolute;inset:0}html.ruchwl #dryf{animation:dryf 26s ease-in-out infinite alternate}@keyframes dryf{from{transform:translate3d(-.9%,.3%,0) scale(1.015)}to{transform:translate3d(.9%,-.5%,0) scale(1.05)}}
-#kamera #tlo::after{display:none}#kamera #tlo{z-index:0}#kamera #tfx{z-index:1}
-#zasl{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.1s;background:linear-gradient(rgba(8,12,15,.62),transparent 17%,transparent 48%,rgba(8,12,15,.72))}
-body[data-w=gra] #kamera,body[data-w=wejscie] #kamera,body[data-w=wynik] #kamera,body[data-w=gra] #zasl,body[data-w=wejscie] #zasl,body[data-w=wynik] #zasl{opacity:1}
-/* ekran */
-#gra{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-header{position:relative;z-index:55;display:flex;align-items:center;gap:8px 20px;padding:12px 22px}
-header h1{font-size:27px;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.stan{display:flex;align-items:center;gap:16px;font-weight:700;font-size:18px;text-shadow:0 1px 6px rgba(0,0,0,.8)}.serca{display:flex;gap:3px}.serca svg{width:24px;height:24px;fill:rgba(255,255,255,.18);stroke:rgba(0,0,0,.45);stroke-width:1}.serca svg.on{fill:#e0543f}.gw{color:var(--zloto);white-space:nowrap;display:flex;align-items:center;gap:5px}.gw svg{width:20px;height:20px;fill:currentColor}
-.ik{margin-left:auto;display:flex;gap:8px}.ik button{display:flex;align-items:center;gap:7px;min-height:44px;min-width:44px;justify-content:center;padding:6px 12px;border:1px solid var(--lin2);border-radius:12px;background:rgba(13,20,24,.62);font-weight:700}.ik button:hover{border-color:var(--zloto)}.ik svg,.ru svg,.pom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-/* szlak: jeden długi ruchomy obraz na cały ekran (panorama.js), panel leży na nim */
-#gra.mapa{height:100vh;height:100dvh;overflow:hidden}.mapa header{pointer-events:none}.mapa header>*{pointer-events:auto}.mapa main{position:static;flex:1}
-.ram{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:var(--noc);-webkit-user-select:none;user-select:none}.ram.ciag{cursor:grabbing}.ram::before{content:"";position:absolute;inset:0 0 auto;height:210px;z-index:3;pointer-events:none;background:linear-gradient(rgba(8,12,15,.80),rgba(8,12,15,.42) 45%,transparent)}
-.kafle{position:absolute;left:0;top:0;will-change:transform}.kafle img{position:absolute;top:0;max-width:none;opacity:0;transition:opacity .7s;-webkit-user-drag:none}.kafle img.on{opacity:1}
-.zywa,.pog{position:absolute;left:0;top:0;width:100%;height:var(--ph);pointer-events:none}.zywa{opacity:0}.zywa.on{opacity:1}.pog{z-index:2}
-.dolny{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:1;background:linear-gradient(transparent 62%,rgba(8,12,15,.50))}
-.men{position:absolute;left:0;top:0;z-index:4;width:var(--m);height:var(--m);margin:0;padding:0;border:0;background:none;color:#fff3d6;cursor:pointer;will-change:transform}
-.men i{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:400 calc(var(--m)*.52)/1 var(--t);background:radial-gradient(circle at 38% 30%,#4a5358,#1b2429 72%);border:3px solid #b9ab8a;color:#f1e6c9;box-shadow:0 0 0 2px rgba(10,8,4,.65),0 8px 18px rgba(0,0,0,.55)}.men i svg{width:56%;fill:none;stroke:#2c1a05;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.men.ok i{background:radial-gradient(circle at 38% 30%,#ffe9a6,#e0a63f 68%,#a56d1c);border-color:#fff0c4}.men.cur{width:calc(var(--m)*1.18);height:calc(var(--m)*1.18)}.men.cur i{background:radial-gradient(circle at 38% 30%,#f0694e,#9c2716 75%);border-color:#ffd77e;border-width:4px;color:#fff;box-shadow:0 0 0 2px rgba(10,8,4,.6),0 0 34px rgba(255,170,60,.75)}
-.men.cur::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:3px solid #ffd77e;animation:ob 2.4s ease-out infinite}@keyframes ob{from{transform:scale(.95);opacity:.95}to{transform:scale(1.55);opacity:0}}.men:hover i{border-color:#fff}
-.men b{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);font:400 calc(var(--m)*.60)/1 var(--t);white-space:nowrap;text-shadow:0 2px 3px #0a0a08,0 0 6px rgba(8,8,6,.95),0 0 16px rgba(8,8,6,.85),0 0 30px rgba(8,8,6,.6)}.men.cur b{font-size:calc(var(--m)*.72);color:#ffe6a6}
-.men s{position:absolute;left:50%;top:calc(100% + 10px + var(--m)*.60);transform:translateX(-50%);text-decoration:none;font:700 calc(var(--m)*.30)/1 sans-serif;color:#ffd257;white-space:nowrap;letter-spacing:2px;text-shadow:0 1px 3px #0a0a08,0 0 8px rgba(8,8,6,.9)}.men s u{text-decoration:none;color:rgba(245,234,208,.34)}
-.pasek{position:absolute;z-index:6;top:calc(70px + env(safe-area-inset-top,0px));left:22px;display:flex;gap:10px}.pasek button{position:relative;width:46px;height:46px;padding:0;border:0;background:none}.pasek button+button::before{content:"";position:absolute;right:100%;top:50%;width:10px;height:3px;margin-top:-1px;background:rgba(245,234,208,.42)}.pasek .ok+button::before{background:#ffcf5c}
-.pasek i{position:absolute;inset:2px;border-radius:50%;background:var(--med,none) 0 0/1000% 100% #26343a;border:2px solid rgba(245,234,208,.55);box-shadow:0 3px 8px rgba(0,0,0,.5);filter:saturate(.35) brightness(.62);transition:transform .25s}.pasek .ok i{filter:none;border-color:#e9b44c}.pasek .cur i{filter:none;border-color:#f0694e;border-width:3px}.pasek .tu i{transform:scale(1.2);box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.6);filter:none}.pasek button:hover i{border-color:#fff}
-.mapa .pan{position:absolute;z-index:7;right:24px;top:calc(50% + 24px);transform:translateY(-50%);width:346px;max-height:calc(100% - 110px);overflow:auto;scrollbar-width:thin;background:rgba(13,20,24,.90)}html:not(.lekko) .mapa .pan{background:rgba(13,20,24,.80);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.wiec{display:none}
-.gd{display:flex;gap:9px;margin:0 0 10px;color:#ffe2a0;line-height:1.36}.gd svg{flex:none;width:21px;height:21px;margin-top:2px;fill:none;stroke:var(--zloto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#opis{animation:poj .35s}
-/* panele */
-.pan{background:var(--szk);border:1px solid var(--lin);border-radius:20px;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.pan h2{font-size:36px;margin:2px 0 8px;color:#ffe9b8}.pan .m,.m{color:var(--perg2)}
-.okl p{font-weight:700;color:var(--zloto)}.okl h2{font-size:42px;margin:0 0 8px}
-.b{display:block;width:100%;min-height:54px;border:0;border-radius:14px;padding:10px 20px;background:linear-gradient(#f3cd79,#c9923a);color:#2a1a05;font:400 24px/1.15 var(--t);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.4);transition:transform .12s,filter .15s}.b:hover{filter:brightness(1.08)}.b:active{transform:translateY(2px)}.b:disabled{filter:grayscale(.8) brightness(.62);cursor:default}
-.pan .b{margin:16px 0 14px;text-wrap:balance}.mapa .pan .b{padding-inline:10px;font-size:23px}
-.lnk{display:block;margin:4px auto 0;min-height:44px;padding:8px 14px;background:none;border:0;color:var(--perg2);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.zas{margin:12px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.35}.zas li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--lin2)}.zas b{white-space:nowrap}
-details{margin-top:12px;border-top:1px solid var(--lin2)}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--zloto);list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1}details[open] summary::after{content:"–"}details p{font-size:16px;margin-bottom:8px}
-.rek{margin-top:10px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rek svg{width:18px;height:18px;fill:var(--zloto)}
-.pomo{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:12px;font-size:16px;color:var(--perg2)}.pomo span{display:flex;align-items:center;gap:6px}.pomo svg{width:20px;height:20px;fill:none;stroke:var(--zloto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pomo b{color:var(--perg)}
-/* przybycie do miejsca */
-.wej{margin-top:auto;padding:0 clamp(20px,6vw,110px) clamp(26px,7vh,76px);max-width:980px;text-shadow:0 1px 8px rgba(5,8,10,.95),0 0 26px rgba(5,8,10,.8)}.wej>*{animation:wzn .9s cubic-bezier(.2,.7,.2,1) backwards}.wej>:nth-child(2){animation-delay:.18s}.wej>:nth-child(3){animation-delay:.4s}.wej>:nth-child(4){animation-delay:.62s}.wej>:nth-child(5){animation-delay:.8s}.wej>:nth-child(6){animation-delay:.95s}@keyframes wzn{from{opacity:0;transform:translateY(26px)}}
-.wej p{font-size:20px;max-width:58ch}.wej .nr{font-weight:700;color:var(--zloto)}.wej h2{font-size:clamp(50px,8.4vw,104px);line-height:1;margin:2px 0 12px;color:#fff3d6}.wej .gd{margin:12px 0 0;font-size:19px;max-width:60ch}.wej .cel{margin-top:10px;font-weight:700;font-size:18px}.wej .b{width:auto;min-width:260px;margin-top:20px;text-shadow:none}
-/* pasek etapu */
-.hud{position:relative;z-index:55;align-self:center;margin:2px 12px 0;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;justify-content:center;background:rgba(13,20,24,.74);border:1px solid var(--lin2);padding:7px 22px;border-radius:99px;font-weight:700}.hud span:first-child{font:400 23px/1.1 var(--t);color:#ffe9b8}
-.kr{display:flex;gap:9px;padding:0 3px}.kr i{width:12px;height:12px;transform:rotate(45deg);border-radius:2.5px;background:rgba(245,234,208,.22)}.kr i.d{background:#7cc864}.kr i.z{background:var(--zle)}.kr i.t{background:none;box-shadow:0 0 0 2px var(--zloto)}
-.ser{color:var(--zloto)}.hud em{font-style:normal}
-/* pytanie */
-#qov{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;overflow:auto;padding:130px 16px max(22px,4vh);animation:poj .3s}
-@keyframes poj{from{opacity:0}}@keyframes wej{from{transform:translateY(46px);opacity:0}}@keyframes wyj{to{transform:translateY(40px);opacity:0}}
-#qov.out{pointer-events:none;animation:none}#qov.out .qc{animation:wyj .3s ease-in forwards}
-.qc{position:relative;width:100%;max-width:900px;background:var(--szk);border:1px solid var(--lin);border-radius:22px;box-shadow:0 26px 70px rgba(0,0,0,.6);animation:wej .5s cubic-bezier(.2,.8,.3,1)}html:not(.lekko) .qc,html:not(.lekko) .wyn .pan{background:rgba(13,20,24,.80);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.qh{display:flex;align-items:center;gap:8px 12px;padding:14px 20px 0}.kat{display:flex;align-items:center;gap:9px;font-weight:700;margin-right:auto;line-height:1.2}.kat::before{content:"";width:12px;height:12px;flex:none;transform:rotate(45deg);border-radius:2px;background:var(--cc)}
-.pom{display:flex;gap:8px}.pom button{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--lin);background:rgba(236,194,104,.10);color:var(--zloto)}.pom button:hover:not(:disabled){background:rgba(236,194,104,.26)}.pom button:disabled{opacity:.32;cursor:default}.pom b{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--zloto);color:#22160a;font-size:14px;line-height:20px;text-align:center}
-.tmr{position:relative;width:54px;height:54px;flex:none}.tmr svg{width:100%;height:100%;transform:rotate(-90deg)}.tmr circle{fill:none;stroke:rgba(245,234,208,.16);stroke-width:4}.tmr .cz{stroke:var(--zloto);stroke-linecap:round;stroke-dasharray:100}.tmr span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:20px;font-variant-numeric:lining-nums tabular-nums}.hurry .tmr .cz{stroke:#f0694e}.hurry .tmr{animation:puls 1s ease-in-out infinite}@keyframes puls{50%{transform:scale(1.10)}}
-.qb{padding:8px 20px 20px}.qt{font-size:25px;line-height:1.28;font-weight:700;margin-bottom:14px;text-wrap:balance}.pod{color:var(--perg2);margin:-8px 0 12px}
-.od{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.o,.k,.pl,.pr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:9px 14px;border:1.5px solid var(--lin2);border-radius:14px;background:rgba(245,234,208,.065);font-size:19px;line-height:1.22;font-weight:700;transition:border-color .14s,background .2s,opacity .3s}.o:hover,.k:hover,.pl:hover,.pr:hover{border-color:var(--zloto);background:rgba(245,234,208,.12)}
-.lt{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--zloto);color:var(--zloto);display:grid;place-items:center;font-size:17px}
-.done .o,.done .k,.done .pl,.done .pr{cursor:default}.good{background:#2f7a3b!important;border-color:#7ccf79!important}.bad{background:#99301f!important;border-color:#ec8a72!important}.good .lt,.bad .lt{background:#fff;border-color:#fff;color:#1a2418}.dim{opacity:.38}.nie{visibility:hidden}
-.t-pf .o{justify-content:center;font:400 26px/1.1 var(--t);min-height:66px}
-.kol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k .lt:empty{border-style:dashed;border-color:var(--lin)}.k.wyb{border-color:var(--zloto)}.k.wyb .lt{background:var(--zloto);color:#22160a}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.pl.akt{border-color:#fff;background:rgba(236,194,104,.20)}[data-c]{border-width:2.5px;padding:8px 13px}[data-c="0"]{border-color:#f0b84a}[data-c="1"]{border-color:#69b7e6}[data-c="2"]{border-color:#c79af0}[data-c="3"]{border-color:#79cf8d}
-.par .lt{width:28px;height:28px;font-size:15px}[data-c="0"] .lt{background:#f0b84a}[data-c="1"] .lt{background:#69b7e6}[data-c="2"] .lt{background:#c79af0}[data-c="3"] .lt{background:#79cf8d}[data-c] .lt{color:#151a1c;border-color:transparent}
-.posz{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.posz li{display:flex;gap:12px;align-items:baseline;font-size:20px;line-height:1.3;animation:wzn .5s backwards}.posz li::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg) translateY(-2px);background:var(--zloto)}.posz .czeka{color:var(--perg2);font-size:17px}.posz .czeka::before{background:none;box-shadow:0 0 0 1.5px var(--perg2)}
-.spr{margin-top:12px}
-.dol{display:flex;align-items:center;gap:14px 22px;margin-top:14px;flex-wrap:wrap}.dol>div{flex:1 1 300px}.dol .b{width:auto;min-width:190px;flex:0 1 auto}.res{font-size:20px;font-weight:700}.res.ok{color:#9be08a}.res.no{color:#ffb09c}.fakt{color:var(--perg);font-size:17px;line-height:1.38;margin-top:2px}
-/* wynik */
-.wyn{margin:auto;padding:16px;width:100%;max-width:580px}.wyn .pan{text-align:center;padding:30px 30px 22px;animation:wej .55s cubic-bezier(.2,.8,.3,1)}.wyn h2{font-size:42px}.wyn .b{max-width:340px;margin-inline:auto}.wyn p+p{margin-top:8px}
-.gwi{display:flex;justify-content:center;gap:12px;margin:2px 0 10px}.gwi svg{width:66px;height:66px;fill:rgba(245,234,208,.14)}.gwi svg.on{fill:#f4c552;animation:gw .55s cubic-bezier(.3,1.7,.5,1) backwards}.gwi svg:nth-child(2){animation-delay:.28s;margin-top:-10px}.gwi svg:nth-child(3){animation-delay:.56s}@keyframes gw{from{transform:scale(0) rotate(-60deg)}}
-.nag{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:99px;background:rgba(236,194,104,.16);font-weight:700;color:#ffe2a0}.nag svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* ustawienia */
-#ust{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:auto;padding:16px;background:rgba(6,10,12,.72);animation:poj .2s}#ust .pan{width:100%;max-width:520px;background:#121b20}
-.ru{display:grid;grid-template-columns:22px minmax(0,1fr) 116px 78px;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--lin2)}.ru b{font-size:17px;line-height:1.2}.ru small{grid-column:2/-1;font-size:15px;line-height:1.3;color:var(--perg2)}.ru input[type=range]{width:100%;height:32px;accent-color:var(--zloto);margin:0}.ru .tg{grid-column:4}.ru b:has(+.tg){grid-column:2/4}
-.tg{min-height:44px;border-radius:99px;border:2px solid var(--zloto);background:var(--zloto);color:#22160a;font-weight:700;padding:4px 10px}.tg.off{background:none;color:var(--perg2);border-color:var(--lin2)}
-.ma{border:1.5px solid var(--lin);background:rgba(245,234,208,.07);border-radius:12px;min-height:44px;padding:6px 14px;font-weight:700}.pp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pp textarea{flex:1 1 100%;height:64px;border:1.5px solid var(--lin);border-radius:10px;padding:8px;background:#0b1114;font-size:16px;resize:none}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;max-width:460px;z-index:90;background:#182329;color:var(--perg);border:1px solid var(--zl2);padding:10px 20px;border-radius:22px;font-weight:700;text-align:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}#toast.on{opacity:1;transform:none}
-body:has(#qov) #toast{bottom:auto;top:calc(78px + env(safe-area-inset-top,0px))}
-@media(orientation:portrait){#zasl{background:linear-gradient(rgba(8,12,15,.66),transparent 15%),linear-gradient(transparent calc(var(--kh)*.52),var(--noc) calc(var(--kh)*.985))}}
-@media(max-width:1180px){.pasek{gap:7px}.pasek button{width:40px;height:40px}.pasek button+button::before{width:7px}}
-@media(orientation:portrait) and (max-width:960px),(orientation:landscape) and (max-height:520px){html .mapa .pan,html:not(.lekko) .mapa .pan{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;max-height:72%;padding:12px 16px 14px;background:rgba(13,20,24,.97);-webkit-backdrop-filter:none;backdrop-filter:none}.mapa .okl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-right:88px}.mapa .okl h2,.mapa .okl p{font-size:27px;margin:0}.mapa .okl h2{white-space:nowrap}.mapa .okl p{font-size:16px}#opis>p:not(.gd){line-height:1.36}
- .mapa .pan .b{margin:8px 0 0}.mapa .pan:not(.otw) .zw{display:none}.mapa .pan.otw .b{margin-block:12px}.gd{margin:2px 0 4px;font-size:16px;line-height:1.3}.wiec{display:block;position:absolute;right:8px;top:4px;min-height:44px;padding:6px 10px;border:0;background:none;color:var(--zloto);font-weight:700}}
-@media(orientation:portrait) and (max-width:960px){.mapa .pan{right:10px;left:10px;width:auto;max-width:620px;margin:auto}.pasek{left:50%;transform:translateX(-50%)}}
-@media(orientation:landscape) and (max-height:520px){.mapa .pan{right:12px;width:min(330px,44vw)}.pasek{top:calc(60px + env(safe-area-inset-top,0px))}}
-@media(orientation:portrait){.dolny{background:linear-gradient(transparent calc(var(--ph)*.66),var(--noc) calc(var(--ph) - 3px))}}
-@media(max-width:700px){
- .pasek{top:calc(98px + env(safe-area-inset-top,0px));gap:4px;padding:0}.pasek button{width:min(37px,calc((100vw - 58px)/9));height:44px}.pasek i{inset:0;margin:auto;width:calc(100% - 1px);height:auto;aspect-ratio:1}.pasek button+button::before{width:4px}
- body{font-size:16.5px}header{padding:8px 12px;gap:4px 14px;flex-wrap:wrap}header h1{font-size:19px;flex:1 1 0;white-space:normal;line-height:1.05}.ik{gap:6px}.ik button{padding:6px 10px}.ik .fs,.gra .ik span,.wejscie .ik span{display:none}header .stan{order:5;flex:1 1 100%;justify-content:space-between;font-size:16px}.serca svg{width:21px;height:21px}
- .gra header h1{display:none}.gra header .stan{order:0;flex:1 1 0;justify-content:flex-start}
- .b{font-size:22px}.ru{grid-template-columns:22px minmax(0,1fr) 92px 66px;gap:4px 10px}.pan{padding:18px}.pan h2{font-size:31px}
- .hud em{display:none}.hud{z-index:auto;padding:5px 16px;gap:2px 12px;margin-top:0;font-size:15px}.hud span:first-child{font-size:19px}
- #qov{padding:calc(100px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}.qc{border-radius:20px}.qt{font-size:20.5px;margin-bottom:11px}.od{grid-template-columns:1fr;gap:8px}.t-pf .od{grid-template-columns:1fr 1fr}.kol{grid-template-columns:1fr;gap:8px}.par{gap:8px}
- .o,.k,.pl,.pr{font-size:17px;min-height:50px;padding:7px 12px}.pl,.pr{font-size:16px;gap:8px;padding:7px 9px;hyphens:auto}[data-c]{padding:6px 8px}.qb{padding:6px 14px 14px}.qh{padding:12px 14px 0;gap:8px}.kat{font-size:15px}.tmr{width:46px;height:46px}.tmr span{font-size:17px}.pom{gap:7px}.pom button{width:44px;height:44px}.posz li{font-size:17.5px}.posz{gap:6px;margin-bottom:11px}
- .dol{margin-top:12px;gap:10px}.dol .b{width:100%}.dol>div{flex:1 1 100%}.wej{padding:0 20px 28px}.wej p{font-size:18px}.wej .b{width:100%}.wyn h2{font-size:33px}.wyn{margin-bottom:0}
-}
-@media(max-height:760px) and (min-width:701px){#qov{padding-top:112px}.qt{font-size:22px;margin-bottom:10px}.o,.k,.pl,.pr{min-height:48px;font-size:17.5px;padding:6px 12px}.qb{padding-bottom:14px}}
-@media(min-width:1700px) and (min-height:900px){.qc{zoom:1.18}.mapa .pan{zoom:1.16}.wej{zoom:1.12}}
-html.apk .fs{display:none!important}html.apk body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}html.apk textarea{-webkit-user-select:text;user-select:text}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@@wyglad@@
 </style></head><body data-tbl="shire" data-w="mapa">
 <div id="kamera" aria-hidden="true"><div id="dryf"></div></div><div id="zasl"></div>
 <div id="gra"></div>
 <script>
-/* ===== Podstawy: aplikacja czy Claude, dźwięk, małe narzędzia ===== */
-window.APKA=location.protocol=="file:"||!!window.WQApp;window.WQ_WSZYSTKO=1;window.WYPRAWA=1;window.STOP=true;
-window.LEKKO=(()=>{try{const v=localStorage.getItem("wrlekko");if(v==="1")return true;if(v==="0")return false}catch(e){}return !!window.WQApp||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700)})();
-if(LEKKO)document.documentElement.classList.add("lekko");if(window.WQApp)document.documentElement.classList.add("apk");
-const ls={g:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},j:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}};
-window.wqTloOn=ls.g("wrmtlo","1")!=="0";window.wqCiszaT=false;window.wqUkryta=()=>document.hidden&&!(window.WQApp&&typeof WQApp.muzyka=="function"&&wqTloOn&&!wqCiszaT);
-const $=x=>document.getElementById(x),esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),rr=n=>Math.floor(Math.random()*n);
-let TBL="shire",AC=null,TMR=null,SND=ls.g("wrsnd","1")!=="0",VOL=Math.max(0,Math.min(100,+ls.g("wrvol",50)||0));
-function toast(t){let e=$("toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
-window.drawScene=function(){};
-function sfx(){}
-const MUSIC=(()=>{let on=ls.g("wrmus","1")!=="0",mv=Math.max(0,Math.min(100,+ls.g("wrmusv",35))),armed=false;
- const start=()=>{try{window.DZW&&DZW.start(armed)}catch(e){}},arm=()=>{if(armed&&AC&&AC.state=="running")return;armed=true;start()};
- ["pointerdown","pointerup","click","touchend","keydown"].forEach(e=>addEventListener(e,arm,true));setTimeout(arm,400);document.addEventListener("visibilitychange",start);
- return{start,duck(){},get on(){return on},get vol(){return mv},wl(v){on=!!v;ls.s("wrmus",on?1:0);start()},setVol(v){mv=v;ls.s("wrmusv",v);start()}}})();
-</script>
-<script>
-/* ===== Kamera: obraz miejsca jest większy niż ekran, a widok wędruje po nim z każdym pytaniem ===== */
-window.KAM=document.getElementById("dryf");
-const KAMERA=(()=>{const k=document.getElementById("kamera");let w=0,h=0,p=.5,q=.5;
- const ust=(a,b,nagle)=>{p=a;q=b;if(nagle)k.style.transition="opacity 1.1s";k.style.transform=`translate3d(${-(w-innerWidth)*(.03+.94*p)}px,${-Math.max(0,h-innerHeight)*(.05+.9*q)}px,0)`;if(nagle){k.offsetWidth;k.style.transition=""}};
- const roz=()=>{const W=innerWidth,H=innerHeight;h=W<H?H*.66:Math.max(H*1.16,W*1.16*9/16);w=h*16/9;if(w<W*1.12){w=W*1.12;h=w*9/16}k.style.width=w+"px";k.style.height=h+"px";window.KADR=[w,h];document.documentElement.style.setProperty("--kh",h+"px");ust(p,q,1)};
- roz();addEventListener("resize",roz);
- return{ust,etap:(i,n)=>ust(n<2?.5:.04+.92*i/(n-1),.5+.42*Math.sin(i*2.1+.6))}})();
+@@podstawy@@
 </script>
 @@grafika@@
 @@dzwiek@@
@@ -144,152 +17,15 @@ const KAMERA=(()=>{const k=document.getElementById("kamera");let w=0,h=0,p=.5,q=
 @@pytania@@
 </script>
 <script>
-/* ===== Wyprawa przez Śródziemie ===== */
-(function(){
- const MEC=[["Hobbici i Shire","#8fc45a"],["Elfowie","#6fb2e8"],["Krasnoludy i „Hobbit”","#d39a4c"],["Ludzie Rohanu i Gondoru","#e3c04a"],["Czarodzieje i Pierścienie","#b39af0"],["Sauron i siły ciemności","#ee6a55"]];
- const MES=[
-  {k:"shire",g:"W Eriadorze, na północnym zachodzie Śródziemia. Przez środek biegnie Wielki Gościniec Wschodni, a wschodnią granicą jest rzeka Brandywina.",q:7,need:5,n:"Shire",do:"z Shire",d:"Wszystko zaczyna się w Bag End. Gandalf wraca z ponurą wieścią, a złoty pierścień Bilba okazuje się czymś znacznie groźniejszym.",c:[0]},
-  {k:"bree",g:"Mniej więcej 40 mil na wschód od Shire, tam gdzie Gościniec Wschodni krzyżuje się z Zieloną Ścieżką. Po drodze są Stary Las i Kurhany.",q:7,need:5,n:"Bree",do:"do Bree",d:"Deszczowy wieczór w karczmie Pod Rozbrykanym Kucykiem. W kącie, w cieniu kaptura, ktoś przygląda się hobbitom.",c:[0,3]},
-  {k:"rivendell",g:"Dalej na wschód, w ukrytej dolinie u zachodnich stóp Gór Mglistych. Z Bree idzie się obok Wichrowego Czuba, a na końcu przez Bród Bruinen.",q:7,need:5,n:"Rivendell",do:"do Rivendell",d:"Ostatni Przyjazny Dom. Elfowie, krasnoludy i ludzie zbierają się na Radzie, by zdecydować o losie Pierścienia.",c:[1,4,2]},
-  {k:"moria",g:"Na południe od Rivendell, pod Górami Mglistymi. Śnieg na Caradhrasie zamknął przełęcz, więc Drużyna przeszła pod górami, z zachodu na wschód.",q:7,need:6,n:"Moria",do:"do Morii",d:"Ciemne korytarze dawnego królestwa krasnoludów. Gdzieś w głębi rozlega się odgłos bębnów.",c:[2]},
-  {k:"lorien",g:"Po wschodniej stronie Gór Mglistych, niedaleko wschodniej bramy Morii. Las sięga aż do Anduiny, Wielkiej Rzeki.",q:7,need:6,n:"Lothlórien",do:"do Lothlórien",d:"Złoty Las i jego Pani. Chwila wytchnienia pod srebrnymi drzewami, zanim Drużyna ruszy w dół Wielkiej Rzeki.",c:[1]},
-  {k:"emynmuil",g:"W dół Anduiny, na południe od Lothlórien. Skaliste wzgórza leżą po obu brzegach, aż do wodospadu Rauros. Frodo i Sam ruszyli stąd na wschód.",q:7,need:6,n:"Emyn Muil",do:"do Emyn Muil",d:"Drużyna rozpada się nad wodospadem Rauros. Frodo i Sam błądzą wśród ostrych skał, a ktoś skrada się za nimi po nocach.",c:[0,4]},
-  {k:"bagna",g:"Na południowy wschód od Emyn Muil, w stronę Mordoru. Za bagnami jest już tylko równina Dagorlad i Czarna Brama.",q:8,need:7,n:"Martwe Bagna",do:"na Martwe Bagna",d:"Gollum prowadzi hobbitów przez mokradła. W ciemnej wodzie migoczą blade światła i twarze dawno poległych.",c:[5,0]},
-  {k:"ithilien",g:"Na południe od Czarnej Bramy, między Anduiną a Górami Cienia, które strzegą Mordoru. Za rzeką, na zachodzie, stoi Minas Tirith.",q:8,need:7,n:"Ithilien",do:"do Ithilien",d:"Zielone lasy u stóp Gór Cienia. Na drodze czają się strażnicy Gondoru, a przed hobbitami wije się ścieżka do Cirith Ungol.",c:[3,5]},
-  {k:"mordor",g:"Na wschód od Gondoru, za górami od północy, zachodu i południa. Frodo i Sam weszli od zachodu, przez Cirith Ungol, i szli płaskowyżem Gorgoroth.",q:10,need:9,n:"Mordor",do:"do Mordoru",d:"Ostatnie kroki są najcięższe. Góra Przeznaczenia dymi, a Oko szuka Powiernika Pierścienia.",c:[5,4]}
- ];
+@@miejsca@@
+</script>
+<script>
 @@zadania@@
+</script>
+<script>
 @@panorama@@
- const KEY="wrme",BEST="wrmebest",UZ="wrmeu",UZ2="wrmeu2",LIVES=3,APP=window.WQApp,ILE=(MEQ.reduce((a,x)=>a+x.length,0)+Object.values(MEZ).reduce((a,x)=>a+x.length,0)).toLocaleString("pl").replace(/\s/g,"\u00a0");
- const IK={pin:'<path d="M12 21.500s7-6.300 7-11.800A7 7 0 0 0 5 9.700C5 15.200 12 21.500 12 21.500z"/><circle cx="12" cy="9.700" r="2.400"/>',map:'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',ust:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',fs:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',snd:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',muz:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/>',las:'<path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/>',lek:'<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',ruch:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',tel:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',pos:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',pol:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',cza:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',inn:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>'};
- const ik=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg>`,GW='<path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/>';
- const gwi=on=>`<svg viewBox="0 0 24 24" class="${on?"on":""}" aria-hidden="true">${GW}</svg>`,serce=on=>`<svg viewBox="0 0 24 24" class="${on?"on":""}" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.2 4.5 6.7 4.5c2.1 0 4 1.1 5.3 3 1.3-1.9 3.2-3 5.3-3 3.5 0 5.7 3.5 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
- const sum=a=>a.reduce((x,y)=>x+(y||0),0),starsOf=(g,ok)=>ok<g.need?0:ok>=g.q?3:ok>=g.q-1?2:1;
- /* ---- postęp: S = trwająca wyprawa (null = żadna); od 2.0: z = użyte zadania miejsc, po = pomoce [pół na pół, czas, inne pytanie], se = seria ---- */
- const POM=[["pol","Dwie odpowiedzi mniej"],["cza","15 sekund więcej"],["inn","Inne pytanie"]],MAXP=3;
- const zdrowe=s=>!!(s&&s.v==1&&Number.isInteger(s.st)&&s.st>=0&&s.st<MES.length&&s.lv>0&&s.lv<=LIVES&&Array.isArray(s.stars)&&Array.isArray(s.used)&&s.used.length==6&&s.used.every((u,c)=>Array.isArray(u)&&u.every(i=>Number.isInteger(i)&&i>=0&&i<MEQ[c].length)));
- const pusto=()=>[[],[],[],[],[],[]],uzyte=()=>{const u=ls.j(UZ);return Array.isArray(u)&&u.length==6&&u.every(Array.isArray)?u:pusto()},zuz=()=>{const u=ls.j(UZ2);return u&&typeof u=="object"&&!Array.isArray(u)?u:{}};
- const dopelnij=s=>{if(!s)return s;if(!s.z||typeof s.z!="object")s.z=zuz();for(const k in s.z)if(!MEZ[k]||!Array.isArray(s.z[k]))delete s.z[k];if(!Array.isArray(s.po)||s.po.length!=3||!s.po.every(x=>x>=0&&x<=MAXP))s.po=[1,1,1];if(!(s.se>=0))s.se=0;return s};
- const best=()=>{const b=ls.j(BEST);return b&&typeof b.stars=="number"?b:null},lepszy=(a,b)=>!!b&&(!a||(!!b.done&&!a.done)||(!!a.done==!!b.done&&b.stars>a.stars));
- let S=ls.j(KEY),R=null,widok="mapa",skok=null;S=zdrowe(S)?dopelnij(S):null;
- const fresh=()=>dopelnij({v:1,st:0,lv:LIVES,stars:[],ok:0,tot:0,used:uzyte(),t0:Date.now()});
- function sv(){if(S){dopelnij(S);ls.s(KEY,JSON.stringify(S));ls.s(UZ,JSON.stringify(S.used));ls.s(UZ2,JSON.stringify(S.z))}else ls.s(KEY,null);ls.s("wrmet",Date.now());CH.zapisz()}
- function saveBest(done){const n={stars:sum(S.stars),done:!!done,ok:S.ok,tot:S.tot,t:Date.now()};if(lepszy(best(),n))ls.s(BEST,JSON.stringify(n))}
- /* ---- w Claude: kopia postępu w prywatnej części bazy, wspólna dla wszystkich miejsc, w których Jakub otwiera Claude ---- */
- const CH=(()=>{let doc=null,czek=0,trwa=false,zn=false;
-  const stan=()=>({v:1,s:S?JSON.stringify(S):"",b:JSON.stringify(best()),u:JSON.stringify(uzyte()),z:JSON.stringify(zuz()),t:+ls.g("wrmet",0)||0});
-  async function wyslij(){if(!doc)return;if(trwa){zn=true;return}trwa=true;try{await doc.set(stan())}catch(e){}trwa=false;if(zn){zn=false;wyslij()}}
-  async function pobierz(){if(!doc||R)return;try{const p=await doc.get();if(p.metadata&&p.metadata.fromCache&&!p.exists)return;if(!p.exists){if(+ls.g("wrmet",0))wyslij();return}const d=p.data(),b=JSON.parse(d.b||"null");if(b&&typeof b.stars=="number"&&lepszy(best(),b))ls.s(BEST,JSON.stringify(b));
-    const mt=+ls.g("wrmet",0)||0;if(R||!(d.t>mt)){if(d.t<mt)wyslij();else render();return}const s=d.s?JSON.parse(d.s):null;if(s&&!zdrowe(s))return;S=s;ls.s(KEY,s?JSON.stringify(s):null);try{const u=JSON.parse(d.u);if(Array.isArray(u)&&u.length==6)ls.s(UZ,d.u)}catch(e){}try{const u=JSON.parse(d.z||"null");if(u&&typeof u=="object")ls.s(UZ2,d.z)}catch(e){}ls.s("wrmet",d.t);if(widok=="mapa")render()}catch(e){}}
-  if(!window.APKA&&window.claude&&claude.use)(async()=>{try{const db=await claude.use("db"),us=await claude.use("user"),id=db&&us?await us.id():null;if(!id)return;doc=db.collection("data/users/"+id).doc("wyprawa");await pobierz();document.addEventListener("visibilitychange",()=>{if(!document.hidden)pobierz()})}catch(e){}})();
-  return{zapisz(){if(!doc)return;clearTimeout(czek);czek=setTimeout(wyslij,900)}}})();
- /* ---- lektor ---- */
- const LEK=(()=>{const Y=window.speechSynthesis;let on=ls.g("wrtts","0")==="1",CT=null,glos=null;(async()=>{try{CT=await claude.use("tts")}catch(e){}})();
-  const wyb=()=>{const v=Y?Y.getVoices()||[]:[];glos=v.find(x=>/^pl(-|_|$)/i.test(x.lang)&&/natural|online/i.test(x.name))||v.find(x=>/^pl(-|_|$)/i.test(x.lang))||null};if(Y){wyb();try{Y.addEventListener("voiceschanged",wyb)}catch(e){}}
-  const stop=()=>{try{if(APP)APP.cicho();else{if(CT)CT.stop();if(Y)Y.cancel()}}catch(e){}},gl=Math.max(.2,Math.min(1,VOL/60));
-  const sys=t=>{if(!Y)return;const u=new SpeechSynthesisUtterance(t);u.lang="pl-PL";if(glos)u.voice=glos;u.volume=gl;Y.speak(u)};
-  const mow=t=>{stop();try{MUSIC.duck("win")}catch(e){}if(APP){try{APP.czytaj(t,gl)}catch(e){}return}if(CT){CT.speak(t,{language:"pl"}).catch(e=>{if(!/stop|replac|interrupt|cancel/.test(String(e&&e.code)))sys(t)});return}sys(t)};
-  return{stop,get on(){return on},jest:()=>!!(APP||CT||Y),ust(v){on=v;ls.s("wrtts",v?1:0);v?mow("Lektor włączony."):stop()},czytaj(q){if(on)mow(q)}}})();
- /* ---- ekran ---- */
- const el=$("gra"),RUCHWL=()=>document.documentElement.classList.contains("ruchwl");
- function theme(k){TBL=k;document.body.dataset.tbl=k;try{drawScene()}catch(e){}MUSIC.start()}
- function ekran(w){widok=w;document.body.dataset.w=w;window.STOP=w=="mapa";el.className=w=="wynik"?"gra":w;if(w!="mapa")MAPA.stop()}
- const gora=(w)=>`<header><h1>Wyprawa przez Śródziemie</h1>${S?`<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0,1,2].map(i=>serce(i<S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z 27</span></div>`:""}<div class="ik">${w?`<button id="wroc" title="Wróć na szlak" aria-label="Wróć na szlak">${ik("map")}<span>Szlak</span></button>`:""}<button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled||window.APKA?`<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>`:""}</div></header>`;
- function pod(){$("bust").onclick=ustawienia;const f=$("bfs");if(f)f.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast("Pełny ekran nie jest tu dostępny"))}catch(e){}};const w=$("wroc");if(w)w.onclick=naMape}
- let pytW=0;function naMape(){if(R&&R.kr.length&&Date.now()-pytW>3000){pytW=Date.now();toast("Etap zacznie się od nowa. Kliknij jeszcze raz, aby wrócić na szlak");return}pytW=0;clearInterval(TMR);LEK.stop();const q=$("qov");if(q)q.remove();R=null;render()}
- const rekord=b=>b?`<p class="rek">Najlepszy wynik: ${gwi(1)} ${b.stars} z 27${b.done?", wyprawa ukończona":""}</p>`:"";
- const zasady=()=>`<details><summary>Jak grać</summary><p>Pytania, prawda czy fałsz, układanie kolejności, łączenie par i zgadywanie po poszlakach. Czas biegnie, a im dalej, tym mniej wolno błędów.</p><ul class="zas"><li>Shire, Bree, Rivendell <b>5 z 7 dobrych</b></li><li>Moria, Lothlórien, Emyn Muil <b>6 z 7</b></li><li>Martwe Bagna, Ithilien <b>7 z 8</b></li><li>Mordor <b>9 z 10</b></li></ul><p>Nieudany etap kosztuje jedno z trzech serc, a po utracie wszystkich wyprawa zaczyna się od nowa. Bezbłędny etap to 3 gwiazdki, jeden błąd to 2.</p><p>Pomoce dostajesz za bezbłędny etap i za każde 5 dobrych odpowiedzi z rzędu.</p></details>`;
- const pomoce=()=>`<div class="pomo" aria-label="Pomoce">${POM.map(([k,n],i)=>`<span title="${n}">${ik(k)}${n} <b>${S.po[i]}</b></span>`).join("")}</div>`;
- const gd=g=>`<p class="gd">${ik("pin")}<span>${g.g}</span></p>`;
- /* opis w panelu zmienia się razem z miejscem, które widać na środku; przycisk zawsze prowadzi do bieżącego etapu */
- const opisM=i=>{const g=MES[i],st=S?S.st:0,k=S&&S.stars[i]||0;return `<div class="okl"><p>${i<st?`Etap ${i+1}, zaliczony ${"★".repeat(k)}`:`Etap ${i+1} z 9`}</p><h2>${g.n}</h2></div>${gd(g)}<p class="zw">${g.d}</p>`};
- let czMuz=0;function render(){const b=best(),g=MES[S?S.st:0],st=S?S.st:0,sk=skok;skok=null;clearTimeout(czMuz);ekran("mapa");
-  const pan=`<div id="opis">${S?opisM(st):'<div class="okl"><h2>Dziewięć etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. Przesuń obraz, a zobaczysz, co Cię czeka.</p>'}</div><button class="b" id="go">${S?"Wyrusz "+g.do:"Rozpocznij wyprawę"}</button><div class="zw">${S?`<p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}`:""}${rekord(b)}${zasady()}</div>`;
-  el.innerHTML=gora()+`<main><div class="ram">${MAPA.html(MES,S,sk)}</div><section class="pan">${pan}<button class="wiec" id="wiec" aria-expanded="false">Szczegóły</button></section></main>`;pod();$("wiec").onclick=e=>{const p=el.querySelector(".pan"),o=p.classList.toggle("otw");e.target.textContent=o?"Zwiń":"Szczegóły";e.target.setAttribute("aria-expanded",o)};
-  TBL=g.k;pokazSzlak(sk!=null?sk:st);if(sk!=null)MAPA.idz(el.querySelector(".ram"),st,()=>{});
-  $("go").onclick=rusz;const cu=el.querySelector(".men.cur");if(cu)cu.onclick=rusz;theme(g.k);if(APP)most()}
- function pokazSzlak(nr,ruch=RUCHWL()){let pierw=true;MAPA.wstaw(el.querySelector(".ram"),ruch,nr,i=>{if(pierw){pierw=false;return}const o=$("opis");if(!o||widok!="mapa")return;const n=o.cloneNode(false);n.innerHTML=opisM(i);o.replaceWith(n);
-   /* muzyka miejsca wchodzi dopiero, gdy ktoś zatrzyma się tam na dłużej */clearTimeout(czMuz);czMuz=setTimeout(()=>{if(widok=="mapa"&&TBL!=MES[i].k){TBL=MES[i].k;MUSIC.start()}},1100)})}
- /* przybycie: najpierw samo miejsce, dopiero potem pytania */
- function rusz(){clearTimeout(czMuz);if(!S){S=fresh();sv()}scrollTo(0,0);const g=MES[S.st];R=null;KAMERA.ust(1,.5,1);ekran("wejscie");theme(g.k);el.innerHTML=gora(1)+`<section class="wej"><p class="nr">Etap ${S.st+1} z 9</p><h2>${g.n}</h2><p>${g.d}</p>${gd(g)}<p class="cel">Potrzeba ${g.need} dobrych odpowiedzi z ${g.q}</p><button class="b" id="start">Zaczynamy</button></section>`;pod();requestAnimationFrame(()=>KAMERA.ust(.12,.4));$("start").onclick=zacznij;if(APP)most()}
- function zacznij(){const g=MES[S.st];R={i:0,ok:0,kr:[],taken:[]};R.plan=plan(g);hud();if(APP)most();setTimeout(ask,280)}
- function hud(){ekran("gra");const g=MES[S.st];el.innerHTML=gora(1)+`<div class="hud"><span>${g.n}</span><span class="kr" role="img" aria-label="Pytanie ${R.i+1} z ${g.q}, dobrych ${R.ok}">${Array.from({length:g.q},(_,i)=>`<i class="${i<R.kr.length?(R.kr[i]?"d":"z"):i==R.i?"t":""}"></i>`).join("")}</span><span>dobre ${R.ok} z ${g.need}<em> potrzebnych</em></span>${S.se>1?`<span class="ser">seria ${S.se}</span>`:""}</div>`;pod()}
- function pickQ(g){const K=g.c.slice();for(let t=0;t<60;t++){const c=K[rr(K.length)],L=MEQ[c];if(S.used[c].length>=L.length)S.used[c]=[];const U=new Set(S.used[c]),free=[];for(let i=0;i<L.length;i++)if(!U.has(i)&&!R.taken.some(x=>x[0]==c&&x[1]==i))free.push(i);if(!free.length){S.used[c]=[];continue}const i=free[rr(free.length)];R.taken.push([c,i]);S.used[c].push(i);sv();return[c,i]}return[K[0],0]}
- function tasuj(a){for(let i=a.length-1;i>0;i--){const j=rr(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
- /* układ etapu: ok. 60% zadań z tego miejsca (różne rodzaje), reszta z dużej puli; pierwsze pytanie zawsze proste w obsłudze */
- function plan(g){const L=MEZ[g.k]||[],n=Math.min(L.length,Math.round(g.q*.6));let u=S.z[g.k]||[];if(L.length-u.length<1)u=[];S.z[g.k]=u.slice();
-  const wol=tasuj(L.map((_,i)=>i).filter(i=>!u.includes(i))),W=[],wez=(...t)=>{const i=wol.findIndex(x=>t.includes(L[x][0]));if(i>=0&&W.length<n)W.push(wol.splice(i,1)[0])};
-  wez("kol","par");wez("kto");wez("pf");if(n>5){const byl=L[W[0]]&&L[W[0]][0];wez(byl=="kol"?"par":"kol")}while(W.length<n&&wol.some(x=>L[x][0]=="w"))wez("w");while(W.length<n&&wol.length)W.push(wol.shift());
-  const P=tasuj([...W.map(m=>({m})),...Array.from({length:g.q-W.length},()=>({}))]),pr=P.findIndex(x=>x.m==null||["w","pf"].includes(L[x.m][0]));if(pr>0)[P[0],P[pr]]=[P[pr],P[0]];return P}
- let KL=null;
- function zadanie(g,p){if(p.m!=null){const x=MEZ[g.k][p.m];if(!S.z[g.k].includes(p.m))S.z[g.k].push(p.m);sv();const b={kat:g.n,kol:"#ecc268",t:x[0],q:x[1],f:x[x.length-1]};
-    if(x[0]=="w")return{...b,ok:x[2][0],o:tasuj(x[2].slice()),s:20};if(x[0]=="pf")return{...b,ok:x[2]?"Prawda":"Fałsz",o:["Prawda","Fałsz"],s:20,pod:"Prawda czy fałsz?"};
-    if(x[0]=="kto")return{...b,h:x[2],ok:x[3][0],o:tasuj(x[3].slice()),s:30};if(x[0]=="kol")return{...b,ok:x[2],o:miesz(x[2]),s:40,pod:"Klikaj po kolei, od pierwszego do ostatniego"};
-    return{...b,ok:x[2],o:miesz(x[2].map(y=>y[1])),s:50,pod:"Wybierz z lewej, potem z prawej"}}
-  const[c,i]=pickQ(g),q=MEQ[c][i];return{kat:MEC[c][0],kol:MEC[c][1],t:"w",q:q[0],ok:q[1],o:tasuj(q.slice(1)),s:20,f:""}}
- const miesz=a=>{let b;do b=tasuj(a.slice());while(b.every((x,i)=>x===a[i]));return b};
- function ask(zam){if(!R)return;const g=MES[S.st],z=KL=zadanie(g,zam?{}:R.plan[R.i]),old=$("qov");if(old)old.remove();hud();KAMERA.etap(R.i,g.q);const T=z.t;let s=z.s;
-  const lit=(x,k)=>`<button class="o" data-k="${k}">${T=="pf"?"":`<span class="lt">${"ABCD"[k]}</span>`}<span>${esc(x)}</span></button>`;
-  const cialo=T=="kol"?`<div class="kol">${z.o.map((x,k)=>`<button class="k" data-k="${k}"><span class="lt"></span><span>${esc(x)}</span></button>`).join("")}</div>`:T=="par"?`<div class="par">${z.ok.map((x,k)=>`<button class="pl" data-k="${k}" style="grid-row:${k+1};grid-column:1"><span class="lt">${k+1}</span><span>${esc(x[0])}</span></button><button class="pr" data-k="${k}" style="grid-row:${k+1};grid-column:2"><span class="lt"></span><span>${esc(z.o[k])}</span></button>`).join("")}</div>`:`<div class="od">${z.o.map(lit).join("")}</div>`;
-  const o=document.createElement("div");o.id="qov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Pytanie");
-  o.innerHTML=`<div class="qc t-${T}" style="--cc:${z.kol}"><div class="qh"><span class="kat">${esc(z.kat)}</span><div class="pom">${POM.map(([k,n],i)=>`<button data-p="${i}" title="${n}" aria-label="${n}, zostało ${S.po[i]}">${ik(k)}<b>${S.po[i]}</b></button>`).join("")}</div><div class="tmr"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="cz" cx="18" cy="18" r="15.9" pathLength="100"/></svg><span>${s}</span></div></div><div class="qb"><p class="qt">${esc(z.q)}</p>${z.pod?`<p class="pod">${z.pod}</p>`:""}${z.h?'<ul class="posz"></ul>':""}${cialo}${T=="kol"||T=="par"?'<button class="b spr" id="spr" disabled>Sprawdź</button>':""}</div></div>`;document.body.appendChild(o);
-  const qc=o.querySelector(".qc"),br=qc.querySelector(".cz"),lb=qc.querySelector(".tmr span"),A=x=>[...o.querySelectorAll(x)];let t0=performance.now(),pocz=t0,pel=s,tk=6,kon=false,hn=0,wyb=[],akt=0,pa=[null,null,null,null];
-  const poszl=()=>{if(!z.h||kon&&hn>=3)return;const u=o.querySelector(".posz");u.querySelector(".czeka")?.remove();if(hn<3){u.insertAdjacentHTML("beforeend",`<li>${esc(z.h[hn])}</li>`);hn++}if(hn<3)u.insertAdjacentHTML("beforeend",'<li class="czeka">kolejna poszlaka za chwilę</li>')};if(z.h)poszl();
-  const pomSyn=()=>A(".pom button").forEach(b=>{const i=+b.dataset.p;b.querySelector("b").textContent=S.po[i];b.disabled=kon||S.po[i]<1||(i==0&&(z.pol||(T!="w"&&T!="kto")))});pomSyn();
-  const koniec=(good,czas)=>{if(kon)return;kon=true;clearInterval(TMR);LEK.stop();qc.classList.add("done");qc.classList.remove("hurry");while(z.h&&hn<3)poszl();const sp=$("spr");if(sp)sp.remove();
-   sfx(good?"ok":"bad");let nag="";S.tot++;if(good){R.ok++;S.ok++;S.se++;if(S.se%5==0)nag=dajPomoc()}else S.se=0;R.kr.push(good);sv();hud();pomSyn();const last=R.i+1>=g.q,pop=T=="kol"||T=="par"?"":" Poprawna odpowiedź: "+esc(z.ok);
-   o.querySelector(".qb").insertAdjacentHTML("beforeend",`<div class="dol" role="status"><div><p class="res ${good?"ok":"no"}">${good?"Dobrze!":czas?"Czas minął."+pop:(T=="kol"||T=="par"?"Nie całkiem. Tak powinno być.":"Źle."+pop)}</p>${z.f?`<p class="fakt">${esc(z.f)}</p>`:""}${nag?`<p class="nag">${ik(POM[nag-1][0])}Seria ${S.se}! Dodatkowa pomoc: ${POM[nag-1][1].toLowerCase()}</p>`:""}</div><button class="b" id="dalej">${last?"Zakończ etap":"Dalej"}</button></div>`);
-   const d=$("dalej");d.onclick=()=>{d.onclick=null;o.classList.add("out");setTimeout(()=>{o.remove();if(!R)return;R.i++;R.i>=g.q?end():ask()},300)};if(matchMedia("(pointer:fine)").matches)d.focus({preventScroll:true});d.scrollIntoView({block:"nearest"})};
-  const pick=b=>{if(kon)return;const good=!!b&&z.o[+b.dataset.k]===z.ok;A(".o").forEach(x=>{x.onclick=null;x.classList.add(z.o[+x.dataset.k]===z.ok?"good":x===b?"bad":"dim")});koniec(good,!b)};
-  const kolSyn=()=>{A(".k").forEach(b=>{const i=wyb.indexOf(+b.dataset.k);b.classList.toggle("wyb",i>=0);b.querySelector(".lt").textContent=i>=0?i+1:""});$("spr").disabled=wyb.length<4};
-  const kolKon=czas=>{if(kon)return;const dob=!czas&&wyb.length==4&&wyb.every((k,i)=>z.o[k]===z.ok[i]),moje=wyb.map(k=>z.o[k]);o.querySelector(".kol").innerHTML=z.ok.map((x,i)=>`<div class="k ${moje[i]===x?"good":"bad"}"><span class="lt">${i+1}</span><span>${esc(x)}</span></div>`).join("");koniec(dob,czas)};
-  const parSyn=()=>{A(".pl").forEach(b=>{const k=+b.dataset.k;b.classList.toggle("akt",akt===k&&!kon);pa[k]!=null?b.dataset.c=k:delete b.dataset.c});A(".pr").forEach(b=>{const l=pa.indexOf(+b.dataset.k);b.querySelector(".lt").textContent=l>=0?l+1:"";l>=0?b.dataset.c=l:delete b.dataset.c});$("spr").disabled=pa.includes(null)};
-  const parKon=czas=>{if(kon)return;const d=z.ok.map((x,i)=>pa[i]!=null&&z.o[pa[i]]===x[1]),dob=!czas&&d.every(Boolean);o.querySelector(".par").innerHTML=z.ok.map((x,i)=>`<div class="pl ${d[i]?"good":"bad"}"><span class="lt">${i+1}</span><span>${esc(x[0])}</span></div><div class="pr ${d[i]?"good":"bad"}"><span class="lt">${i+1}</span><span>${esc(x[1])}</span></div>`).join("");koniec(dob,czas)};
-  A(".o").forEach(b=>b.onclick=()=>pick(b));
-  if(T=="kol"){A(".k").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=wyb.indexOf(k);if(i>=0)wyb.splice(i,1);else if(wyb.length<4)wyb.push(k);sfx("step");kolSyn()});$("spr").onclick=()=>kolKon()}
-  if(T=="par"){parSyn();A(".pl").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;pa[k]=null;akt=k;parSyn()});A(".pr").forEach(b=>b.onclick=()=>{const r=+b.dataset.k,l=pa.indexOf(r);if(l>=0){pa[l]=null;akt=l}else{if(akt==null||akt<0)akt=pa.indexOf(null);if(akt<0)return;pa[akt]=r;akt=pa.indexOf(null)}sfx("step");parSyn()});$("spr").onclick=()=>parKon()}
-  A(".pom button").forEach(b=>b.onclick=()=>{const i=+b.dataset.p;if(kon||S.po[i]<1)return;S.po[i]--;sv();if(i==0){z.pol=1;tasuj(A(".o").filter(x=>z.o[+x.dataset.k]!==z.ok)).slice(0,2).forEach(x=>{x.classList.add("nie");x.onclick=null})}else if(i==1){t0+=15000;pel=Math.max(pel,s-(performance.now()-t0)/1000);tk=6;qc.classList.remove("hurry")}else{clearInterval(TMR);LEK.stop();o.classList.add("out");kon=true;setTimeout(()=>{o.remove();ask(1)},280);return}pomSyn()});
-  setTimeout(()=>{if(o.isConnected&&!kon)LEK.czytaj(z.q+(/[.?!:]$/.test(z.q)?" ":". ")+(z.h?z.h[0]+" ":"")+(T=="pf"?"Prawda czy fałsz?":T=="par"?"":z.o.map((x,i)=>(T=="kol"?"":"ABCD"[i]+": ")+x+".").join(" ")))},350);
-  TMR=setInterval(()=>{const left=Math.max(0,s-(performance.now()-t0)/1000);br.style.strokeDashoffset=100-100*Math.min(1,left/pel);lb.textContent=Math.ceil(left);if(z.h&&hn<3&&performance.now()-pocz>hn*7000)poszl();if(left<=5){qc.classList.add("hurry");if(Math.ceil(left)<tk&&left>0){tk=Math.ceil(left);sfx("tick")}}if(left<=0){clearInterval(TMR);T=="kol"?kolKon(1):T=="par"?parKon(1):pick(null)}},LEKKO?200:100)}
- function dajPomoc(){const m=S.po.map((x,i)=>[x,i]).filter(x=>x[0]<MAXP).sort((a,b)=>a[0]-b[0]);if(!m.length)return"";const naj=m.filter(x=>x[0]==m[0][0]),i=naj[rr(naj.length)][1];S.po[i]++;return i+1}
- const karta=(h,p)=>{ekran("wynik");KAMERA.ust(.5,.35);el.innerHTML=gora()+`<div class="wyn"><section class="pan">${h}</section></div>`;pod();Object.keys(p).forEach(k=>{$(k).onclick=p[k]});if(APP)most()};
- function end(){const g=MES[S.st],ok=R.ok,k=starsOf(g,ok);R=null;
-  if(k){S.stars[S.st]=Math.max(S.stars[S.st]||0,k);const nag=k==3?dajPomoc():"";S.st++;sfx("wedge");if(S.st>=MES.length)return win();sv();const od=S.st-1;
-   return karta(`<div class="gwi" role="img" aria-label="Gwiazdki: ${k} z 3">${[0,1,2].map(i=>gwi(i<k)).join("")}</div><h2>${g.n}: etap zaliczony</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b></p>${nag?`<p class="nag">${ik(POM[nag-1][0])}Bezbłędnie! Pomoc: ${POM[nag-1][1].toLowerCase()}</p>`:""}<button class="b" id="na">Dalej, ${MES[S.st].do}</button>`,{na:()=>{skok=od;scrollTo(0,0);render()}})}
-  S.lv--;S.se=0;sfx("bad");if(S.lv<=0)return lose();sv();
-  karta(`<h2>${g.n}: nie tym razem</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b>, a trzeba było ${g.need}.</p><p>Drużyna traci jedno serce. Zostało: <b>${S.lv}</b>. Przy następnej próbie pytania będą inne.</p><button class="b" id="na">Na szlak</button>`,{na:render})}
- const nowa=()=>{S=fresh();sv();render()};
- function win(){saveBest(true);const t=sum(S.stars),ok=S.ok,tot=S.tot,pc=tot?Math.round(100*ok/tot):0;S=null;sv();theme("przystanie");sfx("win");
-  karta(`<div class="gwi" role="img" aria-label="Wyprawa ukończona">${gwi(1)+gwi(1)+gwi(1)}</div><h2>Pierścień zniszczony!</h2><p>Cały szlak za Tobą, od Shire po Górę Przeznaczenia. Czas odpocząć w Szarych Przystaniach.</p><p>Gwiazdki: <b>${t} z 27</b><br>Dobre odpowiedzi: <b>${ok} z ${tot}</b> (${pc}%)</p><button class="b" id="na">Nowa wyprawa</button><button class="lnk" id="mp">Na szlak</button>`,{na:nowa,mp:render})}
- function lose(){const at=MES[S.st].n,t=sum(S.stars);saveBest(false);S=null;sv();
-  karta(`<h2>Wyprawa przerwana</h2><p>Siły drużyny wyczerpały się w miejscu: <b>${at}</b>.</p><p>Zdobyte gwiazdki: <b>${t} z 27</b></p><button class="b" id="na">Spróbuj od nowa</button><button class="lnk" id="mp">Na szlak</button>`,{na:nowa,mp:render})}
- /* ---- ustawienia ---- */
- const opisz=s=>s?`etap ${s.st+1} z 9 (${MES[s.st].n}), serca: ${s.lv}, gwiazdki: ${sum(s.stars)}`:"brak trwającej wyprawy";
- function wczytaj(t){const m=String(t).match(/WP1\.([A-Za-z0-9+/=]+)/);if(!m)throw"To nie jest tekst z postępem wyprawy";let d;try{d=JSON.parse(atob(m[1]))}catch(e){throw"Tekst jest niepełny, skopiuj go jeszcze raz"}if(d.s&&!zdrowe(d.s))throw"Tekst jest uszkodzony, skopiuj go jeszcze raz";if(!d.s&&!d.b)throw"W tym tekście nie ma postępu";
-  if(d.b&&typeof d.b.stars=="number"&&lepszy(best(),d.b))ls.s(BEST,JSON.stringify({stars:+d.b.stars,done:!!d.b.done,ok:+d.b.ok||0,tot:+d.b.tot||0,t:+d.b.t||0}));if(d.s)S=d.s;sv();return d.s?"Wczytano: "+opisz(d.s):"Wczytano najlepszy wynik"}
- async function kopiuj(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;left:-99px;top:0;width:10px";document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();return r}
- function ustawienia(){if($("ust"))return;const u=document.createElement("div");u.id="ust";u.setAttribute("role","dialog");u.setAttribute("aria-label","Ustawienia");
-  const ru=(i,n,id,sl)=>`<div class="ru">${ik(i)}<b>${n}</b>${sl?`<input type="range" id="${id}s" min="0" max="100" step="5" aria-label="${n}, głośność">`:""}<button class="tg" id="${id}"></button></div>`;
-  u.innerHTML=`<section class="pan"><h2>Ustawienia</h2>${ru("snd","Dźwięk","u1",1)}${ru("muz","Muzyka","u2",1)}${ru("las","Odgłosy otoczenia","u3",1)}${APP&&APP.muzyka?ru("tel","Muzyka po wygaszeniu ekranu","u6"):""}${ru("lek","Lektor czyta pytania","u4")}${ru("ruch","Ruch w tle","u5")}
-   <div class="ru">${ik("pos")}<b>Postęp</b><small>${esc(opisz(S))}. Możesz go przenieść z innego urządzenia albo z Wielkiego Quizu: tam skopiuj, tu wklej.</small></div><div class="pp"><button class="ma" id="pk">Skopiuj postęp</button><button class="ma" id="pw">Wklej postęp</button>${S?`<button class="ma" id="pn">Zacznij od nowa</button>`:""}<textarea id="pt" hidden placeholder="Wklej tu skopiowany tekst (zaczyna się od WP1)" aria-label="Skopiowany postęp"></textarea><button class="ma" id="po" hidden>Wczytaj</button></div>
-   <button class="b" id="uz">Gotowe</button><p class="m" style="text-align:center;font-size:15px">Wersja ${esc(document.querySelector('meta[name="wq-version"]').content)} · ${ILE} pytań</p></section>`;document.body.appendChild(u);
-  const zam=()=>u.remove();u.onclick=e=>{if(e.target===u)zam()};$("uz").onclick=zam;
-  const P=[["u1",()=>SND,v=>{SND=v;ls.s("wrsnd",v?1:0);MUSIC.start()},()=>VOL,v=>{VOL=v;ls.s("wrvol",v);MUSIC.start()}],["u2",()=>MUSIC.on,v=>MUSIC.wl(v),()=>MUSIC.vol,v=>MUSIC.setVol(v)],["u3",()=>DZW.ov>0,v=>DZW.setOv(v?50:0),()=>DZW.ov,v=>DZW.setOv(v)],["u4",()=>LEK.on,v=>{if(v&&!LEK.jest()){toast("To urządzenie nie ma lektora");return}LEK.ust(v)}],["u5",()=>document.documentElement.classList.contains("ruchwl"),v=>setRuch(v)],["u6",()=>wqTloOn,v=>{wqTloOn=v;ls.s("wrmtlo",v?1:0);if(APP)most()}]].filter(p=>$(p[0]));
-  const syn=()=>P.forEach(([id,g,,sg])=>{const b=$(id),w=!!g();b.textContent=w?"Wł.":"Wył.";b.classList.toggle("off",!w);b.setAttribute("aria-pressed",w);const s=$(id+"s");if(s&&document.activeElement!==s)s.value=sg()});
-  P.forEach(([id,g,st,sg,ss])=>{$(id).onclick=()=>{st(!g());syn()};const s=$(id+"s");if(s)s.oninput=()=>{const v=+s.value;ss(v);if(v>0&&!g())st(true);syn();if(id=="u3"&&v>0)ss(v)}});syn();
-  $("pk").onclick=async()=>{if(!S&&!best()){toast("Nie ma jeszcze postępu do skopiowania");return}toast(await kopiuj("WP1."+btoa(JSON.stringify({s:S,b:best()})))?"Skopiowano. Wklej na drugim urządzeniu":"Nie udało się skopiować")};
-  $("pw").onclick=()=>{$("pt").hidden=$("po").hidden=false;$("pt").focus()};$("po").onclick=()=>{try{const t=wczytaj($("pt").value);zam();R=null;const q=$("qov");if(q){clearInterval(TMR);q.remove()}render();toast(t)}catch(e){toast(String(e))}};
-  const n=$("pn");if(n)n.onclick=()=>{if(!n.dataset.c){n.dataset.c=1;n.textContent="Na pewno? Kliknij jeszcze raz";return}saveBest(false);S=null;R=null;clearInterval(TMR);const q=$("qov");if(q)q.remove();sv();zam();render()}}
- /* ---- klawiatura ---- */
- addEventListener("keydown",e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&e.key!="Escape")return;if(e.key=="Escape"){const u=$("ust");if(u)u.remove();else if(widok=="gra"||widok=="wejscie")naMape();return}if($("ust"))return;if(widok=="wejscie"&&e.key=="Enter"&&document.activeElement!==$("start")){e.preventDefault();$("start").click();return}const o=$("qov");if(!o||e.ctrlKey||e.altKey||e.metaKey)return;const k="abcd".indexOf(e.key.toLowerCase()),n=k>=0?k:"1234".indexOf(e.key);if(n>=0&&e.key.length==1){const b=o.querySelectorAll(".o,button.k")[n];if(b&&b.onclick)b.click()}else if(e.key=="Enter"){const d=$("dalej")||$("spr");if(d&&!d.disabled&&document.activeElement!==d){e.preventDefault();d.click()}}});
- /* ---- aplikacja na telefon (most WQApp) ---- */
- let mt=null;function most(){const w=(n,...a)=>{try{return APP[n](...a)}catch(e){}};w("ekran",widok!="mapa");if(typeof APP.muzyka=="function"){let v=false;try{v=!!(wqTloOn&&DZW.slychac())}catch(e){}if(v!==mt){mt=v;w("muzyka",v)}}}
- if(APP){try{APP.online(false,"")}catch(e){}setInterval(most,1500);window.wqCisza=v=>{wqCiszaT=!!v;MUSIC.start()};let ost=0;
-  window.wqWstecz=()=>{const u=$("ust");if(u){u.remove();return 1}if(widok=="gra"){naMape();return 1}if(widok=="wynik"||widok=="wejscie"){render();return 1}if(Date.now()-ost<2600)return 0;ost=Date.now();toast("Naciśnij Wstecz jeszcze raz, aby zamknąć grę");return 1};
-  let nw=0;window.wqNowaWersja=()=>{if(nw)return;nw=1;const t=setInterval(()=>{if(widok=="mapa"&&!$("ust")){clearInterval(t);try{APP.uruchomNowa()}catch(e){}}},1500)}}
- const up=(location.search.match(/[?&]upd=([\d.]+)/)||[])[1];render();if(up)setTimeout(()=>toast("Gra zaktualizowana do wersji "+up),900);
- const _sr=window.setRuch;window.setRuch=v=>{_sr(v);if(widok=="mapa"&&el.querySelector(".ram"))render()};
- window.WYP={MEZ,stan:()=>({S,R,widok}),wczytaj,MES,klucz:()=>KL,skacz:n=>{S=fresh();S.st=n;S.stars=Array(n).fill(3);sv();render()}};
-})();
+</script>
+<script>
+@@gra@@
 </script>
 </body></html>
