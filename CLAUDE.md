@@ -417,6 +417,13 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Test: `synchro/test/las.py` (las zielony, ruch jest, ale mały i powolny; zmiana stołów, brak WebGL, za wolny komputer, telefon). Podgląd stanu w testach: `window.LASTEST=1` → `window.LASY`.
 - Arkusz miniatur: zajęte 66 z 80 miejsc.
 
+## Muzyka w tle na komputerze (3.45.0, 25.12.2026)
+- Wprost życzenie Jakuba: gdy gra jest w tle (inne okno na pełnym ekranie, zminimalizowana), muzyka ma na komputerze lecieć dalej. Windows oznacza zasłonięte okno jako ukryte (`document.hidden`), a `wqUkryta()` uciszało wtedy muzykę wszędzie poza aplikacją na telefonie. Teraz także komputer (`wqPC`) gra w tle.
+- Przełącznik „gra dalej, gdy korzystasz z innego okna” w Ustawieniach pod „Muzyką w tle” (`tloPrzelacznik()`, `wrmtlo`, domyślnie włączony; na telefonie ten sam przełącznik z innym opisem). Przeglądarka na telefonie bez zmian: w tle cicho.
+- Grafika w tle nadal stoi (oszczędza procesor). Zapasowa muzyka grana na żywo planuje w tle nuty 2,2 s naprzód, bo zegar ukrytej strony tyka raz na sekundę.
+- Test: `xvfb-run -a app/node_modules/electron/dist/electron --no-sandbox synchro/test/tlo_komputer.js` – chowa prawdziwe okno i mierzy dźwięk; `DLUGO=430` sprawdza kilka minut bez przerwy.
+- Wyprawa ma własne `wqUkryta` w `wyprawa/podstawy.js` i na komputerze nadal cichnie w tle.
+
 ## Cała muzyka z ElevenLabs (plan, 22.12.2026)
 - Wprost życzenie Jakuba: muzyka **wszystkich** motywów ma być z ElevenLabs. Darmowy limit odnawia się 25. dnia ok. 20:31; na jedno odnowienie starcza ok. 18 utworów po 40 s, a brakuje 52, więc są trzy tury (25.12, 25.01, 25.02). Kolejność, gotowe opisy i sposób pracy: `dzwiek/PLAN_ELEVENLABS.md`.
 - Do nowych motywów można tymczasowo dać muzykę własną; w następnej turze zastąpić ją utworem z ElevenLabs. Kredytów nie zużywać na nic innego i nie przekraczać limitu bez zgody Jakuba (konto „payg”).
