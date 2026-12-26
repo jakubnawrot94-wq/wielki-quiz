@@ -42,7 +42,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji, jeden plik, bo aktualizacja ma 8 s),
   zapisuje osobne `grafika/artefakt/grafika/*.webp` (dla artefaktu w Claude) i wstawia blok z `grafika/modul.html` do `game/index.html` (między znacznikami „GRAFIKA 3D”).
   Zmiany w module rób w `grafika/modul.html`, nie w `index.html`.
-- „Shire”, „Rohan” (3.17.0) i „Fantasy” (3.26.0) to obrazy z generatora na Hugging Face (Z-Image Turbo, 2048×1152), źródła w `grafika/zrodla/`; darmowy limit konta Jakuba to ok. 4 obrazy na dobę.
+- „Rohan” (3.17.0) i „Fantasy” (3.26.0), a do 3.48.1 także „Shire”, to obrazy z generatora na Hugging Face (Z-Image Turbo, 2048×1152), źródła w `grafika/zrodla/`; darmowy limit konta Jakuba to ok. 4 obrazy na dobę.
   Reszta to nadal Blender. Jakub nie chce kanciastych, „minecraftowych” brył – domki, skały i góry mają być zaokrąglone, organiczne (`clif()`, `mountains()` z erozją, `house()` z giętym dachem).
 - Ruch w tle (3.17.0): ma być **delikatny i powolny** (wprost życzenie Jakuba). WebGL w `modul.html` (`FS`) kołysze sam obraz według maski `ruch-<motyw>.webp` (480×270):
   R = wychylenie drzew/trawy/tkanin, G = woda i lawa, B = niebo (chmury płyną `CHMURY[motyw]` px). Siła wiatru: `SILAW`. Cząsteczki: `FXT`. Błędne ogniki na Martwych Bagnach: `BLEDNE` (pozycje z `lights.py`), dym z kominów w Shire: `DYM`.
@@ -235,7 +235,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Wprost życzenie Jakuba: tła w jednej grupie mają mieć **wspólny styl**, przede wszystkim Władca Pierścieni; Shire „źle wyglądało” (plastikowe kopuły, a w grze widać było tylko ucięte drzwi).
 - Styl: malarski realizm z generatora Z-Image Turbo (opis zaczyna się od „Cinematic fantasy landscape in painterly realism, storybook matte painting, highly detailed, eye-level wide-angle view.”, seed 2031, 2048×1152). Od 3.42.0 mają go wszystkie 16 miejsc (darmowy dobowy limit konta HF to ok. 8 obrazów).
 - `grafika/srodziemie.py <ren> <maski> [miejsca] --podglad`: obraz z `zrodla/` → tło i maska ruchu. Słownik `DST` rozsuwa obraz w poziomie, żeby najważniejsze rzeczy stały w pasach widocznych obok planszy (x 0–150 i 1090–1283). Potem `zycie.py` (współrzędne przez `Q_()`), `lights.json`, `DYM`, `wstaw.py --ren --maski --zyc`, Wyprawa.
-- Shire: `grafika/shire/zloz.py` składa je z `zrodla/shire-generator.webp` (filtr malarski Kuwahary w `shire/maluj.py`; da się go użyć na innych obrazach).
+- Shire: od 3.48.2 scena 3D (Blender), opis przy wersji 3.48.2. Stare `grafika/shire/zloz.py` (składanka z `zrodla/shire-generator.webp`) już nie jest używane; Jakub nie chciał tych kopuł.
 
 ## 6000 nowych pytań (3.31.0, 22.12.2026)
 - Wprost życzenie Jakuba: po 1000 nowych pytań w każdej kategorii, sprawdzonych kilka razy. Pula: 19 200 (6 × 3200). Nowe są na końcu tablic `ADDQ` (numery 2200–3199), kolejność starych bez zmian, bo historia pytań (`wrh0`–`wrh5`) i synchronizacja trzymają numery.
@@ -456,3 +456,9 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Shader tła: rodzaj światła z maski `zyc-*` czytany jest z najbliższego punktu (`N`), a nie uśredniany. Uśrednianie numerów rodzajów robiło obrysy wokół świateł (np. koło w kominku w `swieta`) w 25 motywach. Ogień (1) i jego poświata (8) migoczą tym samym rytmem. Przy przenoszeniu do `grafika/modul.html` zachować.
 - `swieta`: widok za oknem to scena 3D `grafika/swieta/wioska.py` (Blender) wstawiona w szyby przez `wioska_zloz.py`; maska ognia w kształcie płomieni z `ogien_kominek.py`. Ścieżki w tych plikach są z katalogu roboczego z komputera Jakuba. Życzenie Jakuba: domki i drzewa naturalne, nie schematyczne.
 - Muzyka `nocne` z ElevenLabs.
+
+## Wersja 3.48.2 (26.12.2026)
+- **Shire narysowane od nowa** (Jakub dwa razy pisał, że stare mu się nie podoba). Zasady, których trzymać się przy zmianach: norki wkopane w długie zbocze (nie osobne kopuły), okrągłe drzwi w drewnianych ramach z kamiennym łukiem, trawa zwisająca z dachu, lawenda, malwy i maki, polna droga z trawą między koleinami, na wzgórzu daleka wioska i stare drzewo.
+- Źródło: `grafika/shire/scena.py` (Blender: `blender -b --factory-startup -P scena.py -- <skala> <próbki> maski`), wspólne klocki `lib.py`, niebo i kolory `shire_niebo.py` (da się puścić osobno na gotowym renderze), potem `malarsko.py` (filtr Kuwahary w samym numpy, daje malarski wygląd wspólny dla Śródziemia). Ścieżki są z katalogu roboczego na komputerze Jakuba.
+- Zielone drzwi stoją w wolnym pasie po lewej (x 0–140), czerwone po prawej (x 1130–1300), więc widać je także obok planszy. Przy zmianie kadru policz od nowa `DYM.shire` (kominy) i maskę `zyc-shire` (okna).
+- Tło i maska ruchu są w `grafika2.js` (`tlo-shire`, `ruch-shire`). Gra „Wyprawa” ma nadal stary obraz Shire.
