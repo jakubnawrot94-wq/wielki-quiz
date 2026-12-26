@@ -38,7 +38,10 @@ window.DZW=(function(){
  const naDysk=(n,b)=>baza().then(d=>{try{d&&d.transaction("p","readwrite").objectStore("p").put(b,n)}catch(e){}});
  async function bajty(n,ms){if(PLIK){const b=await zDysku(n);if(b)return b}const c=new AbortController,t=setTimeout(()=>c.abort(),ms||25000);try{const r=await fetch(BAZA+n,{signal:c.signal});if(!r.ok)throw new Error(r.status);const b=await r.arrayBuffer();if(b.byteLength<500)throw new Error("pusty");if(PLIK)naDysk(n,b.slice(0));return b}finally{clearTimeout(t)}}
  const ost=[],bufy={};
- function buf(n){if(!bufy[n]){bufy[n]=bajty(n).then(b=>c.decodeAudioData(b));bufy[n].catch(()=>{delete bufy[n]})}const i=ost.indexOf(n);if(i>=0)ost.splice(i,1);ost.push(n);while(ost.length>(window.LEKKO?5:9)){const x=ost.shift();delete bufy[x]}return bufy[n]}
+ function buf(n){if(!bufy[n]){bufy[n]=bajty(n).then(b=>c.decodeAudioData(b));bufy[n].catch(()=>{delete bufy[n]})}const i=ost.indexOf(n);if(i>=0)ost.splice(i,1);ost.push(n);while(ost.length>(window.LEKKO?5:9)){const x=ost.shift();delete bufy[x]}
+  /* Wyprawa ma długie utwory: na telefonie trzymamy w pamięci tylko ten, który gra */
+  if(window.WYPRAWA&&window.LEKKO&&n.startsWith("m-"))for(const x of ost.filter(x=>x!=n&&x.startsWith("m-"))){ost.splice(ost.indexOf(x),1);delete bufy[x]}
+  return bufy[n]}
  /* ---- tor dźwięku ---- */
  let c=null,wyj=null,gm=null,go=null,gd=null,cur=null,gra=null,nr=0,synt={},warstwy=[],czas=[],blysk=0,gotoweGra={};
  function tor(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();c=AC;if(wyj)return;wyj=c.createDynamicsCompressor();wyj.threshold.value=-10;wyj.ratio.value=3;wyj.attack.value=.01;wyj.release.value=.25;wyj.connect(c.destination);gd=c.createGain();gd.connect(wyj);gm=c.createGain();gm.gain.value=0;gm.connect(gd);go=c.createGain();go.gain.value=0;go.connect(wyj);
