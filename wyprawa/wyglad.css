@@ -256,15 +256,33 @@ header h1 {
   height: 100%;
   pointer-events: none;
 }
+/* krainę rysuje karta graficzna (.zywa); płótno .kraj i winieta są na wypadek, gdyby się nie dało */
 .zywa {
-  opacity: 0;
-  transition: opacity 1.4s;
+  display: none;
 }
-.zywa.on {
-  opacity: 1;
+.ram.gl .zywa {
+  display: block;
+}
+.ram.gl .kraj,
+.ram.gl .winieta {
+  display: none;
 }
 .pog {
+  inset: auto;
   z-index: 2;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+/* znaczniki jadą razem z mapą całą warstwą */
+.znaki {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 .winieta {
   position: absolute;
@@ -459,7 +477,6 @@ header h1 {
   background: none;
   color: #fff3d6;
   cursor: pointer;
-  will-change: transform;
 }
 .men i {
   position: absolute;
@@ -486,6 +503,12 @@ header h1 {
 .men.ok i {
   background: radial-gradient(circle at 38% 30%, #ffe9a6, #e0a63f 68%, #a56d1c);
   border-color: #fff0c4;
+}
+/* etap dodany później, który drużyna już minęła: można go nadrobić */
+.men.zal i {
+  background: radial-gradient(circle at 38% 30%, #8fb7d6, #33566f 70%);
+  border-color: #d9ecfa;
+  color: #fff;
 }
 .men.cur {
   width: calc(var(--m) * 1.18);
@@ -618,16 +641,13 @@ header h1 {
   color: var(--c);
   cursor: pointer;
   visibility: hidden;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s;
 }
 .pkt.jest,
 .pkt.obok {
-  opacity: 1;
   pointer-events: auto;
 }
-.pkt.pod {
+.pkt.podtyt {
   opacity: 0;
   pointer-events: none;
 }
@@ -641,6 +661,8 @@ header h1 {
   background: rgba(24, 17, 8, 0.82);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   transition: transform 0.2s;
+  /* zwykły znaczek i nazwę rysuje płótno mapy (punktyR w mapa.js); przycisk pokazuje się po najechaniu i po wybraniu */
+  opacity: 0;
 }
 .pkt svg {
   width: 66%;
@@ -658,16 +680,13 @@ header h1 {
   font: 400 18px/1 var(--t);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.3s;
   text-shadow:
     0 1px 2px #0a0a08,
     0 0 4px rgba(8, 8, 6, 0.95),
     0 0 9px rgba(8, 8, 6, 0.9),
     0 0 18px rgba(8, 8, 6, 0.6);
 }
-.pkt.nap b,
-.pkt.obok b,
-.pkt:hover b {
+.pkt:is(.tu, .obok, :hover, :focus-visible) :is(i, b) {
   opacity: 1;
 }
 .pkt[data-s="l"] b {
@@ -758,7 +777,7 @@ header h1 {
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  background: var(--med, none) 0 0/1000% 100% #26343a;
+  background: var(--med, none) 0 0/1200% 100% #26343a;
   border: 2px solid rgba(245, 234, 208, 0.55);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
   filter: saturate(0.35) brightness(0.62);
@@ -767,6 +786,10 @@ header h1 {
 .pasek .ok i {
   filter: none;
   border-color: #e9b44c;
+}
+.pasek .zal i {
+  filter: saturate(0.8);
+  border-color: #a9d3f2;
 }
 .pasek .cur i {
   filter: none;
@@ -793,12 +816,8 @@ header h1 {
   max-height: calc(100% - 110px);
   overflow: auto;
   scrollbar-width: thin;
-  background: rgba(13, 20, 24, 0.9);
-}
-html:not(.lekko) .mapa .pan {
-  background: rgba(13, 20, 24, 0.8);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  /* bez rozmycia tła: mapa pod spodem stale się rusza i rozmywanie jej co klatkę zacinało przewijanie */
+  background: rgba(13, 20, 24, 0.95);
 }
 .wiec {
   display: none;
@@ -1528,6 +1547,51 @@ html:not(.lekko) .wyn .pan {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* zapis gry */
+.zaps .b {
+  margin: 10px 0 6px;
+}
+.zp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--lin2);
+}
+.zp > div {
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 1.25;
+}
+.zp b {
+  font-size: 17px;
+}
+.zp small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--perg2);
+}
+.zp .us {
+  padding: 6px 10px;
+}
+.zp .us svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zp .us.pew {
+  border-color: #f0694e;
+  color: #ffb9a8;
+}
+.zalb {
+  margin: 8px 8px 10px 0;
+}
 /* ustawienia */
 #ust {
   position: fixed;
@@ -1640,6 +1704,12 @@ html:not(.lekko) .wyn .pan {
   opacity: 1;
   transform: none;
 }
+@media (orientation: portrait) and (max-width: 960px) {
+  body:has(.ram) #toast {
+    bottom: auto;
+    top: calc(152px + env(safe-area-inset-top, 0px));
+  }
+}
 body:has(#qov) #toast {
   bottom: auto;
   top: calc(78px + env(safe-area-inset-top, 0px));
@@ -1663,16 +1733,13 @@ body:has(#qov) #toast {
   }
 }
 @media (orientation: portrait) and (max-width: 960px), (orientation: landscape) and (max-height: 520px) {
-  html .mapa .pan,
-  html:not(.lekko) .mapa .pan {
+  html .mapa .pan {
     top: auto;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     transform: none;
     max-height: 72%;
     padding: 12px 16px 14px;
     background: rgba(13, 20, 24, 0.97);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
   .mapa .okl {
     display: flex;
@@ -1783,11 +1850,11 @@ body:has(#qov) #toast {
 @media (max-width: 700px) {
   .pasek {
     top: calc(98px + env(safe-area-inset-top, 0px));
-    gap: 4px;
+    gap: 3px;
     padding: 0;
   }
   .pasek button {
-    width: min(37px, calc((100vw - 58px) / 9));
+    width: min(37px, calc((100vw - 58px) / 11));
     height: 44px;
   }
   .pasek i {
@@ -1798,7 +1865,7 @@ body:has(#qov) #toast {
     aspect-ratio: 1;
   }
   .pasek button + button::before {
-    width: 4px;
+    width: 3px;
   }
   body {
     font-size: 16.5px;

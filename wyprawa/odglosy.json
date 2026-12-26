@@ -1,0 +1,24 @@
+{
+ "oto": {
+  "szumlasu": [
+   "o-szumlasu.2c84847f.mp3",
+   0.06,
+   24.06
+  ],
+  "ognisko": [
+   "o-ognisko.eb5db161.mp3",
+   0.06,
+   20.06
+  ]
+ },
+ "jed": {
+  "konary": "j-konary.28f66416.mp3"
+ },
+ "sceny": {
+  "starylas": "{l:[[\"szumlasu\",-1],[\"las_dzien\",-11]],j:[[\"konary\",24,70,-9],[\"szept\",90,200,-19]]}",
+  "wichrowy": "{l:[[\"ognisko\",-1],[\"skaly\",-7]],j:[[\"kruk\",70,160,-16]]}"
+ },
+ "kroki": {
+  "wichrowy": "lupek"
+ }
+}

@@ -4,7 +4,10 @@
     BEST = "wrmebest",
     UZ = "wrmeu",
     UZ2 = "wrmeu2",
+    ZAP = "wrzap",
+    MAXZ = 6 /* tyle zapisów mieści się na liście */,
     LIVES = 3,
+    GWM = 3 * MES.length /* wszystkie gwiazdki */,
     APP = window.WQApp,
     ILE = (MEQ.reduce((a, x) => a + x.length, 0) + Object.values(MEZ).reduce((a, x) => a + x.length, 0))
       .toLocaleString("pl")
@@ -23,6 +26,8 @@
     pos: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
     pol: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
     cza: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+    zap: '<path d="M5 3.500h11.500l4 4V19a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 19V5A1.500 1.500 0 0 1 5 3.500z"/><path d="M7.500 20.500V13.500h9v7M8 3.500V8h6.500V3.500"/>',
+    kos: '<path d="M4.500 6.500h15M9.500 6.500v-3h5v3M6.500 6.500l1 14h9l1-14M10.500 10.500v6M13.500 10.500v6"/>',
     inn: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>'
   };
   const ik = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg>`,
@@ -32,17 +37,27 @@
       `<svg viewBox="0 0 24 24" class="${on ? "on" : ""}" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.2 4.5 6.7 4.5c2.1 0 4 1.1 5.3 3 1.3-1.9 3.2-3 5.3-3 3.5 0 5.7 3.5 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
   const sum = a => a.reduce((x, y) => x + (y || 0), 0),
     starsOf = (g, ok) => (ok < g.need ? 0 : ok >= g.q ? 3 : ok >= g.q - 1 ? 2 : 1);
-  /* ---- postęp: S = trwająca wyprawa (null = żadna); od 2.0: z = użyte zadania miejsc, po = pomoce [pół na pół, czas, inne pytanie], se = seria ---- */
+  /* ---- postęp: S = trwająca wyprawa (null = żadna); od 2.0: z = użyte zadania miejsc, po = pomoce [pół na pół, czas, inne pytanie], se = seria;
+     od 3.2 (v = 2, bo etapów jest 11): r = rozpoczęte etapy {numer: układ pytań i odpowiedzi}, dzięki nim można przerwać w środku etapu ---- */
   const POM = [
       ["pol", "Dwie odpowiedzi mniej"],
       ["cza", "15 sekund więcej"],
       ["inn", "Inne pytanie"]
     ],
     MAXP = 3;
+  /* do wersji 3.1 etapów było 9: stary postęp dostaje nowe numery, a Stary Las i Amon Sûl czekają na nadrobienie */
+  const nowszy = s => {
+    if (!s || s.v != 1 || !Array.isArray(s.stars) || !(s.st >= 0 && s.st < 9)) return s;
+    const g = [];
+    s.stars.forEach((x, i) => {
+      if (i < 9) g[[0, 2, 4, 5, 6, 7, 8, 9, 10][i]] = x;
+    });
+    return { ...s, v: 2, st: [0, 1, 3, 5, 6, 7, 8, 9, 10][s.st], stars: Array.from(g, x => x || 0) };
+  };
   const zdrowe = s =>
     !!(
       s &&
-      s.v == 1 &&
+      s.v == 2 &&
       Number.isInteger(s.st) &&
       s.st >= 0 &&
       s.st < MES.length &&
@@ -62,8 +77,22 @@
       const u = ls.j(UZ2);
       return u && typeof u == "object" && !Array.isArray(u) ? u : {};
     };
+  const dobryR = (r, e) => {
+    const g = MES[e];
+    return !!(
+      r &&
+      Array.isArray(r.kr) &&
+      Array.isArray(r.taken) &&
+      Array.isArray(r.plan) &&
+      r.plan.length == g.q &&
+      r.kr.length <= g.q &&
+      r.plan.every(p => p && (p.m == null || (MEZ[g.k] || [])[p.m]) && (!p.q || (MEQ[p.q[0]] || [])[p.q[1]]))
+    );
+  };
   const dopelnij = s => {
     if (!s) return s;
+    if (!s.r || typeof s.r != "object" || Array.isArray(s.r)) s.r = {};
+    for (const e in s.r) if (!MES[e] || +e > s.st || !dobryR(s.r[e], e)) delete s.r[e];
     if (!s.z || typeof s.z != "object") s.z = zuz();
     for (const k in s.z) if (!MEZ[k] || !Array.isArray(s.z[k])) delete s.z[k];
     if (!Array.isArray(s.po) || s.po.length != 3 || !s.po.every(x => x >= 0 && x <= MAXP)) s.po = [1, 1, 1];
@@ -75,12 +104,13 @@
       return b && typeof b.stars == "number" ? b : null;
     },
     lepszy = (a, b) => !!b && (!a || (!!b.done && !a.done) || (!!a.done == !!b.done && b.stars > a.stars));
-  let S = ls.j(KEY),
+  let S = nowszy(ls.j(KEY)),
     R = null,
+    E = 0 /* numer etapu, w którym jest teraz drużyna */,
     widok = "mapa",
     skok = null;
   S = zdrowe(S) ? dopelnij(S) : null;
-  const fresh = () => dopelnij({ v: 1, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
+  const fresh = () => dopelnij({ v: 2, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
   function sv() {
     if (S) {
       dopelnij(S);
@@ -92,8 +122,37 @@
     CH.zapisz();
   }
   function saveBest(done) {
-    const n = { stars: sum(S.stars), done: !!done, ok: S.ok, tot: S.tot, t: Date.now() };
+    const n = { stars: sum(S.stars), done: !!done, ok: S.ok, tot: S.tot, m: GWM, t: Date.now() };
     if (lepszy(best(), n)) ls.s(BEST, JSON.stringify(n));
+  }
+  /* ---- zapisy gry: [{t: kiedy, a: 1 = zrobiony sam przed wczytaniem innego, s: postęp bez list użytych pytań}] ---- */
+  const zapisy = () => {
+      const a = ls.j(ZAP);
+      return Array.isArray(a) ? a.filter(x => x && x.s && x.t) : [];
+    },
+    zapiszL = a => {
+      ls.s(ZAP, a.length ? JSON.stringify(a) : null);
+      ls.s("wrmet", Date.now());
+      CH.zapisz();
+    },
+    migawka = a => {
+      const { used, z, ...s } = JSON.parse(JSON.stringify(S));
+      return { t: Date.now(), a: a ? 1 : 0, s };
+    };
+  function wczytajZ(x) {
+    /* pytania, które już padły, zostają użyte także po wczytaniu */
+    const s = nowszy({ ...JSON.parse(JSON.stringify(x.s)), used: uzyte(), z: zuz() });
+    if (!zdrowe(s)) {
+      toast("Tego zapisu nie da się wczytać");
+      return false;
+    }
+    if (S) zapiszL([migawka(1), ...zapisy().filter(y => !y.a)]);
+    przerwij();
+    S = dopelnij(s);
+    sv();
+    render();
+    toast("Wczytano: " + opisz(S));
+    return true;
   }
   /* ---- w Claude: kopia postępu w prywatnej części bazy, wspólna dla wszystkich miejsc, w których Jakub otwiera Claude ---- */
   const CH = (() => {
@@ -107,6 +166,7 @@
       b: JSON.stringify(best()),
       u: JSON.stringify(uzyte()),
       z: JSON.stringify(zuz()),
+      p: ls.g(ZAP, ""),
       t: +ls.g("wrmet", 0) || 0
     });
     async function wyslij() {
@@ -143,10 +203,11 @@
           else render();
           return;
         }
-        const s = d.s ? JSON.parse(d.s) : null;
+        const s = d.s ? nowszy(JSON.parse(d.s)) : null;
         if (s && !zdrowe(s)) return;
-        S = s;
+        S = dopelnij(s);
         ls.s(KEY, s ? JSON.stringify(s) : null);
+        if (typeof d.p == "string") ls.s(ZAP, d.p || null);
         try {
           const u = JSON.parse(d.u);
           if (Array.isArray(u) && u.length == 6) ls.s(UZ, d.u);
@@ -274,9 +335,10 @@
     if (w != "mapa") MAPA.stop();
   }
   const gora = w =>
-    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z 27</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na mapę" aria-label="Wróć na mapę">${ik("map")}<span>Mapa</span></button>` : ""}<button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
+    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z ${GWM}</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na mapę" aria-label="Wróć na mapę">${ik("map")}<span>Mapa</span></button>` : ""}<button id="bzap" title="Zapis gry" aria-label="Zapis gry">${ik("zap")}</button><button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
   function pod() {
     $("bust").onclick = ustawienia;
+    $("bzap").onclick = zapisGry;
     const f = $("bfs");
     if (f)
       f.onclick = () => {
@@ -289,24 +351,37 @@
     const w = $("wroc");
     if (w) w.onclick = naMape;
   }
-  let pytW = 0;
-  function naMape() {
-    if (R && R.kr.length && Date.now() - pytW > 3000) {
-      pytW = Date.now();
-      toast("Etap zacznie się od nowa. Kliknij jeszcze raz, aby wrócić na mapę");
-      return;
-    }
-    pytW = 0;
+  function przerwij() {
     clearInterval(TMR);
     LEK.stop();
     const q = $("qov");
     if (q) q.remove();
     R = null;
-    render();
   }
-  const rekord = b => (b ? `<p class="rek">Najlepszy wynik: ${gwi(1)} ${b.stars} z 27${b.done ? ", wyprawa ukończona" : ""}</p>` : "");
+  /* wyjście w środku etapu niczego nie kasuje: odpowiedzi i układ pytań są już zapisane w S.r */
+  function naMape() {
+    const byl = !!R;
+    przerwij();
+    render();
+    if (byl && S && S.r[E0] && S.r[E0].kr.length < MES[E0].q) toast(`Etap zapisany. Czeka pytanie ${S.r[E0].kr.length + 1} z ${MES[E0].q}`);
+  }
+  let E0 = 0; /* ostatnio otwarty etap */
+  const wznow = e => {
+    const r = S && S.r[e];
+    return !r ? "" : r.kr.length >= MES[e].q ? "Dokończ etap" : `Wróć do pytania ${r.kr.length + 1} z ${MES[e].q}`;
+  };
+  const rekord = b => (b ? `<p class="rek">Najlepszy wynik: ${gwi(1)} ${b.stars} z ${b.m || 27}${b.done ? ", wyprawa ukończona" : ""}</p>` : "");
+  /* progi do zasad, zebrane z miejsca.js */
+  const PROGI = MES.reduce((a, g) => {
+    const p = `${g.need} z ${g.q}`,
+      o = a.find(x => x[0] == p);
+    o ? o[1].push(g.n) : a.push([p, [g.n]]);
+    return a;
+  }, [])
+    .map(([p, n], i) => `<li>${n.join(", ")} <b>${p}${i ? "" : " dobrych"}</b></li>`)
+    .join("");
   const zasady = () =>
-    `<details><summary>Jak grać</summary><p>Pytania, prawda czy fałsz, układanie kolejności, łączenie par i zgadywanie po poszlakach. Czas biegnie, a im dalej, tym mniej wolno błędów.</p><ul class="zas"><li>Shire, Bree, Rivendell <b>5 z 7 dobrych</b></li><li>Moria, Lothlórien, Emyn Muil <b>6 z 7</b></li><li>Martwe Bagna, Ithilien <b>7 z 8</b></li><li>Mordor <b>9 z 10</b></li></ul><p>Nieudany etap kosztuje jedno z trzech serc, a po utracie wszystkich wyprawa zaczyna się od nowa. Bezbłędny etap to 3 gwiazdki, jeden błąd to 2.</p><p>Pomoce dostajesz za bezbłędny etap i za każde 5 dobrych odpowiedzi z rzędu.</p></details>`;
+    `<details><summary>Jak grać</summary><p>Pytania, prawda czy fałsz, układanie kolejności, łączenie par i zgadywanie po poszlakach. Czas biegnie, a im dalej, tym mniej wolno błędów.</p><ul class="zas">${PROGI}</ul><p>Nieudany etap kosztuje jedno z trzech serc, a po utracie wszystkich wyprawa zaczyna się od nowa. Bezbłędny etap to 3 gwiazdki, jeden błąd to 2.</p><p>Pomoce dostajesz za bezbłędny etap i za każde 5 dobrych odpowiedzi z rzędu.</p><p>Gra zapisuje się sama po każdej odpowiedzi, więc możesz przerwać w środku etapu. Przyciskiem z dyskietką zachowasz wybrany moment i wrócisz do niego później.</p></details>`;
   const pomoce = () =>
     `<div class="pomo" aria-label="Pomoce">${POM.map(([k, n], i) => `<span title="${n}">${ik(k)}${n} <b>${S.po[i]}</b></span>`).join("")}</div>`;
   const gd = g => `<p class="gd">${ik("pin")}<span>${g.g}</span></p>`;
@@ -315,7 +390,7 @@
     const g = MES[i],
       st = S ? S.st : 0,
       k = (S && S.stars[i]) || 0;
-    return `<div class="okl"><p>${i < st ? `Etap ${i + 1}, zaliczony ${"★".repeat(k)}` : `Etap ${i + 1} z 9`}</p><h2>${g.n}</h2></div>${gd(g)}<p class="zw">${g.d}</p>`;
+    return `<div class="okl"><p>${i < st && k ? `Etap ${i + 1}, zaliczony ${"★".repeat(k)}` : i < st ? `Etap ${i + 1}, do nadrobienia` : `Etap ${i + 1} z ${MES.length}`}</p><h2>${g.n}</h2></div>${gd(g)}<p class="zw">${g.d}</p>${i < st && !k ? `<button class="ma zalb" data-e="${i}">${wznow(i) || "Zagraj ten etap"}</button>` : ""}`;
   };
   /* miejsce z mapy, które nie jest etapem (punkty.js) */
   const RODZ = { osada: "Osada", twierdza: "Twierdza", ruiny: "Dawne dzieje", las: "Las", gora: "Góry", woda: "Woda i przeprawy", mrok: "Kraina cienia" };
@@ -330,9 +405,10 @@
       st = S ? S.st : 0,
       sk = skok;
     skok = null;
+    const zal = S ? MES.map((_, i) => i).filter(i => i < st && !S.stars[i]) : [];
     clearTimeout(czMuz);
     ekran("mapa");
-    const pan = `<div id="opis">${S ? opisM(st) : '<div class="okl"><h2>Dziewięć etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. Przesuwaj mapę i przybliżaj ją kółkiem myszy albo dwoma palcami, a kliknij miejsce, wędrowca, statek albo orła, żeby się czegoś o nich dowiedzieć.</p>'}</div><button class="b" id="go">${S ? "Wyrusz " + g.do : "Rozpocznij wyprawę"}</button><div class="zw">${S ? `<p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}` : ""}${rekord(b)}${zasady()}</div>`;
+    const pan = `<div id="opis">${S ? opisM(st) : `<div class="okl"><h2>${MES.length} etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. Przesuwaj mapę i przybliżaj ją kółkiem myszy albo dwoma palcami, a kliknij miejsce, wędrowca, statek albo orła, żeby się czegoś o nich dowiedzieć.</p>`}</div><button class="b" id="go">${S ? wznow(st) || "Wyrusz " + g.do : "Rozpocznij wyprawę"}</button>${!S && zapisy().length ? '<button class="lnk" id="wz">Wczytaj zapis</button>' : ""}<div class="zw">${zal.length ? `<p class="m">Nowe etapy, które możesz nadrobić bez ryzyka utraty serca:</p>${zal.map(i => `<button class="ma zalb" data-e="${i}">${MES[i].n}</button>`).join("")}` : ""}${S ? `<p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}` : ""}${rekord(b)}${zasady()}</div>`;
     el.innerHTML =
       gora() +
       `<main><div class="ram">${MAPA.html(MES, S, sk)}</div><section class="pan">${pan}<button class="wiec" id="wiec" aria-expanded="false">Szczegóły</button></section></main>`;
@@ -347,9 +423,10 @@
     pokazSzlak(sk != null ? sk : st);
     /* w drodze przycisk skraca wędrówkę: od razu otwiera następne miejsce */
     if (sk != null) MAPA.idz(el.querySelector(".ram"), st, () => {});
-    $("go").onclick = rusz;
+    $("go").onclick = () => rusz();
+    if ($("wz")) $("wz").onclick = zapisGry;
     const cu = el.querySelector(".men.cur");
-    if (cu) cu.onclick = rusz;
+    if (cu) cu.onclick = () => rusz();
     theme(g.k);
     if (APP) most();
   }
@@ -377,37 +454,51 @@
     });
   }
   /* przybycie: najpierw samo miejsce, dopiero potem pytania */
-  function rusz() {
+  el.addEventListener("click", e => {
+    const b = e.target.closest(".zalb");
+    if (b && S) rusz(+b.dataset.e);
+  });
+  function rusz(e) {
     clearTimeout(czMuz);
     if (!S) {
       S = fresh();
       sv();
     }
     scrollTo(0, 0);
-    const g = MES[S.st];
+    E = E0 = e >= 0 && e < S.st ? e : S.st;
+    const g = MES[E];
     R = null;
     KAMERA.ust(1, 0.5, 1);
     ekran("wejscie");
     theme(g.k);
     el.innerHTML =
       gora(1) +
-      `<section class="wej"><p class="nr">Etap ${S.st + 1} z 9</p><h2>${g.n}</h2><p>${g.d}</p>${gd(g)}<p class="cel">Potrzeba ${g.need} dobrych odpowiedzi z ${g.q}</p><button class="b" id="start">Zaczynamy</button></section>`;
+      `<section class="wej"><p class="nr">Etap ${E + 1} z ${MES.length}</p><h2>${g.n}</h2><p>${g.d}</p>${gd(g)}<p class="cel">Potrzeba ${g.need} dobrych odpowiedzi z ${g.q}</p><button class="b" id="start">${wznow(E) || "Zaczynamy"}</button></section>`;
     pod();
     requestAnimationFrame(() => KAMERA.ust(0.12, 0.4));
     $("start").onclick = zacznij;
     if (APP) most();
   }
   function zacznij() {
-    const g = MES[S.st];
-    R = { i: 0, ok: 0, kr: [], taken: [] };
-    R.plan = plan(g);
+    const g = MES[E];
+    /* R i S.r[E] to ten sam obiekt, więc każdy zapis postępu obejmuje też środek etapu */
+    if (S.r[E]) {
+      R = S.r[E];
+      R.i = R.kr.length;
+      R.ok = R.kr.filter(Boolean).length;
+      if (R.i >= g.q) return end();
+    } else {
+      R = S.r[E] = { i: 0, ok: 0, kr: [], taken: [] };
+      R.plan = plan(g);
+      sv();
+    }
     hud();
     if (APP) most();
     setTimeout(ask, 280);
   }
   function hud() {
     ekran("gra");
-    const g = MES[S.st];
+    const g = MES[E];
     el.innerHTML =
       gora(1) +
       `<div class="hud"><span>${g.n}</span><span class="kr" role="img" aria-label="Pytanie ${R.i + 1} z ${g.q}, dobrych ${R.ok}">${Array.from({ length: g.q }, (_, i) => `<i class="${i < R.kr.length ? (R.kr[i] ? "d" : "z") : i == R.i ? "t" : ""}"></i>`).join("")}</span><span>dobre ${R.ok} z ${g.need}<em> potrzebnych</em></span>${S.se > 1 ? `<span class="ser">seria ${S.se}</span>` : ""}</div>`;
@@ -472,6 +563,7 @@
   function zadanie(g, p) {
     if (p.m != null) {
       const x = MEZ[g.k][p.m];
+      if (!Array.isArray(S.z[g.k])) S.z[g.k] = [];
       if (!S.z[g.k].includes(p.m)) S.z[g.k].push(p.m);
       sv();
       const b = { kat: g.n, kol: "#ecc268", t: x[0], q: x[1], f: x[x.length - 1] };
@@ -481,7 +573,11 @@
       if (x[0] == "kol") return { ...b, ok: x[2], o: miesz(x[2]), s: 40, pod: "Klikaj po kolei, od pierwszego do ostatniego" };
       return { ...b, ok: x[2], o: miesz(x[2].map(y => y[1])), s: 50, pod: "Wybierz z lewej, potem z prawej" };
     }
-    const [c, i] = pickQ(g),
+    if (!p.q) {
+      p.q = pickQ(g);
+      sv();
+    }
+    const [c, i] = p.q,
       q = MEQ[c][i];
     return { kat: MEC[c][0], kol: MEC[c][1], t: "w", q: q[0], ok: q[1], o: tasuj(q.slice(1)), s: 20, f: "" };
   }
@@ -493,8 +589,9 @@
   };
   function ask(zam) {
     if (!R) return;
-    const g = MES[S.st],
-      z = (KL = zadanie(g, zam ? {} : R.plan[R.i])),
+    if (zam) R.plan[R.i] = {};
+    const g = MES[E],
+      z = (KL = zadanie(g, R.plan[R.i])),
       old = $("qov");
     if (old) old.remove();
     hud();
@@ -520,6 +617,7 @@
       A = x => [...o.querySelectorAll(x)];
     let t0 = performance.now(),
       pocz = t0,
+      ostT = t0,
       pel = s,
       tk = 6,
       kon = false,
@@ -730,7 +828,14 @@
     }, 350);
     TMR = setInterval(
       () => {
-        const left = Math.max(0, s - (performance.now() - t0) / 1000);
+        /* otwarte okno zapisu albo ustawień zatrzymuje czas */
+        const te = performance.now();
+        if ($("ust")) {
+          t0 += te - ostT;
+          pocz += te - ostT;
+        }
+        ostT = te;
+        const left = Math.max(0, s - (te - t0) / 1000);
         br.style.strokeDashoffset = 100 - 100 * Math.min(1, left / pel);
         lb.textContent = Math.ceil(left);
         if (z.h && hn < 3 && performance.now() - pocz > hn * 7000) poszl();
@@ -771,13 +876,33 @@
     if (APP) most();
   };
   function end() {
-    const g = MES[S.st],
+    const g = MES[E],
       ok = R.ok,
-      k = starsOf(g, ok);
+      k = starsOf(g, ok),
+      zal = E < S.st; /* etap nadrabiany po drodze: nie przesuwa drużyny i nie zabiera serca */
     R = null;
+    delete S.r[E];
+    if (!k && zal) {
+      S.se = 0;
+      sfx("bad");
+      sv();
+      const e = E;
+      return karta(
+        `<h2>${g.n}: nie tym razem</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b>, a trzeba było ${g.need}.</p><p>To etap do nadrobienia, więc drużyna nie traci serca.</p><button class="b" id="na">Jeszcze raz</button><button class="lnk" id="mp">Na mapę</button>`,
+        { na: () => rusz(e), mp: render }
+      );
+    }
     if (k) {
-      S.stars[S.st] = Math.max(S.stars[S.st] || 0, k);
+      S.stars[E] = Math.max(S.stars[E] || 0, k);
       const nag = k == 3 ? dajPomoc() : "";
+      if (zal) {
+        sfx("wedge");
+        sv();
+        return karta(
+          `<div class="gwi" role="img" aria-label="Gwiazdki: ${k} z 3">${[0, 1, 2].map(i => gwi(i < k)).join("")}</div><h2>${g.n}: etap nadrobiony</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b></p>${nag ? `<p class="nag">${ik(POM[nag - 1][0])}Bezbłędnie! Pomoc: ${POM[nag - 1][1].toLowerCase()}</p>` : ""}<button class="b" id="na">Na mapę</button>`,
+          { na: render }
+        );
+      }
       S.st++;
       sfx("wedge");
       if (S.st >= MES.length) return win();
@@ -820,7 +945,7 @@
     theme("przystanie");
     sfx("win");
     karta(
-      `<div class="gwi" role="img" aria-label="Wyprawa ukończona">${gwi(1) + gwi(1) + gwi(1)}</div><h2>Pierścień zniszczony!</h2><p>Cały szlak za Tobą, od Shire po Górę Przeznaczenia. Czas odpocząć w Szarych Przystaniach.</p><p>Gwiazdki: <b>${t} z 27</b><br>Dobre odpowiedzi: <b>${ok} z ${tot}</b> (${pc}%)</p><button class="b" id="na">Nowa wyprawa</button><button class="lnk" id="mp">Na mapę</button>`,
+      `<div class="gwi" role="img" aria-label="Wyprawa ukończona">${gwi(1) + gwi(1) + gwi(1)}</div><h2>Pierścień zniszczony!</h2><p>Cały szlak za Tobą, od Shire po Górę Przeznaczenia. Czas odpocząć w Szarych Przystaniach.</p><p>Gwiazdki: <b>${t} z ${GWM}</b><br>Dobre odpowiedzi: <b>${ok} z ${tot}</b> (${pc}%)</p><button class="b" id="na">Nowa wyprawa</button><button class="lnk" id="mp">Na mapę</button>`,
       { na: nowa, mp: render }
     );
   }
@@ -831,12 +956,12 @@
     S = null;
     sv();
     karta(
-      `<h2>Wyprawa przerwana</h2><p>Siły drużyny wyczerpały się w miejscu: <b>${at}</b>.</p><p>Zdobyte gwiazdki: <b>${t} z 27</b></p><button class="b" id="na">Spróbuj od nowa</button><button class="lnk" id="mp">Na mapę</button>`,
-      { na: nowa, mp: render }
+      `<h2>Wyprawa przerwana</h2><p>Siły drużyny wyczerpały się w miejscu: <b>${at}</b>.</p><p>Zdobyte gwiazdki: <b>${t} z ${GWM}</b></p><button class="b" id="na">Spróbuj od nowa</button>${zapisy().length ? '<button class="ma" id="wz">Wczytaj zapis</button>' : ""}<button class="lnk" id="mp">Na mapę</button>`,
+      { na: nowa, mp: render, ...(zapisy().length ? { wz: zapisGry } : {}) }
     );
   }
   /* ---- ustawienia ---- */
-  const opisz = s => (s ? `etap ${s.st + 1} z 9 (${MES[s.st].n}), serca: ${s.lv}, gwiazdki: ${sum(s.stars)}` : "brak trwającej wyprawy");
+  const opisz = s => (s ? `etap ${s.st + 1} z ${MES.length} (${MES[s.st].n}), serca: ${s.lv}, gwiazdki: ${sum(s.stars)}` : "brak trwającej wyprawy");
   function wczytaj(t) {
     const m = String(t).match(/WP1\.([A-Za-z0-9+/=]+)/);
     if (!m) throw "To nie jest tekst z postępem wyprawy";
@@ -846,11 +971,12 @@
     } catch (e) {
       throw "Tekst jest niepełny, skopiuj go jeszcze raz";
     }
+    if (d.s) d.s = nowszy(d.s);
     if (d.s && !zdrowe(d.s)) throw "Tekst jest uszkodzony, skopiuj go jeszcze raz";
     if (!d.s && !d.b) throw "W tym tekście nie ma postępu";
     if (d.b && typeof d.b.stars == "number" && lepszy(best(), d.b))
-      ls.s(BEST, JSON.stringify({ stars: +d.b.stars, done: !!d.b.done, ok: +d.b.ok || 0, tot: +d.b.tot || 0, t: +d.b.t || 0 }));
-    if (d.s) S = d.s;
+      ls.s(BEST, JSON.stringify({ stars: +d.b.stars, done: !!d.b.done, ok: +d.b.ok || 0, tot: +d.b.tot || 0, m: +d.b.m || 27, t: +d.b.t || 0 }));
+    if (d.s) S = dopelnij(d.s);
     sv();
     return d.s ? "Wczytano: " + opisz(d.s) : "Wczytano najlepszy wynik";
   }
@@ -871,6 +997,63 @@
     a.remove();
     return r;
   }
+  /* ---- okno „Zapis gry” ---- */
+  function zapisGry() {
+    if ($("ust")) return;
+    const u = document.createElement("div"),
+      zam = () => u.remove(),
+      kiedy = t => new Date(t).toLocaleString("pl", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    u.id = "ust";
+    u.setAttribute("role", "dialog");
+    u.setAttribute("aria-label", "Zapis gry");
+    u.onclick = e => {
+      if (e.target === u) zam();
+    };
+    const rys = () => {
+      const L = zapisy(),
+        pel = L.filter(x => !x.a).length >= MAXZ;
+      u.innerHTML = `<section class="pan zaps"><h2>Zapis gry</h2><p class="m">Gra zapisuje się sama po każdej odpowiedzi. Tutaj możesz zachować wybrany moment i wrócić do niego, kiedy chcesz.</p>${
+        S ? `<button class="b" id="zz"${pel ? " disabled" : ""}>Zapisz teraz</button><p class="m">${pel ? "Lista jest pełna. Usuń któryś zapis, żeby zrobić miejsce." : "Teraz: " + esc(opisz(S))}</p>` : `<p class="m">Nie ma teraz trwającej wyprawy, więc nie ma czego zapisać.</p>`
+      }${L.map((x, i) => {
+        const s = nowszy(x.s),
+          g = MES[s.st] || MES[0],
+          r = s.r && s.r[s.st];
+        return `<div class="zp"><div><b>${s.st + 1}. ${esc(g.n)}</b><small>${x.a ? "Sprzed ostatniego wczytania, " : ""}${kiedy(x.t)}</small><small>serca: ${+s.lv}, gwiazdki: ${sum(s.stars)}${r && r.kr && r.kr.length ? `, pytanie ${Math.min(g.q, r.kr.length + 1)} z ${g.q}` : ""}</small></div><button class="ma" data-w="${i}">Wczytaj</button><button class="ma us" data-u="${i}" title="Usuń zapis" aria-label="Usuń zapis">${ik("kos")}</button></div>`;
+      }).join("")}${L.length ? "" : '<p class="m">Lista zapisów jest pusta.</p>'}<button class="lnk" id="uz">Zamknij</button></section>`;
+      $("uz").onclick = zam;
+      if ($("zz"))
+        $("zz").onclick = () => {
+          zapiszL([migawka(0), ...zapisy()]);
+          sfx("step");
+          rys();
+          toast("Gra zapisana");
+        };
+      u.querySelectorAll("[data-w]").forEach(
+        b =>
+          (b.onclick = () => {
+            zam();
+            wczytajZ(L[+b.dataset.w]);
+          })
+      );
+      u.querySelectorAll("[data-u]").forEach(
+        b =>
+          (b.onclick = () => {
+            /* usuwa dopiero drugie kliknięcie */
+            if (!b.classList.contains("pew")) {
+              b.classList.add("pew");
+              b.setAttribute("aria-label", "Na pewno usunąć? Kliknij jeszcze raz");
+              toast("Kliknij jeszcze raz, aby usunąć ten zapis");
+              return;
+            }
+            const t = L[+b.dataset.u].t;
+            zapiszL(zapisy().filter(x => x.t != t));
+            rys();
+          })
+      );
+    };
+    document.body.appendChild(u);
+    rys();
+  }
   function ustawienia() {
     if ($("ust")) return;
     const u = document.createElement("div");
@@ -880,7 +1063,7 @@
     const ru = (i, n, id, sl) =>
       `<div class="ru">${ik(i)}<b>${n}</b>${sl ? `<input type="range" id="${id}s" min="0" max="100" step="5" aria-label="${n}, głośność">` : ""}<button class="tg" id="${id}"></button></div>`;
     u.innerHTML = `<section class="pan"><h2>Ustawienia</h2>${ru("snd", "Dźwięk", "u1", 1)}${ru("muz", "Muzyka", "u2", 1)}${ru("las", "Odgłosy otoczenia", "u3", 1)}${APP && APP.muzyka ? ru("tel", "Muzyka po wygaszeniu ekranu", "u6") : ""}${ru("lek", "Lektor czyta pytania", "u4")}${ru("ruch", "Ruch w tle", "u5")}
-   <div class="ru">${ik("pos")}<b>Postęp</b><small>${esc(opisz(S))}. Możesz go przenieść z innego urządzenia albo z Wielkiego Quizu: tam skopiuj, tu wklej.</small></div><div class="pp"><button class="ma" id="pk">Skopiuj postęp</button><button class="ma" id="pw">Wklej postęp</button>${S ? `<button class="ma" id="pn">Zacznij od nowa</button>` : ""}<textarea id="pt" hidden placeholder="Wklej tu skopiowany tekst (zaczyna się od WP1)" aria-label="Skopiowany postęp"></textarea><button class="ma" id="po" hidden>Wczytaj</button></div>
+   <div class="ru">${ik("pos")}<b>Postęp</b><small>${esc(opisz(S))}. Możesz go przenieść z innego urządzenia albo z Wielkiego Quizu: tam skopiuj, tu wklej.</small></div><div class="pp"><button class="ma" id="pz">Zapisy gry</button><button class="ma" id="pk">Skopiuj postęp</button><button class="ma" id="pw">Wklej postęp</button>${S ? `<button class="ma" id="pn">Zacznij od nowa</button>` : ""}<textarea id="pt" hidden placeholder="Wklej tu skopiowany tekst (zaczyna się od WP1)" aria-label="Skopiowany postęp"></textarea><button class="ma" id="po" hidden>Wczytaj</button></div>
    <button class="b" id="uz">Gotowe</button><p class="m" style="text-align:center;font-size:15px">Wersja ${esc(document.querySelector('meta[name="wq-version"]').content)} · ${ILE} pytań</p></section>`;
     document.body.appendChild(u);
     const zam = () => u.remove();
@@ -954,6 +1137,10 @@
         };
     });
     syn();
+    $("pz").onclick = () => {
+      zam();
+      zapisGry();
+    };
     $("pk").onclick = async () => {
       if (!S && !best()) {
         toast("Nie ma jeszcze postępu do skopiowania");
@@ -971,12 +1158,7 @@
       try {
         const t = wczytaj($("pt").value);
         zam();
-        R = null;
-        const q = $("qov");
-        if (q) {
-          clearInterval(TMR);
-          q.remove();
-        }
+        przerwij();
         render();
         toast(t);
       } catch (e) {
@@ -992,11 +1174,8 @@
           return;
         }
         saveBest(false);
+        przerwij();
         S = null;
-        R = null;
-        clearInterval(TMR);
-        const q = $("qov");
-        if (q) q.remove();
         sv();
         zam();
         render();
@@ -1106,7 +1285,8 @@
   };
   window.WYP = {
     MEZ,
-    stan: () => ({ S, R, widok }),
+    stan: () => ({ S, R, widok, E }),
+    zapisy,
     wczytaj,
     MES,
     klucz: () => KL,

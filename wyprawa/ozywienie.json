@@ -1,0 +1,22 @@
+{
+ "modul": [
+  [
+   "emynmuil:20,bagna:26",
+   "emynmuil:20,wichrowy:24,bagna:26"
+  ],
+  [
+   "starylas:.8,emynmuil:.8",
+   "starylas:.8,wichrowy:1.3,emynmuil:.8"
+  ]
+ ],
+ "zycie": [
+  [
+   "  bree:()=>[AKTY.mgla(\"#c8a078\",[330,50,.15,9],[600,70,.10,-7])],\n",
+   "  bree:()=>[AKTY.mgla(\"#c8a078\",[330,50,.15,9],[600,70,.10,-7])],\n  starylas:()=>[AKTY.mgla(\"#d6e0b4\",[300,60,.15,9],[430,64,.12,-7]),AKTY.motyle(3,[250,1500],[420,820],MOT.wiosna)],\n  wichrowy:()=>[zarTla([[1059,645,120,\"#ff8a3a\",.42],[1059,645,300,\"#ff7a30\",.2]]),AKTY.mgla(\"#e8b49a\",[520,40,.13,10],[560,50,.10,-7]),AKTY.ptaki({n:3,y:[110,230],r:[7,11],kol:\"#241a2c\",v:26,g:1,co:[9,24]})],\n"
+  ],
+  [
+   "rivendell:[[\"liscie\",22,JL]],moria:",
+   "starylas:[[\"liscie\",16,[\"#d8b04a\",\"#a8a03c\",\"#c07a2a\"]],[\"pyl\",30,[\"#fff0b8\"]]],wichrowy:[[\"pyl\",16,[\"#ffd2a0\"]]],rivendell:[[\"liscie\",22,JL]],moria:"
+  ]
+ ]
+}

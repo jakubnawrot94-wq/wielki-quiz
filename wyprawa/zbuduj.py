@@ -6,11 +6,17 @@ a także wyprawa/edycja/ – ta sama gra jako zwykłe osobne pliki, bez składan
 Silnik w edycja/ rozkłada na wiersze Prettier (npx). Bez niego można wskazać gotowe rozłożone pliki: WYP_SILNIK=<katalog z grafika.css, grafika.js, dzwiek.js>."""
 import base64,hashlib,json,os,pathlib,re,shutil,subprocess,sys,zipfile
 W=pathlib.Path(__file__).resolve().parent;R=W.parent;G=W/"gra";G.mkdir(exist_ok=True)
-K="shire bree rivendell moria lorien emynmuil bagna ithilien mordor przystanie".split()
+K="shire bree rivendell moria lorien emynmuil bagna ithilien mordor przystanie starylas wichrowy".split()
 czyt=lambda p:(R/p).read_text(encoding="utf8");b64=lambda b:base64.b64encode(b).decode();J=lambda x:json.dumps(x,separators=(",",":"),ensure_ascii=False)
 gra=czyt("game/index.html");wer=sys.argv[1] if len(sys.argv)>1 else (json.loads((G/"version.json").read_text(encoding="utf8"))["version"] if (G/"version.json").exists() else "0.0.0");assert re.fullmatch(r"\d+\.\d+\.\d+",wer)
-# grafika: ten sam moduł co w Wielkim Quizie, tylko 10 miejsc
-m=czyt("grafika/modul.html");i=gra.index(",SW=");sw=json.JSONDecoder().raw_decode(gra[i+4:])[0];i=gra.index("BLEDNE=[[");bl=json.JSONDecoder().raw_decode(gra[i+7:])[0]
+# grafika: ten sam moduł co w Wielkim Quizie, tylko miejsca Wyprawy
+m=czyt("grafika/modul.html");m,ile=re.subn(r"body\.tlo[^{}]*\.cf\[style\*=[^{}]*\{[^{}]*\}","",m);assert ile==2 and "[style" not in m      # reguły kostek patrzą na atrybut style i spowalniały mapę
+OZ=json.loads(czyt("wyprawa/ozywienie.json"))         # co się rusza w miejscach, które ma tylko Wyprawa; wspólnych modułów nie zmieniamy, bo Wielki Quiz ma własny Stary Las
+def wstaw(t,co):
+    for a,b in OZ[co]:assert t.count(a)==1,(co,t.count(a),a[:60]);t=t.replace(a,b)
+    return t
+m=wstaw(m,"modul")
+i=gra.index(",SW=");sw=json.JSONDecoder().raw_decode(gra[i+4:])[0];i=gra.index("BLEDNE=[[");bl=json.JSONDecoder().raw_decode(gra[i+7:])[0]
 KG=R/"grafika/artefakt/grafika";OB=W/"obrazy";KG.mkdir(parents=True,exist_ok=True)
 paczka=lambda n:(lambda t:json.JSONDecoder().raw_decode(t[t.index("{"):])[0])(czyt("game/"+n));pk=paczka("grafika.js")
 if pk.get("_2"):pk={**pk,**paczka(pk.pop("_2"))}      # od 3.48.0 paczka jest w dwóch plikach
@@ -23,7 +29,7 @@ pt=[n for n in pl if n[:4]!="pan-"]                     # dawna panorama (2.2.0)
 MP=[]                                                   # obrazy mapy 3.1: 144 pliki w dwóch archiwach, rozpakowywane obok reszty obrazów
 for z in("mapa-postacie.zip","mapa-kafle.zip"):
     with zipfile.ZipFile(OB/z) as a:a.extractall(KG);MP+=[n[:-5] for n in sorted(a.namelist())]
-m=m.replace("@@zycie@@",czyt("grafika/zycie.js")).replace("@@las@@",czyt("grafika/las.js"));SP={n:v for n,v in json.loads(czyt("grafika/plansze.json")).items() if n[:4]=="zyc-" and n[4:] in K and f"tlo-{n[4:]}" not in WL}
+m=m.replace("@@zycie@@",wstaw(czyt("grafika/zycie.js"),"zycie")).replace("@@las@@",czyt("grafika/las.js"));SP={n:v for n,v in json.loads(czyt("grafika/plansze.json")).items() if n[:4]=="zyc-" and n[4:] in K and f"tlo-{n[4:]}" not in WL}
 m0,pla0=m,J(SP)
 WART=dict(lasdane="null",zapas="[]",dwa="[]",maszyna="{}",kraj="{}",krajust='{"pasy":[]}',krajk="{}",krajkust="{}",peron="{}",wydmy="{}",tundra="{}",zegarek="[0,0,0,0,0,0]",zyc=J([n[4:] for n in SP]),plzyc="{}",zebypl="{}",mini="",medale="",pelny="",pusty="",plansze=J(SP),kostka="",puchar="",lista=J(K),lights=J({k:sw[k] for k in K if k in sw}),bledne=(OB/"bledne.json").read_text(encoding="utf8"),maski=J([x[5:] for x in pl if x[:5]=="ruch-"]))
 for a,v in WART.items():m=m.replace(f"@@{a}@@",v)
@@ -42,6 +48,9 @@ PACJS=czyt("wyprawa/paczki.js").replace("@@spismap@@",J({n:i for i,L in enumerat
 d=czyt("dzwiek/modul.html");i=gra.index("const MUZ=");D=json.JSONDecoder()
 S={n:D.raw_decode(gra[re.compile("[ ,]"+n.upper()+"=").search(gra,i).end():])[0] for n in("muz","oto","jed","gra")}
 S["muz"].update(json.loads(czyt("wyprawa/muzyka.json")))   # Wyprawa ma własne utwory, Wielki Quiz zostaje przy swoich
+OD=json.loads(czyt("wyprawa/odglosy.json"));S["oto"].update(OD["oto"]);S["jed"].update(OD["jed"])   # odgłosy, sceny i kroki, które ma tylko Wyprawa
+for k,v in OD["sceny"].items():d=re.sub(r"\n\s*"+k+r":\{.*?\]\]\},",lambda _:"",d,count=1);d=d.replace("const SCENY={",f"const SCENY={{{k}:{v},",1)
+for k,v in OD["kroki"].items():d=d.replace('starylas:"drewno",',f'starylas:"drewno",{k}:"{v}",',1)
 sc=d[d.index("const SCENY={"):d.index("const KROK=")];uz=set()
 for k in K:uz|=set(re.findall(r'\["([a-z_0-9]+)"',re.search(r"\b"+k+r":\{(.*?\]\])\}",sc).group(1)))
 S["muz"]={k:S["muz"][k] for k in K};S["oto"]={k:v for k,v in S["oto"].items() if k in uz};S["jed"]={k:v for k,v in S["jed"].items() if k in uz};S["gra"]={k:S["gra"][k] for k in("dobrze","zle","trojkat","wygrana","tyk")};assert uz<=set(S["oto"])|set(S["jed"]),uz

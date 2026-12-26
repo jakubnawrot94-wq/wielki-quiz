@@ -2,7 +2,7 @@
 
    MEC – działy pytań z pliku pytania.js, w tej samej kolejności: [nazwa działu, kolor].
 
-   MES – dziewięć etapów w kolejności szlaku:
+   MES – etapy w kolejności szlaku:
      k     klucz miejsca; łączy obraz, muzykę i zadania (zadania.js), więc go nie zmieniaj
      n     nazwa miejsca na ekranie
      do    nazwa odmieniona do przycisku „Wyrusz …”
@@ -31,8 +31,18 @@ const MES = [
     c: [0]
   },
   {
+    k: "starylas",
+    g: "Tuż za wschodnią granicą Shire, między Bucklandem a Kurhanami. Środkiem płynie leniwa rzeka Wierzbowa, a na wschodnim skraju stoi dom Toma Bombadila.",
+    q: 7,
+    need: 5,
+    n: "Stary Las",
+    do: "do Starego Lasu",
+    d: "Drzewa szepczą między sobą i zmieniają ścieżki. Nad rzeką robi się dziwnie sennie, a ktoś w oddali śpiewa wesołą piosenkę.",
+    c: [0]
+  },
+  {
     k: "bree",
-    g: "Mniej więcej 40 mil na wschód od Shire, tam gdzie Gościniec Wschodni krzyżuje się z Zieloną Ścieżką. Po drodze są Stary Las i Kurhany.",
+    g: "Mniej więcej 40 mil na wschód od Shire, tam gdzie Gościniec Wschodni krzyżuje się z Zieloną Ścieżką. Ze Starego Lasu idzie się tu przez Kurhany.",
     q: 7,
     need: 5,
     n: "Bree",
@@ -41,8 +51,18 @@ const MES = [
     c: [0, 3]
   },
   {
+    k: "wichrowy",
+    g: "Wichrowy Czub, samotne wzgórze przy Gościńcu Wschodnim, na wschód od Bree i Komarowych Bagien. Do Rivendell jest stąd jeszcze daleko.",
+    q: 7,
+    need: 5,
+    n: "Amon Sûl",
+    do: "na Amon Sûl",
+    d: "Ruiny dawnej wieży strażniczej na szczycie wzgórza. Zapada noc, ognisko przygasa, a z ciemności nadchodzi pięć cieni.",
+    c: [0, 5]
+  },
+  {
     k: "rivendell",
-    g: "Dalej na wschód, w ukrytej dolinie u zachodnich stóp Gór Mglistych. Z Bree idzie się obok Wichrowego Czuba, a na końcu przez Bród Bruinen.",
+    g: "Dalej na wschód, w ukrytej dolinie u zachodnich stóp Gór Mglistych. Spod Amon Sûl to jeszcze dwa tygodnie marszu, a na końcu trzeba przejść Bród Bruinen.",
     q: 7,
     need: 5,
     n: "Rivendell",

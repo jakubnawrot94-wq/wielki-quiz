@@ -1,4 +1,4 @@
-/* Miejsca na mapie poza dziewięcioma etapami: nazwy i krótkie opisy, które widać po kliknięciu.
+/* Miejsca na mapie poza etapami: nazwy i krótkie opisy, które widać po kliknięciu.
 
    MEP – punkty: [klucz, nazwa, rodzaj, ważność, opis]
      klucz     łączy punkt z położeniem na obrazie (MAPA_DANE.punkty w mapa-dane.js), więc go nie zmieniaj
@@ -11,10 +11,9 @@ const MEP = [
   ["micheldelving", "Michel Delving", "osada", 3, "Główna osada Shire, na Białych Wzgórzach. Mieszka tu burmistrz, a w muzeum hobbici trzymają swoje mathomy."],
   ["tuck", "Tuckborough", "osada", 3, "Siedziba rodu Tuków w Zielonych Wzgórzach. Z tej rodziny pochodzi Pippin."],
   ["buckland", "Buckland", "osada", 2, "Kraina Brandybucków za Brandywiną, odgrodzona od Starego Lasu wysokim żywopłotem. Stąd pochodzi Merry."],
-  ["starylas", "Stary Las", "las", 1, "Prastary las, który sam zmienia ścieżki. Nad rzeką Withywindle hobbitów uwięziła Stara Wierzba, a uratował ich Tom Bombadil."],
-  ["kurhany", "Kurhany", "ruiny", 2, "Wzgórza z grobami dawnych królów i wodzów. Hobbitów pochwycił tu upiór, a wynieśli stąd stare miecze."],
-  ["moczary", "Moczary Midgewater", "woda", 3, "Podmokły kraj na wschód od Bree, pełen dokuczliwych komarów. Aragorn poprowadził tędy hobbitów, żeby ominąć Gościniec."],
-  ["wichrowy", "Wichrowy Czub", "ruiny", 1, "Wzgórze z ruinami strażniczej wieży Amon Sûl. Szóstego października 3018 roku Wódz Nazgûli zranił tu Froda."],
+  ["kurhany", "Kurhany", "ruiny", 2, "Nagie wzgórza na wschód od Starego Lasu, z grobami dawnych królów i wodzów. Hobbitów pochwycił tu upiór, a wynieśli stąd stare miecze."],
+  ["chetwood", "Las Chetwood", "las", 2, "Gęsty las na wschód od Bree. Na jego skraju leży wioska Archet, a Aragorn zgubił w nim pościg, prowadząc hobbitów bocznymi ścieżkami."],
+  ["moczary", "Komarowe Bagna", "woda", 2, "Midgewater, rozległe mokradła za lasem Chetwood, pełne komarów. Aragorn i hobbici przedzierali się tędy ku Wichrowemu Czubowi, żeby ominąć Gościniec."],
   ["ostatnimost", "Ostatni Most", "woda", 3, "Kamienny most na Gościńcu między Wichrowym Czubem a Rivendell. Aragorn znalazł na nim beryl, znak, że droga jest wolna."],
   ["trolle", "Kamienne trolle", "las", 2, "Las przy Gościńcu. Gandalf zagadał tu trzy trolle aż do świtu i zamieniły się w kamień, a Bilbo znalazł w ich jaskini Żądło."],
   ["brod", "Bród Bruinen", "woda", 2, "Ostatnia przeszkoda przed Rivendell. Wezbrana rzeka porwała tu Nazgûle, które goniły Froda."],
