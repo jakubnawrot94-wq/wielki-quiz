@@ -14,12 +14,15 @@ To zwykły HTML, CSS i JavaScript bez bibliotek i **bez składania**: zmieniasz 
 | `gra/miejsca.js` | nazwy, położenie, opisy i trudność dziewięciu etapów (`MES`), nazwy działów (`MEC`) |
 | `gra/wyglad.css` | cały wygląd; główne kolory i pismo są na górze, w `:root` |
 | `gra/gra.js` | przebieg gry: ekrany, pytania, czas, serca, gwiazdki, pomoce, zapis postępu, ustawienia |
-| `gra/panorama.js` | długi obraz szlaku: przesuwanie, światełko, pogoda, znaczniki etapów |
-| `gra/panorama-dane.js` | wymiary panoramy i przebieg szlaku; pasują do obrazów `pan-*.webp`, więc nie zmieniaj ich osobno |
+| `gra/mapa.js` | mapa wyprawy: przesuwanie, przybliżanie, wędrówka drużyny, fale, chmury, lawa, ptaki, znaczniki etapów, spis miejsc, podziałka |
+| `gra/punkty.js` | miejsca na mapie poza etapami: nazwa, rodzaj, ważność, opis (`MEP`) oraz napisy krain, gór i rzek (`MEO`) |
+| `gra/mapa-zycie.js` | co się na mapie rusza: oddziały, wędrowcy, statki, orły, nazgûle, wici Gondoru, noc ze światłami; podpisy postaci (`OPIS`) i składy grup (`GRUPY`) |
+| `gra/mapa-dane.js` | wymiary mapy, przebieg szlaku i tras, położenie etapów, punktów, świateł i dymów; pasują do obrazów mapy, więc nie zmieniaj ich osobno |
+| `gra/panorama.js`, `gra/panorama-dane.js` | dawny długi obraz szlaku (do wersji 2.2); gra go już nie używa, ale `sprawdz.cmd` wymaga, żeby te pliki i obrazy `pan-*` były na miejscu, więc ich nie usuwaj |
 | `gra/podstawy.js` | dźwięk włączony/wyłączony, zapis ustawień, drobne narzędzia, kamera w scenach |
 | `gra/silnik/grafika.js`, `grafika.css` | tła miejsc i wszystko, co się na nich rusza |
 | `gra/silnik/dzwiek.js` | muzyka i odgłosy; `SCENY` mówi, co słychać w którym miejscu |
-| `gra/grafika/` | obrazy: `tlo-<miejsce>.webp` (tła), `ruch-*` i `zyc-*` (co ma się na nich ruszać), `pan-*` (panorama), `medaliony.webp` |
+| `gra/grafika/` | obrazy: `tlo-<miejsce>.webp` (tła), `ruch-*` i `zyc-*` (co ma się na nich ruszać), `mapa*` i `mapa/` (mapa), `zycie/` (ruchome postacie na mapie), `pan-*` (dawna panorama), `medaliony.webp` |
 | `gra/audio/` | `m-*` muzyka miejsc, `o-*` odgłosy w tle, `j-*` pojedyncze dźwięki |
 | `program/` | program, który uruchamia grę; do zmian w grze go nie ruszaj |
 | `kopie/` | kopie działających wersji, robione samoczynnie; nie zmieniaj ich |
@@ -28,7 +31,7 @@ Kolejność plików w `gra/index.html` ma znaczenie: dane są wczytywane przed `
 
 Klucze miejsc: `shire bree rivendell moria lorien emynmuil bagna ithilien mordor`. Łączą obraz, muzykę i zadania, więc ich nie zmieniaj.
 
-W `gra.js` szukaj: `render` (szlak i panel), `rusz` (ekran miejsca), `zacznij` i `ask` (pytanie), `dajPomoc`, `end` (koniec etapu), `win`, `lose`, `ustawienia`.
+W `gra.js` szukaj: `render` (mapa i panel), `rusz` (ekran miejsca), `zacznij` i `ask` (pytanie), `dajPomoc`, `end` (koniec etapu), `win`, `lose`, `ustawienia`.
 Dźwięk do gry wpisuje się tak: `MUSIC.start()` włącza muzykę bieżącego miejsca (`TBL`).
 
 ## Zasady, których trzeba się trzymać
@@ -64,8 +67,11 @@ W `zadania.js` każde zadanie kończy się krótkim wyjaśnieniem:
 ## Podmiana obrazu albo muzyki
 
 - Tło miejsca: zapisz nowy obraz pod tą samą nazwą `gra/grafika/tlo-<miejsce>.webp` (16:9, najlepiej 1920×1080). Pliki `ruch-` i `zyc-` mówią, które fragmenty **starego** obrazu się ruszają, więc do nowego trzeba zrobić nowe albo je wyłączyć.
-  `ruch-<miejsce>.webp`: 480×270, czerwony = kołysanie roślin, zielony = woda, niebieski = niebo z płynącymi chmurami, czarny = nic. Panorama szlaku ma własne obrazy (`pan-*`) i sama się nie zmieni.
-- Muzyka: podmień `gra/audio/m-<miejsce>.mp3`, a w `silnik/dzwiek.js` popraw przy niej `[plik, początek pętli, koniec pętli]` w sekundach (`MUZ`).
+  `ruch-<miejsce>.webp`: 480×270, czerwony = kołysanie roślin, zielony = woda, niebieski = niebo z płynącymi chmurami, czarny = nic. Mapa ma własne obrazy (`mapa*`) i sama się nie zmieni.
+- Mapa (od wersji 3.1): własny krajobraz zrobiony w Blenderze, 36 na 22,8 jednostki, jedna jednostka to 47,5 mili. Położenie miejsc, gór, rzek i brzegów sprawdzono w źródłach (m.in. Tolkien Gateway), a rysunek linii jest własny, więc nie jest to kopia mapy z książki. Dwie świadome przesady: budowle są dużo większe niż w skali, a Minas Tirith stoi trochę dalej od Anduiny.
+  `mapa-mala.webp` pokazuje całość z daleka, `mapa/k-<kolumna>-<rząd>.webp` to kafle na zbliżenie (razem 8640×5472), `mapa/d-<miejsce>.webp` to dwa razy dokładniejsze budowle. `mapa-maska.webp` mówi, gdzie jest woda (czerwony), jak daleko do brzegu (zielony) i gdzie płynie lawa (niebieski), `mapa-mrok.webp`: popioły, bagna, śnieg. Wszystko liczy się razem z `mapa-dane.js`, więc nie podmieniaj ich pojedynczo. Skrypty do Blendera: `kopie/warsztat mapy 3.1/`.
+- Nowy punkt na mapie wymaga wpisu w `punkty.js` i położenia w `mapa-dane.js` (`punkty`: ułamek szerokości, ułamek wysokości, o ile niżej wisi znaczek). Nowy podpis postaci albo jej prędkość zmienia się w samym `mapa-zycie.js`.
+- Muzyka: podmień `gra/audio/m-<miejsce>.mp3`, a w `silnik/dzwiek.js` popraw przy niej `[plik, początek pętli, koniec pętli]` w sekundach (`MUZ`). Obecne utwory (od wersji 3.0) to własne kompozycje na smyczki, flet, obój, róg i harfę, zagrane z wolnych nagrań instrumentów VSCO 2 CE (licencja CC0). Utwory Shire, Bree, Rivendell, Emyn Muil i Ithilien są od 25.12.2026 nowe: zrobione darmowym modelem ACE-Step 1.5 (licencja MIT). Moria, Lórien, Bagna, Mordor i Przystanie mają od wersji 3.1 nowe części i chór (głosy wyliczone w programie, bez nagrań). Każdy plik ma pół sekundy zapasu przed pętlą i po niej.
 
 ## Sprawdzenie po zmianach
 
@@ -79,7 +85,9 @@ Do prób w konsoli gry (Ctrl+Shift+I): `WYP.skacz(3)` przenosi do czwartego etap
 
 ## Kopie i nowe wersje
 
-- Po każdym udanym uruchomieniu zmienionej gry program odkłada kopię w `kopie/` (ostatnie 12). Przywracanie: klawisz Alt w grze → Gra → „Przywróć wersję z…”.
+- Po każdym udanym uruchomieniu zmienionej gry program odkłada kopię w `kopie/` (ostatnie 12). Przywracanie: klawisz Alt w grze → Gra → „Przywróć wersję z…”. Te kopie nie zawierają dźwięków.
+- `kopie/cała gra 3.0 przed dokładną mapą 2026-12-25/` to pełna kopia folderu `gra/` z wersji 3.0 (pierwsza, uproszczona mapa).
+- `kopie/cała gra przed nową mapą 2026-12-25/` to pełna kopia folderu `gra/` razem z dźwiękami, sprzed wersji 3.0 (panorama i stara muzyka). Żeby do niej wrócić, trzeba podmienić cały folder `gra/`.
 - Nowe wersje z GitHuba program pobiera sam tylko wtedy, gdy pliki w `gra/` nie były zmieniane. W przeciwnym razie najpierw pyta. Nie zmieniaj `program/wersja.json`, bo to po nim poznaje zmiany.
-- **Zmiany w tym folderze działają tylko na tym komputerze.** Wersja na telefonie i w Claude powstaje z repozytorium `github.com/jakubnawrot94-wq/wielki-quiz`, katalog `wyprawa/`, gdzie te same pliki mają te same nazwy (`pytania.js`, `zadania.js`, `miejsca.js`, `wyglad.css`, `gra.js`, `panorama.js`, `podstawy.js`). Żeby zmiana trafiła wszędzie, trzeba ją tam przenieść i wydać według `CLAUDE.md` z repozytorium.
+- **Zmiany w tym folderze działają tylko na tym komputerze.** Wersja na telefonie i w Claude powstaje z repozytorium `github.com/jakubnawrot94-wq/wielki-quiz`, katalog `wyprawa/`, gdzie te same pliki mają te same nazwy (`pytania.js`, `zadania.js`, `miejsca.js`, `wyglad.css`, `gra.js`, `podstawy.js`). Mapa 3.1 i nowa muzyka są tam od 26.12.2026: pliki `mapa.js`, `mapa-zycie.js`, `punkty.js` i `mapa-dane.js` mają te same nazwy, obrazy mapy leżą w `obrazy/mapa-*.zip`, a utwory i ich pętle w `muzyka.json`. Żeby kolejna zmiana trafiła wszędzie, trzeba ją tam przenieść i wydać według `CLAUDE.md` z repozytorium.
   `gra/silnik/` powstaje tam z modułów wspólnych z drugą grą (`grafika/modul.html`, `grafika/zycie.js`, `dzwiek/modul.html`), więc takie zmiany przenosi się ręcznie.
