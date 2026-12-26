@@ -1,6 +1,6 @@
 {
-  "version": "3.48.1",
-  "note": "Znaczek X do zamykania okien, ciekawostki sówki Pytka, nowa wioska za oknem w Święta i muzyka „Nocne niebo”",
+  "version": "3.48.2",
+  "note": "Shire narysowane od nowa: norki wkopane w zbocza, ogródki, polna droga i wioska na wzgórzu",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -9,10 +9,10 @@
     "grafika2.js"
   ],
   "sha256": {
-    "index.html": "93d0da92e27450493f299e1962244c3fff6103e092d67126a0591cbbb9cc0428",
+    "index.html": "dcc5ddc35c0183d27498f9fe1e38f579993259efefe9ab44e3a0629c4112d64e",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
     "grafika.js": "4077457b2ea59aae2b64957a01cfecbbc6f1652c8cc0be24fd547054785b0def",
-    "grafika2.js": "17d48fc0fd57fc83c1fcf445921ed328cf1aeeec340edc29a271bccd16caaa53"
+    "grafika2.js": "1b92488ac39289e8f68c885bd2bbd4a93ee9ee0607c654b031b1d4ef4e4b0957"
   }
 }
