@@ -1,4 +1,4 @@
-// Sprawdzanie gry po zmianach: składnia plików, dane pytań i zadań, przejście przez wszystkie dziewięć miejsc, zrzuty ekranu.
+// Sprawdzanie gry po zmianach: składnia plików, dane pytań i zadań, przejście przez wszystkie jedenaście miejsc, zrzuty ekranu.
 const fs = require("fs"),
   path = require("path"),
   vm = require("vm");
@@ -44,7 +44,7 @@ function sprawdzDane(D, Z, U) {
       powt(q[0], g);
     })
   );
-  if (MES.length !== 9) Z.push("miejsca.js: gra zakłada 9 etapów, jest " + MES.length);
+  if (MES.length !== 11) Z.push("miejsca.js: gra zakłada 11 etapów, jest " + MES.length);
   MES.forEach((m, i) => {
     const g = `miejsca.js, etap ${i + 1}`;
     for (const p of ["k", "n", "do", "g", "d"]) if (!tekst(m[p])) Z.push(`${g}: puste pole ${p}`);
