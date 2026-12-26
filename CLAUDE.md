@@ -39,7 +39,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Blender działa bez instalacji programu: `uv venv v && uv pip install --python v/bin/python bpy numpy OpenEXR opencv-python-headless pillow` (działało: bpy 5.3.1, Python 3.13).
   Podgląd sceny: `v/bin/python -W ignore grafika/run.py plaza -o /tmp/prev` (ok. 10–20 s). Pełny render: `-w 1440 -s 14` (ok. 1 min na scenę na 2 rdzeniach).
   Układ kadru 1600×900 od 3.19.0: plansza zasłania trapez ok. (205,80) (1080,80) (1265,850) (15,850), panele x 1283–1588 (sceny sprzed 3.19.0 projektowano pod mniejszą planszę: (180,98) (965,98) (1130,783) (20,783), panele od x 1156). Rekwizyty stawiaj w wolnych miejscach przez `at(px,py)` / `scr(px,py)`.
-- `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji, jeden plik, bo aktualizacja ma 8 s),
+- `python3 grafika/wstaw.py <katalog renderów .png> <katalog dodatków>` pakuje tła do `game/grafika.js` (dla aplikacji),
   zapisuje osobne `grafika/artefakt/grafika/*.webp` (dla artefaktu w Claude) i wstawia blok z `grafika/modul.html` do `game/index.html` (między znacznikami „GRAFIKA 3D”).
   Zmiany w module rób w `grafika/modul.html`, nie w `index.html`.
 - „Rohan” (3.17.0) i „Fantasy” (3.26.0), a do 3.48.1 także „Shire”, to obrazy z generatora na Hugging Face (Z-Image Turbo, 2048×1152), źródła w `grafika/zrodla/`; darmowy limit konta Jakuba to ok. 4 obrazy na dobę.
@@ -490,3 +490,9 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Pomiar na komputerze Jakuba (Iris Xe, na przemian ze starą wersją): średnio 44 → 67 klatek/s, przy komputerze zajętym innymi programami 32 → 46. Układ telefonu z procesorem zwolnionym czterokrotnie (jeden pomiar): przesuwanie przy Bree 19 → 76, w Gondorze 10 → 19. Przybliżanie palcami na bardzo wolnym telefonie nadal ma poniżej 30 klatek/s.
 - Tła Shire i Bree w Wyprawie są starsze niż w Wielkim Quizie 3.48.2–3.48.3: `zbuduj.py` bierze tła z paczki Wielkiego Quizu, więc przy następnym składaniu wejdą nowe. Wtedy sprawdź, czy pasują do nich dymy, światła i miniatury (`medaliony.webp`). Stary Las i Amon Sûl mają własne obrazy w `obrazy/`.
 - `aplikacje/komputer/sprawdz.js` (i ten sam plik w programie na komputerze) zakłada dokładnie 9 etapów, więc `sprawdz.cmd` zgłasza przy 3.2 jeden fałszywy błąd. Do zmiany po zgodzie Jakuba; `edycja/` w repozytorium ma nadal wersję 2.2.0 z 9 etapami, więc sprawdzenie powinno przyjmować obie liczby.
+
+## Program na komputer 1.2.1 – koniec cofania wersji (26.12.2026)
+- Zgłoszenie Jakuba: po aktualizacji do 3.48.3 program pokazał grę 3.34.1. Przyczyna w `app/main.js` 1.2.0: po 8 s czekania ruszała stara gra, a kończące się w tle pobieranie kasowało jej folder `game` w trakcie działania. Podmiana się nie udawała i następny start miał tylko wersję wbudowaną. Trzeci start był już dobry.
+- Od 1.2.1: każda wersja ma folder `gra-X.Y.Z` w danych programu (jak na Androidzie), `version.json` zapisywany na końcu, działająca gra nie jest ruszana, zostają dwie najnowsze wersje, sprzątanie tylko przy starcie. Pobierane są tylko zmienione pliki. Na sprawdzenie wersji program czeka 8 s, na pobranie 25 s; potem rusza obecna gra, a nowa czeka na następny start. Foldery `game` i `game.tmp` po 1.2.0 są nadal odczytywane.
+- Nie wracać do jednego folderu podmienianego w trakcie działania. Każdą zmianę w aktualizacji sprawdzać z **włączoną grą i wolnym pobieraniem** (ponad 8 s) oraz przy **drugim starcie**; sama próba pobrania tego błędu nie wykrywa.
+- U Jakuba poprawka jest zainstalowana przez podmianę `resources/app.asar` (program 1.2.1 z grą 3.48.3). **Instalatora 1.2.1 jeszcze nie ma** (na komputerze Jakuba brak NSIS), a stary instalator 1.2.0 nadal zawiera błąd.
