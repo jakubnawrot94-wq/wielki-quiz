@@ -1,6 +1,6 @@
 {
-  "version": "3.48.0",
-  "note": "Start zawsze z motywem dnia, nowe tła, sówka Pytek i 14 nowych utworów",
+  "version": "3.48.1",
+  "note": "Znaczek X do zamykania okien, ciekawostki sówki Pytka, nowa wioska za oknem w Święta i muzyka „Nocne niebo”",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -9,10 +9,10 @@
     "grafika2.js"
   ],
   "sha256": {
-    "index.html": "413aefe9c0a8f4bfc6bea4502262557d23bc70060f40468a3f854a6431a00ed8",
+    "index.html": "93d0da92e27450493f299e1962244c3fff6103e092d67126a0591cbbb9cc0428",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "a818012653b8452e650f4812b71c8737b5f82fcfccd124fe046986cc479d16b8",
+    "grafika.js": "4077457b2ea59aae2b64957a01cfecbbc6f1652c8cc0be24fd547054785b0def",
     "grafika2.js": "17d48fc0fd57fc83c1fcf445921ed328cf1aeeec340edc29a271bccd16caaa53"
   }
 }
