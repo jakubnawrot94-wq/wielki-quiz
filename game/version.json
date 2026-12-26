@@ -1,6 +1,6 @@
 {
-  "version": "3.48.2",
-  "note": "Shire narysowane od nowa: norki wkopane w zbocza, ogródki, polna droga i wioska na wzgórzu",
+  "version": "3.48.3",
+  "note": "Ciemniejszy Stary Las, ciasne i błotniste Bree, Hełmowy Jar wciśnięty między skały",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -9,10 +9,10 @@
     "grafika2.js"
   ],
   "sha256": {
-    "index.html": "dcc5ddc35c0183d27498f9fe1e38f579993259efefe9ab44e3a0629c4112d64e",
+    "index.html": "19e72c5d57fd2757f61d6d0fcfa6b34ac93fffdb0274db11f0a21da4de521379",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
     "grafika.js": "4077457b2ea59aae2b64957a01cfecbbc6f1652c8cc0be24fd547054785b0def",
-    "grafika2.js": "1b92488ac39289e8f68c885bd2bbd4a93ee9ee0607c654b031b1d4ef4e4b0957"
+    "grafika2.js": "aa533b4fa864ab9191f9e05edda915fbc227debb184393acf7c493929bef0435"
   }
 }
