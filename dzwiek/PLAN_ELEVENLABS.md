@@ -45,6 +45,6 @@ wood felt biblioteka kosmos kosmos2 czarnadziura mars stacja wiosna lato jesien 
 **Zapytać Jakuba przed turą 3** o motywy ze znaną melodią: `swieta` (Cicha noc), `jarmark` (Deck the Halls), `mikolajki` (Jingle Bells), `sylwester` (Auld Lang Syne), `biblioteka` (Bach), `szaruga` (Satie), `niepodleglosc` (polonez „Pożegnanie Ojczyzny”). Generator nie zagra wiernie konkretnej melodii, więc trzeba by z niej zrezygnować albo zostawić obecne wykonanie.
 
 ## Stan po 25.12.2026
-- Zużyte 9450 z 10 000 kredytów. Prawdziwy koszt to 15 kredytów za sekundę (40 s = 600, 50 s = 750), więcej, niż pokazuje `estimate_only`.
-- Gotowe i w grze (3.48.0): gory, jarmark, jezioro, korytarz, meteory, mikolajki, peron, pociag, swieta, sylwester, tundra, wydmy, zima, zorza. W świątecznych czterech (swieta, jarmark, mikolajki, sylwester) nowy utwór gra na zmianę z dotychczasową melodią.
-- Z rundy 1 zostają na następne odnowienie: nocne, fantasy, bree, ithilien, przystanie, puszcza, isengard, emynmuil, bagna, starylas.
+- Zużyte 9975 z 10 000 kredytów (stan na 26.12.2026); odnowienie 25.01.2027 ok. 9:38. Prawdziwy koszt to 15 kredytów za sekundę (40 s = 600, 50 s = 750), więcej, niż pokazuje `estimate_only`.
+- Gotowe i w grze (3.48.0, a `nocne` od 3.48.1): nocne, gory, jarmark, jezioro, korytarz, meteory, mikolajki, peron, pociag, swieta, sylwester, tundra, wydmy, zima, zorza. W świątecznych czterech (swieta, jarmark, mikolajki, sylwester) nowy utwór gra na zmianę z dotychczasową melodią.
+- Z rundy 1 zostają na następne odnowienie: fantasy, bree, ithilien, przystanie, puszcza, isengard, emynmuil, bagna, starylas.
