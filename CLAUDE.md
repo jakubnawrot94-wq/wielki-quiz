@@ -462,3 +462,11 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Źródło: `grafika/shire/scena.py` (Blender: `blender -b --factory-startup -P scena.py -- <skala> <próbki> maski`), wspólne klocki `lib.py`, niebo i kolory `shire_niebo.py` (da się puścić osobno na gotowym renderze), potem `malarsko.py` (filtr Kuwahary w samym numpy, daje malarski wygląd wspólny dla Śródziemia). Ścieżki są z katalogu roboczego na komputerze Jakuba.
 - Zielone drzwi stoją w wolnym pasie po lewej (x 0–140), czerwone po prawej (x 1130–1300), więc widać je także obok planszy. Przy zmianie kadru policz od nowa `DYM.shire` (kominy) i maskę `zyc-shire` (okna).
 - Tło i maska ruchu są w `grafika2.js` (`tlo-shire`, `ruch-shire`). Gra „Wyprawa” ma nadal stary obraz Shire.
+
+## Wersja 3.48.3 (26.12.2026)
+- Życzenia Jakuba: **Stary Las nawet za dnia trochę ciemniejszy**, **Bree ciemniejsze, brudniejsze, bez chodnika i ciaśniejsze**, **Hełmowy Jar wciśnięty między góry**. Nie rozjaśniać lasu z powrotem, nie dawać w Bree bruku ani szerokiej ulicy, nie stawiać twierdzy na otwartym wzgórzu.
+- Źródła w `grafika/bree-jar/` (uruchamiać razem z `lib.py` i `malarsko.py` z `grafika/shire/`; ścieżki są z katalogu roboczego na komputerze Jakuba). Generator obrazów miał wyczerpany limit, dlatego powstało to w Blenderze.
+- Bree: `bree.py` (krzywe domy z wysuniętym piętrem, błoto z koleinami, ganek nad uliczką) → `bree_niebo.py` → `bree_kolor.py` (malowanie, kolory, `bree_uklad.json` = latarnie i dym) → `bree_ruch.py` (łagodna krawędź chmur). Latarnie i szyld z kuflem stoją tak, żeby było je widać obok planszy (x ok. 70 i 1100–1240). Deszcz i dym rysuje gra, w obrazie ich nie ma.
+- Hełmowy Jar: twierdza to dawny obraz (`helmowy_baza.webp`), a skały wąwozu są z `helmowy.py` (dwie warstwy: za twierdzą i przed nią). Składa je `helmowy_zloz.py` (maski baszty, muru i tarasu wpisane jako wielokąty, więc działają tylko z tym obrazem). Płomienie, okna i odbicia zostały na miejscu, dlatego `zyc-helmowy` i światła są bez zmian; nowa jest `ruch-helmowy` (chmury tylko w prześwicie).
+- Stary Las: `starylas_mrok.py` przyciemnia dawny obraz (siła 0,85). `starylasnoc` bez zmian.
+- Tła i maski ruchu są w `grafika2.js`. Gra „Wyprawa” ma nadal dawne obrazy tych miejsc.
