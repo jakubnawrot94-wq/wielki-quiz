@@ -449,3 +449,10 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Sówka Pytek: arkusze klatek `plansze/pytek-*.webp` przez `PL`/`plik3` (`window.WQPLIK`), nie z `grafika/`, bo tego katalogu aplikacje nie mają.
 - Nowe tła, ruch i maski `zyc-*`: pustynia, plaza, gory, mars, zorza, nocne, mikolajki, jarmark, zima, kosmos (tła także kupala, wielkanoc) oraz plansza niepodleglosc.
 - Muzyka: `MUZ2` = drugi utwór motywu, grany na zmianę z pierwszym (swieta, jarmark, mikolajki, sylwester: znana melodia zostaje). Nowe z ElevenLabs: gory, jarmark, jezioro, korytarz, meteory, mikolajki, peron, pociag, swieta, sylwester, tundra, wydmy, zima, zorza.
+
+## Wersja 3.48.1 (26.12.2026, tak samo robiona wprost w `game/index.html`)
+- **Okna zamyka znaczek X w prawym górnym rogu** (życzenie Jakuba: bez przewijania w dół). Wspólna funkcja `xZ(id)` i klasy `.xzw`/`.xzm` (przyklejony, widać go też po przewinięciu). Przycisków „Zamknij” na dole już nie dodawać. Nowe okno: `${xZ("id")}` jako pierwszy element w `.pc` albo `.hc`; `svModal` robi to sam.
+- Sówka Pytek po kliknięciu mówi ciekawostki wiedzowe (`CIEK`, same pewne fakty, do 112 znaków), a co czwarte kliknięcie podpowiedź o grze (`TX.menu`). Ostatnie 60 ciekawostek się nie powtarza (`localStorage wrciek`). Przy pytaniu pomija te, które zawierają którąś z odpowiedzi, a dymek nie wchodzi na kartę.
+- Shader tła: rodzaj światła z maski `zyc-*` czytany jest z najbliższego punktu (`N`), a nie uśredniany. Uśrednianie numerów rodzajów robiło obrysy wokół świateł (np. koło w kominku w `swieta`) w 25 motywach. Ogień (1) i jego poświata (8) migoczą tym samym rytmem. Przy przenoszeniu do `grafika/modul.html` zachować.
+- `swieta`: widok za oknem to scena 3D `grafika/swieta/wioska.py` (Blender) wstawiona w szyby przez `wioska_zloz.py`; maska ognia w kształcie płomieni z `ogien_kominek.py`. Ścieżki w tych plikach są z katalogu roboczego z komputera Jakuba. Życzenie Jakuba: domki i drzewa naturalne, nie schematyczne.
+- Muzyka `nocne` z ElevenLabs.
