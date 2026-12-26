@@ -274,7 +274,7 @@
     if (w != "mapa") MAPA.stop();
   }
   const gora = w =>
-    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z 27</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na szlak" aria-label="Wróć na szlak">${ik("map")}<span>Szlak</span></button>` : ""}<button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
+    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z 27</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na mapę" aria-label="Wróć na mapę">${ik("map")}<span>Mapa</span></button>` : ""}<button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
   function pod() {
     $("bust").onclick = ustawienia;
     const f = $("bfs");
@@ -293,7 +293,7 @@
   function naMape() {
     if (R && R.kr.length && Date.now() - pytW > 3000) {
       pytW = Date.now();
-      toast("Etap zacznie się od nowa. Kliknij jeszcze raz, aby wrócić na szlak");
+      toast("Etap zacznie się od nowa. Kliknij jeszcze raz, aby wrócić na mapę");
       return;
     }
     pytW = 0;
@@ -310,12 +310,18 @@
   const pomoce = () =>
     `<div class="pomo" aria-label="Pomoce">${POM.map(([k, n], i) => `<span title="${n}">${ik(k)}${n} <b>${S.po[i]}</b></span>`).join("")}</div>`;
   const gd = g => `<p class="gd">${ik("pin")}<span>${g.g}</span></p>`;
-  /* opis w panelu zmienia się razem z miejscem, które widać na środku; przycisk zawsze prowadzi do bieżącego etapu */
+  /* opis w panelu zmienia się razem z miejscem wybranym na mapie; przycisk zawsze prowadzi do bieżącego etapu */
   const opisM = i => {
     const g = MES[i],
       st = S ? S.st : 0,
       k = (S && S.stars[i]) || 0;
     return `<div class="okl"><p>${i < st ? `Etap ${i + 1}, zaliczony ${"★".repeat(k)}` : `Etap ${i + 1} z 9`}</p><h2>${g.n}</h2></div>${gd(g)}<p class="zw">${g.d}</p>`;
+  };
+  /* miejsce z mapy, które nie jest etapem (punkty.js) */
+  const RODZ = { osada: "Osada", twierdza: "Twierdza", ruiny: "Dawne dzieje", las: "Las", gora: "Góry", woda: "Woda i przeprawy", mrok: "Kraina cienia" };
+  const opisP = q => {
+    const p = MEP.find(x => x[0] == q);
+    return `<div class="okl"><p>${RODZ[p[2]]}</p><h2>${p[1]}</h2></div><p>${p[4]}</p>`;
   };
   let czMuz = 0;
   function render() {
@@ -326,7 +332,7 @@
     skok = null;
     clearTimeout(czMuz);
     ekran("mapa");
-    const pan = `<div id="opis">${S ? opisM(st) : '<div class="okl"><h2>Dziewięć etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. Przesuń obraz, a zobaczysz, co Cię czeka.</p>'}</div><button class="b" id="go">${S ? "Wyrusz " + g.do : "Rozpocznij wyprawę"}</button><div class="zw">${S ? `<p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}` : ""}${rekord(b)}${zasady()}</div>`;
+    const pan = `<div id="opis">${S ? opisM(st) : '<div class="okl"><h2>Dziewięć etapów</h2></div><p>Przejdź cały szlak, od zielonych wzgórz Shire po ogień Góry Przeznaczenia. Przesuwaj mapę i przybliżaj ją kółkiem myszy albo dwoma palcami, a kliknij miejsce, wędrowca, statek albo orła, żeby się czegoś o nich dowiedzieć.</p>'}</div><button class="b" id="go">${S ? "Wyrusz " + g.do : "Rozpocznij wyprawę"}</button><div class="zw">${S ? `<p class="m">Do zaliczenia: <b>${g.need} z ${g.q} dobrych odpowiedzi</b></p>${pomoce()}` : ""}${rekord(b)}${zasady()}</div>`;
     el.innerHTML =
       gora() +
       `<main><div class="ram">${MAPA.html(MES, S, sk)}</div><section class="pan">${pan}<button class="wiec" id="wiec" aria-expanded="false">Szczegóły</button></section></main>`;
@@ -339,6 +345,7 @@
     };
     TBL = g.k;
     pokazSzlak(sk != null ? sk : st);
+    /* w drodze przycisk skraca wędrówkę: od razu otwiera następne miejsce */
     if (sk != null) MAPA.idz(el.querySelector(".ram"), st, () => {});
     $("go").onclick = rusz;
     const cu = el.querySelector(".men.cur");
@@ -356,8 +363,10 @@
       const o = $("opis");
       if (!o || widok != "mapa") return;
       const n = o.cloneNode(false);
-      n.innerHTML = opisM(i);
+      const pkt = typeof i == "string";
+      n.innerHTML = pkt ? opisP(i) : opisM(i);
       o.replaceWith(n);
+      if (pkt) return;
       /* muzyka miejsca wchodzi dopiero, gdy ktoś zatrzyma się tam na dłużej */ clearTimeout(czMuz);
       czMuz = setTimeout(() => {
         if (widok == "mapa" && TBL != MES[i].k) {
@@ -791,7 +800,7 @@
     if (S.lv <= 0) return lose();
     sv();
     karta(
-      `<h2>${g.n}: nie tym razem</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b>, a trzeba było ${g.need}.</p><p>Drużyna traci jedno serce. Zostało: <b>${S.lv}</b>. Przy następnej próbie pytania będą inne.</p><button class="b" id="na">Na szlak</button>`,
+      `<h2>${g.n}: nie tym razem</h2><p>Dobre odpowiedzi: <b>${ok} z ${g.q}</b>, a trzeba było ${g.need}.</p><p>Drużyna traci jedno serce. Zostało: <b>${S.lv}</b>. Przy następnej próbie pytania będą inne.</p><button class="b" id="na">Na mapę</button>`,
       { na: render }
     );
   }
@@ -811,7 +820,7 @@
     theme("przystanie");
     sfx("win");
     karta(
-      `<div class="gwi" role="img" aria-label="Wyprawa ukończona">${gwi(1) + gwi(1) + gwi(1)}</div><h2>Pierścień zniszczony!</h2><p>Cały szlak za Tobą, od Shire po Górę Przeznaczenia. Czas odpocząć w Szarych Przystaniach.</p><p>Gwiazdki: <b>${t} z 27</b><br>Dobre odpowiedzi: <b>${ok} z ${tot}</b> (${pc}%)</p><button class="b" id="na">Nowa wyprawa</button><button class="lnk" id="mp">Na szlak</button>`,
+      `<div class="gwi" role="img" aria-label="Wyprawa ukończona">${gwi(1) + gwi(1) + gwi(1)}</div><h2>Pierścień zniszczony!</h2><p>Cały szlak za Tobą, od Shire po Górę Przeznaczenia. Czas odpocząć w Szarych Przystaniach.</p><p>Gwiazdki: <b>${t} z 27</b><br>Dobre odpowiedzi: <b>${ok} z ${tot}</b> (${pc}%)</p><button class="b" id="na">Nowa wyprawa</button><button class="lnk" id="mp">Na mapę</button>`,
       { na: nowa, mp: render }
     );
   }
@@ -822,7 +831,7 @@
     S = null;
     sv();
     karta(
-      `<h2>Wyprawa przerwana</h2><p>Siły drużyny wyczerpały się w miejscu: <b>${at}</b>.</p><p>Zdobyte gwiazdki: <b>${t} z 27</b></p><button class="b" id="na">Spróbuj od nowa</button><button class="lnk" id="mp">Na szlak</button>`,
+      `<h2>Wyprawa przerwana</h2><p>Siły drużyny wyczerpały się w miejscu: <b>${at}</b>.</p><p>Zdobyte gwiazdki: <b>${t} z 27</b></p><button class="b" id="na">Spróbuj od nowa</button><button class="lnk" id="mp">Na mapę</button>`,
       { na: nowa, mp: render }
     );
   }
