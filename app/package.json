@@ -1,7 +1,7 @@
 {
   "name": "wielki-quiz",
   "productName": "Wielki Quiz",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Gra planszowa z pytaniami – gra przez internet, automatyczne aktualizacje",
   "author": "Jakub Nawrot",
   "main": "main.js",

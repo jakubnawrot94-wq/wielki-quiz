@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 !define APP "Wielki Quiz"
-!define VER "1.2.0"
+!define VER "1.2.1"
 !define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WielkiQuiz"
 Name "${APP}"
 OutFile "dist\WielkiQuiz-Instalator-${VER}.exe"
@@ -9,7 +9,7 @@ InstallDir "$LOCALAPPDATA\Programs\${APP}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "${APP} ${VER}"
-VIProductVersion "1.2.0.0"
+VIProductVersion "1.2.1.0"
 VIAddVersionKey /LANG=1045 "ProductName" "${APP}"
 VIAddVersionKey /LANG=1045 "FileDescription" "Instalator gry ${APP}"
 VIAddVersionKey /LANG=1045 "FileVersion" "${VER}"
