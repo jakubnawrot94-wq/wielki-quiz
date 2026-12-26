@@ -1,14 +1,26 @@
 {
-  "version": "2.2.0",
-  "note": "Cały szlak jako jeden ruchomy obraz, prawdziwe położenie miejsc i 18 nowych pytań o geografię",
+  "version": "3.2.0",
+  "note": "Dwa nowe etapy: Stary Las i Amon Sûl. Zapis gry i powrót do przerwanego pytania. Nowa, płynniejsza mapa z Lasem Chetwood i Komarowymi Bagnami, nowa muzyka.",
   "files": [
     "index.html",
     "grafika.js",
+    "mapa-1.js",
+    "mapa-2.js",
+    "mapa-3.js",
+    "mapa-4.js",
+    "mapa-5.js",
+    "mapa-6.js",
     "icon.png"
   ],
   "sha256": {
-    "index.html": "741d34f51af597303c2adf9723d3ce380406abc8d410389749597847643edbe7",
-    "grafika.js": "446c14c00c4687a62acf67b8ff2b058bd8e87f5efa05cb667091e1df4ca42a22",
+    "index.html": "629009d7f73c1a5aa41aa15791814be8862e33c28588ad18da4fc503c56f81d5",
+    "grafika.js": "25505adadea30ac61ca3e16b80e648d64c23260781ab5bbda7048ea5c686fc31",
+    "mapa-1.js": "57b4b5e9b133294db87e2068de104d8104b9f04da01f3c913aff1468a532dea8",
+    "mapa-2.js": "252c664237e92517479b9047f73daf2f13a96c7cb698c47c26f978093396edee",
+    "mapa-3.js": "0742e69b539677c306ebf57a51e78f638188a2cce36dfde49a6721050f801659",
+    "mapa-4.js": "403d09383027e50eb48c58cecd9df2b4b9be034bb6760d3eba7230600b5e7e44",
+    "mapa-5.js": "8c82f985ceffd696d9e2252235ef22f5e2ea4a09824bb65a9f8e04d867352ccc",
+    "mapa-6.js": "688e55c295889403b9ed9919e533813fc9d11fdfcf876baf9fcbbe09f4031743",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }
