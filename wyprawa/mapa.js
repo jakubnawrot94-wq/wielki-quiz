@@ -63,9 +63,12 @@ const MAPA = (() => {
     mZ = 40, /* średnica znacznika etapu w pikselach ekranu */
     mE = 40, /* ta sama średnica przy obecnym zbliżeniu: z daleka znaczniki są mniejsze */
     NAPO = [], /* widoczność napisów krain: [teraz, docelowo] */
+    tyt = false, /* mapa jest tłem ekranu głównego: bez znaczników i przycisków, kamera sama płynie nad krainą */
+    odT = null, /* gdzie była ta kamera, gdy gracz wszedł na mapę */
     tZm = -9999; /* kiedy drużyna ruszyła albo stanęła: przejście między marszem a postojem */
   /* o ile niżej od miejsca leży jego znacznik (w jednostkach krainy), żeby nie zasłaniał budowli */
-  const NIZ = D.niz;
+  const NIZ = D.niz,
+    BOK = D.bok || []; /* o ile w bok (tam, gdzie obok siebie stoją dwie budowle) */
   const PRZERWA = window.LEKKO ? 46 : 31,
     PRZER_J = window.LEKKO ? 90 : 46, /* to samo, gdy mapa się przesuwa: wtedy liczy się płynny obraz */
     ZAP = 110;
@@ -133,10 +136,14 @@ const MAPA = (() => {
   <div class="spis" hidden><h3>Miejsca na mapie</h3><div></div></div>`;
   }
 
+  /* tło ekranu głównego: te same płótna, ale bez znaczników i przycisków */
+  const tlo = () => `<canvas class="kraj" aria-hidden="true"></canvas><canvas class="zywa" aria-hidden="true"></canvas><canvas class="pog" aria-hidden="true"></canvas><div class="winieta" aria-hidden="true"></div><div class="znaki"></div>`;
+
   /* ---- kamera ---- */
   let okno = [0, 0, 0, 0]; /* część ekranu, której nie zasłania panel: lewa, góra, prawa, dół */
   function wolne() {
     okno = [0, 0, VW, VH];
+    if (tyt) return;
     const p = document.querySelector("#gra .pan");
     if (!p || !ram) return;
     const q = p.getBoundingClientRect(),
@@ -220,6 +227,51 @@ const MAPA = (() => {
         if (u < 1) anim = requestAnimationFrame(kr);
       };
     anim = requestAnimationFrame(kr);
+  }
+  /* ---- tło ekranu głównego: kamera płynie powoli nad krainą, zaczyna tam, gdzie stoi drużyna ---- */
+  const LOT = [[0.262, 0.23], [0.34, 0.2], [0.42, 0.2], [0.487, 0.215], [0.515, 0.29], [0.53, 0.38], [0.5, 0.47], [0.485, 0.545], [0.56, 0.6], [0.635, 0.6], [0.7, 0.585], [0.735, 0.55], [0.67, 0.47], [0.61, 0.37], [0.665, 0.22], [0.64, 0.13], [0.54, 0.13], [0.42, 0.13], [0.3, 0.15]].map(p => [p[0] * WW, p[1] * WH]);
+  const lot = s => {
+    /* gładka krzywa przez punkty (Catmull-Rom), s = numer punktu z ułamkiem */
+    const n = LOT.length,
+      i = Math.floor(s),
+      u = s - i,
+      q = j => LOT[(((i + j) % n) + n) % n],
+      [a, b, c, d] = [q(-1), q(0), q(1), q(2)];
+    return [0, 1].map(j => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u * u * u));
+  };
+  let sL = 0, /* miejsce na trasie lotu */
+    tL = 0, /* ile sekund już płynie */
+    dL = [0, 0]; /* różnica między trasą a miejscem drużyny, maleje do zera */
+  const kTyt = () => ogrn(VW > VH ? Math.max(VW / (J * 8), VH / (J * 5.2)) : VH / (J * 6.6), kMin(), kMax());
+  function lotStart() {
+    const p = etap(nrE);
+    let o = 1e12;
+    for (let s = 0; s < LOT.length; s += 0.05) {
+      const q = lot(s),
+        e = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (e < o) {
+        o = e;
+        sL = s;
+      }
+    }
+    const q = lot(sL);
+    dL = [p[0] - q[0], p[1] - q[1]];
+    tL = 0;
+  }
+  function lotKlatka(dt) {
+    tL += dt;
+    const v = 21 * ogrn(tL / 6, 0, 1), /* tempo w pikselach obrazu na sekundę, na początku rusza łagodnie */
+      a = lot(sL),
+      b = lot(sL + 0.02);
+    sL = (sL + ((v * dt) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)) * 0.02) % LOT.length;
+    const p = lot(sL),
+      z = Math.exp(-tL / 45),
+      /* miejsce, na które patrzy kamera, wypada obok menu, a na telefonie między tytułem a przyciskami */
+      ox = VW > VH ? VW * 0.66 : VW * 0.5,
+      oy = VW > VH ? VH * 0.5 : VH * 0.4;
+    k = kTyt();
+    cx = ogrX(p[0] + dL[0] * z - ox / k, k);
+    cy = ogrY(p[1] + dL[1] * z - oy / k, k);
   }
   function rozm() {
     VW = ram.clientWidth;
@@ -543,6 +595,7 @@ const MAPA = (() => {
   }
   function uloz() {
     kUl = k;
+    if (tyt) return;
     znB = true;
     const z = J * k,
       f = VW < 700 ? 15.5 : 18,
@@ -557,7 +610,7 @@ const MAPA = (() => {
         const p = etap(i),
           cu = b.classList.contains("cur"),
           w = (mE * (cu ? 1.18 : 1)) / 2 + 2,
-          x = p[0] * k,
+          x = p[0] * k + (BOK[i] || 0) * z,
           y = p[1] * k + Math.max(NIZ[i] * z, mE * 0.72);
         T.push([x - w, y - w, x + w, y + w]);
         return { b, i, x, y, w, cu, tu: b.classList.contains("tu"), ok: b.classList.contains("ok") };
@@ -799,6 +852,8 @@ const MAPA = (() => {
     g.fillText(n, w / 2, h / 2);
     return (NAPC[i] = { o, f, w, h });
   }
+  /* na ekranie głównym nazwy krain znikają pod tytułem i pod menu */
+  const nadMenu = (ex, Y, ey) => (VW > VH ? (VH > 520 ? ogrn((ex - VW * 0.4) / 120, 0, 1) : 0) : ogrn((Y - ey - VH * 0.2) / 50, 0, 1) * ogrn((VH * 0.62 - Y - ey) / 50, 0, 1));
   function napisy() {
     const z = J * k,
       zb = ogrn((z - 150) / 110, 0, 1); /* z bliska bledną, żeby nie zasłaniały krajobrazu */
@@ -817,8 +872,8 @@ const MAPA = (() => {
       const kr = (kat * Math.PI) / 180,
         ex = X - ZAP - Math.abs(Math.cos(kr)) * o,
         ey = Math.abs(Math.sin(kr)) * o + f * 0.4,
-        gor = ex < (VW < 700 ? VW : 545) ? ogrn((Y - ZAP - ey - (VW < 700 ? 124 : 92)) / 46, 0, 1) : 1,
-        dol = VW >= 700 && VH > 520 && ex < 260 ? ogrn((VH - 104 - Y + ZAP - ey) / 40, 0, 1) : 1,
+        gor = tyt ? nadMenu(ex, Y - ZAP, ey) : ex < (VW < 700 ? VW : 545) ? ogrn((Y - ZAP - ey - (VW < 700 ? 124 : 92)) / 46, 0, 1) : 1,
+        dol = !tyt && VW >= 700 && VH > 520 && ex < 260 ? ogrn((VH - 104 - Y + ZAP - ey) / 40, 0, 1) : 1,
         wid = gor * dol;
       if (wid < 0.03) continue;
       const c = napis(i, n, f, r),
@@ -1413,18 +1468,20 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       3: ["gandalf", "aragorn", ...HO, "legolas", "gimli", "boromir"],
       4: ["aragorn", ...HO, "legolas", "gimli", "boromir"],
       5: ["frodo", "sam"] /* od Parth Galen idą sami */,
-      6: ["gollum", "frodo", "sam"]
+      6: ["gollum", "frodo", "sam"] /* od Emyn Muil do jaskini Szeloby prowadzi ich Gollum */,
+      7: ["sam"] /* Froda zabrali orkowie: na wieżę idzie sam Sam */
     },
     /* na postoju przy etapie; klucze jak w miejsca.js */
-    GDZ = MES.map(m => ({ shire: KTO[0], starylas: KTO[0], bree: KTO[1], wichrowy: KTO[1], rivendell: KTO[3], moria: KTO[3], lorien: KTO[4], parthgalen: KTO[4], emynmuil: KTO[5], bagna: KTO[6], ithilien: KTO[6], mordor: KTO[5] })[m.k] || HO);
+    GDZ = MES.map(m => ({ shire: KTO[0], starylas: KTO[0], bree: KTO[1], wichrowy: KTO[1], rivendell: KTO[3], moria: KTO[3], lorien: KTO[4], parthgalen: KTO[4], emynmuil: KTO[5], bagna: KTO[6], ithilien: KTO[6], szeloba: KTO[6], cirith: KTO[7], mordor: KTO[5] })[m.k] || HO);
   /* w drodze z etapu na etap; s = miejsce na szlaku */
   function ktoIdzie(s) {
     let i = 0;
     while (i < OST && s >= DR[et[i + 1]]) i++;
     const m = MES[i].k;
     if (m == "moria") return s > TUN[1] - 1 ? KTO[4] : KTO[3]; /* Gandalf został w Morii */
-    if (m == "emynmuil" || m == "bagna") return KTO[6];
-    return m == "ithilien" || m == "parthgalen" ? KTO[5] : GDZ[i];
+    if (m == "emynmuil" || m == "bagna" || m == "ithilien") return KTO[6];
+    if (m == "szeloba") return KTO[7];
+    return m == "cirith" || m == "parthgalen" ? KTO[5] : GDZ[i];
   }
   function cienPod(X, Y, h) {
     X2.globalCompositeOperation = "lighter";
@@ -1499,8 +1556,8 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     if (!ram) return;
     const byl = brud || dt == 0;
     brud = false;
-    if (k != kP) {
-      tK = t;
+    if (k != kP || tyt) {
+      if (k != kP) tK = t;
       KX = cx;
       KY = cy;
     } else {
@@ -1543,13 +1600,17 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       napisy();
       droga(t);
       druzyna(t);
-      punktyR(d);
+      if (!tyt) punktyR(d);
       px.style.transform = "translate3d(0,0,0)";
     } else px.style.transform = `translate3d(${(ZAP - ro * ZAP + (OX - KX) * k).toFixed(2)}px,${(ZAP - ro * ZAP + (OY - KY) * k).toFixed(2)}px,0) scale(${ro.toFixed(5)})`;
     /* kraina */
     if (gl) {
       if (obraz(t, !nowe || !byl)) brud = true;
     } else if (byl && podklad()) brud = true;
+    if (tyt) {
+      if (brud && !raf) popros();
+      return;
+    }
     ustDymek(t);
     podzialka();
     /* znaczniki: przy samym przesuwaniu jadą całą warstwą */
@@ -1561,6 +1622,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     if (brud && !raf) popros();
   }
   function znaki() {
+    if (tyt) return;
     znB = false;
     MX = KX;
     MY = KY;
@@ -1568,7 +1630,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     zn.style.transform = `translate3d(${(-KX * k).toFixed(2)}px,${(-KY * k).toFixed(2)}px,0)`;
     MN.forEach((b, i) => {
       const p = etap(i),
-        x = (p[0] - KX) * k,
+        x = (p[0] - KX) * k + (BOK[i] || 0) * J * k,
         y = (p[1] - KY) * k + Math.max(NIZ[i] * J * k, mE * 0.72),
         w = x > -200 && x < VW + 200 && y > -120 && y < VH + 120;
       if (w != b._w) {
@@ -1631,6 +1693,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
         wol = ile = 0;
       }
     }
+    if (tyt) lotKlatka(Math.min(0.1, d / 1000));
     rys(t, Math.min(0.06, d / 1000));
   }
   function gasGL() {
@@ -1642,6 +1705,8 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     if (e) e.loseContext();
   }
   function stop() {
+    if (tyt && ram) odT = [cx, cy, k];
+    tyt = false;
     cancelAnimationFrame(raf);
     cancelAnimationFrame(jedn);
     cancelAnimationFrame(anim);
@@ -1656,8 +1721,9 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
   }
   /* r = ramka, nr = etap, na którym stoi drużyna, co(i) = wołane, gdy gracz ogląda inne miejsce */
   let pierwszy = true;
-  function wstaw(r, rch, nr, co) {
+  function wstaw(r, rch, nr, co, tytul) {
     stop();
+    tyt = !!tytul;
     ram = r;
     ruch = !!rch && !bezR();
     zm = co;
@@ -1673,7 +1739,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     dym_ = r.querySelector(".dymek");
     dD = null;
     miL = 0;
-    { const b = r.querySelector('.lupa [data-z="noc"]'), n = !!ZYCIE.noc(); b.setAttribute("aria-pressed", n); b.classList.toggle("wl", n); if (!rch || bezR()) b.style.display = "none"; }
+    if (!tyt) { const b = r.querySelector('.lupa [data-z="noc"]'), n = !!ZYCIE.noc(); b.setAttribute("aria-pressed", n); b.classList.toggle("wl", n); if (!rch || bezR()) b.style.display = "none"; }
     MN = [...r.querySelectorAll(".men")];
     PS = [...r.querySelectorAll(".pasek button")];
     PK = [...r.querySelectorAll(".pkt")];
@@ -1687,17 +1753,32 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     karta();
     wezMala();
     rozm();
-    gesty();
-    wybrany(nr);
+    if (tyt) {
+      NAPO.length = 0;
+      lotStart();
+      lotKlatka(0);
+    } else {
+      gesty();
+      wybrany(nr);
+    }
     /* pierwsze wejście: cała kraina z lotu ptaka, potem kamera zniża się do drużyny */
-    if (pierwszy && ruch && !lek()) {
+    if (tyt) {
+      /* kamerę ustawia lotKlatka() */
+    } else if (odT && ruch) {
+      /* z ekranu głównego: kamera leci stamtąd, gdzie była, do drużyny */
+      ustaw(...odT);
+      lec(etap(nr), kDom(), 1900);
+    } else if (pierwszy && ruch && !lek()) {
       ustaw(...cel([WW / 2, WH / 2], kMin()), kMin());
       const rr_ = r;
       setTimeout(() => {
         if (ram === rr_ && k <= kMin() * 1.001) lec(etap(nr), kDom(), 3200);
       }, 1500);
     } else ustaw(...cel(etap(nr), kDom()), kDom());
-    pierwszy = false;
+    if (!tyt) {
+      pierwszy = false;
+      odT = null;
+    }
     tZm = -9999;
     if (ruch) {
       siej();
@@ -1722,6 +1803,10 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       cancelAnimationFrame(anim);
       rozm();
       kUl = 0;
+      if (tyt) {
+        lotKlatka(0);
+        return popros();
+      }
       ustaw(...cel(etap(scena), kDom()), kDom());
     });
     obs.observe(r);
@@ -1788,5 +1873,5 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     };
     requestAnimationFrame(kr);
   }
-  return { html, wstaw, stop, idz, pokaz, ustaw: (x, y, q) => ustaw(x * WW - VW / 2 / q, y * WH - VH / 2 / q, q), gotowe: () => ({ mala: !!(gl ? T0 : mala), kafle: KAF.filter(q => q.lod).length, dokladne: DOK.filter(q => q.lod).length }), dymek: () => (dD ? dD.q : null), punkty: () => PU.map(p => ({ k: p.k, n: p.n, st: p.st })), pokazP: q => pokazP(PU.findIndex(p => p.k == q)), gra: () => !!gl && FAL.jest, widok: () => ({ cx, cy, k, scena, wyb: wyb == null ? null : PU[wyb].k, idzie: sw >= 0, min: kMin(), max: kMax() }) };
+  return { html, tlo, wstaw, stop, idz, pokaz, ustaw: (x, y, q) => ustaw(x * WW - VW / 2 / q, y * WH - VH / 2 / q, q), gotowe: () => ({ mala: !!(gl ? T0 : mala), kafle: KAF.filter(q => q.lod).length, dokladne: DOK.filter(q => q.lod).length }), dymek: () => (dD ? dD.q : null), punkty: () => PU.map(p => ({ k: p.k, n: p.n, st: p.st })), pokazP: q => pokazP(PU.findIndex(p => p.k == q)), gra: () => !!gl && FAL.jest, widok: () => ({ cx, cy, k, scena, wyb: wyb == null ? null : PU[wyb].k, idzie: sw >= 0, min: kMin(), max: kMax() }) };
 })();

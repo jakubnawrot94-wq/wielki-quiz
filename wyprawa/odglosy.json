@@ -17,10 +17,15 @@
  "sceny": {
   "starylas": "{l:[[\"szumlasu\",-1],[\"las_dzien\",-11]],j:[[\"konary\",24,70,-9],[\"szept\",90,200,-19]]}",
   "wichrowy": "{l:[[\"ognisko\",-1],[\"skaly\",-7]],j:[[\"kruk\",70,160,-16]]}",
-  "parthgalen": "{l:[[\"ptaki\",-6],[\"bryza\",-7],[\"wodospad\",-17]]}"
+  "parthgalen": "{l:[[\"ptaki\",-6],[\"bryza\",-7],[\"wodospad\",-17]]}",
+  "szeloba": "{l:[[\"jaskinia\",2]],j:[[\"szept\",26,75,-11]]}",
+  "cirith": "{l:[[\"skaly\",0],[\"lawa\",-11]],j:[[\"kruk\",40,110,-12]]}",
+  "tytul": "{l:[[\"bryza\",-7]],j:[[\"mewa\",70,160,-18]]}"
  },
  "kroki": {
   "wichrowy": "lupek",
-  "parthgalen": "drewno"
+  "parthgalen": "drewno",
+  "szeloba": "lupek",
+  "cirith": "lupek"
  }
 }

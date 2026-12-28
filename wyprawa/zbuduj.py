@@ -6,7 +6,7 @@ a także wyprawa/edycja/ – ta sama gra jako zwykłe osobne pliki, bez składan
 Silnik w edycja/ rozkłada na wiersze Prettier (npx). Bez niego można wskazać gotowe rozłożone pliki: WYP_SILNIK=<katalog z grafika.css, grafika.js, dzwiek.js>."""
 import base64,hashlib,json,os,pathlib,re,shutil,subprocess,sys,zipfile
 W=pathlib.Path(__file__).resolve().parent;R=W.parent;G=W/"gra";G.mkdir(exist_ok=True)
-K="shire bree rivendell moria lorien emynmuil bagna ithilien mordor przystanie starylas wichrowy parthgalen".split()
+K="shire bree rivendell moria lorien emynmuil bagna ithilien mordor przystanie starylas wichrowy parthgalen szeloba cirith".split()
 czyt=lambda p:(R/p).read_text(encoding="utf8");b64=lambda b:base64.b64encode(b).decode();J=lambda x:json.dumps(x,separators=(",",":"),ensure_ascii=False)
 gra=czyt("game/index.html");wer=sys.argv[1] if len(sys.argv)>1 else (json.loads((G/"version.json").read_text(encoding="utf8"))["version"] if (G/"version.json").exists() else "0.0.0");assert re.fullmatch(r"\d+\.\d+\.\d+",wer)
 # grafika: ten sam moduł co w Wielkim Quizie, tylko miejsca Wyprawy
@@ -51,9 +51,9 @@ S["muz"].update(json.loads(czyt("wyprawa/muzyka.json")))   # Wyprawa ma własne 
 OD=json.loads(czyt("wyprawa/odglosy.json"));S["oto"].update(OD["oto"]);S["jed"].update(OD["jed"])   # odgłosy, sceny i kroki, które ma tylko Wyprawa
 for k,v in OD["sceny"].items():d=re.sub(r"\n\s*"+k+r":\{.*?\]\]\},",lambda _:"",d,count=1);d=d.replace("const SCENY={",f"const SCENY={{{k}:{v},",1)
 for k,v in OD["kroki"].items():d=d.replace('starylas:"drewno",',f'starylas:"drewno",{k}:"{v}",',1)
-sc=d[d.index("const SCENY={"):d.index("const KROK=")];uz=set()
-for k in K:uz|=set(re.findall(r'\["([a-z_0-9]+)"',re.search(r"\b"+k+r":\{(.*?\]\])\}",sc).group(1)))
-S["muz"]={k:S["muz"][k] for k in K};S["oto"]={k:v for k,v in S["oto"].items() if k in uz};S["jed"]={k:v for k,v in S["jed"].items() if k in uz};S["gra"]={k:S["gra"][k] for k in("dobrze","zle","trojkat","wygrana","tyk")};assert uz<=set(S["oto"])|set(S["jed"]),uz
+sc=d[d.index("const SCENY={"):d.index("const KROK=")];uz=set();KD=[*K,"tytul"]   # tytul: ekran główny, ma tylko muzykę i odgłosy
+for k in KD:uz|=set(re.findall(r'\["([a-z_0-9]+)"',re.search(r"\b"+k+r":\{(.*?\]\])\}",sc).group(1)))
+S["muz"]={k:S["muz"][k] for k in KD};S["oto"]={k:v for k,v in S["oto"].items() if k in uz};S["jed"]={k:v for k,v in S["jed"].items() if k in uz};S["gra"]={k:S["gra"][k] for k in("dobrze","zle","trojkat","wygrana","tyk")};assert uz<=set(S["oto"])|set(S["jed"]),uz
 d0=d
 for a,v in S.items():d=d.replace(f"@@{a}@@",J(v))
 zak={"latin":"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212","latin-ext":"U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB"}

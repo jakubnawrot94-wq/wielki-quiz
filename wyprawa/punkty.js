@@ -58,7 +58,6 @@ const MEP = [
   ["minastirith", "Minas Tirith", "twierdza", 1, "Stolica Gondoru: siedem kręgów murów na zboczu góry Mindolluin. Pod nimi leżą pola Pelennoru, miejsce największej bitwy tej wojny."],
   ["rozdroze", "Rozdroże", "ruiny", 3, "Skrzyżowanie dróg w Ithilien z okaleczonym posągiem króla. Gollum skręcił stąd z hobbitami do Doliny Morgulu."],
   ["morgul", "Minas Morgul", "mrok", 1, "Dawne Minas Ithil, zdobyte przez Nazgûle w 2002 roku Trzeciej Ery. Wieża świeci bladym, trupim światłem."],
-  ["cirith", "Cirith Ungol", "mrok", 2, "Przełęcz w Górach Cienia, której pilnuje pajęczyca Szeloba. Tędy Frodo i Sam weszli do Mordoru."],
   ["orodruina", "Góra Przeznaczenia", "mrok", 1, "Orodruina, wulkan, w którego ogniu Sauron wykuł Jedyny Pierścień. Tylko tutaj można go zniszczyć."],
   ["baraddur", "Barad-dûr", "mrok", 1, "Czarna Wieża, główna twierdza Saurona. Runęła, gdy Pierścień wpadł w ogień."],
   ["nurnen", "Morze Núrnen", "woda", 2, "Ponure jezioro na południu Mordoru. Nad jego brzegami niewolnicy uprawiali pola dla armii Saurona."],

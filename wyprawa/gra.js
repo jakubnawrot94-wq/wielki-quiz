@@ -15,6 +15,7 @@
   const IK = {
     pin: '<path d="M12 21.500s7-6.300 7-11.800A7 7 0 0 0 5 9.700C5 15.200 12 21.500 12 21.500z"/><circle cx="12" cy="9.700" r="2.400"/>',
     map: '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    dom: '<path d="M3.5 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>',
     ust: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
     fs: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
     snd: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
@@ -46,7 +47,7 @@
     ],
     MAXP = 3;
   /* starszy postęp dostaje nowe numery etapów, a nowe miejsca czekają na nadrobienie:
-     v1 (do 3.1) – 9 etapów, bez Starego Lasu i Amon Sûl; v2 (3.2 i 3.3) – 11 etapów, bez Parth Galen; v3 – 12 etapów */
+     v1 (do 3.1) – 9 etapów, bez Starego Lasu i Amon Sûl; v2 (3.2 i 3.3) – 11 etapów, bez Parth Galen; v3 (3.4) – 12 etapów, bez Jaskini Szeloby i Cirith Ungol; v4 – 14 etapów */
   const przenies = (s, v, M, st) => {
     const g = [],
       r = {};
@@ -69,12 +70,16 @@
       const st = s.st < 7 || (s.st == 7 && !(s.r && s.r[7])) ? s.st : s.st + 1; /* droga z Lórien wiedzie teraz najpierw na Parth Galen */
       s = { ...przenies(s, 3, [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], st), z: podziel(s.z) };
     }
+    if (s && s.v == 3 && ok(12)) {
+      const st = s.st < 11 || !(s.r && s.r[11]) ? s.st : 13; /* droga z Ithilien wiedzie teraz najpierw do jaskini Szeloby; kto był już w środku Mordoru, zostaje w nim */
+      s = przenies(s, 4, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13], st);
+    }
     return s;
   };
   const zdrowe = s =>
     !!(
       s &&
-      s.v == 3 &&
+      s.v == 4 &&
       Number.isInteger(s.st) &&
       s.st >= 0 &&
       s.st < MES.length &&
@@ -124,10 +129,10 @@
   let S = nowszy(ls.j(KEY)),
     R = null,
     E = 0 /* numer etapu, w którym jest teraz drużyna */,
-    widok = "mapa",
+    widok = "tytul",
     skok = null;
   S = zdrowe(S) ? dopelnij(S) : null;
-  const fresh = () => dopelnij({ v: 3, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
+  const fresh = () => dopelnij({ v: 4, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
   function sv() {
     if (S) {
       dopelnij(S);
@@ -142,7 +147,7 @@
     const n = { stars: sum(S.stars), done: !!done, ok: S.ok, tot: S.tot, m: GWM, t: Date.now() };
     if (lepszy(best(), n)) ls.s(BEST, JSON.stringify(n));
   }
-  /* ---- zapisy gry: [{t: kiedy, a: 1 = zrobiony sam przed wczytaniem innego, s: postęp bez list użytych pytań}] ---- */
+  /* ---- zapisy gry: [{t: kiedy, a: 1 = zrobiony sam przed wczytaniem innego, 2 = przed nową wyprawą, s: postęp bez list użytych pytań}] ---- */
   const zapisy = () => {
       const a = ls.j(ZAP);
       return Array.isArray(a) ? a.filter(x => x && x.s && x.t) : [];
@@ -154,7 +159,7 @@
     },
     migawka = a => {
       const { used, z, ...s } = JSON.parse(JSON.stringify(S));
-      return { t: Date.now(), a: a ? 1 : 0, s };
+      return { t: Date.now(), a: a || 0, s };
     };
   function wczytajZ(x) {
     /* pytania, które już padły, zostają użyte także po wczytaniu */
@@ -217,7 +222,7 @@
         const mt = +ls.g("wrmet", 0) || 0;
         if (R || !(d.t > mt)) {
           if (d.t < mt) wyslij();
-          else render();
+          else odswiez();
           return;
         }
         const s = d.s ? nowszy(JSON.parse(d.s)) : null;
@@ -234,7 +239,7 @@
           if (u && typeof u == "object") ls.s(UZ2, d.z);
         } catch (e) {}
         ls.s("wrmet", d.t);
-        if (widok == "mapa") render();
+        if (widok == "mapa" || widok == "tytul") odswiez();
       } catch (e) {}
     }
     if (!window.APKA && window.claude && claude.use)
@@ -347,12 +352,12 @@
   function ekran(w) {
     widok = w;
     document.body.dataset.w = w;
-    window.STOP = w == "mapa";
+    window.STOP = w == "mapa" || w == "tytul";
     el.className = w == "wynik" ? "gra" : w;
-    if (w != "mapa") MAPA.stop();
+    if (w != "mapa" && w != "tytul") MAPA.stop();
   }
   const gora = w =>
-    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z ${GWM}</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na mapę" aria-label="Wróć na mapę">${ik("map")}<span>Mapa</span></button>` : ""}<button id="bzap" title="Zapis gry" aria-label="Zapis gry">${ik("zap")}</button><button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
+    `<header><h1>Wyprawa przez Śródziemie</h1>${S ? `<div class="stan"><span class="serca" role="img" aria-label="Siły drużyny: ${S.lv} z 3">${[0, 1, 2].map(i => serce(i < S.lv)).join("")}</span><span class="gw" aria-label="Gwiazdki">${gwi(1)}${sum(S.stars)} z ${GWM}</span></div>` : ""}<div class="ik">${w ? `<button id="wroc" title="Wróć na mapę" aria-label="Wróć na mapę">${ik("map")}<span>Mapa</span></button>` : `<button id="bmen" title="Menu główne" aria-label="Menu główne">${ik("dom")}<span>Menu</span></button>`}<button id="bzap" title="Zapis gry" aria-label="Zapis gry">${ik("zap")}</button><button id="bust" title="Ustawienia" aria-label="Ustawienia">${ik("ust")}</button>${document.fullscreenEnabled || window.APKA ? `<button class="fs" id="bfs" title="Pełny ekran" aria-label="Pełny ekran">${ik("fs")}</button>` : ""}</div></header>`;
   function pod() {
     $("bust").onclick = ustawienia;
     $("bzap").onclick = zapisGry;
@@ -367,6 +372,8 @@
       };
     const w = $("wroc");
     if (w) w.onclick = naMape;
+    const m = $("bmen");
+    if (m) m.onclick = () => tytul();
   }
   function przerwij() {
     clearInterval(TMR);
@@ -397,8 +404,8 @@
   }, [])
     .map(([p, n], i) => `<li>${n.join(", ")} <b>${p}${i ? "" : " dobrych"}</b></li>`)
     .join("");
-  const zasady = () =>
-    `<details><summary>Jak grać</summary><p>Pytania, prawda czy fałsz, układanie kolejności, łączenie par i zgadywanie po poszlakach. Czas biegnie, a im dalej, tym mniej wolno błędów.</p><ul class="zas">${PROGI}</ul><p>Nieudany etap kosztuje jedno z trzech serc, a po utracie wszystkich wyprawa zaczyna się od nowa. Bezbłędny etap to 3 gwiazdki, jeden błąd to 2.</p><p>Pomoce dostajesz za bezbłędny etap i za każde 5 dobrych odpowiedzi z rzędu.</p><p>Gra zapisuje się sama po każdej odpowiedzi, więc możesz przerwać w środku etapu. Przyciskiem z dyskietką zachowasz wybrany moment i wrócisz do niego później.</p></details>`;
+  const ZASADY = `<p>Pytania, prawda czy fałsz, układanie kolejności, łączenie par i zgadywanie po poszlakach. Czas biegnie, a im dalej, tym mniej wolno błędów.</p><ul class="zas">${PROGI}</ul><p>Nieudany etap kosztuje jedno z trzech serc, a po utracie wszystkich wyprawa zaczyna się od nowa. Bezbłędny etap to 3 gwiazdki, jeden błąd to 2.</p><p>Pomoce dostajesz za bezbłędny etap i za każde 5 dobrych odpowiedzi z rzędu.</p><p>Mapę przesuwa się myszą albo palcem, a przybliża kółkiem lub dwoma palcami. Kliknij miejsce, wędrowca, statek albo orła, żeby się czegoś dowiedzieć.</p><p>Gra zapisuje się sama po każdej odpowiedzi, więc możesz przerwać w środku etapu. Przyciskiem z dyskietką zachowasz wybrany moment i wrócisz do niego później.</p>`,
+    zasady = () => `<details><summary>Jak grać</summary>${ZASADY}</details>`;
   const pomoce = () =>
     `<div class="pomo" aria-label="Pomoce">${POM.map(([k, n], i) => `<span title="${n}">${ik(k)}${n} <b>${S.po[i]}</b></span>`).join("")}</div>`;
   const gd = g => `<p class="gd">${ik("pin")}<span>${g.g}</span></p>`;
@@ -416,6 +423,64 @@
     return `<div class="okl"><p>${RODZ[p[2]]}</p><h2>${p[1]}</h2></div><p>${p[4]}</p>`;
   };
   let czMuz = 0;
+  /* ---- ekran główny: nad żywą mapą tytuł gry i menu ---- */
+  function tytul(nowo) {
+    const jest = widok == "tytul" && !nowo && el.querySelector(".ram"),
+      st = S ? S.st : 0,
+      r = S && S.r[st],
+      gdzie = S && `Etap ${st + 1} z ${MES.length}, ${MES[st].n}${r && r.kr.length && r.kr.length < MES[st].q ? `, pytanie ${r.kr.length + 1}` : ""}`,
+      h =
+        `<h1><span>Wyprawa</span><span>przez Śródziemie</span></h1>` +
+        `<nav class="menu" aria-label="Menu główne">${S ? `<button class="b" id="go">Kontynuuj<small>${gdzie}</small></button><button class="mn" id="nw">Nowa wyprawa</button>` : `<button class="b" id="go">Rozpocznij wyprawę</button>`}<button class="mn" id="wz">Wczytaj grę</button><button class="mn" id="bust">Ustawienia</button><button class="mn" id="jg">Jak grać</button>${location.protocol == "gra:" ? '<button class="mn" id="wy">Wyjdź z gry</button>' : ""}</nav>` +
+        rekord(best());
+    clearTimeout(czMuz);
+    if (jest) {
+      const t = el.querySelector(".tyt");
+      t.classList.add("bez");
+      t.innerHTML = h;
+    } else {
+      ekran("tytul");
+      scrollTo(0, 0);
+      el.innerHTML = `<div class="ram" aria-hidden="true">${MAPA.tlo()}</div><main class="tyt">${h}</main>`;
+      MAPA.wstaw(el.querySelector(".ram"), RUCHWL(), st, null, true);
+      TBL = "tytul";
+      MUSIC.start();
+    }
+    $("go").onclick = () => (S ? render() : nowa());
+    $("wz").onclick = zapisGry;
+    $("bust").onclick = ustawienia;
+    $("jg").onclick = jakGrac;
+    if ($("wy")) $("wy").onclick = () => window.close();
+    const n = $("nw");
+    if (n)
+      n.onclick = () => {
+        /* trwająca wyprawa nie przepada: trafia na listę zapisów */
+        if (!n.classList.contains("pew")) {
+          n.classList.add("pew");
+          n.innerHTML = "Na pewno? Kliknij jeszcze raz<small>Obecna wyprawa zostanie w zapisach</small>";
+          return;
+        }
+        saveBest(false);
+        zapiszL([migawka(2), ...zapisy().filter(y => !y.a)]);
+        przerwij();
+        nowa();
+      };
+    if (APP) most();
+  }
+  /* rysuje od nowa to, co gracz właśnie widzi */
+  const odswiez = () => (widok == "tytul" ? tytul() : render());
+  function jakGrac() {
+    if ($("ust")) return;
+    const u = document.createElement("div");
+    u.id = "ust";
+    u.setAttribute("role", "dialog");
+    u.setAttribute("aria-label", "Jak grać");
+    u.innerHTML = `<section class="pan jak"><h2>Jak grać</h2>${ZASADY}<button class="b" id="uz">Zamknij</button></section>`;
+    u.onclick = e => {
+      if (e.target === u || e.target.id == "uz") u.remove();
+    };
+    document.body.appendChild(u);
+  }
   function render() {
     const b = best(),
       g = MES[S ? S.st : 0],
@@ -1035,7 +1100,7 @@
         const s = nowszy(x.s),
           g = MES[s.st] || MES[0],
           r = s.r && s.r[s.st];
-        return `<div class="zp"><div><b>${s.st + 1}. ${esc(g.n)}</b><small>${x.a ? "Sprzed ostatniego wczytania, " : ""}${kiedy(x.t)}</small><small>serca: ${+s.lv}, gwiazdki: ${sum(s.stars)}${r && r.kr && r.kr.length ? `, pytanie ${Math.min(g.q, r.kr.length + 1)} z ${g.q}` : ""}</small></div><button class="ma" data-w="${i}">Wczytaj</button><button class="ma us" data-u="${i}" title="Usuń zapis" aria-label="Usuń zapis">${ik("kos")}</button></div>`;
+        return `<div class="zp"><div><b>${s.st + 1}. ${esc(g.n)}</b><small>${x.a ? (x.a == 2 ? "Sprzed nowej wyprawy, " : "Sprzed ostatniego wczytania, ") : ""}${kiedy(x.t)}</small><small>serca: ${+s.lv}, gwiazdki: ${sum(s.stars)}${r && r.kr && r.kr.length ? `, pytanie ${Math.min(g.q, r.kr.length + 1)} z ${g.q}` : ""}</small></div><button class="ma" data-w="${i}">Wczytaj</button><button class="ma us" data-u="${i}" title="Usuń zapis" aria-label="Usuń zapis">${ik("kos")}</button></div>`;
       }).join("")}${L.length ? "" : '<p class="m">Lista zapisów jest pusta.</p>'}<button class="lnk" id="uz">Zamknij</button></section>`;
       $("uz").onclick = zam;
       if ($("zz"))
@@ -1195,7 +1260,7 @@
         S = null;
         sv();
         zam();
-        render();
+        odswiez();
       };
   }
   /* ---- klawiatura ---- */
@@ -1206,9 +1271,19 @@
       const u = $("ust");
       if (u) u.remove();
       else if (widok == "gra" || widok == "wejscie") naMape();
+      else if (widok != "tytul") tytul();
       return;
     }
     if ($("ust")) return;
+    if (widok == "tytul") {
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const M = [...el.querySelectorAll(".menu button")],
+        i = M.indexOf(document.activeElement);
+      M[i < 0 ? (d > 0 ? 0 : M.length - 1) : (i + d + M.length) % M.length].focus();
+      return;
+    }
     if (widok == "wejscie" && e.key == "Enter" && document.activeElement !== $("start")) {
       e.preventDefault();
       $("start").click();
@@ -1237,7 +1312,7 @@
         return APP[n](...a);
       } catch (e) {}
     };
-    w("ekran", widok != "mapa");
+    w("ekran", widok != "mapa" && widok != "tytul");
     if (typeof APP.muzyka == "function") {
       let v = false;
       try {
@@ -1273,6 +1348,10 @@
         render();
         return 1;
       }
+      if (widok != "tytul") {
+        tytul();
+        return 1;
+      }
       if (Date.now() - ost < 2600) return 0;
       ost = Date.now();
       toast("Naciśnij Wstecz jeszcze raz, aby zamknąć grę");
@@ -1283,7 +1362,7 @@
       if (nw) return;
       nw = 1;
       const t = setInterval(() => {
-        if (widok == "mapa" && !$("ust")) {
+        if ((widok == "mapa" || widok == "tytul") && !$("ust")) {
           clearInterval(t);
           try {
             APP.uruchomNowa();
@@ -1293,12 +1372,13 @@
     };
   }
   const up = (location.search.match(/[?&]upd=([\d.]+)/) || [])[1];
-  render();
+  tytul();
   if (up) setTimeout(() => toast("Gra zaktualizowana do wersji " + up), 900);
   const _sr = window.setRuch;
   window.setRuch = v => {
     _sr(v);
-    if (widok == "mapa" && el.querySelector(".ram")) render();
+    if (widok == "tytul") tytul(1);
+    else if (widok == "mapa" && el.querySelector(".ram")) render();
   };
   window.WYP = {
     MEZ,
@@ -1307,6 +1387,7 @@
     wczytaj,
     MES,
     klucz: () => KL,
+    tytul,
     skacz: n => {
       S = fresh();
       S.st = n;

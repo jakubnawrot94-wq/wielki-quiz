@@ -131,6 +131,26 @@ const MES = [
     c: [3, 5]
   },
   {
+    k: "szeloba",
+    g: "W Górach Cienia, wysoko nad Doliną Morgulu. Z doliny idzie się tu po stromych schodach, a tunel wychodzi tuż pod przełęczą Cirith Ungol.",
+    q: 8,
+    need: 7,
+    n: "Jaskinia Szeloby",
+    do: "do jaskini Szeloby",
+    d: "Gollum prowadzi hobbitów w ciemność, z której bije okropny smród. W środku czeka coś starszego niż Barad-dûr, a jedyną nadzieją jest światło z Lórien.",
+    c: [5, 1]
+  },
+  {
+    k: "cirith",
+    g: "Na przełęczy w Górach Cienia, zaraz za jaskinią Szeloby. Na zachód schodzi się stąd do Doliny Morgulu, a na wschód już do Mordoru.",
+    q: 8,
+    need: 7,
+    n: "Cirith Ungol",
+    do: "do Cirith Ungol",
+    d: "Frodo leży uwięziony na szczycie wieży pełnej orków. Sam ma Pierścień, Żądło i bardzo mało czasu.",
+    c: [5, 3]
+  },
+  {
     k: "mordor",
     g: "Na wschód od Gondoru, za górami od północy, zachodu i południa. Frodo i Sam weszli od zachodu, przez Cirith Ungol, i szli płaskowyżem Gorgoroth.",
     q: 10,

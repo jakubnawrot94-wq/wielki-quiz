@@ -2,11 +2,11 @@
  "modul": [
   [
    "emynmuil:20,bagna:26",
-   "emynmuil:20,parthgalen:15,wichrowy:24,bagna:26"
+   "emynmuil:20,parthgalen:15,szeloba:8,cirith:24,wichrowy:24,bagna:26"
   ],
   [
    "starylas:.8,emynmuil:.8",
-   "starylas:.8,wichrowy:1.3,parthgalen:.8,emynmuil:.8"
+   "starylas:.8,wichrowy:1.3,parthgalen:.8,szeloba:.45,emynmuil:.8"
   ],
   [
    "PRZEPLYW={starylas:.55,ithilien:.8",
@@ -29,6 +29,14 @@
   [
    "emynmuil:[[\"pyl\",30,[\"#ffe2b8\"]]]",
    "parthgalen:[[\"pyl\",18,[\"#fff0c4\"]]],emynmuil:[[\"pyl\",30,[\"#ffe2b8\"]]]"
+  ],
+  [
+   "  mordor:()=>[AKTY.ptaki({n:1,y:[60,170]",
+   "  szeloba:()=>[zarTla([[225,545,120,\"#cfe0ff\",.4],[225,545,340,\"#8fb0ff\",.2]]),AKTY.mgla(\"#8c86b8\",[560,70,.12,7],[680,80,.12,-5]),AKTY.blask([[330,300],[420,230],[520,340],[610,260],[390,420],[700,380]],\"#e8eeff\",[.6,1.5],14)],\n  cirith:()=>[AKTY.ptaki({n:1,y:[70,190],r:[24,32],kol:\"#0c0508\",v:40,g:1,co:[8,18],a:.92}),zarTla([[1025,455,170,\"#ff6a24\",.36],[450,152,60,\"#ff3a14\",.42]]),AKTY.mgla(\"#c89a88\",[470,60,.14,12],[600,80,.12,-9])],\n  mordor:()=>[AKTY.ptaki({n:1,y:[60,170]"
+  ],
+  [
+   "mordor:[[\"iskry\",70]]",
+   "szeloba:[[\"pyl\",16,[\"#dfe6ff\"]]],cirith:[[\"iskry\",18],[\"pyl\",14,[\"#d8b8a8\"]]],mordor:[[\"iskry\",70]]"
   ]
  ]
 }
