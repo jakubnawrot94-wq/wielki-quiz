@@ -16,9 +16,11 @@
  },
  "sceny": {
   "starylas": "{l:[[\"szumlasu\",-1],[\"las_dzien\",-11]],j:[[\"konary\",24,70,-9],[\"szept\",90,200,-19]]}",
-  "wichrowy": "{l:[[\"ognisko\",-1],[\"skaly\",-7]],j:[[\"kruk\",70,160,-16]]}"
+  "wichrowy": "{l:[[\"ognisko\",-1],[\"skaly\",-7]],j:[[\"kruk\",70,160,-16]]}",
+  "parthgalen": "{l:[[\"ptaki\",-6],[\"bryza\",-7],[\"wodospad\",-17]]}"
  },
  "kroki": {
-  "wichrowy": "lupek"
+  "wichrowy": "lupek",
+  "parthgalen": "drewno"
  }
 }

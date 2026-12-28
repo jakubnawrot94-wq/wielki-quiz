@@ -32,12 +32,12 @@ const MES = [
   },
   {
     k: "starylas",
-    g: "Tuż za wschodnią granicą Shire, między Bucklandem a Kurhanami. Środkiem płynie leniwa rzeka Wierzbowa, a na wschodnim skraju stoi dom Toma Bombadila.",
+    g: "Tuż za wschodnią granicą Shire, za Bucklandem. Środkiem płynie leniwa rzeka Wierzbowa, na wschodnim skraju stoi dom Toma Bombadila, a za ostatnimi drzewami zaczynają się Kurhany.",
     q: 7,
     need: 5,
     n: "Stary Las",
     do: "do Starego Lasu",
-    d: "Drzewa szepczą między sobą i zmieniają ścieżki. Nad rzeką robi się dziwnie sennie, a ktoś w oddali śpiewa wesołą piosenkę.",
+    d: "Drzewa szepczą między sobą i zmieniają ścieżki. Za lasem czeka gościnny dom Toma Bombadila, a jeszcze dalej Kurhany, na których lepiej nie zasypiać.",
     c: [0]
   },
   {
@@ -91,13 +91,23 @@ const MES = [
     c: [1]
   },
   {
+    k: "parthgalen",
+    g: "Na zachodnim brzegu Anduiny, nad jeziorem Nen Hithoel, u stóp wzgórza Amon Hen. Niżej rzeka spada już wodospadem Rauros.",
+    q: 7,
+    need: 6,
+    n: "Parth Galen",
+    do: "na Parth Galen",
+    d: "Zielona łąka nad jeziorem, na której Drużyna po raz ostatni obozuje razem. Trzeba wybrać drogę, a Boromir nie może przestać myśleć o Pierścieniu.",
+    c: [4, 3]
+  },
+  {
     k: "emynmuil",
-    g: "W dół Anduiny, na południe od Lothlórien. Skaliste wzgórza leżą po obu brzegach, aż do wodospadu Rauros. Frodo i Sam ruszyli stąd na wschód.",
+    g: "Skaliste wzgórza po obu stronach Anduiny, tuż nad wodospadem Rauros. Frodo i Sam wędrują ich wschodnią częścią, za którą leżą już Martwe Bagna.",
     q: 7,
     need: 6,
     n: "Emyn Muil",
     do: "do Emyn Muil",
-    d: "Drużyna rozpada się nad wodospadem Rauros. Frodo i Sam błądzą wśród ostrych skał, a ktoś skrada się za nimi po nocach.",
+    d: "Frodo i Sam zostali sami. Od trzech dni błądzą wśród ostrych skał i szukają zejścia, a ktoś skrada się za nimi po nocach.",
     c: [0, 4]
   },
   {

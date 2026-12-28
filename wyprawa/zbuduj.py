@@ -6,7 +6,7 @@ a także wyprawa/edycja/ – ta sama gra jako zwykłe osobne pliki, bez składan
 Silnik w edycja/ rozkłada na wiersze Prettier (npx). Bez niego można wskazać gotowe rozłożone pliki: WYP_SILNIK=<katalog z grafika.css, grafika.js, dzwiek.js>."""
 import base64,hashlib,json,os,pathlib,re,shutil,subprocess,sys,zipfile
 W=pathlib.Path(__file__).resolve().parent;R=W.parent;G=W/"gra";G.mkdir(exist_ok=True)
-K="shire bree rivendell moria lorien emynmuil bagna ithilien mordor przystanie starylas wichrowy".split()
+K="shire bree rivendell moria lorien emynmuil bagna ithilien mordor przystanie starylas wichrowy parthgalen".split()
 czyt=lambda p:(R/p).read_text(encoding="utf8");b64=lambda b:base64.b64encode(b).decode();J=lambda x:json.dumps(x,separators=(",",":"),ensure_ascii=False)
 gra=czyt("game/index.html");wer=sys.argv[1] if len(sys.argv)>1 else (json.loads((G/"version.json").read_text(encoding="utf8"))["version"] if (G/"version.json").exists() else "0.0.0");assert re.fullmatch(r"\d+\.\d+\.\d+",wer)
 # grafika: ten sam moduł co w Wielkim Quizie, tylko miejsca Wyprawy

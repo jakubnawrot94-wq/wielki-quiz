@@ -460,7 +460,7 @@ const MAPA = (() => {
     }
     const [n, o] = ZYCIE.OPIS[q],
       [a, b] = ZYCIE.spotkany(q);
-    dym_.innerHTML = `<b>${n}</b><p>${o}</p><small>Spotkani na mapie: ${a} z ${b}</small>`;
+    dym_.innerHTML = `<b>${n}</b><p>${o}${ZYCIE.nocny(q)}</p><small>Spotkani na mapie: ${a} z ${b}</small>`;
     dym_.hidden = false;
     dD = { q, X: X / k + KX, Y: Y / k + KY, t: performance.now(), w: dym_.offsetWidth, h: dym_.offsetHeight };
     if (q == "wici") ZYCIE.zapal(performance.now() / 1000);
@@ -625,19 +625,22 @@ const MAPA = (() => {
         y = (p.y + p.d) * k,
         tu = i == wyb;
       let st = tu || z > [0, 0, 96, 150][p.w] ? 1 : 0;
-      if (st && !tu && !wolny([x - c, y - c, x + c, y + c])) st = 0;
-      if (st) {
-        T.push([x - c, y - c, x + c, y + c]);
-        const w = (szer[p.n + f] = szer[p.n + f] || X2.measureText(p.n).width) + 6,
-          h = f * 0.62;
-        /* kolejno: z prawej, z lewej, pod spodem, nad znaczkiem */
-        const Q = [
+      const wo = wolny([x - c, y - c, x + c, y + c]);
+      if (st && !tu && !wo) st = 0;
+      const w = (szer[p.n + f] = szer[p.n + f] || X2.measureText(p.n).width) + 6,
+        h = f * 0.62;
+      /* kolejno: z prawej, z lewej, pod spodem, nad znaczkiem */
+      const Q = [
           ["p", [x + c, y - h, x + c + w, y + h]],
           ["l", [x - c - w, y - h, x - c, y + h]],
           ["d", [x - w / 2, y + c, x + w / 2, y + c + 2 * h]],
           ["g", [x - w / 2, y - c - 2 * h, x + w / 2, y - c]]
         ],
-          M = Q.find(q => wolny2(q[1])) || Q.find(q => wolny(q[1]));
+        M = wo || tu ? Q.find(q => wolny2(q[1])) || Q.find(q => wolny(q[1])) : null;
+      p.mij = !!(wo && M); /* w czasie marszu nazwa mijanego miejsca ma się gdzie zmieścić */
+      if (!st && M) b.dataset.s = M[0];
+      if (st) {
+        T.push([x - c, y - c, x + c, y + c]);
         if (M || tu) {
           T.push(M ? M[1] : [x + c, y - h, x + c + w, y + h]);
           st = 2;
@@ -1409,11 +1412,11 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       1: ["aragorn", ...HO],
       3: ["gandalf", "aragorn", ...HO, "legolas", "gimli", "boromir"],
       4: ["aragorn", ...HO, "legolas", "gimli", "boromir"],
-      5: ["frodo", "sam"],
+      5: ["frodo", "sam"] /* od Parth Galen idą sami */,
       6: ["gollum", "frodo", "sam"]
     },
     /* na postoju przy etapie; klucze jak w miejsca.js */
-    GDZ = MES.map(m => ({ shire: KTO[0], starylas: KTO[0], bree: KTO[1], wichrowy: KTO[1], rivendell: KTO[3], moria: KTO[3], lorien: KTO[4], emynmuil: KTO[4], bagna: KTO[6], ithilien: KTO[6], mordor: KTO[5] })[m.k] || HO);
+    GDZ = MES.map(m => ({ shire: KTO[0], starylas: KTO[0], bree: KTO[1], wichrowy: KTO[1], rivendell: KTO[3], moria: KTO[3], lorien: KTO[4], parthgalen: KTO[4], emynmuil: KTO[5], bagna: KTO[6], ithilien: KTO[6], mordor: KTO[5] })[m.k] || HO);
   /* w drodze z etapu na etap; s = miejsce na szlaku */
   function ktoIdzie(s) {
     let i = 0;
@@ -1421,7 +1424,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
     const m = MES[i].k;
     if (m == "moria") return s > TUN[1] - 1 ? KTO[4] : KTO[3]; /* Gandalf został w Morii */
     if (m == "emynmuil" || m == "bagna") return KTO[6];
-    return m == "ithilien" ? KTO[5] : GDZ[i];
+    return m == "ithilien" || m == "parthgalen" ? KTO[5] : GDZ[i];
   }
   function cienPod(X, Y, h) {
     X2.globalCompositeOperation = "lighter";
@@ -1435,14 +1438,15 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       nr = ogrn(nrE, 0, OST),
       s = idzie ? sw : DR[et[nr]],
       h = ogrn(J * k * 0.2, 27, 58), /* wysokość człowieka na ekranie */
-      LO = D.lodz ? [DR[D.lodz[0]], DR[D.lodz[1]]] : [1, 0],
+      LO = (D.lodz || []).map(i => DR[i]),
+      plyna = !idzie ? 0 : s > LO[0] && s < LO[1] ? ["lodz1", "lodz2", "lodz3"] : s > LO[2] && s < LO[3] ? ["lodz4"] : 0, /* cała Drużyna w trzech łodziach, a za Parth Galen już tylko Frodo i Sam */
       u = gladko(ogrn((t - tZm) / 700, 0, 1)),
       post = idzie ? 1 - u : u, /* 1 = stoją obok siebie, 0 = idą gęsiego po szlaku */
       S0 = gdzie(s),
       /* stopy drużyny na postoju: tuż nad znacznikiem etapu, żeby jej nie zasłaniał */
       pod0 = Math.min(NIZ[nr] * 0.62 * J * k, Math.max(NIZ[nr] * J * k, mE * 0.72) - mE * 0.66),
-      woda = idzie && s > LO[0] && s < LO[1],
-      L = woda ? ["lodz1", "lodz2", "lodz3"] : idzie ? ktoIdzie(s) : GDZ[nr],
+      woda = !!plyna,
+      L = woda ? plyna : idzie ? ktoIdzie(s) : GDZ[nr],
       od = ((woda ? 2.1 : 0.62) * h) / k,
       ry = [];
     L.forEach((n, i) => {
@@ -1531,7 +1535,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       OK = k;
       X2.clearRect(0, 0, PW, PH);
       if (ruch) {
-        const o = { X2, s: t / 1000, dt: d, z: J * k, E, VW: PW, VH: PH, kula, swiat: (X, Y) => [OX + (X - ZAP) / k, OY + (Y - ZAP) / k] };
+        const o = { X2, s: t / 1000, dt: d, bez: MES.slice(0, nrE).some(m => m.k == "lorien") ? "gollum" : "" /* odtąd Gollum idzie za Drużyną */, z: J * k, E, VW: PW, VH: PH, kula, swiat: (X, Y) => [OX + (X - ZAP) / k, OY + (Y - ZAP) / k] };
         ZYCIE.rys(o);
         zywe(t, d);
         ZYCIE.rysNoc(o);
@@ -1761,7 +1765,7 @@ void main(){vec2 u=K.xy+v*K.zw,g=u*vec2(36.,22.8);vec3 m=texture2D(M,u).rgb,r=te
       }
       /* mijane miejsca same podają swoją nazwę */
       PU.forEach((p, i) => {
-        const o = u < 1 && p.o < 0.62 * J && Math.abs(sw - p.s) < 0.62 * J;
+        const o = u < 1 && !!p.mij && p.o < 0.62 * J && Math.abs(sw - p.s) < 0.62 * J;
         if (o == !!PK[i]._o) return;
         PK[i]._o = o;
         PK[i].classList.toggle("obok", o);

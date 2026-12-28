@@ -777,7 +777,7 @@ header h1 {
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  background: var(--med, none) 0 0/1200% 100% #26343a;
+  background: var(--med, none) 0 0/1300% 100% #26343a;
   border: 2px solid rgba(245, 234, 208, 0.55);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
   filter: saturate(0.35) brightness(0.62);
@@ -1854,7 +1854,7 @@ body:has(#qov) #toast {
     padding: 0;
   }
   .pasek button {
-    width: min(37px, calc((100vw - 58px) / 11));
+    width: min(37px, calc((100vw - 60px) / 12));
     height: 44px;
   }
   .pasek i {

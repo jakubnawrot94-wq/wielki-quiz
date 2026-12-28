@@ -11,9 +11,9 @@ const MEP = [
   ["micheldelving", "Michel Delving", "osada", 3, "Główna osada Shire, na Białych Wzgórzach. Mieszka tu burmistrz, a w muzeum hobbici trzymają swoje mathomy."],
   ["tuck", "Tuckborough", "osada", 3, "Siedziba rodu Tuków w Zielonych Wzgórzach. Z tej rodziny pochodzi Pippin."],
   ["buckland", "Buckland", "osada", 2, "Kraina Brandybucków za Brandywiną, odgrodzona od Starego Lasu wysokim żywopłotem. Stąd pochodzi Merry."],
-  ["kurhany", "Kurhany", "ruiny", 2, "Nagie wzgórza na wschód od Starego Lasu, z grobami dawnych królów i wodzów. Hobbitów pochwycił tu upiór, a wynieśli stąd stare miecze."],
+  ["kurhany", "Kurhany", "ruiny", 2, "Nagie wzgórza, które zaczynają się tuż za wschodnim skrajem Starego Lasu. Kryją groby dawnych królów i wodzów. Hobbitów pochwycił tu upiór, a wynieśli stąd stare miecze."],
   ["chetwood", "Las Chetwood", "las", 2, "Gęsty las na wschód od Bree. Na jego skraju leży wioska Archet, a Aragorn zgubił w nim pościg, prowadząc hobbitów bocznymi ścieżkami."],
-  ["moczary", "Komarowe Bagna", "woda", 2, "Midgewater, rozległe mokradła za lasem Chetwood, pełne komarów. Aragorn i hobbici przedzierali się tędy ku Wichrowemu Czubowi, żeby ominąć Gościniec."],
+  ["moczary", "Komarowe Bagna", "woda", 2, "Rozległe mokradła za lasem Chetwood, pełne komarów. Aragorn i hobbici przedzierali się tędy ku Wichrowemu Czubowi, żeby ominąć Gościniec."],
   ["ostatnimost", "Ostatni Most", "woda", 3, "Kamienny most na Gościńcu między Wichrowym Czubem a Rivendell. Aragorn znalazł na nim beryl, znak, że droga jest wolna."],
   ["trolle", "Kamienne trolle", "las", 2, "Las przy Gościńcu. Gandalf zagadał tu trzy trolle aż do świtu i zamieniły się w kamień, a Bilbo znalazł w ich jaskini Żądło."],
   ["brod", "Bród Bruinen", "woda", 2, "Ostatnia przeszkoda przed Rivendell. Wezbrana rzeka porwała tu Nazgûle, które goniły Froda."],
@@ -43,12 +43,12 @@ const MEP = [
   ["fangorn", "Fangorn", "las", 1, "Prastary las entów. Merry i Pippin spotkali w nim Drzewca, a potem wyruszyli z entami na Isengard."],
   ["isengard", "Isengard", "twierdza", 1, "Krąg murów z czarną wieżą Orthank, siedziba Sarumana. Entowie zburzyli mury i zalali go wodą."],
   ["brodyisen", "Brody Iseny", "woda", 3, "Przeprawa na zachodniej granicy Rohanu. Zginął tu Théodred, syn króla Théodena."],
-  ["helm", "Helmowy Jar", "twierdza", 1, "Wąwóz z twierdzą Hornburg. Rohirrimowie odparli tu w marcu 3019 roku całą armię Sarumana."],
+  ["helm", "Helmowy Jar", "twierdza", 1, "Wąwóz z twierdzą zwaną Rogatym Grodem. Rohirrimowie odparli tu w marcu 3019 roku całą armię Sarumana."],
   ["edoras", "Edoras", "osada", 1, "Stolica Rohanu. Na wzgórzu stoi Meduseld, dwór królów o złotym dachu."],
   ["dunharrow", "Dunharrow", "twierdza", 2, "Górskie schronienie Rohirrimów. Stąd Aragorn wszedł na Ścieżki Umarłych."],
   ["erech", "Kamień Erech", "ruiny", 2, "Czarny głaz, przy którym ludzie z gór przysięgli wierność Isildurowi. Aragorn wezwał tu Umarłych, żeby spełnili przysięgę."],
   ["argonath", "Argonath", "twierdza", 1, "Dwa olbrzymie posągi królów, Isildura i Anáriona, po obu stronach Anduiny. Znaczyły dawną północną granicę Gondoru."],
-  ["amonhen", "Amon Hen", "gora", 2, "Wzgórze nad Rauros z dawną strażnicą. Boromir próbował tu odebrać Frodowi Pierścień i Drużyna się rozpadła."],
+  ["amonhen", "Amon Hen", "gora", 2, "Wzgórze nad łąką Parth Galen z ruinami dawnej strażnicy. Frodo wszedł tu z Pierścieniem na palcu i zobaczył wojnę, która ogarniała całe Śródziemie."],
   ["rauros", "Rauros", "woda", 3, "Wielki wodospad na Anduinie. Przyjaciele pożegnali tu Boromira i puścili łódź z jego ciałem z nurtem rzeki."],
   ["brunatne", "Brunatne Ziemie", "mrok", 2, "Pustkowie, na którym kiedyś kwitły ogrody entowych żon. Zniszczył je Sauron w wojnie z Ostatnim Sojuszem."],
   ["dagorlad", "Dagorlad", "ruiny", 2, "Równina przed Czarną Bramą. Ostatni Sojusz elfów i ludzi pobił tu wojska Saurona w 3434 roku Drugiej Ery."],
@@ -81,7 +81,9 @@ const MEP = [
   ["durthang", "Durthang", "mrok", 3, "Zamek orków w północnym Mordorze. Oddział z tej twierdzy zabrał ze sobą Froda i Sama, przebranych za orków."],
   ["umbar", "Umbar", "twierdza", 1, "Wielki port na południu, siedziba korsarzy. Założyli ich stronnicy Castamira, którzy uciekli tu z Gondoru po wojnie domowej."],
   ["harad", "Obóz Haradrimów", "osada", 2, "Harad to gorący kraj na południu. Jego wojownicy walczą dla Saurona i prowadzą na wojnę olbrzymie mûmakile."],
-  ["morrhun", "Morze Rhûn", "woda", 2, "Śródlądowe morze na wschodzie, do którego wpada rzeka Celduin. Dalej ciągną się kraje Easterlingów."]
+  ["morrhun", "Morze Rhûn", "woda", 2, "Śródlądowe morze na wschodzie, do którego wpada rzeka Celduin. Dalej ciągną się kraje Easterlingów."],
+  ["bagend", "Pagórek i Bag End", "osada", 2, "Wzgórze nad Hobbitonem, a w nim nora z okrągłymi, zielonymi drzwiami: dom Bilba i Froda. Wykopał ją Bungo, ojciec Bilba. Niżej, przy Bagshot Row, mieszka Sam."],
+  ["tom", "Chata Toma Bombadila", "osada", 2, "Dom Toma i Złotej Jagody na skraju Starego Lasu, nad Wierzbową. Zaraz za nim zaczynają się Kurhany. Hobbici spędzili tu dwie noce po przygodzie ze Starą Wierzbą."]
 ];
 const MEO = [
   ["morze", "Wielkie Morze", 1.5, 0, "w"],
@@ -124,8 +126,18 @@ const MEO = [
   ["popielne", "Góry Popielne", 0.48, 0, "m"],
   ["cienia", "Góry Cienia", 0.48, 88, "m"],
   ["anduina", "Anduina", 0.42, 96, "w"],
-  ["brandywina", "Brandywina", 0.36, 100, "w"],
+  ["brandywina", "Brandywina", 0.36, -36, "w"],
   ["szararz", "Szara Woda", 0.36, -42, "w"],
   ["isenrz", "Isena", 0.36, -6, "w"],
-  ["entw", "Entowa Woda", 0.34, 24, "w"]
+  ["entw", "Entowa Rzeka", 0.34, 24, "w"],
+  ["druwaith", "Drúwaith Iaur", 0.4, 0, "k"],
+  ["bruinen", "Bruinen", 0.27, -36, "w"],
+  ["wierzbowa", "Wierzbowa", 0.17, -7, "w"],
+  ["srebrny", "Srebrny Potok", 0.2, -5, "w"],
+  ["lesna", "Leśna Rzeka", 0.27, 16, "w"],
+  ["carnen", "Carnen", 0.32, 76, "w"],
+  ["harnen", "Harnen", 0.32, 2, "w"],
+  ["poros", "Poros", 0.27, 8, "w"],
+  ["gilrain", "Gilrain", 0.25, 88, "w"],
+  ["morthond", "Morthond", 0.25, -85, "w"]
 ];

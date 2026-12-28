@@ -38,26 +38,43 @@
   const sum = a => a.reduce((x, y) => x + (y || 0), 0),
     starsOf = (g, ok) => (ok < g.need ? 0 : ok >= g.q ? 3 : ok >= g.q - 1 ? 2 : 1);
   /* ---- postęp: S = trwająca wyprawa (null = żadna); od 2.0: z = użyte zadania miejsc, po = pomoce [pół na pół, czas, inne pytanie], se = seria;
-     od 3.2 (v = 2, bo etapów jest 11): r = rozpoczęte etapy {numer: układ pytań i odpowiedzi}, dzięki nim można przerwać w środku etapu ---- */
+     od 3.2: r = rozpoczęte etapy {numer: układ pytań i odpowiedzi}, dzięki nim można przerwać w środku etapu ---- */
   const POM = [
       ["pol", "Dwie odpowiedzi mniej"],
       ["cza", "15 sekund więcej"],
       ["inn", "Inne pytanie"]
     ],
     MAXP = 3;
-  /* do wersji 3.1 etapów było 9: stary postęp dostaje nowe numery, a Stary Las i Amon Sûl czekają na nadrobienie */
-  const nowszy = s => {
-    if (!s || s.v != 1 || !Array.isArray(s.stars) || !(s.st >= 0 && s.st < 9)) return s;
-    const g = [];
+  /* starszy postęp dostaje nowe numery etapów, a nowe miejsca czekają na nadrobienie:
+     v1 (do 3.1) – 9 etapów, bez Starego Lasu i Amon Sûl; v2 (3.2 i 3.3) – 11 etapów, bez Parth Galen; v3 – 12 etapów */
+  const przenies = (s, v, M, st) => {
+    const g = [],
+      r = {};
     s.stars.forEach((x, i) => {
-      if (i < 9) g[[0, 2, 4, 5, 6, 7, 8, 9, 10][i]] = x;
+      if (i < M.length) g[M[i]] = x;
     });
-    return { ...s, v: 2, st: [0, 1, 3, 5, 6, 7, 8, 9, 10][s.st], stars: Array.from(g, x => x || 0) };
+    for (const e in s.r || {}) if (M[e] != null) r[M[e]] = s.r[e];
+    return { ...s, v, st, stars: Array.from(g, x => x || 0), r };
+  };
+  /* od 3.4 zadania o całej Drużynie są w Parth Galen, a w Emyn Muil na ich numerach stoją nowe */
+  const DO_PG = [4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23],
+    podziel = z =>
+      !z || !Array.isArray(z.emynmuil) || z.parthgalen
+        ? z
+        : { ...z, parthgalen: z.emynmuil.map(i => DO_PG.indexOf(i)).filter(i => i >= 0), emynmuil: z.emynmuil.filter(i => !DO_PG.includes(i)) };
+  const nowszy = s => {
+    const ok = n => s && Array.isArray(s.stars) && s.st >= 0 && s.st < n;
+    if (s && s.v == 1 && ok(9)) s = przenies(s, 2, [0, 2, 4, 5, 6, 7, 8, 9, 10], [0, 1, 3, 5, 6, 7, 8, 9, 10][s.st]);
+    if (s && s.v == 2 && ok(11)) {
+      const st = s.st < 7 || (s.st == 7 && !(s.r && s.r[7])) ? s.st : s.st + 1; /* droga z Lórien wiedzie teraz najpierw na Parth Galen */
+      s = { ...przenies(s, 3, [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], st), z: podziel(s.z) };
+    }
+    return s;
   };
   const zdrowe = s =>
     !!(
       s &&
-      s.v == 2 &&
+      s.v == 3 &&
       Number.isInteger(s.st) &&
       s.st >= 0 &&
       s.st < MES.length &&
@@ -75,7 +92,7 @@
     },
     zuz = () => {
       const u = ls.j(UZ2);
-      return u && typeof u == "object" && !Array.isArray(u) ? u : {};
+      return u && typeof u == "object" && !Array.isArray(u) ? podziel(u) : {};
     };
   const dobryR = (r, e) => {
     const g = MES[e];
@@ -110,7 +127,7 @@
     widok = "mapa",
     skok = null;
   S = zdrowe(S) ? dopelnij(S) : null;
-  const fresh = () => dopelnij({ v: 2, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
+  const fresh = () => dopelnij({ v: 3, st: 0, lv: LIVES, stars: [], ok: 0, tot: 0, used: uzyte(), t0: Date.now() });
   function sv() {
     if (S) {
       dopelnij(S);

@@ -2,11 +2,15 @@
  "modul": [
   [
    "emynmuil:20,bagna:26",
-   "emynmuil:20,wichrowy:24,bagna:26"
+   "emynmuil:20,parthgalen:15,wichrowy:24,bagna:26"
   ],
   [
    "starylas:.8,emynmuil:.8",
-   "starylas:.8,wichrowy:1.3,emynmuil:.8"
+   "starylas:.8,wichrowy:1.3,parthgalen:.8,emynmuil:.8"
+  ],
+  [
+   "PRZEPLYW={starylas:.55,ithilien:.8",
+   "PRZEPLYW={starylas:.55,parthgalen:.16,ithilien:.8"
   ]
  ],
  "zycie": [
@@ -17,6 +21,14 @@
   [
    "rivendell:[[\"liscie\",22,JL]],moria:",
    "starylas:[[\"liscie\",16,[\"#d8b04a\",\"#a8a03c\",\"#c07a2a\"]],[\"pyl\",30,[\"#fff0b8\"]]],wichrowy:[[\"pyl\",16,[\"#ffd2a0\"]]],rivendell:[[\"liscie\",22,JL]],moria:"
+  ],
+  [
+   "  emynmuil:()=>[AKTY.mgla(\"#ffe2bd\"",
+   "  parthgalen:()=>[AKTY.mgla(\"#fff0d6\",[330,46,.2,9],[372,40,.16,-7]),AKTY.ptaki({n:4,y:[70,210],r:[6,10],kol:\"#5a4a40\",v:24,g:1,co:[10,26]}),AKTY.motyle(3,[560,1500],[690,860],MOT.wiosna)],\n  emynmuil:()=>[AKTY.mgla(\"#ffe2bd\""
+  ],
+  [
+   "emynmuil:[[\"pyl\",30,[\"#ffe2b8\"]]]",
+   "parthgalen:[[\"pyl\",18,[\"#fff0c4\"]]],emynmuil:[[\"pyl\",30,[\"#ffe2b8\"]]]"
   ]
  ]
 }

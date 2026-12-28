@@ -43,7 +43,7 @@ const ZYCIE = (() => {
     dalekie: ["Statek na Wielkim Morzu", "Daleko na zachodzie leżała wyspa Númenor. Morze pochłonęło ją w 3319 roku Drugiej Ery."],
     harad: ["Wojska Haradu", "Haradrimowie idą na wojnę po stronie Saurona. Olifanty, czyli mûmakile, niosą wieże pełne łuczników."],
     wschod: ["Easterlingowie", "Ludzie z Rhûn ciągną na wezwanie Saurona do Czarnej Bramy."],
-    ork1: ["Orkowie z Mordoru", "Oddziały maszerują tędy dzień i noc. Frodo i Sam szli kawałek w takim szeregu, przebrani za orków."],
+    ork1: ["Orkowie z Mordoru", "Lubią ciemność, więc część oddziałów maszeruje także nocą. Frodo i Sam szli kawałek w takim szeregu, przebrani za orków."],
     ork3: ["Patrol z Barad-dûr", "Wojska z Czarnej Wieży pilnują całej równiny Gorgoroth."],
     morgul: ["Armia z Minas Morgul", "Czarnoksiężnik z Angmaru prowadzi ją na Osgiliath i Minas Tirith."],
     wozynurn: ["Wozy z Nurn", "Niewolnicy znad Morza Núrnen uprawiają pola, z których żyje armia Saurona."],
@@ -118,9 +118,51 @@ const ZYCIE = (() => {
   }
   const LAT = new Set(["orzel", "nazgul"]),
     WOD = new Set(["bialy", "korsarz", "kupiec", "rybak", "gondolar"]);
+  /* ---- co robią w nocy: [tempo (1 = jak za dnia, 0 = stoją), jak] ----
+     Klucz to nazwa trasy. Kogo tu nie ma, ten wędruje tak samo w dzień i w nocy (Nazgûle, wargowie, Gollum).
+     oboz = stają przy ogniskach i większość kładzie się spać, stoi = czekają po ciemku,
+     port = kotwica i latarnia na maszcie, dom = nie widać ich do rana */
+  const NOCA = {
+    elfy: [0.5],
+    ork1: [0.6],
+    trolle: [1],
+    wozshire: [0, "dom"],
+    hobbici: [0, "dom"],
+    wozdale: [0, "dom"],
+    wozynurn: [0, "dom"],
+    ryb1: [0, "dom"],
+    ryb2: [0, "dom"],
+    ryb3: [0, "dom"],
+    ryb4: [0, "dom"],
+    orly: [0, "dom"],
+    orlydal: [0, "dom"],
+    straznicy: [0, "oboz"],
+    krasnoludy: [0, "oboz"],
+    uruk: [0, "oboz"],
+    eored: [0, "oboz"],
+    gondor: [0, "oboz"],
+    amroth: [0, "oboz"],
+    harad: [0, "oboz"],
+    wschod: [0, "oboz"],
+    ork2: [0, "oboz"],
+    ork3: [0, "oboz"],
+    morgul: [0, "oboz"],
+    konie: [0, "stoi"],
+    entowie: [0, "stoi"],
+    galad: [0, "stoi"],
+    lesni: [0, "stoi"],
+    ithil: [0, "stoi"],
+    bialy: [0, "port"],
+    korsarze: [0, "port"],
+    kupiec: [0, "port"],
+    patrol: [0, "port"],
+    dalekie: [0, "port"]
+  };
+  const NOCP = { oboz: " Na noc rozbili obóz.", stoi: " Nocą odpoczywają.", port: " Na noc rzucono kotwicę." };
   const G = GRUPY.map(([k, t, v, skl, od, sz], i) => {
-    const T = TR[t];
-    return T && { k, T, v, skl, od, sz, f: (i * 0.618) % 1, dl: Math.ceil(skl.length / sz) * od };
+    const T = TR[t],
+      [nt, nc] = NOCA[t] || [1];
+    return T && { k, T, v, skl, od, sz, nt, nc, f: (i * 0.618) % 1, dl: Math.ceil(skl.length / sz) * od };
   }).filter(Boolean);
   /* ---- arkusze ---- */
   const AR = {};
@@ -192,7 +234,8 @@ const ZYCIE = (() => {
 
   /* ---- noc ---- */
   let noc = 0,
-    nocCel = 0;
+    nocCel = 0,
+    SWIATLA = []; /* ogniska obozów i latarnie okrętów: [x, y, wielkość, ognisko?] */
   const lampy = D.lampy.slice().sort((a, b) => a[0] - b[0]); /* od zachodu, bo niżej szuka się w nich połowieniem */
   function rysNoc(o) {
     const { X2, E, VW, VH, z, kula, dt, s } = o;
@@ -225,6 +268,18 @@ const ZYCIE = (() => {
         X2.drawImage(kula("#fff3cf"), X - r * 0.2, Y - r * 0.2, r * 0.4, r * 0.4);
       }
     }
+    /* ogniska obozów i latarnie na masztach */
+    SWIATLA.forEach(([X, Y, r, og], i) => {
+      X2.globalCompositeOperation = "lighter";
+      X2.globalAlpha = noc * (og ? 0.34 : 0.5);
+      const R = r * (og ? 9 : 5);
+      X2.drawImage(kula(og ? "#ff8a35" : "#ffcf7a"), X - R, Y - R * 0.8, 2 * R, 1.6 * R);
+      if (og) plomien(X2, X, Y, r * noc, s, i, kula);
+      else {
+        X2.globalAlpha = noc * 0.9;
+        X2.drawImage(kula("#fff0c4"), X - r, Y - r, 2 * r, 2 * r);
+      }
+    });
     X2.globalCompositeOperation = "source-over";
     X2.globalAlpha = 1;
   }
@@ -234,6 +289,8 @@ const ZYCIE = (() => {
   function rys(o) {
     const { X2, s, z, E, VW, VH, kula, dt } = o;
     WID = [];
+    SWIATLA = [];
+    const cz = noc * noc * (3 - 2 * noc); /* 0 = dzień, 1 = noc */
     /* z daleka postacie są trochę większe, niż wynikałoby ze skali, bo inaczej by zniknęły */
     const zs = Math.max(z, Math.min(108, 42 + z * 0.62)),
       sk = zs / z,
@@ -242,12 +299,17 @@ const ZYCIE = (() => {
     const po = (lot) => {
       for (const g of G) {
         const T = g.T;
-        if (T.lot != lot) continue;
+        if (T.lot != lot || g.k == o.bez) continue;
         if (g.k == "odsiecz") {
           if (!odsiecz || s < odsiecz) continue;
         }
+        /* każda grupa ma własny zegar: o zmierzchu zwalnia i staje, o świcie rusza z tego samego miejsca */
+        g.r = 1 - (1 - (g.nt ?? 1)) * cz;
+        g.t = g.t == null ? s : g.t + Math.max(0, Math.min(0.25, s - g.os)) * g.r;
+        g.os = s;
+        if (g.nc == "dom" && cz > 0.98) continue;
         const okres = T.petla ? T.dl : T.dl + g.dl * sk + 14 * g.v,
-          gl = g.k == "odsiecz" ? (s - odsiecz) * g.v : T.petla ? s * g.v + g.f * T.dl : (s * g.v + g.f * okres) % okres;
+          gl = g.k == "odsiecz" ? (s - odsiecz) * g.v : T.petla ? g.t * g.v + g.f * T.dl : (g.t * g.v + g.f * okres) % okres;
         if (g.k == "odsiecz" && gl > T.dl + g.dl * sk) {
           odsiecz = 0;
           continue;
@@ -272,9 +334,23 @@ const ZYCIE = (() => {
             bz = (kol + 0.12 * Math.sin(i * 5.1)) * g.od * 0.86 * sk;
           let al = T.petla ? 1 : Math.min(1, q / 0.3, (T.dl - q) / 0.3);
           if (!lot && p[2] > 0) al *= 1 - Math.min(1, p[2] * 1.6);
+          /* w obozie czuwa co trzeci, olifanty stoją obok */
+          if (g.nc == "dom" || (g.nc == "oboz" && i % 3 && n != "mumak")) al *= 1 - cz;
           if (al <= 0.02) return;
           el.push([n, p[0] - (dy / m) * bz, p[1] + (dx / m) * bz * CS, Math.atan2(-dy, dx), al, p[2], i]);
         });
+        if (g.nc == "oboz" && cz > 0.05)
+          for (let j = 0, ile = Math.max(1, Math.round(g.skl.length / 7)); j < ile; j++) {
+            const q = gl - (g.dl * sk * (j + 0.4)) / ile;
+            if (!T.petla && (q < 0.05 || q > T.dl)) continue;
+            const p = wTrasie(T, q),
+              r1 = wTrasie(T, q + 0.09),
+              m = Math.hypot(r1[0] - p[0], (r1[1] - p[1]) / CS) || 1,
+              bz = (g.sz * 0.5 + 0.35) * g.od * sk;
+            if (p[2] > 0.3) continue;
+            const [X, Y] = E((p[0] - ((r1[1] - p[1]) / CS / m) * bz) * J, (p[1] + ((r1[0] - p[0]) / m) * bz * CS) * J);
+            SWIATLA.push([X, Y, 0.03 * zs * cz * wid, 1]);
+          }
         el.sort((a, b) => a[2] - b[2]);
         for (const [n, x, y, kat, al, wys, i] of el) {
           const a = arkusz(n);
@@ -290,7 +366,7 @@ const ZYCIE = (() => {
               const c = (s * (n == "orzel" ? 0.95 : 0.7) + i * 0.37) % 5;
               kl = c < 2.6 ? (((c * a.kl) | 0) + 1) % a.kl : 1;
               Y += Math.sin(s * 0.8 + i) * 0.03 * z;
-            } else kl = (s * g.v * sk * (a.kl == 8 ? 62 : 74) * (n == "mumak" || n == "ent" || n == "ent2" ? 0.42 : a.kl == 8 ? 0.62 : 1) + i * 2.3) | 0;
+            } else kl = g.r < 0.04 ? 0 : ((g.nc ? g.t : s) * g.v * sk * (a.kl == 8 ? 62 : 74) * (n == "mumak" || n == "ent" || n == "ent2" ? 0.42 : a.kl == 8 ? 0.62 : 1) + i * 2.3) | 0;
           }
           if (LAT.has(n)) {
             X2.globalAlpha = 0.2 * wid;
@@ -303,13 +379,14 @@ const ZYCIE = (() => {
             X2.lineWidth = Math.max(1, 0.008 * zs);
             for (const e of [-1, 1])
               for (const j of [0, 1]) {
-                X2.globalAlpha = (0.42 - 0.2 * j) * al * wid;
+                X2.globalAlpha = (0.42 - 0.2 * j) * al * wid * g.r;
                 X2.beginPath();
                 X2.moveTo(X + wx * bok * 0.2, Y + wy * bok * 0.2);
                 X2.quadraticCurveTo(X - wx * bok * 0.16 - wy * e * bok * 0.1, Y - wy * bok * 0.16 + wx * e * bok * 0.07, X - wx * bok * (0.42 + 0.2 * j) - wy * e * bok * (0.17 + 0.07 * j), Y - wy * bok * (0.42 + 0.2 * j) + wx * e * bok * (0.12 + 0.05 * j));
                 X2.stroke();
               }
-          } else if (a.kl == 8 && g.v > 0.09 && !lek()) {
+            if (g.nc == "port" && cz > 0.05) SWIATLA.push([X, Y - bok * 0.3, 0.014 * zs * wid, 0]);
+          } else if (a.kl == 8 && g.v > 0.09 && g.r > 0.3 && !lek()) {
             /* kurz spod kopyt */
             const f = (s * 1.3 + i * 0.31) % 1,
               r = (0.03 + 0.06 * f) * zs;
@@ -390,6 +467,8 @@ const ZYCIE = (() => {
     OPIS,
     noc: v => (v == null ? nocCel : (nocCel = v ? 1 : 0)),
     ciemno: () => noc,
+    /* dopisek do podpisu, gdy grupa nocą odpoczywa */
+    nocny: k => (nocCel && NOCP[(G.find(g => g.k == k) || {}).nc]) || "",
     /* gdzie jest teraz dana grupa (dymek z podpisem idzie za nią) */
     gdzie: (k, X, Y) => {
       let n = null,
