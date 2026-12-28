@@ -489,7 +489,7 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - `zbuduj.py` usuwa z grafiki reguły `.cf[style*="--v"]` (kostki): przez nie każde przesunięcie mapy przeliczało style wszystkich znaczników. Zasady płynności są w `edycja/AGENTS.md`.
 - Pomiar na komputerze Jakuba (Iris Xe, na przemian ze starą wersją): średnio 44 → 67 klatek/s, przy komputerze zajętym innymi programami 32 → 46. Układ telefonu z procesorem zwolnionym czterokrotnie (jeden pomiar): przesuwanie przy Bree 19 → 76, w Gondorze 10 → 19. Przybliżanie palcami na bardzo wolnym telefonie nadal ma poniżej 30 klatek/s.
 - Tła Shire i Bree w Wyprawie są starsze niż w Wielkim Quizie 3.48.2–3.48.3: `zbuduj.py` bierze tła z paczki Wielkiego Quizu, więc przy następnym składaniu wejdą nowe. Wtedy sprawdź, czy pasują do nich dymy, światła i miniatury (`medaliony.webp`). Stary Las i Amon Sûl mają własne obrazy w `obrazy/`.
-- `aplikacje/komputer/sprawdz.js` (i ten sam plik w programie na komputerze) zna liczbę etapów na sztywno: od 3.4.0 jest to 12 (zgoda Jakuba). Przy nowym etapie trzeba ją zmienić w obu miejscach.
+- `aplikacje/komputer/sprawdz.js` (i ten sam plik w programie na komputerze) zna liczbę etapów na sztywno: od 3.5.0 jest to 14 (zgoda Jakuba). Przy nowym etapie trzeba ją zmienić w obu miejscach.
 
 ## Program na komputer 1.2.1 – koniec cofania wersji (26.12.2026)
 - Zgłoszenie Jakuba: po aktualizacji do 3.48.3 program pokazał grę 3.34.1. Przyczyna w `app/main.js` 1.2.0: po 8 s czekania ruszała stara gra, a kończące się w tle pobieranie kasowało jej folder `game` w trakcie działania. Podmiana się nie udawała i następny start miał tylko wersję wbudowaną. Trzeci start był już dobry.
@@ -507,3 +507,13 @@ do wysłania przez czat pakuj w .zip (czat nie pozwala pobrać .exe).
 - Złożone na paczce teł Wielkiego Quizu sprzed 3.48.2, żeby Shire i Bree wyglądały tak jak na komputerze Jakuba. Uwaga o nowszych tłach z sekcji 3.2.0 obowiązuje dalej: przy składaniu z obecnego `game/` wejdą nowe.
 - `edycja/` ma nadal pliki i `version.json` z 2.2.0 (wydanie przez stronę GitHuba), aktualne jest tylko `edycja/AGENTS.md`. Przy wydaniu przez git zapisz całe `edycja/`.
 - Sprawdzone: `sprawdz.cmd` na komputerze, wszystkie etapy i finał w układzie aplikacji (390×844, atrapa `WQApp`) i w układzie plików z Claude, przeróbka zapisów `v:1` i `v:2`. Nie sprawdzano na prawdziwym telefonie.
+
+## Wyprawa 3.5.0 – Jaskinia Szeloby, Cirith Ungol, ekran główny (28.12.2026, robiona na komputerze Jakuba)
+- Życzenia Jakuba: dwa nowe etapy (Cirith Ungol i jaskinia Szeloby) oraz ekran główny jak na początku gry (start, wczytaj itd.) z planszą w tle.
+- Etapy: `shire starylas bree wichrowy rivendell moria lorien parthgalen emynmuil bagna ithilien szeloba cirith mordor`. Zapis ma `v:4`; `nowszy()` przerabia też `v:3` (12 etapów): kto stał przed Mordorem, idzie teraz najpierw do Szeloby, a kto był w środku Mordoru, zostaje w nim i ma oba nowe etapy „do nadrobienia”.
+- Skład na mapie: z Gollumem do jaskini Szeloby, na Cirith Ungol sam Sam, do Mordoru znowu Frodo i Sam. `bok` w `mapa-dane.js` przesuwa znacznik etapu w bok, żeby nie zasłaniał budowli.
+- Ekran główny: `tytul()` w `gra.js`, tłem jest `MAPA.wstaw(..., true)` z kamerą płynącą po `LOT`. Główny przycisk musi mieć `id="go"`. W aplikacji Wstecz idzie: miejsce, mapa, ekran główny, pytanie o zamknięcie (`wqWstecz`).
+- Klucz `tytul` ma tylko muzykę i odgłosy, bez tła i zadań, dlatego w `zbuduj.py` nie ma go w `K`, tylko w `KD`. `zrodlo.html` zaczyna od `data-w="tytul"`.
+- Miniatur etapów jest 15 (`malarz/medaliony.py`), liczbę zna też `.pasek i` w `wyglad.css`. Skrypty z 3.5 są w `malarz/mapa-3.1-skrypty.zip` (`miejsca35.py`, `budowle.py`, `medaliony15.py`, `muzyka/muzyka10.py`, `CZYTAJ-3.5.txt`).
+- Złożone na tej samej paczce teł co 3.4.0 (uwaga o nowszych tłach obowiązuje dalej). `edycja/` ma nadal pliki i `version.json` z 2.2.0, aktualne jest tylko `edycja/AGENTS.md`.
+- Sprawdzone: `sprawdz.cmd` na komputerze, wszystkie etapy, finał i przycisk Wstecz w układzie aplikacji (390×844, atrapa `WQApp`) i w układzie plików z Claude, przeróbka zapisów `v:1`, `v:2` i `v:3`. Nie sprawdzano na prawdziwym telefonie.
