@@ -1,6 +1,6 @@
 {
-  "version": "3.4.0",
-  "note": "Nowy etap Parth Galen z całą Drużyną, a w Emyn Muil tylko Frodo i Sam. Każda rzeka na mapie wygląda inaczej, doszły chata Toma Bombadila i Pagórek, nocą wojska obozują przy ogniskach. Nowe pytania.",
+  "version": "3.5.0",
+  "note": "Ekran główny z żywą mapą oraz dwa nowe etapy: Jaskinia Szeloby i Cirith Ungol.",
   "files": [
     "index.html",
     "grafika.js",
@@ -13,14 +13,14 @@
     "icon.png"
   ],
   "sha256": {
-    "index.html": "2cb04ef4cf33a5781036af703366dac6da0202895cc6776eb8d42e058b25137c",
-    "grafika.js": "e79c3c70b9add0d58a799cf2d2f2ff86a8fb91a45e6d693998bdef67b7c08c6b",
-    "mapa-1.js": "8899c6b74b8026510d15c4c710254feecd8b7170ad4724032aa20fc38a07cdd1",
+    "index.html": "0990ad37d9b801cebfb1868b14b43877ab339c8b24f0830e8ceff3070f9279b1",
+    "grafika.js": "65c8ba49c9cc623985de7bcbcfeb97a16efe7f4b63a00947411ac7177b2838b6",
+    "mapa-1.js": "1872ed61eca8e778bd4e52f2a728a12ccf95f66be616c551dad87a6f5a781c90",
     "mapa-2.js": "15694345555b499e8b8d144689fc47079ab4220659b9874979f217ffd98b0a69",
     "mapa-3.js": "9dd5b484abcd92475ad8d4df00366b65e0fffe0b47b5bd33c3f66059b8cfaf30",
-    "mapa-4.js": "fb964e56602405c1d1675ceb930435bb226444e25717b85c5c5bff0e90493603",
-    "mapa-5.js": "20a2f0eb9a6917094fd81764704e4ce15974f300bba651f788bd7e1b286a1e0a",
-    "mapa-6.js": "f0921180af0bdd67d3771bf48cd6e154110db60b9e70b6751bbf3d2d4fecc3be",
+    "mapa-4.js": "9f2466d01c271405a72f24c8d9573f4e572db612e876c1d03fa5ef0da82d0461",
+    "mapa-5.js": "664ab2c833115a294f240a913bb27a3dec51c88de2d7af4c0f63f4ea18d13639",
+    "mapa-6.js": "fd80f8844cff4b3a4d03267ac0d3cdf6f38f3a46b0f6ca954c1f1e3c54ef1c4f",
     "icon.png": "edf0703e0c1f2521fe06e07d46ab9388713adfbd66d0909a60b1081824fac285"
   }
 }
