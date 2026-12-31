@@ -1,6 +1,6 @@
 {
-  "version": "3.48.3",
-  "note": "Ciemniejszy Stary Las, ciasne i błotniste Bree, Hełmowy Jar wciśnięty między skały",
+  "version": "3.49.0",
+  "note": "Gra z komputerem na 3 poziomach, nowe stoły pór roku i Las nocą, Sylwester od 29 grudnia do 2 stycznia",
   "files": [
     "index.html",
     "peerjs.min.js",
@@ -9,10 +9,10 @@
     "grafika2.js"
   ],
   "sha256": {
-    "index.html": "19e72c5d57fd2757f61d6d0fcfa6b34ac93fffdb0274db11f0a21da4de521379",
+    "index.html": "8c538b69ef594b6e07d8eeac68f7883d8a7550ccf3f497bbd0e980a90774d491",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
     "icon.png": "58c44ef812eb430fb8b522250c4f2287d770ff3d55ffe727a821094535b25de4",
-    "grafika.js": "4077457b2ea59aae2b64957a01cfecbbc6f1652c8cc0be24fd547054785b0def",
-    "grafika2.js": "aa533b4fa864ab9191f9e05edda915fbc227debb184393acf7c493929bef0435"
+    "grafika.js": "d0cfbead8d0ec83d56019c4ef41bc170e5157fa952efdb5a1d89f4cb68648076",
+    "grafika2.js": "143243aca3390f0c95ca4923ba5aad7e826171ca696078b9ad80ca082c87f9e7"
   }
 }
